@@ -496,7 +496,11 @@ testables ainsi.
   `r38-a5-geo-afrique-australe` (2 min) à remplacer ; reste 31 boîtes en
   2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 16
   (`lot16/`, 19 déc. 2026) : les 4 boîtes de SES et de SNT de 2nde (66
-  fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
+  fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 17 (`lot17/`, 19 déc. 2026) : les 4 boîtes
+  de maths de 2nde (72 fiches) ; **textes (c)/(d) courts** (2-3 trous, une
+  info de plus que (b), remarque Afrique australe) ; dans les lots, crochet
+  d'intervalle écrit ⟦ ⟧, jamais de |x| dans un trou ; reste 23 boîtes en
+  2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
