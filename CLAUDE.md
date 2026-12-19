@@ -488,7 +488,19 @@ testables ainsi.
   2026) : les 20 boîtes de 4e transcrites (`r37-4e-`, `r38-a4-4e-`,
   `r4e-` ; 326 fiches, 97 extraits) ; vidéos à remplacer : anglais
   comparatifs (phrases à répéter), `r4e-fr-fausses-informations`
-  (niveau primaire) ; `r4e-svt-puberte` double `r37-4e-svt-reproduction-puberte`. Lot 6 (`lot6/`) : 8 boîtes
+  (niveau primaire) ; `r4e-svt-puberte` double `r37-4e-svt-reproduction-puberte`. Lot 14 (`lot14/`, 28 nov. 2026) :
+  lycée, les 5 boîtes d'histoire de 2nde (86 fiches) ; vidéos partielles
+  (Lumières, Méditerranée, nouveau monde) ; reste 219 boîtes de lycée
+  transcrites (35 en 2nde, 78 en 1re, 106 en terminale). Lot 15 (`lot15/`,
+  19 déc. 2026) : les 4 boîtes de géographie de 2nde (66 fiches) ; vidéo de
+  `r38-a5-geo-afrique-australe` (2 min) à remplacer ; reste 31 boîtes en
+  2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 16
+  (`lot16/`, 19 déc. 2026) : les 4 boîtes de SES et de SNT de 2nde (66
+  fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 17 (`lot17/`, 19 déc. 2026) : les 4 boîtes
+  de maths de 2nde (72 fiches) ; **textes (c)/(d) courts** (2-3 trous, une
+  info de plus que (b), remarque Afrique australe) ; dans les lots, crochet
+  d'intervalle écrit ⟦ ⟧, jamais de |x| dans un trou ; reste 23 boîtes en
+  2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
@@ -519,7 +531,9 @@ testables ainsi.
   (genre d'un nom propre) : à relire ; 13 fiches (`articles_r1.py`).
   Fausses réponses d'un texte à trous (24 nov. 2026) : jamais la bonne
   réponse d'un autre trou (sauf boîtes de langue, `boite_de_langue`), pas
-  de « seulement » / « uniquement » ; `qualite` le signale
+  de « seulement » / « uniquement », ni de « … seul » ajouté (28 nov. 2026 :
+  173 fiches, `outils/corrections/seul_r1.py`, alerte `seul`, cas où le
+  mot fait partie du sens acceptés par `accepte-seul` → champ `seul_ok`) ; `qualite` le signale
   (`fausses_trompeuses`) ; 362 fiches (`croises_r1.py` et
   `corrections_croises.txt`). Toute information à apprendre est un trou
   (24 nov. 2026, remarque « apologue », spéc. §5.7 règle 11) : hors des
@@ -543,8 +557,37 @@ testables ainsi.
   `[@l]` = réponse de la fiche et fausses réponses du QCM). **Lancer aussi
   le contrôle de forme sur toutes les fiches** (`lance.sh`) : `qualite`
   saute les fiches acceptées.
+  Remarques du 25 nov. 2026 (soir, spéc. §5.7 règle 11) : énumérations
+  entières en trous (ou une seule énumération dans un trou), groupe nominal
+  entier, calcul qui dit ce qu'il calcule, langue : (c) reprend la phrase
+  de (a) ; pas de contrôle automatique fiable : relire à chaque lot.
+  81 textes corrigés (`Fiches-contenu/outils/corrections/corrections_regles.txt`,
+  copie figée `avant_regles.json`, `FIGE=… ACCEPTE=… python3 rappel_r1.py
+  FICHIER`). Pour « Qu'est-ce qu'un X ? », c'est X qui revient en trou
+  (remarque « utopie »), pas la définition entière. Remarques « Cuba »
+  (25 nov. 2026, nuit) : dates en trous (`Fiches-contenu/outils/corrections/dates_r1.py`,
+  automatique, sauf date donnée par q2), groupes nominaux entiers
+  (`groupes_r1.py`), contexte de la question (a) rappelé dans (c)
+  (`corrections_ctx.txt`) ; `infos_hors_trous` ne compte plus les mots de
+  la question. Après un outil automatique, toujours relire un échantillon
+  et lancer le contrôle de forme sur toutes les fiches. Remarques
+  « métropoles » (27 nov. 2026) : fin des extraits = début du morceau de
+  sous-titre suivant + 0,5 s (les sous-titres automatiques se
+  chevauchent ; `cale` de `run.py` mis à jour, 719 extraits recalculés par
+  `outils/corrections/fin_extraits.py`) ; trou à deux éléments → fausses
+  réponses à deux éléments (`paires_r1.py`) ; le QCM n'affiche que la 1re
+  ligne de la réponse (`qcmAnswerParts`) : elle doit se suffire.
   Suite : français et langues du brevet,
   puis lycée et autres niveaux.
+- Avis du propriétaire sur les chaînes YouTube (v310) : Darwin Admin →
+  Librairie → « Chaînes YouTube » (`libraryChannelsTab`, logique testée
+  dans `admin/youtube-channels.js` ; tables `youtube_videos` et
+  `youtube_channels`, `supabase/v310_chaines_youtube_migration.sql`).
+  **Avant de choisir une vidéo**, lancer `python3 tools/chaines.py avis`
+  (et `tools/chaines.py video ID…` pour une vidéo candidate) : jamais de
+  chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
+  les commentaires. Lecture par `claude_youtube_channels` (même code
+  d'accès que les remarques).
 - Vidéos des boîtes toutes prêtes : chaque vidéo doit être publique,
   intégrable et venir d'une chaîne d'enseignement (pas de webinaire,
   rediffusion en direct, interview, chaîne pour étrangers apprenant le

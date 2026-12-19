@@ -513,7 +513,12 @@ abandonnée : trop de couleurs, risque de confusion.
   [marchands] … services [non marchands] » : « marchands » ne peut pas
   être une fausse réponse du second trou) ; et une fausse réponse ne dit
   pas « seulement » ou « uniquement » quand la bonne ne le dit pas
-  (« gratuits seulement » sonne faux et trahit la bonne réponse). Seule
+  (« gratuits seulement » sonne faux et trahit la bonne réponse) ; de même,
+  une fausse réponse ne finit pas par « seul » ajouté pour la rendre fausse
+  (« la Milice seule », dans le QCM comme dans un trou), sauf si « seul »
+  fait partie du sens (« travailler seul », « le roi décide seul ») ou si
+  la bonne réponse réunit plusieurs éléments (« la règle et le compas » /
+  « le compas seul ») (28 nov. 2026). Seule
   exception : les boîtes de langue et de grammaire, où le petit exercice
   oppose justement deux formes (remarque du propriétaire, 24 nov. 2026).
 
@@ -796,6 +801,18 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    - **Lien d'une boîte** (v292) : toujours une vidéo de cours (plus de
      page Wikipédia) ; 109 liens de boîte remplacés le 14 nov. 2026, 5
      retirés faute de vidéo de cours adaptée.
+   - **Avis sur les chaînes YouTube** (v310, demande du propriétaire) :
+     dans Darwin Admin (Librairie → onglet « Chaînes YouTube »), la liste
+     des chaînes dont viennent les vidéos des boîtes publiées, refaite à
+     chaque ouverture (une chaîne nouvelle y apparaît toute seule, « À
+     vérifier »). Pour chaque chaîne : un avis (À vérifier, Utilisable, À
+     remplacer, Bannie) et un commentaire libre. En ouvrant une chaîne, on
+     voit ses vidéos (lien vers YouTube ou lecteur dans la page) et les
+     boîtes et fiches qui les utilisent ; les vidéos supprimées ou privées
+     sont rangées à part. Claude lit ces avis avant de choisir une vidéo :
+     jamais une chaîne « Bannie » (ses vidéos sont à remplacer), pas de
+     nouvelle vidéo d'une chaîne « À remplacer », et il tient compte du
+     commentaire.
 6. **Découpage des boîtes toutes prêtes** (décidé le 13 nov. 2026, en
    essai sur la Seconde Guerre mondiale en 3e) : au collège et au lycée,
    un chapitre du programme est découpé en **sous-thèmes de 15 à 20
@@ -927,6 +944,10 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      « jamais ») : l'élève retiendrait la forme et non la réponse. Elles
      restent **crédibles et du même domaine** (« vers la province »,
      « vers l'ouest » plutôt que « sous la mer », « vers l'Afrique »).
+   - **(c) et (d) restent courts** (remarque du propriétaire, 19 déc.
+     2026, Afrique australe : « l'appli est destinée à retenir une info
+     précise ») : 2 ou 3 trous, avec une seule information de plus que
+     (b), pas un résumé du chapitre.
    - **(c) texte à trous** :
      - **un trou pour chaque information importante** : noms, dates,
        titres d'œuvres, notions (ex. : « En [1947], dans [Paris et le
@@ -951,6 +972,27 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
        alors plus donner cette réponse. Exception : les fiches où (c) est
        un exercice d'application (calcul avec d'autres nombres, phrase à
        transformer) (contrôle automatique « réponse hors trous ») ;
+     - **règles du 25 nov. 2026 (soir)** : tous les éléments d'une même
+       énumération sont des trous, ou aucun (« [rectiligne], [circulaire]
+       ou [curviligne] ») ; une énumération longue et simple tient dans un
+       seul trou (« [lettres, chiffres et symboles] ») ; on met en trou tout
+       le groupe nominal, pas son complément seul (« [les dangers du
+       présent] », pas « les dangers [du présent] ») ; un calcul dit ce
+       qu'il calcule (« Sur la Lune, le poids d'une personne de 60 kg est
+       P = [m × g] = … ») et explique ses conversions (« pour convertir en
+       km/h, on [multiplie par 3,6] ») ; tout terme de fond est un trou ;
+     - **règles du 25 nov. 2026 (nuit, remarques « Cuba »)** : le texte
+       à trous rappelle le contexte de la question (a) (« En [1959], à
+       Cuba, … ») ; les dates sont des trous (la date complète pour un
+       événement très connu, sinon l'année), sauf si la question (d) les
+       donne déjà ; un nom propre ou un terme ne se coupe pas
+       (« [la baie des Cochons] », « [la bataille de la Marne] ») ;
+     - quand la bonne réponse d'un trou réunit deux éléments (« [les
+       activités et les habitants] »), les fausses réponses ont la même
+       forme (« [les touristes et les agriculteurs] ») (27 nov. 2026) ;
+     - en langue, le texte à trous **reprend la phrase ou la tournure de
+       la question (a)** et la prolonge (« She [plays] tennis every Sunday,
+       but today she [is resting] »), et (d) en est la traduction ;
      - le texte **se suffit à lui-même** : il rappelle de quoi il parle
        (« Les acteurs de l'aménagement du territoire sont… »). Au stade
        (c), l'élève n'a **pas encore vu la question (d)** : le texte ne
@@ -1656,6 +1698,15 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fin du lot 12 — formes (c) et (d) écrites pour les 25 boîtes de 3e « r37- » dont la vidéo est transcrite (393 fiches, 120 extraits de vidéo), avec tous les contrôles automatiques à zéro. |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
+| — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| — | 19 déc. 2026 | Contenu seulement : lot 17 — formes (c) et (d) des 4 boîtes de maths de 2nde (72 fiches, 14 extraits de vidéo), en textes courts (nouvelle consigne de la règle 11) ; exercices d'application en forme (d). |
+| — | 19 déc. 2026 | Contenu seulement : lot 16 — formes (c) et (d) des 4 boîtes de SES et de SNT de 2nde (66 fiches, 16 extraits de vidéo) ; questions de QCM en « oui / non » ou qui citaient leurs propositions reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 15 — formes (c) et (d) des 4 boîtes de géographie de 2nde (66 fiches, 30 extraits de vidéo) ; questions de QCM qui citaient leurs propositions ou se répondaient par « oui / non » reformulées. |
+| — | 28 nov. 2026 | Contenu seulement : lot 14 — formes (c) et (d) des 5 boîtes d'histoire de 2nde (86 fiches, extraits de vidéo), premières boîtes du lycée ; 3 questions de QCM qui citaient leurs propositions reformulées. |
+| — | 28 nov. 2026 | Contenu seulement : 173 fausses réponses qui finissaient par « seul » (« la Milice seule ») corrigées dans toute la Librairie (§5.7, règle 9) ; le contrôle automatique les repère maintenant. |
+| — | 27 nov. 2026 | Contenu seulement (remarques « métropoles ») : les extraits vidéo s'arrêtent au début de la phrase suivante (et non 3-4 secondes après) — 719 extraits raccourcis ; fausses réponses au même format que la bonne quand elle réunit deux éléments (53 trous) ; 4 réponses dont la première ligne (seule affichée dans le QCM) était coupée réécrites. |
+| — | 25 nov. 2026 | Contenu seulement (remarques « Cuba ») : dates mises en trous (105 textes), groupes nominaux et noms propres entiers dans un trou (93 textes), contexte de la question (a) rappelé dans le texte à trous (39 textes) ; le contrôle « information donnée en clair » ne compte plus les mots de la question. |
+| v310 | 19 déc. 2026 | Darwin Admin, Librairie → nouvel onglet « Chaînes YouTube » (§5.7 règle 5) : liste des chaînes des vidéos publiées, mise à jour à chaque ouverture ; avis et commentaire par chaîne, lus par Claude avant de choisir une vidéo ; vidéos de chaque chaîne avec les fiches qui les utilisent, lecteur dans la page. Script SQL à exécuter : v310_chaines_youtube_migration.sql. |
 | v309 | 25 nov. 2026 | Lenteurs (remarque du propriétaire) : la Librairie affiche le haut de la liste tout de suite et la suite juste après, sans bloquer l'écran, et calcule une seule fois « déjà dans mes révisions » et les pouces ; les bulles de remarque se mettent à jour en un seul passage et ne retéléchargent plus les remarques à chaque ouverture ; le bouton affiche « Envoi… » pendant l'envoi. |
 | — | 25 nov. 2026 | Contenu seulement : nouvelle règle des textes à trous (§5.7, règle 11) — la réponse apprise en (a)/(b) revient en trou dans (c) ; 15 fiches corrigées après les remarques du propriétaire (dont « √25 » retiré des fausses réponses de (√5)², « catholiques » remplacé par « Témoins de Jéhovah », forme (a) de 2/3 + 1/4) ; toute la Librairie traitée : 610 fiches signalées, 464 textes réécrits, 146 relus et acceptés (exercices d'application). |
 | v308 | 25 nov. 2026 | Remarques de l'administrateur : saisie stable (le texte en cours est gardé et la zone se remet en place si l'écran se redessine pendant qu'on écrit). |
