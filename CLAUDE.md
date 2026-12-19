@@ -494,7 +494,9 @@ testables ainsi.
   transcrites (35 en 2nde, 78 en 1re, 106 en terminale). Lot 15 (`lot15/`,
   19 déc. 2026) : les 4 boîtes de géographie de 2nde (66 fiches) ; vidéo de
   `r38-a5-geo-afrique-australe` (2 min) à remplacer ; reste 31 boîtes en
-  2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 6 (`lot6/`) : 8 boîtes
+  2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 16
+  (`lot16/`, 19 déc. 2026) : les 4 boîtes de SES et de SNT de 2nde (66
+  fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
