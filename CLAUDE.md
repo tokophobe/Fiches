@@ -497,8 +497,10 @@ testables ainsi.
   2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 16
   (`lot16/`, 19 déc. 2026) : les 4 boîtes de SES et de SNT de 2nde (66
   fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 17 (`lot17/`, 19 déc. 2026) : les 4 boîtes
-  de maths de 2nde (72 fiches) ; **textes (c)/(d) courts** (2-3 trous, une
-  info de plus que (b), remarque Afrique australe) ; dans les lots, crochet
+  de maths de 2nde (72 fiches) ; textes (c)/(d) courts écrits
+  après une remarque « réponses trop longues » retirée ensuite (elle visait
+  la forme (d) prise pour le QCM : Afrique australe remise dans sa
+  1re version, plus de consigne « textes courts ») ; dans les lots, crochet
   d'intervalle écrit ⟦ ⟧, jamais de |x| dans un trou ; reste 23 boîtes en
   2nde. Archive de 1 080 transcriptions déposée le 19 déc. 2026 (890 boîtes
   sans formes (c)/(d) ont maintenant leur vidéo transcrite). Lot 18

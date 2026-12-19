@@ -944,10 +944,6 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      « jamais ») : l'élève retiendrait la forme et non la réponse. Elles
      restent **crédibles et du même domaine** (« vers la province »,
      « vers l'ouest » plutôt que « sous la mer », « vers l'Afrique »).
-   - **(c) et (d) restent courts** (remarque du propriétaire, 19 déc.
-     2026, Afrique australe : « l'appli est destinée à retenir une info
-     précise ») : 2 ou 3 trous, avec une seule information de plus que
-     (b), pas un résumé du chapitre.
    - **(c) texte à trous** :
      - **un trou pour chaque information importante** : noms, dates,
        titres d'œuvres, notions (ex. : « En [1947], dans [Paris et le
@@ -1699,8 +1695,9 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
-| — | 19 déc. 2026 | Contenu seulement : lot 18 — formes (c) et (d) de 4 autres boîtes de maths de 2nde (équations et tableaux de signes, calcul littéral, systèmes, arithmétique ; 66 fiches, 22 extraits de vidéo), en textes courts ; deux questions de QCM en « oui / non » reformulées. |
-| — | 19 déc. 2026 | Contenu seulement : lot 17 — formes (c) et (d) des 4 boîtes de maths de 2nde (72 fiches, 14 extraits de vidéo), en textes courts (nouvelle consigne de la règle 11) ; exercices d'application en forme (d). |
+| — | 19 déc. 2026 | Contenu seulement : la remarque « réponses trop longues » (Afrique australe) est retirée — le propriétaire regardait la question poussée (d) en la prenant pour le QCM (a), la liste des fiches ne montrant que la forme la plus poussée sans le bouton « toutes les formes ». La boîte retrouve sa première version, et la consigne « textes à trous courts » est supprimée de la règle 11. |
+| — | 19 déc. 2026 | Contenu seulement : lot 18 — formes (c) et (d) de 4 autres boîtes de maths de 2nde (équations et tableaux de signes, calcul littéral, systèmes, arithmétique ; 66 fiches, 22 extraits de vidéo) ; deux questions de QCM en « oui / non » reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 17 — formes (c) et (d) des 4 boîtes de maths de 2nde (72 fiches, 14 extraits de vidéo), exercices d'application en forme (d). |
 | — | 19 déc. 2026 | Contenu seulement : lot 16 — formes (c) et (d) des 4 boîtes de SES et de SNT de 2nde (66 fiches, 16 extraits de vidéo) ; questions de QCM en « oui / non » ou qui citaient leurs propositions reformulées. |
 | — | 19 déc. 2026 | Contenu seulement : lot 15 — formes (c) et (d) des 4 boîtes de géographie de 2nde (66 fiches, 30 extraits de vidéo) ; questions de QCM qui citaient leurs propositions ou se répondaient par « oui / non » reformulées. |
 | — | 28 nov. 2026 | Contenu seulement : lot 14 — formes (c) et (d) des 5 boîtes d'histoire de 2nde (86 fiches, extraits de vidéo), premières boîtes du lycée ; 3 questions de QCM qui citaient leurs propositions reformulées. |
