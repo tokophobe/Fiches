@@ -507,7 +507,9 @@ testables ainsi.
   (`lot18/`) : 4 boîtes de maths de 2nde (66 fiches) ; reste 45 boîtes en
   2nde. Lot 19 (`lot19/`) : 4 boîtes de physique-chimie de 2nde (74
   fiches) ; vidéos partielles (mouvement, atome, entités et mole) ; reste
-  41 boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
+  41 boîtes en 2nde. Lot 20 (`lot20/`) : 4 autres boîtes de physique-chimie
+  (68 fiches) ; vidéos partielles (transformations, lumière) ; reste 37
+  boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
