@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v309";
+  const ADMIN_VERSION = "v310";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -1313,6 +1313,7 @@
         ["submissions", "Propositions des enseignants", "#/library/submissions"],
         ["packs", "Boîtes toutes prêtes", "#/library/packs"],
         ["qcm", "Questions QCM", "#/library/qcm"],
+        ["channels", "Chaînes YouTube", "#/library/channels"],
         ["taxonomy", "Classement (Excel)", "#/library/taxonomy"],
       ].map(([k, l, href]) =>
         h(
@@ -1388,6 +1389,7 @@
     if (tab === "submissions") return librarySubmissionsTab(root, live);
     if (tab === "taxonomy") return libraryTaxonomyTab(root, live);
     if (tab === "qcm") return libraryQcmTab(root, live);
+    if (tab === "channels") return libraryChannelsTab(root, live);
     if (state.limited) {
       root.appendChild(errorCard(MIGRATION_HINT));
       return;
@@ -1493,6 +1495,289 @@
      (« Laquelle de ces… », « parmi les réponses suivantes », « l'intrus »
      sans la liste…), dans la Librairie en ligne et dans le fichier des
      boîtes toutes prêtes. Même détecteur que l'appli (settings-model.js). */
+  /* ---- v310 : chaînes YouTube utilisées dans la Librairie. La liste est
+     refaite à chaque ouverture depuis les boîtes publiées ; la chaîne et
+     le titre de chaque vidéo sont demandés une fois à YouTube (adresse
+     publique « oEmbed », sans clé) puis gardés dans youtube_videos. L'avis
+     et le commentaire sur chaque chaîne (youtube_channels) sont lus par
+     Claude Code (tools/chaines.py) avant de choisir une vidéo. ---- */
+  const channelQuery = { search: "", verdict: "all", open: "" };
+  const VERDICT_BADGE = { a_verifier: null, ok: "ok", a_remplacer: "warn", bannie: "danger" };
+  const verdictLabel = (k) => (window.YoutubeChannels.VERDICTS.find((v) => v.key === k) || { label: k }).label;
+  /** Chaîne et titre d'une vidéo ; null si YouTube ne répond pas (réessayé
+   *  à la prochaine ouverture). */
+  async function fetchYoutubeVideoInfo(id) {
+    const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`;
+    let res;
+    try {
+      res = await fetch(url);
+    } catch (e) {
+      return null;
+    }
+    if (res.status === 401 || res.status === 403 || res.status === 404) return { video_id: id, status: res.status, channel_url: null, channel_name: null, title: null };
+    if (!res.ok) return null;
+    try {
+      const j = await res.json();
+      return { video_id: id, status: 200, channel_url: j.author_url || null, channel_name: j.author_name || null, title: j.title || null };
+    } catch (e) {
+      return null;
+    }
+  }
+  function videoStatusText(status) {
+    if (status === 200) return "";
+    if (status === 404) return "Supprimée";
+    if (status === 401 || status === 403) return "Privée ou non intégrable";
+    return "Pas encore vérifiée";
+  }
+  function videoTimeText(u) {
+    const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (u.end) return ` (extrait ${clock(u.start)} → ${clock(u.end)})`;
+    if (u.start) return ` (à partir de ${clock(u.start)})`;
+    return "";
+  }
+  async function libraryChannelsTab(root, live) {
+    if (state.limited) {
+      root.appendChild(errorCard(MIGRATION_HINT));
+      return;
+    }
+    const Y = window.YoutubeChannels;
+    const statusEl = h("p", { class: "muted" }, "Lecture des boîtes publiées…");
+    const recheckBtn = h("button", { type: "button", class: "btn btn--small" }, "Revérifier toutes les vidéos");
+    root.appendChild(
+      card(
+        "Chaînes YouTube",
+        "Les chaînes dont viennent les vidéos des boîtes publiées (boîtes toutes prêtes et boîtes d'enseignants). La liste se met à jour toute seule à chaque ouverture. Pour chaque chaîne, choisis un avis et écris un commentaire : Claude les lit avant de choisir une vidéo (« Bannie » : jamais ; « À remplacer » : changer ses vidéos quand c'est possible). Ouvre une chaîne pour voir ses vidéos et les fiches qui les utilisent.",
+        h("div", { class: "toolbar" }, statusEl, recheckBtn)
+      )
+    );
+    const segHolder = h("div");
+    const toolbar = h(
+      "div",
+      { class: "toolbar" },
+      searchInput(channelQuery.search, "Rechercher une chaîne…", (v) => {
+        channelQuery.search = v;
+        draw();
+      }),
+      segHolder
+    );
+    const listBox = h("div", { class: "yt-channels" });
+    root.append(toolbar, listBox);
+
+    let uses = {};
+    const videos = {};
+    const channels = {};
+    const loadCache = async () => {
+      const vrows = await fetchAllRows(() => client().from("youtube_videos").select("video_id, channel_url, channel_name, title, status").order("video_id"), 1000);
+      vrows.forEach((v) => (videos[v.video_id] = v));
+      const crows = await fetchAllRows(() => client().from("youtube_channels").select("channel_url, channel_name, verdict, comment, updated_at").order("channel_url"), 1000);
+      crows.forEach((c) => (channels[c.channel_url] = c));
+    };
+    // Demande à YouTube les vidéos de la liste, 6 à la fois, et garde les
+    // réponses (vidéos et chaînes nouvelles) dans la base.
+    const askYoutube = async (ids) => {
+      let done = 0;
+      const got = [];
+      const queue = ids.slice();
+      const worker = async () => {
+        while (queue.length && live()) {
+          const r = await fetchYoutubeVideoInfo(queue.shift());
+          if (r) got.push(r);
+          done++;
+          statusEl.textContent = `Interrogation de YouTube : ${fmtN(done)} / ${fmtN(ids.length)} vidéos…`;
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      if (!live()) return;
+      const now = new Date().toISOString();
+      for (let i = 0; i < got.length; i += 200) {
+        const part = got.slice(i, i + 200).map((r) => ({ ...r, checked_at: now }));
+        const { error } = await client().from("youtube_videos").upsert(part, { onConflict: "video_id" });
+        if (error) throw new Error(friendlyError(error));
+      }
+      got.forEach((r) => (videos[r.video_id] = r));
+      const fresh = {};
+      got.forEach((r) => {
+        if (r.channel_url && !channels[r.channel_url]) fresh[r.channel_url] = { channel_url: r.channel_url, channel_name: r.channel_name || "" };
+      });
+      const rows = Object.values(fresh);
+      if (rows.length) {
+        const { error } = await client().from("youtube_channels").upsert(rows, { onConflict: "channel_url", ignoreDuplicates: true });
+        if (error) throw new Error(friendlyError(error));
+        rows.forEach((c) => (channels[c.channel_url] = { ...c, verdict: "a_verifier", comment: "" }));
+      }
+    };
+    const summaryText = (groups) => {
+      const nv = groups.reduce((a, g) => a + g.videos.length, 0);
+      const known = groups.filter((g) => g.url);
+      return `${plural(known.length, "chaîne", "chaînes")}, ${plural(nv, "vidéo", "vidéos")}.`;
+    };
+
+    const draw = () => {
+      const groups = Y.groupByChannel(uses, videos, channels);
+      statusEl.textContent = summaryText(groups);
+      const counts = { all: groups.length };
+      groups.forEach((g) => (counts[g.verdict || "none"] = (counts[g.verdict || "none"] || 0) + 1));
+      segHolder.replaceChildren(
+        seg(
+          [["all", `Toutes (${counts.all})`]].concat(Y.VERDICTS.map((v) => [v.key, `${v.label} (${counts[v.key] || 0})`])),
+          channelQuery.verdict,
+          (v) => {
+            channelQuery.verdict = v;
+            draw();
+          }
+        )
+      );
+      const q = channelQuery.search.trim().toLowerCase();
+      const shown = groups.filter((g) => (channelQuery.verdict === "all" || g.verdict === channelQuery.verdict) && (!q || g.name.toLowerCase().includes(q)));
+      listBox.replaceChildren(shown.length ? h("div", null, shown.map(channelBlock)) : h("div", { class: "card empty" }, "Aucune chaîne à afficher."));
+    };
+
+    const channelBlock = (g) => {
+      const details = h("details", { class: "card yt-channel", open: channelQuery.open === g.url ? true : null });
+      const nFiches = g.useCount;
+      details.appendChild(
+        h(
+          "summary",
+          null,
+          h("span", { class: "cell-main" }, g.name),
+          g.url ? badge(verdictLabel(g.verdict), VERDICT_BADGE[g.verdict]) : null,
+          h("span", { class: "cell-sub" }, ` ${plural(g.videos.length, "vidéo", "vidéos")} · ${plural(nFiches, "lien", "liens")} · ${plural(g.boxCount, "boîte", "boîtes")}`),
+          g.comment ? h("div", { class: "cell-sub yt-comment-preview" }, g.comment) : null
+        )
+      );
+      let filled = false;
+      details.addEventListener("toggle", () => {
+        if (details.open) channelQuery.open = g.url;
+        if (!details.open || filled) return;
+        filled = true;
+        details.appendChild(channelBody(g));
+      });
+      if (details.open) {
+        filled = true;
+        details.appendChild(channelBody(g));
+      }
+      return details;
+    };
+
+    const channelBody = (g) => {
+      const body = h("div", { class: "yt-channel-body" });
+      if (g.url) {
+        const select = h(
+          "select",
+          null,
+          Y.VERDICTS.map((v) => h("option", { value: v.key, selected: v.key === g.verdict ? true : null }, v.label))
+        );
+        const comment = h("textarea", { rows: 3, placeholder: "Commentaire pour Claude : qualité, niveau, ce qui ne va pas…" });
+        comment.value = g.comment || "";
+        const save = h("button", { type: "button", class: "btn btn--primary btn--small" }, "Enregistrer");
+        save.addEventListener("click", async () => {
+          save.disabled = true;
+          const row = { channel_url: g.url, channel_name: g.name, verdict: select.value, comment: comment.value.trim(), updated_at: new Date().toISOString() };
+          const { error } = await client().from("youtube_channels").upsert(row, { onConflict: "channel_url" });
+          save.disabled = false;
+          if (error) {
+            toast(friendlyError(error), true);
+            return;
+          }
+          channels[g.url] = row;
+          toast("Avis enregistré");
+          draw();
+        });
+        body.appendChild(
+          h(
+            "div",
+            { class: "yt-verdict" },
+            h("label", null, "Avis ", select),
+            comment,
+            h("div", { class: "toolbar" }, save, h("a", { href: g.url, target: "_blank", rel: "noopener" }, "Ouvrir la chaîne sur YouTube ↗"))
+          )
+        );
+      }
+      body.appendChild(h("div", { class: "yt-videos" }, g.videos.map(videoBlock)));
+      return body;
+    };
+
+    const videoBlock = (v) => {
+      const player = h("div", { class: "yt-player", hidden: true });
+      const watch = `https://www.youtube.com/watch?v=${v.id}`;
+      const showBtn = h("button", { type: "button", class: "btn btn--small" }, "Voir ici");
+      showBtn.addEventListener("click", () => {
+        if (player.hidden) {
+          player.replaceChildren(
+            h("iframe", {
+              src: `https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1`,
+              allow: "encrypted-media; picture-in-picture; fullscreen",
+              allowfullscreen: true,
+              loading: "lazy",
+              title: v.title || "Vidéo",
+            })
+          );
+          player.hidden = false;
+          showBtn.textContent = "Fermer la vidéo";
+        } else {
+          player.replaceChildren();
+          player.hidden = true;
+          showBtn.textContent = "Voir ici";
+        }
+      });
+      const st = videoStatusText(v.status);
+      return h(
+        "div",
+        { class: "yt-video" },
+        h(
+          "div",
+          { class: "yt-video-head" },
+          h("a", { href: watch, target: "_blank", rel: "noopener", class: "cell-main" }, v.title || v.id),
+          st ? badge(st, v.status == null ? null : "danger") : null,
+          showBtn
+        ),
+        h(
+          "ul",
+          { class: "yt-uses" },
+          v.uses.map((u) =>
+            h(
+              "li",
+              { class: "cell-sub" },
+              h("a", { href: u.url, target: "_blank", rel: "noopener" }, u.box || "Boîte sans nom"),
+              u.card ? ` — fiche ${u.card}${u.question ? ` : ${stripHtml(u.question).slice(0, 90)}` : ""}` : " — lien de la boîte",
+              videoTimeText(u)
+            )
+          )
+        ),
+        player
+      );
+    };
+
+    const refresh = async (all) => {
+      recheckBtn.disabled = true;
+      try {
+        const ids = all ? Object.keys(uses) : Y.missingVideoIds(uses, videos);
+        if (ids.length) await askYoutube(ids);
+        if (live()) draw();
+      } catch (e) {
+        if (live()) statusEl.replaceChildren(h("span", { class: "form-error" }, e.message));
+      }
+      recheckBtn.disabled = false;
+    };
+    recheckBtn.addEventListener("click", () => refresh(true));
+
+    try {
+      const cols = await fetchAllRows(() => client().from("library_collections").select("id, name, link, cards").order("id"), 100);
+      if (!live()) return;
+      uses = Y.collectVideoUses(cols, window.LearnLinks.info);
+      await loadCache();
+    } catch (e) {
+      if (!live()) return;
+      const missingTable = e.message === MIGRATION_HINT || /youtube_(videos|channels)/.test(e.message);
+      statusEl.replaceChildren(
+        h("span", { class: "form-error" }, missingTable ? "Il faut d'abord exécuter le script supabase/v310_chaines_youtube_migration.sql dans l'éditeur SQL de Supabase." : e.message)
+      );
+      return;
+    }
+    if (!live()) return;
+    draw();
+    await refresh(false);
+  }
   async function libraryQcmTab(root, live) {
     const detect = M.qcmQuestionNeedsChoices;
     const resultsTable = (rows, withAuthor) =>

@@ -579,6 +579,15 @@ testables ainsi.
   ligne de la réponse (`qcmAnswerParts`) : elle doit se suffire.
   Suite : français et langues du brevet,
   puis lycée et autres niveaux.
+- Avis du propriétaire sur les chaînes YouTube (v310) : Darwin Admin →
+  Librairie → « Chaînes YouTube » (`libraryChannelsTab`, logique testée
+  dans `admin/youtube-channels.js` ; tables `youtube_videos` et
+  `youtube_channels`, `supabase/v310_chaines_youtube_migration.sql`).
+  **Avant de choisir une vidéo**, lancer `python3 tools/chaines.py avis`
+  (et `tools/chaines.py video ID…` pour une vidéo candidate) : jamais de
+  chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
+  les commentaires. Lecture par `claude_youtube_channels` (même code
+  d'accès que les remarques).
 - Vidéos des boîtes toutes prêtes : chaque vidéo doit être publique,
   intégrable et venir d'une chaîne d'enseignement (pas de webinaire,
   rediffusion en direct, interview, chaîne pour étrangers apprenant le

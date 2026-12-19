@@ -801,6 +801,18 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    - **Lien d'une boîte** (v292) : toujours une vidéo de cours (plus de
      page Wikipédia) ; 109 liens de boîte remplacés le 14 nov. 2026, 5
      retirés faute de vidéo de cours adaptée.
+   - **Avis sur les chaînes YouTube** (v310, demande du propriétaire) :
+     dans Darwin Admin (Librairie → onglet « Chaînes YouTube »), la liste
+     des chaînes dont viennent les vidéos des boîtes publiées, refaite à
+     chaque ouverture (une chaîne nouvelle y apparaît toute seule, « À
+     vérifier »). Pour chaque chaîne : un avis (À vérifier, Utilisable, À
+     remplacer, Bannie) et un commentaire libre. En ouvrant une chaîne, on
+     voit ses vidéos (lien vers YouTube ou lecteur dans la page) et les
+     boîtes et fiches qui les utilisent ; les vidéos supprimées ou privées
+     sont rangées à part. Claude lit ces avis avant de choisir une vidéo :
+     jamais une chaîne « Bannie » (ses vidéos sont à remplacer), pas de
+     nouvelle vidéo d'une chaîne « À remplacer », et il tient compte du
+     commentaire.
 6. **Découpage des boîtes toutes prêtes** (décidé le 13 nov. 2026, en
    essai sur la Seconde Guerre mondiale en 3e) : au collège et au lycée,
    un chapitre du programme est découpé en **sous-thèmes de 15 à 20
@@ -1694,6 +1706,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 28 nov. 2026 | Contenu seulement : 173 fausses réponses qui finissaient par « seul » (« la Milice seule ») corrigées dans toute la Librairie (§5.7, règle 9) ; le contrôle automatique les repère maintenant. |
 | — | 27 nov. 2026 | Contenu seulement (remarques « métropoles ») : les extraits vidéo s'arrêtent au début de la phrase suivante (et non 3-4 secondes après) — 719 extraits raccourcis ; fausses réponses au même format que la bonne quand elle réunit deux éléments (53 trous) ; 4 réponses dont la première ligne (seule affichée dans le QCM) était coupée réécrites. |
 | — | 25 nov. 2026 | Contenu seulement (remarques « Cuba ») : dates mises en trous (105 textes), groupes nominaux et noms propres entiers dans un trou (93 textes), contexte de la question (a) rappelé dans le texte à trous (39 textes) ; le contrôle « information donnée en clair » ne compte plus les mots de la question. |
+| v310 | 19 déc. 2026 | Darwin Admin, Librairie → nouvel onglet « Chaînes YouTube » (§5.7 règle 5) : liste des chaînes des vidéos publiées, mise à jour à chaque ouverture ; avis et commentaire par chaîne, lus par Claude avant de choisir une vidéo ; vidéos de chaque chaîne avec les fiches qui les utilisent, lecteur dans la page. Script SQL à exécuter : v310_chaines_youtube_migration.sql. |
 | v309 | 25 nov. 2026 | Lenteurs (remarque du propriétaire) : la Librairie affiche le haut de la liste tout de suite et la suite juste après, sans bloquer l'écran, et calcule une seule fois « déjà dans mes révisions » et les pouces ; les bulles de remarque se mettent à jour en un seul passage et ne retéléchargent plus les remarques à chaque ouverture ; le bouton affiche « Envoi… » pendant l'envoi. |
 | — | 25 nov. 2026 | Contenu seulement : nouvelle règle des textes à trous (§5.7, règle 11) — la réponse apprise en (a)/(b) revient en trou dans (c) ; 15 fiches corrigées après les remarques du propriétaire (dont « √25 » retiré des fausses réponses de (√5)², « catholiques » remplacé par « Témoins de Jéhovah », forme (a) de 2/3 + 1/4) ; toute la Librairie traitée : 610 fiches signalées, 464 textes réécrits, 146 relus et acceptés (exercices d'application). |
 | v308 | 25 nov. 2026 | Remarques de l'administrateur : saisie stable (le texte en cours est gardé et la zone se remet en place si l'écran se redessine pendant qu'on écrit). |
