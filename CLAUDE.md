@@ -500,6 +500,9 @@ testables ainsi.
   de maths de 2nde (72 fiches) ; **textes (c)/(d) courts** (2-3 trous, une
   info de plus que (b), remarque Afrique australe) ; dans les lots, crochet
   d'intervalle écrit ⟦ ⟧, jamais de |x| dans un trou ; reste 23 boîtes en
+  2nde. Archive de 1 080 transcriptions déposée le 19 déc. 2026 (890 boîtes
+  sans formes (c)/(d) ont maintenant leur vidéo transcrite). Lot 18
+  (`lot18/`) : 4 boîtes de maths de 2nde (66 fiches) ; reste 45 boîtes en
   2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
