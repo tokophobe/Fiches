@@ -491,7 +491,10 @@ testables ainsi.
   (niveau primaire) ; `r4e-svt-puberte` double `r37-4e-svt-reproduction-puberte`. Lot 14 (`lot14/`, 28 nov. 2026) :
   lycée, les 5 boîtes d'histoire de 2nde (86 fiches) ; vidéos partielles
   (Lumières, Méditerranée, nouveau monde) ; reste 219 boîtes de lycée
-  transcrites (35 en 2nde, 78 en 1re, 106 en terminale). Lot 6 (`lot6/`) : 8 boîtes
+  transcrites (35 en 2nde, 78 en 1re, 106 en terminale). Lot 15 (`lot15/`,
+  19 déc. 2026) : les 4 boîtes de géographie de 2nde (66 fiches) ; vidéo de
+  `r38-a5-geo-afrique-australe` (2 min) à remplacer ; reste 31 boîtes en
+  2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
