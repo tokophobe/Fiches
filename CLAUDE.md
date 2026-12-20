@@ -603,6 +603,14 @@ testables ainsi.
   chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
   les commentaires. Lecture par `claude_youtube_channels` (même code
   d'accès que les remarques).
+- Vidéos candidates (20 déc. 2026) : `Fiches-contenu/outils/candidates.py`
+  cherche des vidéos sur YouTube et les note dans
+  `Fiches-contenu/videos-candidates.json` ; l'outil de transcription du
+  propriétaire les traite après les vidéos des boîtes. Une fois
+  transcrites : comparer aux fiches, garder la meilleure, noter dans
+  `verifications-videos.json`, retirer les autres de la liste. 1re liste :
+  43 candidates pour 18 boîtes à vidéo trop courte ou inadaptée ; 2e
+  vague : ~80 boîtes à vidéo partielle.
 - Vidéos des boîtes toutes prêtes : chaque vidéo doit être publique,
   intégrable et venir d'une chaîne d'enseignement (pas de webinaire,
   rediffusion en direct, interview, chaîne pour étrangers apprenant le
