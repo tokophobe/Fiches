@@ -516,7 +516,9 @@ testables ainsi.
   boîtes en 2nde. Lot 23 (`lot23/`) : français (figures de style, poésie,
   théâtre, roman ; 69 fiches) ; vidéos de survol trop courtes ; reste 25
   boîtes en 2nde. Lot 24 (`lot24/`, 20 déc.) : idées, grammaire, argumentation,
-  EMC (69 fiches) ; reste 21 boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
+  EMC (69 fiches) ; reste 21 boîtes en 2nde. Lot 25 (`lot25/`) : langues
+  (anglais, espagnol, allemand, italien ; 67 fiches) ; vidéos partielles
+  (allemand, italien) ; reste 17 boîtes en 2nde. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
