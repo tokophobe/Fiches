@@ -521,8 +521,9 @@ testables ainsi.
   (allemand, italien) ; reste 17 boîtes en 2nde. Lot 26 (`lot26/`) :
   langues (suite, 68 fiches) ; vidéos à remplacer : espagnol ville, anglais
   travail, allemand générations (vidéo en anglais) ; reste 13 boîtes en 2nde. Lot 27 (`lot27/`) :
-  Python, probabilités, SES (démarche, marché ; 73 fiches) ; reste 9 boîtes
-  en 2nde. Lot 6 (`lot6/`) : 8 boîtes
+  Python, probabilités, SES (démarche, marché ; 73 fiches). Lot 28
+  (`lot28/`) : SNT, SES, anglais (70 fiches) ; reste 12 boîtes en 2nde (2
+  transcrites, 3 à vidéo d'une minute, 7 sans transcription). Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
