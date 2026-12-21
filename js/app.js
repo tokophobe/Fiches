@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v312";
+  const APP_VERSION = "v313";
   window.FICHES_APP_VERSION = APP_VERSION;
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
@@ -1779,14 +1779,15 @@
        (plus explicite que l'ancienne pile de feuilles, gardée pour les
        boîtes de classe) ;
      - boîte de la Librairie : picto « partage » (inchangé) ;
-     - état « dans mes révisions » (flèches en cercle, vertes) ou « hors de
-       mes révisions » (mêmes flèches, barrées, grises). */
+     - état de la révision (v313) : en cours (triangle « lecture », vert)
+       ou en pause (deux barres, gris). */
   const OWN_BOX_ICON =
     '<svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h13v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M5 9V6.5a1 1 0 0 1 1-1h7"/><line x1="6.5" y1="13" x2="12.5" y2="13"/><line x1="6.5" y1="16" x2="10.5" y2="16"/><path d="M19.6 3.4a1.4 1.4 0 0 1 2 2L16 11l-2.6.6.6-2.6z"/></svg>';
+  // v313 : « lecture » (révision en cours) et « pause » (révision en pause).
   const IN_REVISIONS_ICON =
-    '<svg class="icon-inline-svg rev-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12a8 8 0 0 1 13.7-5.7"/><polyline points="17.5 2.5 17.7 6.3 14 6.6"/><polyline points="6.5 21.5 6.3 17.7 10 17.4"/></svg>';
+    '<svg class="icon-inline-svg rev-state-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
   const OUT_OF_REVISIONS_ICON =
-    '<svg class="icon-inline-svg rev-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12a8 8 0 0 1 13.7-5.7"/><polyline points="17.5 2.5 17.7 6.3 14 6.6"/><polyline points="6.5 21.5 6.3 17.7 10 17.4"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
+    '<svg class="icon-inline-svg rev-state-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
   /** Picto d'une boîte selon son type. */
   function boxIconMarkup(s) {
     if (s && s.fromLibrary) return iconSvgMarkup("share", "icon-inline-svg");
@@ -1798,8 +1799,8 @@
   function revisionStateIconMarkup(s) {
     if (!s || s.sharedBoxId) return "";
     return isSubjectInRevisions(s)
-      ? `<span class="rev-state rev-state--in" title="Dans mes révisions">${IN_REVISIONS_ICON}</span>`
-      : `<span class="rev-state rev-state--out" title="Hors de mes révisions">${OUT_OF_REVISIONS_ICON}</span>`;
+      ? `<span class="rev-state rev-state--in" title="Révision en cours">${IN_REVISIONS_ICON}</span>`
+      : `<span class="rev-state rev-state--out" title="Révision en pause">${OUT_OF_REVISIONS_ICON}</span>`;
   }
   /** Round 67 : boîte venue de la Librairie, verrouillée faute d'accès.
    *  - Prise par l'utilisateur dans la Librairie : verrouillée quand il n'a
@@ -3217,10 +3218,11 @@
         onShare: null,
         // v312 : pas pour une boîte de classe (gérée par l'enseignant).
         onRemove: subjectForIcon && !subjectForIcon.sharedBoxId ? () => removeSubjectFromOrganisation(subjectId) : null,
-        deleteLabel: inRev ? "Retirer de mes révisions" : "Ajouter à mes révisions",
-        deleteNotDanger: !inRev,
+        // v313 : « Mettre en pause la révision » / « Continuer à réviser ».
+        deleteLabel: inRev ? "Mettre en pause la révision" : "Continuer à réviser",
+        deleteNotDanger: true, // v313 : la pause ne perd rien (pas en rouge)
         deleteIconHtml: inRev ? OUT_OF_REVISIONS_ICON : IN_REVISIONS_ICON,
-        deleteTitle: inRev ? "La boîte reste ici, grisée : ta progression est gardée" : "Remettre cette boîte dans tes révisions",
+        deleteTitle: inRev ? "La boîte reste ici, en pause : ta progression est gardée" : "Reprendre la révision de cette boîte",
       });
       li.appendChild(body);
       container.appendChild(li);
@@ -3831,7 +3833,7 @@
         if (outs.length > 0) {
           const t = document.createElement("li");
           t.className = "picker-section-title";
-          t.textContent = "Hors de mes révisions";
+          t.textContent = "Révisions en pause";
           container.appendChild(t);
           outs.forEach((x) => appendPickerBoiteRow(container, 0, x.id, x.name, cards.filter((c) => !c.deleted && c.subject === x.id).length, ctx));
         }
@@ -3913,7 +3915,7 @@
         if (outs.length > 0) {
           const t = document.createElement("li");
           t.className = "picker-section-title";
-          t.textContent = "Hors de mes révisions";
+          t.textContent = "Révisions en pause";
           container.appendChild(t);
           outs.forEach((x) => {
             const n = cards.filter((c) => !c.deleted && c.subject === x.id).length;
@@ -8707,7 +8709,7 @@
   // téléphone, le texte d'aide au survol n'existe pas). Sa bulle reste
   // affichée tant qu'on ne la ferme pas (croix ou toucher sur la bulle).
   const ORG_FILTER_TIPS = {
-    rev: "Affichage des boîtes activées pour la révision.",
+    rev: "Affichage des boîtes en cours de révision : celles en pause sont grisées.",
     published: "Affichage de mes boîtes publiées dans la Librairie.",
     unpublished: "Affichage de mes boîtes non publiées dans la Librairie.",
   };
@@ -17652,7 +17654,7 @@
     // v257 (Q9) : compte enseignant — « Ajouter aux révisions » / « Retirer
     // des révisions » (celles du compte élève).
     const teacher = activeRole() === "teacher";
-    btn.textContent = inRev ? (teacher ? "Retirer des révisions" : "Retirer de mes révisions") : teacher ? "Ajouter aux révisions" : "Ajouter à mes révisions";
+    btn.textContent = inRev ? (teacher ? "Retirer des révisions" : "Mettre en pause la révision") : teacher ? "Ajouter aux révisions" : "Ajouter à mes révisions";
     btn.onclick = async () => {
       if (isLibraryCollectionInRevisions(col.id)) await removeLibraryCollectionFromRevisions(col);
       else await addLibraryCollectionToRevisions(col);
@@ -18624,8 +18626,8 @@
     // et efface sa progression.
     if (!hasLibraryRevisionAccess() && isFreeLibraryPick(col.id)) {
       const ok0 = await robotConfirm(
-        `Retirer « ${m.name} » de tes révisions ? Elle libère une de tes boîtes gratuites de la Librairie, mais tu perdras toute ta progression sur cette boîte.`,
-        { okLabel: "Retirer", danger: true }
+        `Mettre en pause la révision de « ${m.name} » ? Avec l'offre gratuite, cela libère une de tes boîtes gratuites de la Librairie, mais la boîte et toute ta progression sont effacées.`,
+        { okLabel: "Mettre en pause", danger: true }
       );
       if (!ok0) return;
       const r = await Sync.library.releaseFree(col.id);
@@ -18639,8 +18641,8 @@
       return;
     }
     const ok = await robotConfirm(
-      `Retirer « ${m.name} » de tes révisions ? Ta progression est gardée : tu la retrouveras si tu la rajoutes.`,
-      { okLabel: "Retirer" }
+      `Mettre en pause la révision de « ${m.name} » ? Ta progression est gardée : tu la retrouveras en continuant à réviser.`,
+      { okLabel: "Mettre en pause" }
     );
     if (!ok) return;
     m.outOfRevisions = true;
@@ -18649,7 +18651,7 @@
     if (currentSubjectId === m.id) switchSubject(ALL_SUBJECTS_ID, true);
     renderSubjectManageList();
     renderStatsSubjectSelect();
-    showToast("Boîte retirée de tes révisions");
+    showToast("Révision mise en pause");
   }
 
   /** Partage une boîte existante dans la bibliothèque publique : nécessite
@@ -19403,7 +19405,7 @@
     await persistSubject(s);
     renderSubjectManageList();
     renderStatsSubjectSelect();
-    showToast("Boîte ajoutée à tes révisions");
+    showToast("Révision reprise");
   }
 
   /** Retire une boîte de Mes fiches de révision (après confirmation) :
@@ -19435,8 +19437,8 @@
     const s = subjects.find((x) => x.id === subjectId);
     if (!s) return;
     const ok = await robotConfirm(
-      `Retirer « ${s.name} » de tes révisions ? Elle ne sera plus proposée dans tes révisions, mais elle reste à sa place dans l'organisation de tes boîtes (avec le picto « hors de mes révisions »), avec toutes ses fiches et leur progression. Tu pourras l'y remettre quand tu veux (menu ⌄ → « Ajouter à mes révisions »).`,
-      { okLabel: "Retirer" }
+      `Mettre en pause la révision de « ${s.name} » ? Elle ne sera plus proposée dans tes révisions, mais elle reste à sa place dans l'organisation de tes boîtes (avec le picto « pause »), avec toutes ses fiches et leur progression. Tu pourras la reprendre quand tu veux (menu ⌄ → « Continuer à réviser »).`,
+      { okLabel: "Mettre en pause" }
     );
     if (!ok) return;
     const now = new Date().toISOString();
@@ -19462,7 +19464,7 @@
     if (currentSubjectId === s.id) switchSubject(ALL_SUBJECTS_ID, true);
     renderSubjectManageList();
     renderStatsSubjectSelect();
-    showToast("Boîte retirée de tes révisions");
+    showToast("Révision mise en pause");
   }
 
   /* Round 32 : « ⋯ » d'une boîte de Mes créations — classer (ou modifier
