@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v313";
+const CACHE_NAME = "fiches-cache-v314";
 
 const CORE_ASSETS = [
   "./",

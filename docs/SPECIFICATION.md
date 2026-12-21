@@ -637,7 +637,7 @@ personnages.
 |---|---|---|
 | L'algorithme s'applique | Oui | Non (progression gardée) |
 | Proposée dans Réviser, Révisions prioritaires, Renforcer | Oui | Non |
-| Visible dans l'organisation | Oui, picto « lecture » (triangle) **vert** : révision en cours | Oui, picto « pause » (deux barres) **gris** : révision en pause (ou grisée, selon l'affichage choisi) |
+| Visible dans l'organisation | Oui, picto « lecture » (triangle) **vert** : révision en cours | Oui, picto « pause » (deux barres) **gris** : révision en pause ; la boîte est grisée (ou masquée avec le filtre « en cours de révision », v314) |
 
 ```mermaid
 stateDiagram-v2
@@ -696,11 +696,14 @@ leur place dans l'arborescence.
   boutons ronds passent sous le bandeau.
 - **Barre d'outils** : trois filtres
   **exclusifs** (un seul à la fois, aucun par défaut, enlevés à chaque
-  retour sur la page ; re-toucher le filtre actif l'enlève), qui grisent
-  ce qui n'est pas concerné :
-  - « Afficher les boîtes en cours de révision » (compte élève, picto « pause » : les boîtes en pause sont grisées, v313) ;
+  retour sur la page ; re-toucher le filtre actif l'enlève) :
+  - « N'afficher que les boîtes en cours de révision » (compte élève,
+    picto « pause », v314) : les boîtes en pause **disparaissent**, ainsi
+    que les dossiers qui n'ont que des boîtes en pause. Sans ce filtre,
+    les boîtes en pause sont **grisées** ;
   - « Afficher mes boîtes publiées » (compte enseignant, v275) ;
-  - « Afficher mes boîtes non publiées » (compte enseignant, v275).
+  - « Afficher mes boîtes non publiées » (compte enseignant, v275) ;
+    ces deux-là grisent ce qui n'est pas concerné.
   Quand on active un filtre, le robot rappelle en une phrase ce qu'il
   montre (« Affichage de mes boîtes publiées dans la Librairie »…) (utile sur téléphone, sans texte au survol). Sa bulle reste
   affichée jusqu'à ce qu'on la ferme (croix ou toucher sur la bulle), même
@@ -1752,6 +1755,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| v314 | 21 déc. 2026 | Organisation : par défaut, les boîtes en pause sont grisées ; le bouton de filtre « pause » les masque (avec les dossiers qui n'ont que des boîtes en pause) pour n'afficher que les boîtes en cours de révision. |
 | v313 | 21 déc. 2026 | Mots et pictos des révisions : « Retirer de mes révisions » devient « Mettre en pause la révision » (picto pause, deux barres), « Ajouter à mes révisions » devient « Continuer à réviser » (picto lecture, triangle) dans le menu d'une boîte ; mêmes pictos à côté des noms de boîtes et sur le bouton de filtre qui grise les boîtes en pause ; messages de confirmation et Librairie (boîte déjà prise) dans les mêmes mots. |
 | v312 | 21 déc. 2026 | Organisation : « Retirer de mon organisation » dans le menu ⌄ d'une boîte (boîte à moi supprimée avec ses fiches ; boîte de la Librairie : copie et progression effacées, place gratuite libérée). |
 | v311 | 21 déc. 2026 | Organisation rangée automatiquement : un dossier par niveau puis par matière, d'après la classification des boîtes (pas de dossier s'il n'y a qu'un niveau ou qu'une matière ; « Autres » et « À classer » à la fin) ; plus de création, de renommage ni de déplacement de dossier ; classification obligatoire à la création, plus de choix du dossier (ni pour une boîte de la Librairie) ; « Modifier la classification » dans le menu d'une boîte. Les anciens dossiers faits à la main disparaissent. |

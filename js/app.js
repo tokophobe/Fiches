@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v313";
+  const APP_VERSION = "v314";
   window.FICHES_APP_VERSION = APP_VERSION;
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
@@ -8693,7 +8693,10 @@
   let orgFilter = "none";
   function setOrgFilter(mode) {
     orgFilter = ["rev", "published", "unpublished"].includes(mode) ? mode : "none";
-    document.body.dataset.orgRevDisplay = orgFilter === "rev" ? "dim" : "all";
+    // v314 : par défaut, les boîtes en pause sont grisées ; le filtre
+    // « rev » les masque (ainsi que les dossiers qui n'ont que des boîtes
+    // en pause), voir css/style.css.
+    document.body.dataset.orgRevDisplay = orgFilter === "rev" ? "hide" : "dim";
     document.body.dataset.orgPubDisplay = orgFilter === "published" || orgFilter === "unpublished" ? orgFilter : "none";
     document.querySelectorAll(".org-filter-btn").forEach((b) => {
       const on = b.dataset.orgFilter === orgFilter;
@@ -8709,7 +8712,7 @@
   // téléphone, le texte d'aide au survol n'existe pas). Sa bulle reste
   // affichée tant qu'on ne la ferme pas (croix ou toucher sur la bulle).
   const ORG_FILTER_TIPS = {
-    rev: "Affichage des boîtes en cours de révision : celles en pause sont grisées.",
+    rev: "Affichage des boîtes en cours de révision seulement : celles en pause sont masquées.",
     published: "Affichage de mes boîtes publiées dans la Librairie.",
     unpublished: "Affichage de mes boîtes non publiées dans la Librairie.",
   };
@@ -8728,8 +8731,8 @@
     });
   });
   setOrgFilter("none");
-  /** Boîte affichée dans l'organisation : toutes, dans les deux affichages
-   *  (l'écart se fait par le grisé, en CSS). */
+  /** Boîte affichée dans l'organisation : toutes ; les boîtes en pause
+   *  sont grisées ou masquées en CSS selon le filtre (v314). */
   function orgShowsSubject(s) {
     return !!s && !s.deleted;
   }
