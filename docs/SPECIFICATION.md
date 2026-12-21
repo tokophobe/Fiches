@@ -1095,6 +1095,36 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    la même forme que la bonne, et les formes (c)/(d) des deux boîtes
    d'essai de 6e (débuts du christianisme, Rome et la Chine des Han),
    réécrites selon la règle 11.
+12. **Une question, une seule bonne réponse** (remarques du propriétaire
+   du 20 déc. 2026). Posée **sans ses propositions** (forme (b)), une
+   question ne doit attendre qu'**une** réponse : sinon l'élève donne une
+   réponse juste, voit qu'on en attendait une autre et ne sait plus s'il a
+   bon.
+   - ❌ « Qu'est-ce qui fait évoluer les objets techniques ? → De nouveaux
+     matériaux » (l'énergie, la science, les besoins aussi).
+   - ✅ « Quels sont les quatre grands facteurs qui font évoluer les objets
+     techniques ? → Les matériaux, l'énergie, la science et les besoins. »
+   - ❌ « Quel choix de conception relève de l'éco-conception ? → Des pièces
+     démontables » ; ✅ « Pourquoi des pièces démontables et réparables
+     relèvent-elles de l'éco-conception ? → Elles allongent la durée de vie
+     de l'objet. »
+   - Pour resserrer une question : ajouter le détail qui ne laisse qu'une
+     réponse (« Quel objet accroché au mur sert à lire l'heure pour toute
+     la classe ? »), demander la liste entière (« Quels sont les quatre… »),
+     ou retourner la question (« Quelle relation logique exprime
+     « puisque » ? » au lieu de « Quel connecteur exprime la cause ? »).
+   - Les autres bonnes réponses vont dans le complément (« Autres… »).
+   - Restent permises les questions qui disent elles-mêmes qu'on attend un
+     exemple parmi d'autres (« Donne un exemple… », « Cite un synonyme… »),
+     et les traductions, où plusieurs tournures sont justes.
+   - **Méthode** : relire chaque question en imaginant qu'on n'a pas les
+     propositions et se demander « un élève qui connaît bien le cours
+     pourrait-il répondre autre chose de juste ? ». Le contrôle automatique
+     signale les questions dont le complément cite d'autres bonnes réponses
+     (« Aussi : … », « Ou … ») ; une alerte relue qui n'est pas un défaut
+     s'accepte à part.
+   Le 21 déc. 2026, toute la Librairie a été relue sous cet angle :
+   1 146 questions repérées, 89 reformulées.
 
 ---
 
@@ -1695,6 +1725,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| — | 21 déc. 2026 | Règle 12 du §5.7 (« une question, une seule bonne réponse ») et contrôle automatique ; relecture de toute la Librairie : 89 questions reformulées pour n'attendre qu'une réponse sans leurs propositions. |
 | — | 21 déc. 2026 | Contenu seulement : lot 28 — formes (c) et (d) de 4 boîtes de 2nde (réseaux sociaux, photo numérique, diplôme et emploi, anglais ; 70 fiches) ; 3 questions de la boîte « évolution des objets et cycle de vie » reformulées pour n'admettre qu'une réponse. |
 | — | 20 déc. 2026 | Contenu seulement : lot 27 — formes (c) et (d) de 4 boîtes de 2nde (Python, probabilités, démarche des SES, le marché ; 73 fiches). |
 | — | 20 déc. 2026 | Contenu seulement : lot 26 — formes (c) et (d) de 4 autres boîtes de langues de 2nde (anglais : générations, travail ; espagnol : la ville ; allemand : générations ; 68 fiches). |

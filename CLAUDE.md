@@ -413,6 +413,15 @@ testables ainsi.
   d'un niveau, écrire un lot (`applique`), relancer `qualite`, corriger
   le reste, `accepte` les alertes où le mot commun est la notion même. Corriger avant d'écrire les formes
   poussées d'une boîte.
+- Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
+  ses propositions, une question n'attend qu'une réponse (sinon la
+  resserrer, demander la liste entière ou la retourner ; les autres
+  réponses vont dans le complément). `qualite` signale un complément qui
+  cite d'autres bonnes réponses (« Aussi : », « Ou ») ; acceptation à part :
+  `accepte-unique` → champ `unique_ok`. Toute la Librairie relue le 21 déc.
+  2026 (89 fiches, `Fiches-contenu/outils/corrections/reponses_uniques_r1.py`,
+  repérage `plusieurs_reponses.py`) ; **se poser la question à chaque
+  nouvelle fiche**.
 - Fiches datées (14 nov. 2026) : `tools/fiches_a_verifier.py` retrouve, par
   thèmes, les fiches dont le contenu change avec le temps (zone euro,
   population, tourisme, CO₂…) et écrit la liste dans le dépôt privé
