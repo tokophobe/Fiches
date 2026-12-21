@@ -139,11 +139,11 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
 | Organisation des boîtes | Dossier « Mes classes » en tête : boîtes des classes rejointes | Dossier « Mes classes » en tête : classes animées et leurs boîtes partagées |
 | Autres dossiers et boîtes | Communs aux deux comptes | Communs aux deux comptes |
 | Révisions (v256) | Oui | **Non** : bouton « Réviser » grisé (un message explique de passer au compte élève), sans ses pastilles |
-| Dans / hors de mes révisions (v256) | Pictos, affichage grisé, menu « Retirer de / Ajouter à mes révisions » | Rien de tout cela |
+| Dans / hors de mes révisions (v256, v313) | Pictos « lecture » / « pause », affichage grisé, menu « Mettre en pause la révision » / « Continuer à réviser » | Rien de tout cela |
 | Progression (v256) | Jauge « Ma progression » sur la page d'une boîte, affichage en jauge dans l'organisation | Pas de jauge |
 | Nouvelle boîte (v256, v311) | Rangée toute seule d'après sa classification, elle entre dans mes révisions | Rangée toute seule d'après sa classification, elle reste **hors** de mes révisions (on pourra l'y ajouter depuis le compte élève) |
 | Mon agenda (v256) | Évènements créés dans le compte élève + échéances reçues des classes suivies | Évènements créés dans le compte enseignant + échéances données à ses classes |
-| Librairie : bouton d'une boîte (v257) | « Ajouter à mes révisions » / « Retirer de mes révisions » | « Ajouter aux révisions » / « Retirer des révisions » (celles du compte élève) |
+| Librairie : bouton d'une boîte (v257, v313) | « Ajouter à mes révisions » / « Mettre en pause la révision » | « Ajouter aux révisions » / « Retirer des révisions » (celles du compte élève) |
 | Publier une boîte dans la Librairie (v275) | **Non** : ni bouton « Publier dans la Librairie » (le bloc de la page d'une boîte s'appelle alors « Classification »), ni filtres « mes boîtes publiées / non publiées » dans l'organisation, ni « Mes boîtes publiées » dans la Librairie | Oui |
 | Librairie (le reste), fiches, statistiques, défi du jour | Identiques | Identiques |
 
@@ -637,14 +637,14 @@ personnages.
 |---|---|---|
 | L'algorithme s'applique | Oui | Non (progression gardée) |
 | Proposée dans Réviser, Révisions prioritaires, Renforcer | Oui | Non |
-| Visible dans l'organisation | Oui, picto flèches en cercle **vertes** | Oui, picto flèches **barrées grises** (ou grisée, selon l'affichage choisi) |
+| Visible dans l'organisation | Oui, picto « lecture » (triangle) **vert** : révision en cours | Oui, picto « pause » (deux barres) **gris** : révision en pause (ou grisée, selon l'affichage choisi) |
 
 ```mermaid
 stateDiagram-v2
     [*] --> Dans: créée depuis l'organisation
     [*] --> Hors: créée ailleurs, sans l'ajouter aux révisions
-    Dans --> Hors: menu ⌄ « Retirer de mes révisions »
-    Hors --> Dans: menu ⌄ « Ajouter à mes révisions »
+    Dans --> Hors: menu ⌄ « Mettre en pause la révision »
+    Hors --> Dans: menu ⌄ « Continuer à réviser »
 ```
 
 Cas particuliers :
@@ -698,7 +698,7 @@ leur place dans l'arborescence.
   **exclusifs** (un seul à la fois, aucun par défaut, enlevés à chaque
   retour sur la page ; re-toucher le filtre actif l'enlève), qui grisent
   ce qui n'est pas concerné :
-  - « Afficher les boîtes activées pour la révision » (compte élève) ;
+  - « Afficher les boîtes en cours de révision » (compte élève, picto « pause » : les boîtes en pause sont grisées, v313) ;
   - « Afficher mes boîtes publiées » (compte enseignant, v275) ;
   - « Afficher mes boîtes non publiées » (compte enseignant, v275).
   Quand on active un filtre, le robot rappelle en une phrase ce qu'il
@@ -715,7 +715,7 @@ leur place dans l'arborescence.
 |---|---|---|---|---|
 | Renommer | ❌ (pas de menu) | ✅ | ✅ | ❌ |
 | Modifier la classification (la boîte change de dossier) | — | ✅ (tant qu'elle n'est pas publiée) | ❌ (classification de la Librairie) | ❌ |
-| Retirer de / Ajouter à mes révisions | — | ✅ | ✅ | ❌ |
+| Mettre en pause la révision / Continuer à réviser (v313) | — | ✅ | ✅ | ❌ |
 | Retirer de mon organisation (v312) | — | ✅ : la boîte et ses fiches sont supprimées (confirmation) | ✅ : la copie et sa progression sont effacées, elle reste dans la Librairie (une boîte gratuite libère sa place) | ❌ (gérée par l'enseignant) |
 
 - **Toucher une boîte** ouvre sa page (§5.4). Toucher un dossier le
@@ -1318,9 +1318,9 @@ tout de suite, la liste à jour suit.
   publiées dans la Librairie. »), comme pour les filtres de
   l'Organisation (v274).
 - Sans accès, l'aperçu montre des réponses **coupées**.
-- **« Ajouter à mes révisions »** : choix du dossier, puis une copie de la
-  boîte arrive dans l'organisation ; elle suit les corrections faites dans
-  la Librairie.
+- **« Ajouter à mes révisions »** : une copie de la boîte arrive dans
+  l'organisation, rangée d'après sa classification (v311) ; elle suit les
+  corrections faites dans la Librairie.
 - **Boîtes toutes prêtes de darwin** (contenu payant) : leur fichier est
   rangé dans un **dépôt GitHub privé** (« Fiches-contenu »), jamais avec
   l'appli, qui est publique. L'administrateur les met en ligne depuis
@@ -1752,6 +1752,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| v313 | 21 déc. 2026 | Mots et pictos des révisions : « Retirer de mes révisions » devient « Mettre en pause la révision » (picto pause, deux barres), « Ajouter à mes révisions » devient « Continuer à réviser » (picto lecture, triangle) dans le menu d'une boîte ; mêmes pictos à côté des noms de boîtes et sur le bouton de filtre qui grise les boîtes en pause ; messages de confirmation et Librairie (boîte déjà prise) dans les mêmes mots. |
 | v312 | 21 déc. 2026 | Organisation : « Retirer de mon organisation » dans le menu ⌄ d'une boîte (boîte à moi supprimée avec ses fiches ; boîte de la Librairie : copie et progression effacées, place gratuite libérée). |
 | v311 | 21 déc. 2026 | Organisation rangée automatiquement : un dossier par niveau puis par matière, d'après la classification des boîtes (pas de dossier s'il n'y a qu'un niveau ou qu'une matière ; « Autres » et « À classer » à la fin) ; plus de création, de renommage ni de déplacement de dossier ; classification obligatoire à la création, plus de choix du dossier (ni pour une boîte de la Librairie) ; « Modifier la classification » dans le menu d'une boîte. Les anciens dossiers faits à la main disparaissent. |
 | — | 21 déc. 2026 | Contenu seulement : lot 29 — formes (c) et (d) de 4 boîtes de 2nde (France : mobilités et milieux, géométrie, organisme pluricellulaire ; 69 fiches). |
