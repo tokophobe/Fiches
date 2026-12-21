@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v311";
+  const APP_VERSION = "v312";
   window.FICHES_APP_VERSION = APP_VERSION;
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
@@ -2952,7 +2952,7 @@
    *  actions (éditer/déplacer/supprimer, empilées verticalement dans un
    *  petit panneau), la jauge (plus courte/fine). Round 26, item 5 : le
    *  picto du mode d'apprentissage (abandonné) est retiré. */
-  function buildRowBody({ nameBtnEl, expandBtnEl, countLabel, score: persPool, onRename, onMove, moveLabel, onDelete, onShare, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
+  function buildRowBody({ nameBtnEl, expandBtnEl, countLabel, score: persPool, onRename, onMove, moveLabel, onDelete, onShare, onRemove, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
     const main = document.createElement("div");
     main.className = "org-row-main";
     if (expandBtnEl) {
@@ -3036,6 +3036,19 @@
       popover.appendChild(shareBtn);
     }
     if (onDelete) popover.appendChild(delBtn);
+    // v312 : retirer la boîte de l'organisation (boîte à moi : supprimée ;
+    // boîte de la Librairie : copie et progression effacées).
+    if (onRemove) {
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "org-actions-popover-item org-actions-popover-item--danger";
+      removeBtn.innerHTML = `${orgIconMarkup("orgDelete")}<span>Retirer de mon organisation</span>`;
+      removeBtn.addEventListener("click", () => {
+        closeAllOrgActionPopovers();
+        onRemove();
+      });
+      popover.appendChild(removeBtn);
+    }
     deployBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = popover.hidden;
@@ -3202,6 +3215,8 @@
         // Round 31 : « Partager dans la librairie » retiré de ce menu — la
         // publication se fait depuis Mes créations de fiches.
         onShare: null,
+        // v312 : pas pour une boîte de classe (gérée par l'enseignant).
+        onRemove: subjectForIcon && !subjectForIcon.sharedBoxId ? () => removeSubjectFromOrganisation(subjectId) : null,
         deleteLabel: inRev ? "Retirer de mes révisions" : "Ajouter à mes révisions",
         deleteNotDanger: !inRev,
         deleteIconHtml: inRev ? OUT_OF_REVISIONS_ICON : IN_REVISIONS_ICON,
@@ -19464,6 +19479,36 @@
     const choice = await showRobotMessage(`« ${s.name} » :`, { buttons });
     if (choice === "classify") await openBoxEditView(subjectId);
     else if (choice === "delete") await deleteSubjectFromCreations(subjectId, published);
+  }
+
+  /** v312 (spéc. §5.3) : « Retirer de mon organisation » (menu ⌄ d'une
+   *  boîte). Boîte à moi : supprimée avec ses fiches (confirmation, comme
+   *  depuis sa page). Boîte de la Librairie : la copie et sa progression
+   *  sont effacées (elle reste dans la Librairie) ; une boîte gratuite
+   *  libère sa place. */
+  async function removeSubjectFromOrganisation(subjectId) {
+    const s = subjects.find((x) => x.id === subjectId);
+    if (!s || s.sharedBoxId) return;
+    if (s.fromLibrary && s.libraryOriginId) {
+      const ok = await robotConfirm(
+        `Retirer « ${s.name} » de ton organisation ? Elle reste dans la Librairie et tu pourras la reprendre, mais tu perdras ta progression sur cette boîte.`,
+        { okLabel: "Retirer", danger: true }
+      );
+      if (!ok) return;
+      if (!hasLibraryRevisionAccess() && isFreeLibraryPick(s.libraryOriginId) && Sync.library && Sync.library.releaseFree) {
+        const r = await Sync.library.releaseFree(s.libraryOriginId);
+        if (r && r.error) {
+          await robotAlert(`La boîte n'a pas pu être retirée : ${r.error}`);
+          return;
+        }
+        if (r && r.data) libraryRights = r.data;
+      }
+      await forgetLibraryMirror(s);
+      showToast("Boîte retirée de ton organisation");
+      return;
+    }
+    await deleteSubjectFromCreations(subjectId, isOwnSubjectPublished(s));
+    renderSubjectManageList();
   }
 
   async function deleteSubjectFromCreations(subjectId, published) {

@@ -716,7 +716,7 @@ leur place dans l'arborescence.
 | Renommer | ❌ (pas de menu) | ✅ | ✅ | ❌ |
 | Modifier la classification (la boîte change de dossier) | — | ✅ (tant qu'elle n'est pas publiée) | ❌ (classification de la Librairie) | ❌ |
 | Retirer de / Ajouter à mes révisions | — | ✅ | ✅ | ❌ |
-| Supprimer | — | ❌ (depuis la page de la boîte) | — | ❌ |
+| Retirer de mon organisation (v312) | — | ✅ : la boîte et ses fiches sont supprimées (confirmation) | ✅ : la copie et sa progression sont effacées, elle reste dans la Librairie (une boîte gratuite libère sa place) | ❌ (gérée par l'enseignant) |
 
 - **Toucher une boîte** ouvre sa page (§5.4). Toucher un dossier le
   déplie ou le replie.
@@ -1752,6 +1752,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| v312 | 21 déc. 2026 | Organisation : « Retirer de mon organisation » dans le menu ⌄ d'une boîte (boîte à moi supprimée avec ses fiches ; boîte de la Librairie : copie et progression effacées, place gratuite libérée). |
 | v311 | 21 déc. 2026 | Organisation rangée automatiquement : un dossier par niveau puis par matière, d'après la classification des boîtes (pas de dossier s'il n'y a qu'un niveau ou qu'une matière ; « Autres » et « À classer » à la fin) ; plus de création, de renommage ni de déplacement de dossier ; classification obligatoire à la création, plus de choix du dossier (ni pour une boîte de la Librairie) ; « Modifier la classification » dans le menu d'une boîte. Les anciens dossiers faits à la main disparaissent. |
 | — | 21 déc. 2026 | Contenu seulement : lot 29 — formes (c) et (d) de 4 boîtes de 2nde (France : mobilités et milieux, géométrie, organisme pluricellulaire ; 69 fiches). |
 | — | 21 déc. 2026 | Règle 12 du §5.7 (« une question, une seule bonne réponse ») et contrôle automatique ; relecture de toute la Librairie : 89 questions reformulées pour n'attendre qu'une réponse sans leurs propositions. |
