@@ -141,7 +141,7 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
 | Révisions (v256) | Oui | **Non** : bouton « Réviser » grisé (un message explique de passer au compte élève), sans ses pastilles |
 | Dans / hors de mes révisions (v256) | Pictos, affichage grisé, menu « Retirer de / Ajouter à mes révisions » | Rien de tout cela |
 | Progression (v256) | Jauge « Ma progression » sur la page d'une boîte, affichage en jauge dans l'organisation | Pas de jauge |
-| Nouvelle boîte (v256) | Rangée dans un dossier, elle entre dans mes révisions | Rangée dans un dossier, elle reste **hors** de mes révisions (on pourra l'y ajouter depuis le compte élève) |
+| Nouvelle boîte (v256, v311) | Rangée toute seule d'après sa classification, elle entre dans mes révisions | Rangée toute seule d'après sa classification, elle reste **hors** de mes révisions (on pourra l'y ajouter depuis le compte élève) |
 | Mon agenda (v256) | Évènements créés dans le compte élève + échéances reçues des classes suivies | Évènements créés dans le compte enseignant + échéances données à ses classes |
 | Librairie : bouton d'une boîte (v257) | « Ajouter à mes révisions » / « Retirer de mes révisions » | « Ajouter aux révisions » / « Retirer des révisions » (celles du compte élève) |
 | Publier une boîte dans la Librairie (v275) | **Non** : ni bouton « Publier dans la Librairie » (le bloc de la page d'une boîte s'appelle alors « Classification »), ni filtres « mes boîtes publiées / non publiées » dans l'organisation, ni « Mes boîtes publiées » dans la Librairie | Oui |
@@ -642,7 +642,7 @@ personnages.
 ```mermaid
 stateDiagram-v2
     [*] --> Dans: créée depuis l'organisation
-    [*] --> Hors: créée sans choisir de dossier
+    [*] --> Hors: créée ailleurs, sans l'ajouter aux révisions
     Dans --> Hors: menu ⌄ « Retirer de mes révisions »
     Hors --> Dans: menu ⌄ « Ajouter à mes révisions »
 ```
@@ -666,14 +666,35 @@ leur place dans l'arborescence.
   - compte enseignant : les classes animées et l'arborescence de leurs
     boîtes partagées (lecture seule ; toucher une boîte ouvre la boîte
     d'origine de l'enseignant).
-- Puis les dossiers et boîtes de l'utilisateur, par ordre alphabétique.
+- Puis les boîtes de l'utilisateur (à lui et prises dans la Librairie),
+  **rangées automatiquement** (v311, demande du 21 déc. 2026) : on ne
+  crée plus, ne renomme plus et ne déplace plus de dossier, c'est l'appli
+  qui les fabrique d'après la classification de chaque boîte, dans ou
+  hors de mes révisions :
+  - un dossier par **niveau** (CP, CE1… 3ème, 2nde, 1ère, terminale…),
+    dans l'ordre de la scolarité ;
+  - dans chaque niveau, un sous-dossier par **matière** (par ordre
+    alphabétique) ; au lycée et dans le supérieur aussi, seulement niveau
+    puis matière (la spécialité n'apparaît pas) ;
+  - **pas de dossier de niveau** s'il n'y en a qu'un (les matières
+    s'affichent alors directement) ; **pas de sous-dossier de matière**
+    s'il n'y a qu'une matière dans le niveau (les boîtes s'affichent alors
+    directement) ;
+  - les boîtes « autres » (hors école & études) vont dans un seul dossier
+    **« Autres »**, après les niveaux (même règle : pas de dossier s'il
+    est seul) ;
+  - les boîtes sans classification complète vont dans **« À classer »**,
+    toujours en dossier, en dernier ; on les classe depuis leur page ou
+    leur menu, puis elles se rangent toutes seules ;
+  - un dossier qui se retrouve vide ou seul disparaît de lui-même ; les
+    boîtes sont rangées par ordre alphabétique.
 - **En haut** (v264) : deux boutons ronds, « + Nouvelle boîte » et
   « Librairie » (même bouton que sur l'accueil, même effet). Dessous, le
   champ **« Rechercher une boîte… »** (par nom, sans tenir compte des
   accents ; résultats en liste), puis la barre d'outils. Quand la liste
   défile, la recherche et la barre d'outils restent en haut ; les deux
   boutons ronds passent sous le bandeau.
-- **Barre d'outils** : « + Nouveau dossier » ; trois filtres
+- **Barre d'outils** : trois filtres
   **exclusifs** (un seul à la fois, aucun par défaut, enlevés à chaque
   retour sur la page ; re-toucher le filtre actif l'enlève), qui grisent
   ce qui n'est pas concerné :
@@ -690,18 +711,24 @@ leur place dans l'arborescence.
   de chaque ligne.
 - **Menu ⌄ d'une ligne** :
 
-| Action | Dossier | Boîte à moi | Boîte de la Librairie | Boîte de classe | Dossier de classe |
-|---|---|---|---|---|---|
-| Renommer | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Déplacer | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Retirer de / Ajouter à mes révisions | — | ✅ | ✅ | ❌ | — |
-| Supprimer | ✅ (s'il est vide) | ❌ (depuis la page de la boîte) | — | ❌ | ❌ |
+| Action | Dossier (automatique ou de classe) | Boîte à moi | Boîte de la Librairie | Boîte de classe |
+|---|---|---|---|---|
+| Renommer | ❌ (pas de menu) | ✅ | ✅ | ❌ |
+| Modifier la classification (la boîte change de dossier) | — | ✅ (tant qu'elle n'est pas publiée) | ❌ (classification de la Librairie) | ❌ |
+| Retirer de / Ajouter à mes révisions | — | ✅ | ✅ | ❌ |
+| Retirer de mon organisation (v312) | — | ✅ : la boîte et ses fiches sont supprimées (confirmation) | ✅ : la copie et sa progression sont effacées, elle reste dans la Librairie (une boîte gratuite libère sa place) | ❌ (gérée par l'enseignant) |
 
 - **Toucher une boîte** ouvre sa page (§5.4). Toucher un dossier le
   déplie ou le replie.
-- **Créer une boîte** : nom + classification (catégorie → … → matière),
-  puis choix du dossier ; elle entre dans mes révisions. Annuler le choix
-  du dossier la laisse à la racine, hors de mes révisions.
+- **Créer une boîte** : nom + classification **obligatoire** (catégorie →
+  … → matière ; pour « autres », la catégorie suffit). Plus de choix du
+  dossier : elle se range toute seule et entre dans mes révisions (compte
+  élève). Une boîte prise dans la Librairie se range de même d'après la
+  classification de la Librairie.
+- Dans l'agenda et la sélection manuelle, on peut toujours choisir un
+  dossier : ce sont ces dossiers automatiques (ex. « 3ème › Mathématiques »).
+  Les anciens dossiers créés à la main ont été supprimés (v311, appli pas
+  encore ouverte au public).
 
 ### 5.4 La page d'une boîte
 
@@ -944,10 +971,6 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      « jamais ») : l'élève retiendrait la forme et non la réponse. Elles
      restent **crédibles et du même domaine** (« vers la province »,
      « vers l'ouest » plutôt que « sous la mer », « vers l'Afrique »).
-   - **(c) et (d) restent courts** (remarque du propriétaire, 19 déc.
-     2026, Afrique australe : « l'appli est destinée à retenir une info
-     précise ») : 2 ou 3 trous, avec une seule information de plus que
-     (b), pas un résumé du chapitre.
    - **(c) texte à trous** :
      - **un trou pour chaque information importante** : noms, dates,
        titres d'œuvres, notions (ex. : « En [1947], dans [Paris et le
@@ -1099,6 +1122,36 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    la même forme que la bonne, et les formes (c)/(d) des deux boîtes
    d'essai de 6e (débuts du christianisme, Rome et la Chine des Han),
    réécrites selon la règle 11.
+12. **Une question, une seule bonne réponse** (remarques du propriétaire
+   du 20 déc. 2026). Posée **sans ses propositions** (forme (b)), une
+   question ne doit attendre qu'**une** réponse : sinon l'élève donne une
+   réponse juste, voit qu'on en attendait une autre et ne sait plus s'il a
+   bon.
+   - ❌ « Qu'est-ce qui fait évoluer les objets techniques ? → De nouveaux
+     matériaux » (l'énergie, la science, les besoins aussi).
+   - ✅ « Quels sont les quatre grands facteurs qui font évoluer les objets
+     techniques ? → Les matériaux, l'énergie, la science et les besoins. »
+   - ❌ « Quel choix de conception relève de l'éco-conception ? → Des pièces
+     démontables » ; ✅ « Pourquoi des pièces démontables et réparables
+     relèvent-elles de l'éco-conception ? → Elles allongent la durée de vie
+     de l'objet. »
+   - Pour resserrer une question : ajouter le détail qui ne laisse qu'une
+     réponse (« Quel objet accroché au mur sert à lire l'heure pour toute
+     la classe ? »), demander la liste entière (« Quels sont les quatre… »),
+     ou retourner la question (« Quelle relation logique exprime
+     « puisque » ? » au lieu de « Quel connecteur exprime la cause ? »).
+   - Les autres bonnes réponses vont dans le complément (« Autres… »).
+   - Restent permises les questions qui disent elles-mêmes qu'on attend un
+     exemple parmi d'autres (« Donne un exemple… », « Cite un synonyme… »),
+     et les traductions, où plusieurs tournures sont justes.
+   - **Méthode** : relire chaque question en imaginant qu'on n'a pas les
+     propositions et se demander « un élève qui connaît bien le cours
+     pourrait-il répondre autre chose de juste ? ». Le contrôle automatique
+     signale les questions dont le complément cite d'autres bonnes réponses
+     (« Aussi : … », « Ou … ») ; une alerte relue qui n'est pas un défaut
+     s'accepte à part.
+   Le 21 déc. 2026, toute la Librairie a été relue sous cet angle :
+   1 146 questions repérées, 89 reformulées.
 
 ---
 
@@ -1699,7 +1752,23 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
-| — | 19 déc. 2026 | Contenu seulement : lot 17 — formes (c) et (d) des 4 boîtes de maths de 2nde (72 fiches, 14 extraits de vidéo), en textes courts (nouvelle consigne de la règle 11) ; exercices d'application en forme (d). |
+| v312 | 21 déc. 2026 | Organisation : « Retirer de mon organisation » dans le menu ⌄ d'une boîte (boîte à moi supprimée avec ses fiches ; boîte de la Librairie : copie et progression effacées, place gratuite libérée). |
+| v311 | 21 déc. 2026 | Organisation rangée automatiquement : un dossier par niveau puis par matière, d'après la classification des boîtes (pas de dossier s'il n'y a qu'un niveau ou qu'une matière ; « Autres » et « À classer » à la fin) ; plus de création, de renommage ni de déplacement de dossier ; classification obligatoire à la création, plus de choix du dossier (ni pour une boîte de la Librairie) ; « Modifier la classification » dans le menu d'une boîte. Les anciens dossiers faits à la main disparaissent. |
+| — | 21 déc. 2026 | Contenu seulement : lot 29 — formes (c) et (d) de 4 boîtes de 2nde (France : mobilités et milieux, géométrie, organisme pluricellulaire ; 69 fiches). |
+| — | 21 déc. 2026 | Règle 12 du §5.7 (« une question, une seule bonne réponse ») et contrôle automatique ; relecture de toute la Librairie : 89 questions reformulées pour n'attendre qu'une réponse sans leurs propositions. |
+| — | 21 déc. 2026 | Contenu seulement : lot 28 — formes (c) et (d) de 4 boîtes de 2nde (réseaux sociaux, photo numérique, diplôme et emploi, anglais ; 70 fiches) ; 3 questions de la boîte « évolution des objets et cycle de vie » reformulées pour n'admettre qu'une réponse. |
+| — | 20 déc. 2026 | Contenu seulement : lot 27 — formes (c) et (d) de 4 boîtes de 2nde (Python, probabilités, démarche des SES, le marché ; 73 fiches). |
+| — | 20 déc. 2026 | Contenu seulement : lot 26 — formes (c) et (d) de 4 autres boîtes de langues de 2nde (anglais : générations, travail ; espagnol : la ville ; allemand : générations ; 68 fiches). |
+| — | 20 déc. 2026 | Contenu seulement : lot 25 — formes (c) et (d) de 4 boîtes de langues de 2nde (anglais, espagnol, allemand, italien ; 67 fiches) ; le texte à trous est la phrase de l'exercice, la forme (d) en demande la traduction. |
+| — | 20 déc. 2026 | Contenu seulement : lot 24 — formes (c) et (d) de 4 boîtes de 2nde (littérature d'idées, grammaire, argumentation, EMC ; 69 fiches) ; en grammaire, le texte à trous est un petit exercice de deux phrases qui s'opposent. Vidéos candidates : l'outil de transcription traite aussi des vidéos proposées pour remplacer celles qui sont trop courtes. |
+| — | 19 déc. 2026 | Contenu seulement : lot 23 — formes (c) et (d) de 4 boîtes de français de 2nde (figures de style, poésie, théâtre, roman ; 69 fiches) ; deux questions de QCM en « oui / non » reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 22 — formes (c) et (d) de 4 boîtes de SVT de 2nde (érosion et paysages, métabolisme et enzymes, microbiote, procréation ; 67 fiches, extraits de vidéo) ; six questions de QCM en « oui / non » ou qui citaient leurs propositions reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 21 — formes (c) et (d) de 4 boîtes de 2nde (forces, synthèse chimique, ADN et biodiversité, sols et agrosystèmes ; 67 fiches, extraits de vidéo) ; six questions de QCM qui citaient leurs propositions ou se répondaient par « oui / non » reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 20 — formes (c) et (d) de 4 autres boîtes de physique-chimie de 2nde (électricité et capteurs, transformations, son, lumière ; 68 fiches, extraits de vidéo) ; trois questions de QCM en « oui / non » reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 19 — formes (c) et (d) de 4 boîtes de physique-chimie de 2nde (mouvements et forces, corps purs et mélanges, atome, ions et mole ; 74 fiches, extraits de vidéo) ; une question de QCM en « oui / non » reformulée. |
+| — | 19 déc. 2026 | Contenu seulement : la remarque « réponses trop longues » (Afrique australe) est retirée — le propriétaire regardait la question poussée (d) en la prenant pour le QCM (a), la liste des fiches ne montrant que la forme la plus poussée sans le bouton « toutes les formes ». La boîte retrouve sa première version, et la consigne « textes à trous courts » est supprimée de la règle 11. |
+| — | 19 déc. 2026 | Contenu seulement : lot 18 — formes (c) et (d) de 4 autres boîtes de maths de 2nde (équations et tableaux de signes, calcul littéral, systèmes, arithmétique ; 66 fiches, 22 extraits de vidéo) ; deux questions de QCM en « oui / non » reformulées. |
+| — | 19 déc. 2026 | Contenu seulement : lot 17 — formes (c) et (d) des 4 boîtes de maths de 2nde (72 fiches, 14 extraits de vidéo), exercices d'application en forme (d). |
 | — | 19 déc. 2026 | Contenu seulement : lot 16 — formes (c) et (d) des 4 boîtes de SES et de SNT de 2nde (66 fiches, 16 extraits de vidéo) ; questions de QCM en « oui / non » ou qui citaient leurs propositions reformulées. |
 | — | 19 déc. 2026 | Contenu seulement : lot 15 — formes (c) et (d) des 4 boîtes de géographie de 2nde (66 fiches, 30 extraits de vidéo) ; questions de QCM qui citaient leurs propositions ou se répondaient par « oui / non » reformulées. |
 | — | 28 nov. 2026 | Contenu seulement : lot 14 — formes (c) et (d) des 5 boîtes d'histoire de 2nde (86 fiches, extraits de vidéo), premières boîtes du lycée ; 3 questions de QCM qui citaient leurs propositions reformulées. |

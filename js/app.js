@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v310";
+  const APP_VERSION = "v312";
   window.FICHES_APP_VERSION = APP_VERSION;
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
@@ -1661,6 +1661,74 @@
   }
 
   /** Tous les descendants (sous-dossiers, à tous les niveaux) d'un dossier. */
+  /* v311 (spéc. §5.3) : rangement automatique de l'Organisation. Plus
+     de dossiers créés à la main : chaque boîte (à moi ou de la Librairie)
+     se range d'après sa classification, dans un dossier du niveau puis un
+     sous-dossier de la matière (règles et tests : js/org-tree.js). Les
+     dossiers ainsi calculés sont de vrais dossiers (marqués `auto`, aux
+     identifiants stables) : l'agenda, les révisions et la synchronisation
+     s'en servent comme avant. Les dossiers de classe ne bougent pas. */
+  function niveauRank(nivId) {
+    const tax = typeof Taxonomy !== "undefined" && Taxonomy.get ? Taxonomy.get() : null;
+    const list = (tax && tax.lists && tax.lists.niveaux) || [];
+    const i = list.findIndex((it) => it && it.id === nivId);
+    if (i >= 0) return i;
+    // Classement pas encore chargé : les identifiants suivent l'ordre de
+    // la scolarité (NIV001 = CP…).
+    const n = parseInt(String(nivId || "").replace(/\D+/g, ""), 10);
+    return Number.isFinite(n) ? n : 4000;
+  }
+  function isAutoArrangedSubject(s) {
+    return !!s && !s.deleted && !s.sharedBoxId;
+  }
+  function ensureAutoFolders() {
+    if (typeof OrgTree === "undefined") return null;
+    const now = new Date().toISOString();
+    const own = subjects.filter(isAutoArrangedSubject);
+    const p = OrgTree.plan(own.map((x) => ({ id: x.id, taxonomy: x.taxonomy || {} })), niveauRank);
+    const wanted = new Map(p.folders.map((f) => [f.id, f]));
+    const toRemove = folders.filter((f) => !f.sharedClassId && !f.sharedClassRoot && !wanted.has(f.id));
+    const toPersist = [];
+    p.folders.forEach((w) => {
+      const parentId = w.parentId === OrgTree.ROOT ? ROOT_FOLDER_ID : w.parentId;
+      const f = folders.find((x) => x.id === w.id);
+      if (!f) {
+        const nf = { id: w.id, name: w.name, parentId, auto: true, autoOrder: w.order, createdAt: now, updatedAt: now };
+        folders.push(nf);
+        toPersist.push(nf);
+      } else if (f.name !== w.name || f.parentId !== parentId || f.autoOrder !== w.order || !f.auto || f.deleted) {
+        Object.assign(f, { name: w.name, parentId, autoOrder: w.order, auto: true, deleted: false, updatedAt: now });
+        toPersist.push(f);
+      }
+    });
+    if (toRemove.length) {
+      const ids = new Set(toRemove.map((f) => f.id));
+      folders = folders.filter((f) => !ids.has(f.id));
+    }
+    const moved = [];
+    own.forEach((x) => {
+      const dest = p.place[x.id] === OrgTree.ROOT || p.place[x.id] === undefined ? ROOT_FOLDER_ID : p.place[x.id];
+      if ((x.folderId || ROOT_FOLDER_ID) !== dest) {
+        x.folderId = dest;
+        moved.push(x);
+      }
+    });
+    if (toRemove.length || toPersist.length || moved.length) {
+      (async () => {
+        for (const f of toRemove) {
+          await pushFolderDeleted(f);
+          await DB.removeFolder(f.id);
+        }
+        for (const f of toPersist) await persistFolder(f);
+        for (const x of moved) await persistSubject(x);
+      })().catch((e) => console.warn("Rangement automatique : enregistrement impossible", e));
+    }
+    return p;
+  }
+  function compareOrgFolders(a, b) {
+    return typeof OrgTree !== "undefined" ? OrgTree.compareFolders(a, b) : a.name.localeCompare(b.name, "fr");
+  }
+
   function folderDescendantIds(folderId) {
     const out = [];
     const stack = [folderId];
@@ -2016,6 +2084,7 @@
     subjects = await DB.getAllSubjects();
     folders = await DB.getAllFolders();
     subjects.forEach((s) => { if (s.folderId === undefined) s.folderId = ROOT_FOLDER_ID; });
+    ensureAutoFolders();
     // Round 34 : plus de boîte « Général » créée d'office quand il n'y en a
     // aucune (elle revenait à chaque démarrage / nouvelle version). Les
     // boîtes se créent depuis Mes créations de fiches.
@@ -2660,6 +2729,7 @@
 
 
   function renderSubjectManageList() {
+    ensureAutoFolders();
     subjectListEl.innerHTML = "";
     // v249 : recherche d'une boîte par son nom — liste à plat des boîtes
     // qui correspondent (dans ou hors de mes révisions).
@@ -2882,7 +2952,7 @@
    *  actions (éditer/déplacer/supprimer, empilées verticalement dans un
    *  petit panneau), la jauge (plus courte/fine). Round 26, item 5 : le
    *  picto du mode d'apprentissage (abandonné) est retiré. */
-  function buildRowBody({ nameBtnEl, expandBtnEl, countLabel, score: persPool, onRename, onMove, onDelete, onShare, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
+  function buildRowBody({ nameBtnEl, expandBtnEl, countLabel, score: persPool, onRename, onMove, moveLabel, onDelete, onShare, onRemove, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
     const main = document.createElement("div");
     main.className = "org-row-main";
     if (expandBtnEl) {
@@ -2936,7 +3006,7 @@
     const moveBtn = document.createElement("button");
     moveBtn.type = "button";
     moveBtn.className = "org-actions-popover-item";
-    moveBtn.innerHTML = `${orgIconMarkup("orgMove")}<span>Déplacer</span>`;
+    moveBtn.innerHTML = `${orgIconMarkup("orgMove")}<span>${escapeHtml(moveLabel || "Déplacer")}</span>`;
     moveBtn.addEventListener("click", () => {
       closeAllOrgActionPopovers();
       onMove();
@@ -2951,7 +3021,7 @@
       onDelete();
     });
     popover.appendChild(renameBtn);
-    popover.appendChild(moveBtn);
+    if (onMove) popover.appendChild(moveBtn);
     // Partager dans la bibliothèque (uniquement pour une boîte — voir
     // appendBoiteRow, qui est le seul appelant à fournir `onShare`).
     if (onShare) {
@@ -2966,6 +3036,19 @@
       popover.appendChild(shareBtn);
     }
     if (onDelete) popover.appendChild(delBtn);
+    // v312 : retirer la boîte de l'organisation (boîte à moi : supprimée ;
+    // boîte de la Librairie : copie et progression effacées).
+    if (onRemove) {
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "org-actions-popover-item org-actions-popover-item--danger";
+      removeBtn.innerHTML = `${orgIconMarkup("orgDelete")}<span>Retirer de mon organisation</span>`;
+      removeBtn.addEventListener("click", () => {
+        closeAllOrgActionPopovers();
+        onRemove();
+      });
+      popover.appendChild(removeBtn);
+    }
     deployBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = popover.hidden;
@@ -3019,7 +3102,7 @@
         );
     let classGroup = null;
     if (isRootLevel) {
-      const ownFolders = childFolders.filter((f) => !f.sharedClassId && !f.sharedClassRoot).sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      const ownFolders = childFolders.filter((f) => !f.sharedClassId && !f.sharedClassRoot).sort(compareOrgFolders);
       const classFolders = childFolders.filter((f) => f.sharedClassId || f.sharedClassRoot).sort((a, b) => a.name.localeCompare(b.name, "fr"));
       const ownSubjects = childSubjects.filter((s) => !s.sharedBoxId).sort((a, b) => a.name.localeCompare(b.name, "fr"));
       const classSubjects = childSubjects.filter((s) => s.sharedBoxId).sort((a, b) => a.name.localeCompare(b.name, "fr"));
@@ -3040,7 +3123,7 @@
       childFolders.sort((a, b) => a.name.localeCompare(b.name, "fr"));
       childSubjects.sort((a, b) => a.name.localeCompare(b.name, "fr"));
     } else {
-      childFolders = childFolders.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      childFolders = childFolders.sort(compareOrgFolders);
       // Item 1 : une boîte "auto-liée" (même id qu'un dossier) ne doit
       // jamais être rendue ici comme boîte indépendante — c'est le dossier
       // correspondant, plus bas, qui la représente.
@@ -3097,13 +3180,15 @@
         nameBtnEl: nameBtn,
         countLabel: `${n} fiche${n > 1 ? "s" : ""}`,
         score: subjScore,
-        onRename: () => (isSelfLinkedFolder ? renameFolder(subjectId) : renameSubject(subjectId)),
-        onMove: async () => {
-          // Round 3, item 1 : une boîte partagée par un professeur reste
-          // là où LUI l'a organisée — on ne peut pas la déplacer ici.
-          if (!isSelfLinkedFolder && (await blockIfSharedReadonly(subjectId))) return;
-          openMovePicker(isSelfLinkedFolder ? "folder" : "subject", subjectId);
-        },
+        onRename: () => renameSubject(subjectId),
+        // v311 (spéc. §5.3) : plus de « Déplacer » — la boîte se range
+        // d'après sa classification ; la changer la range ailleurs (boîte
+        // à moi non publiée seulement, comme sur la page de la boîte).
+        onMove:
+          isOwnCreatedSubject(subjectForIcon) && !isOwnSubjectPublished(subjectForIcon)
+            ? () => openBoxEditView(subjectId)
+            : null,
+        moveLabel: subjectForIcon && subjectForIcon.taxonomy && Object.keys(subjectForIcon.taxonomy).length ? "Modifier la classification" : "Classer la boîte",
         // Round 31 : « Supprimer » devient « Retirer de mes révisions » — une
         // boîte à soi n'est pas supprimée, elle reste dans Mes créations de
         // fiches et garde en mémoire son emplacement (proposé si on l'y
@@ -3130,6 +3215,8 @@
         // Round 31 : « Partager dans la librairie » retiré de ce menu — la
         // publication se fait depuis Mes créations de fiches.
         onShare: null,
+        // v312 : pas pour une boîte de classe (gérée par l'enseignant).
+        onRemove: subjectForIcon && !subjectForIcon.sharedBoxId ? () => removeSubjectFromOrganisation(subjectId) : null,
         deleteLabel: inRev ? "Retirer de mes révisions" : "Ajouter à mes révisions",
         deleteNotDanger: !inRev,
         deleteIconHtml: inRev ? OUT_OF_REVISIONS_ICON : IN_REVISIONS_ICON,
@@ -3254,22 +3341,14 @@
         expandBtnEl: expandBtn,
         countLabel: `${n} boîte${n > 1 ? "s" : ""}`,
         score: folderScore,
-        // Round 3, item 1 : un dossier de classe (racine ou reconstitué)
-        // reste organisé par le professeur.
-        onRename: async () => {
-          if (await blockIfSharedClassFolder(f.id)) return;
-          await renameFolder(f.id);
-        },
-        onMove: async () => {
-          if (await blockIfSharedClassFolder(f.id)) return;
-          openMovePicker("folder", f.id);
-        },
-        onDelete: async () => {
-          if (await blockIfSharedClassFolder(f.id)) return;
-          await deleteFolder(f.id);
-        },
-        deleteTitle: "Supprimer ce dossier (doit être vide)",
+        onRename: () => {},
+        onMove: null,
+        onDelete: null,
       });
+      // v311 (spéc. §5.3) : les dossiers sont rangés automatiquement
+      // (niveau, matière…) ou organisés par l'enseignant (classe) : pas de
+      // menu (ni renommer, ni déplacer, ni supprimer).
+      body.querySelectorAll(".org-deploy-btn, .org-actions-popover").forEach((x) => x.remove());
       li.appendChild(body);
 
       // Item 2 : les enfants sont maintenant imbriqués VISUELLEMENT dans le
@@ -3290,134 +3369,6 @@
     }
   }
 
-
-  /* ---------------------------------------------------------
-     Gestion des dossiers (créer, renommer, supprimer, déplacer) — item 1
-  --------------------------------------------------------- */
-  async function createFolderFlow() {
-    const name = await robotPrompt("Nom du nouveau dossier :");
-    if (!name || !name.trim()) return;
-    const folder = newFolder(name, ROOT_FOLDER_ID);
-    await persistFolder(folder);
-    folders.push(folder);
-    renderSubjectManageList();
-    // Item 8 : demande tout de suite où le ranger, plutôt que de le créer
-    // silencieusement à la racine en laissant l'utilisateur le déplacer
-    // ensuite lui-même via ↔️.
-    // Round 48 : « Placer « X » dans : » ; annuler (« < », ou ✕ de la
-    // bulle du robot) annule la création du dossier.
-    openMovePicker("folder", folder.id, {
-      verb: "Placer",
-      prep: "dans",
-      closeSpeechCancels: true,
-      onCancel: async () => {
-        if (!folders.some((x) => x.id === folder.id)) return;
-        folders = folders.filter((x) => x.id !== folder.id);
-        await pushFolderDeleted(folder);
-        await DB.removeFolder(folder.id);
-        renderSubjectManageList();
-        showToast("Création du dossier annulée");
-      },
-    });
-  }
-
-  async function renameFolder(folderId) {
-    const f = folders.find((x) => x.id === folderId);
-    if (!f) return;
-    const name = await robotPrompt("Nouveau nom du dossier :", f.name);
-    if (!name || !name.trim() || name.trim() === f.name) return;
-    f.name = name.trim();
-    f.updatedAt = new Date().toISOString();
-    await persistFolder(f);
-    // Item 1 : si ce dossier est actuellement une boîte (même id), son nom
-    // doit rester synchronisé avec elle.
-    const selfSubject = folderSelfSubject(folderId);
-    if (selfSubject) {
-      selfSubject.name = f.name;
-      selfSubject.updatedAt = f.updatedAt;
-      await persistSubject(selfSubject);
-    }
-    // Round 3, item 1 : ce renommage peut changer le chemin affiché d'une
-    // boîte partagée nichée plus bas dans ce dossier.
-    await pushSharedBoxUpdatesForAllSharedSubjects();
-    renderSubjectManageList();
-  }
-
-  async function deleteFolder(folderId) {
-    // Item 1 : un dossier devenu boîte se supprime via deleteSubject (qui
-    // nettoie aussi ce dossier) — garde-fou si jamais atteint autrement.
-    if (isFolderABoite(folderId)) {
-      await deleteSubject(folderId);
-      return;
-    }
-    if (!folderIsEmpty(folderId)) {
-      await robotAlert("Ce dossier n'est pas vide : déplace ou supprime d'abord ce qu'il contient.");
-      return;
-    }
-    const f = folders.find((x) => x.id === folderId);
-    if (!(await robotConfirm(`Supprimer le dossier « ${f ? f.name : ""} » ?`, { danger: true }))) return;
-    folders = folders.filter((x) => x.id !== folderId);
-    if (f) await pushFolderDeleted(f);
-    await DB.removeFolder(folderId);
-    renderSubjectManageList();
-  }
-
-  /* ---------------------------------------------------------
-     Déplacer un dossier ou une boîte vers un autre dossier
-  --------------------------------------------------------- */
-  function openMovePicker(kind, targetId, opts) {
-    // Pour un dossier, on exclut lui-même et tous ses descendants de la
-    // liste des destinations possibles (on ne peut pas le déplacer dans
-    // lui-même ou l'un de ses propres sous-dossiers).
-    const excluded = kind === "folder" ? new Set([targetId, ...folderDescendantIds(targetId)]) : new Set();
-    // Round 3, item 1 : le dossier racine d'une classe (et donc tout son
-    // sous-arbre, jamais atteint puisqu'on ne descend pas dedans) n'est
-    // jamais une destination valide — cette organisation appartient au
-    // professeur, on n'y dépose rien depuis ici.
-    folders.forEach((f) => {
-      if (f.sharedClassRoot) excluded.add(f.id);
-    });
-    const name = kind === "folder" ? (folders.find((f) => f.id === targetId) || {}).name : (subjects.find((s) => s.id === targetId) || {}).name;
-
-    openBoitePickerView({
-      mode: "single",
-      // Round 18, item 7 : ce message est désormais donné par le robot
-      // (bulle de parole) plutôt qu'en simple titre de page, et le bouton
-      // de retour de cette page devient "Annuler" (on choisit une
-      // destination, on ne "revient" pas en arrière).
-      // Round 47 : « Placer … vers » pour un dossier qu'on vient de créer.
-      robotMessage: `${(opts && opts.verb) || "Déplacer"} « ${name || ""} » ${(opts && opts.prep) || "vers"} :`,
-      backLabel: "Annuler",
-      closeSpeechCancels: !!(opts && opts.closeSpeechCancels),
-      onCancel: opts && opts.onCancel,
-      excludedFolderIds: excluded,
-      onPick: async (kindPicked, destId) => {
-        if (kind === "folder") {
-          const f = folders.find((x) => x.id === targetId);
-          if (f) {
-            f.parentId = destId;
-            f.updatedAt = new Date().toISOString();
-            await persistFolder(f);
-          }
-        } else if (kind === "subject") {
-          const s = subjects.find((x) => x.id === targetId);
-          if (s) {
-            s.folderId = destId;
-            s.updatedAt = new Date().toISOString();
-            await persistSubject(s);
-          }
-        }
-        // Round 3, item 1 : ce déplacement peut changer le chemin affiché
-        // d'une (ou, pour un dossier déplacé, plusieurs) boîte(s) partagée(s).
-        await pushSharedBoxUpdatesForAllSharedSubjects();
-        closeBoitePickerView();
-        renderSubjectManageList();
-      },
-    });
-  }
-
-  const manageAddFolderBtn = el("manage-add-folder-btn");
-  if (manageAddFolderBtn) manageAddFolderBtn.addEventListener("click", createFolderFlow);
 
   async function createSubjectFlow() {
     const name = await robotPrompt("Nom de la nouvelle boîte :");
@@ -3446,23 +3397,6 @@
     }
     return false;
   }
-  /** Round 3, item 1 : un dossier fait partie du miroir en lecture seule
-   *  d'une classe (dossier racine de la classe, ou sous-dossier reconstitué
-   *  pour suivre l'organisation du prof) si `sharedClassId` est posé dessus
-   *  — toute réorganisation y est bloquée, même logique que pour une boîte
-   *  partagée (voir isSharedReadonlySubject ci-dessus). */
-  function isSharedClassFolder(folderId) {
-    const f = folders.find((x) => x.id === folderId);
-    return !!(f && f.sharedClassId);
-  }
-  async function blockIfSharedClassFolder(folderId) {
-    if (isSharedClassFolder(folderId)) {
-      await robotAlert("Ce dossier fait partie d'une classe : son organisation est gérée par ton professeur, tu ne peux pas la modifier ici.");
-      return true;
-    }
-    return false;
-  }
-
   /** Round 10, item 2 : une collection PRISE dans la Bibliothèque devient
    *  elle aussi un miroir en lecture seule (même principe que
    *  isSharedReadonlySubject pour une boîte de classe, voir plus haut) —
@@ -3726,7 +3660,8 @@
    *    sont — un dossier non vide reste un simple repère à déplier. */
   function renderFolderTreeForPicker(container, parentId, depth, ctx) {
     const excluded = ctx.excludedFolderIds;
-    let childFolders = folders.filter((f) => f.parentId === parentId).sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    if (depth === 0) ensureAutoFolders();
+    let childFolders = folders.filter((f) => f.parentId === parentId).sort(compareOrgFolders);
     if (excluded) childFolders = childFolders.filter((f) => !excluded.has(f.id));
     // Une boîte auto-liée (même id qu'un dossier) est rendue via la boucle
     // des dossiers ci-dessous — jamais listée deux fois ici (item 1). Quand
@@ -3990,41 +3925,6 @@
     rerender();
   }
 
-  /** Sélecteur de destination pour "Déplacer vers..." (item 1, 3e lot) :
-   *  même arbre Organisation que les autres, mais dossiers UNIQUEMENT
-   *  (aucune boîte n'est une destination valide) et sans le(s) dossier(s)
-   *  exclu(s) (l'élément qu'on déplace, et ses descendants s'il s'agit d'un
-   *  dossier). Ajoute une ligne "Racine" tout en haut : la racine est une
-   *  destination valide mais n'existe pas dans le tableau `folders`. Choix
-   *  immédiat au clic, comme les autres sélecteurs à choix unique. */
-  function renderMoveDestinationPicker(container, excludedFolderIds, onPick) {
-    function rerender() {
-      container.innerHTML = "";
-      container.classList.add("picker-tree");
-      const { li } = buildPickerRow({
-        depth: 0,
-        isFolder: true,
-        iconMarkup: iconSvgMarkup("folder", "icon-inline-svg"),
-        nameText: "Racine",
-        selectControl: "none",
-        rowSelectable: true,
-        onRowSelect: () => onPick(ROOT_FOLDER_ID),
-      });
-      li.classList.add("picker-row--all");
-      container.appendChild(li);
-      renderFolderTreeForPicker(container, ROOT_FOLDER_ID, 0, {
-        mode: "single",
-        onPick: (kind, id) => onPick(id),
-        folderAlwaysSelectable: true,
-        hideBoites: true,
-        excludedFolderIds,
-        container,
-        rerenderRoot: rerender,
-      });
-    }
-    rerender();
-  }
-
   /* ---------------------------------------------------------
      Page UNIQUE de sélection de boîte(s) (item 1, 4e lot) : remplace tous
      les anciens panneaux flottants (Réviser, Fiches, Stats, Nouvelle
@@ -4143,11 +4043,7 @@
       }
     } else {
       if (noneBtn) noneBtn.onclick = ctx.showNoneButton ? ctx.onNone : null;
-      if (ctx.excludedFolderIds) {
-        renderMoveDestinationPicker(list, ctx.excludedFolderIds, (destId) => ctx.onPick("folder", destId));
-      } else {
-        renderSingleBoitePicker(list, (kind, id) => ctx.onPick(kind, id), !!ctx.folderAlwaysSelectable, ctx.excludeSubjectIds, ctx.libraryOptions, !!ctx.includeOutOfRevisions);
-      }
+      renderSingleBoitePicker(list, (kind, id) => ctx.onPick(kind, id), !!ctx.folderAlwaysSelectable, ctx.excludeSubjectIds, ctx.libraryOptions, !!ctx.includeOutOfRevisions);
       if (confirmBtn) confirmBtn.hidden = true;
       if (actions) actions.hidden = true;
     }
@@ -14545,6 +14441,11 @@
       else delete subject.link;
       changed = true;
     }
+    // v311 : la classification de la Librairie range la boîte.
+    if (col.taxonomy && Object.keys(col.taxonomy).length && JSON.stringify(col.taxonomy) !== JSON.stringify(subject.taxonomy || {})) {
+      subject.taxonomy = col.taxonomy;
+      changed = true;
+    }
     if (changed) {
       subject.updatedAt = new Date().toISOString();
       await persistSubject(subject);
@@ -18586,29 +18487,6 @@
   }
   /** Choix du dossier (explorateur des dossiers, Racine comprise). Résout
    *  avec l'id du dossier (null = racine), ou undefined si annulé. */
-  function pickRevisionFolder(robotMessage) {
-    return new Promise((resolve) => {
-      let done = false;
-      const excluded = new Set();
-      folders.forEach((f) => {
-        if (f.sharedClassRoot) excluded.add(f.id);
-      });
-      openBoitePickerView({
-        mode: "single",
-        robotMessage,
-        backLabel: "Annuler",
-        excludedFolderIds: excluded,
-        onPick: (_kind, destId) => {
-          done = true;
-          closeBoitePickerView();
-          resolve(destId || ROOT_FOLDER_ID);
-        },
-        onCancel: () => {
-          if (!done) resolve(undefined);
-        },
-      });
-    });
-  }
   // Round 60 : un double toucher sur « Ajouter à mes révisions » lançait
   // deux ajouts en parallèle, donc deux boîtes miroirs.
   let addLibraryInFlight = null;
@@ -18642,8 +18520,6 @@
         usesFreePick = true;
       }
     }
-    const folderId = await pickRevisionFolder(`Dans quel dossier ranger « ${col.name} » ?`);
-    if (folderId === undefined) return false;
     if (usesFreePick) {
       const r = await Sync.library.pickFree(col.id);
       if (r.error) {
@@ -18663,28 +18539,31 @@
     const cardsToCopy = await fetchFullLibraryCards(col);
     if (!cardsToCopy) return false;
     let subject = libraryMirrorFor(col.id);
+    // v311 : la boîte se range d'après la classification de la Librairie.
     if (subject) {
       subject.outOfRevisions = false;
-      subject.folderId = folderId;
+      if (col.taxonomy && Object.keys(col.taxonomy).length) subject.taxonomy = col.taxonomy;
       subject.updatedAt = new Date().toISOString();
-      await persistSubject(subject);
     } else {
-      subject = newSubject(col.name, folderId);
+      subject = newSubject(col.name, ROOT_FOLDER_ID);
       subject.fromLibrary = true;
       subject.libraryOriginId = col.id || null;
       if (col.link) subject.link = String(col.link);
-      await persistSubject(subject);
+      if (col.taxonomy && Object.keys(col.taxonomy).length) subject.taxonomy = col.taxonomy;
       subjects.push(subject);
       subjects.sort((a, b) => a.name.localeCompare(b.name, "fr"));
     }
+    ensureAutoFolders();
+    await persistSubject(subject);
     await reconcileMirrorCards(subject, cardsToCopy);
     renderStatsSubjectSelect();
     renderSubjectSelect();
     renderSubjectManageList();
     renderStats();
-    const place = folderId ? folderPath(folderId).map((x) => x.name).join(" › ") : "la racine";
+    const placeId = subject.folderId || ROOT_FOLDER_ID;
+    const place = placeId ? folderPath(placeId).map((x) => x.name).join(" › ") : "";
     await robotAlert(
-      `« ${subject.name} » est dans tes révisions (${place}). Elle se met à jour toute seule si son auteur la modifie ; tu peux la déplacer, mais pas la modifier.`
+      `« ${subject.name} » est dans tes révisions${place ? ` (rangée dans ${place})` : ""}. Elle se met à jour toute seule si son auteur la modifie, mais tu ne peux pas la modifier.`
     );
     return true;
   }
@@ -19306,7 +19185,7 @@
           if (!opened) libraryShareReturnView = "manage";
         } else if (act === "revisions") {
           if (inRev) await removeSubjectFromRevisions(s.id);
-          else await openAddToRevisionsPicker(s.id);
+          else await addSubjectBackToRevisions(s.id);
           renderCreationDetail();
         } else if (act === "link") {
           await editSubjectLearnLink(s, col);
@@ -19516,56 +19395,9 @@
 
   /** Range une boîte dans Mes fiches de révision : l'explorateur s'ouvre
    *  sur les dossiers (Racine comprise) pour choisir où la mettre. */
-  async function openAddToRevisionsPicker(subjectId, opts) {
-    const s = subjects.find((x) => x.id === subjectId);
-    if (!s) return;
-    // Round 31 : ancien emplacement (boîte retirée des révisions) proposé
-    // d'abord, s'il existe toujours.
-    const place = s.revisionsPlace;
-    if (place && !(opts && opts.justCreated)) {
-      const pf = place.folderId ? folders.find((x) => x.id === place.folderId && !x.deleted && !x.sharedClassId) : null;
-      if (!place.folderId || pf) {
-        const path = place.folderId ? folderPath(place.folderId).map((x) => x.name).join(" › ") : "Racine";
-        const back = await robotConfirm(`Remettre « ${s.name} » à son ancien emplacement : ${path} ?`, {
-          okLabel: "Oui, à cet endroit",
-          cancelLabel: "Choisir un autre dossier",
-        });
-        if (back) {
-          await putSubjectBackInRevisions(s, place.folderId || ROOT_FOLDER_ID);
-          return;
-        }
-      }
-    }
-    const excluded = new Set();
-    folders.forEach((f) => {
-      if (f.sharedClassRoot) excluded.add(f.id);
-    });
-    // v256 (Q6) : boîte créée dans le profil enseignant → on choisit
-    // seulement son dossier ; elle reste hors des révisions (profil élève).
-    const placeOnly = !!(opts && opts.justCreated) && activeRole() === "teacher";
-    openBoitePickerView({
-      mode: "single",
-      robotMessage: placeOnly ? `Dans quel dossier ranger « ${s.name} » ?` : `Dans quel dossier de Mes fiches de révision ranger « ${s.name} » ?`,
-      backLabel: "Annuler",
-      excludedFolderIds: excluded,
-      onPick: async (_kind, destId) => {
-        closeBoitePickerView();
-        if (placeOnly) await placeSubjectWithoutRevisions(s, destId);
-        else await putSubjectBackInRevisions(s, destId);
-      },
-    });
-  }
-  async function placeSubjectWithoutRevisions(s, destId) {
-    s.folderId = destId;
-    s.outOfRevisions = true;
-    s.updatedAt = new Date().toISOString();
-    await persistSubject(s);
-    renderSubjectManageList();
-    renderStatsSubjectSelect();
-    showToast("Boîte rangée");
-  }
-  async function putSubjectBackInRevisions(s, destId) {
-    s.folderId = destId;
+  /** v311 (spéc. §5.3) : la boîte entre dans les révisions là où elle
+   *  est rangée automatiquement (plus de choix du dossier). */
+  async function putSubjectBackInRevisions(s) {
     s.outOfRevisions = false;
     s.updatedAt = new Date().toISOString();
     await persistSubject(s);
@@ -19596,7 +19428,7 @@
       return;
     }
     if (s.folderId && s.folderId !== ROOT_FOLDER_ID && !folders.some((f) => f.id === s.folderId && !f.deleted)) s.folderId = ROOT_FOLDER_ID;
-    await putSubjectBackInRevisions(s, s.folderId || ROOT_FOLDER_ID);
+    await putSubjectBackInRevisions(s);
     renderSubjectManageList();
   }
   async function removeSubjectFromRevisions(subjectId) {
@@ -19647,6 +19479,36 @@
     const choice = await showRobotMessage(`« ${s.name} » :`, { buttons });
     if (choice === "classify") await openBoxEditView(subjectId);
     else if (choice === "delete") await deleteSubjectFromCreations(subjectId, published);
+  }
+
+  /** v312 (spéc. §5.3) : « Retirer de mon organisation » (menu ⌄ d'une
+   *  boîte). Boîte à moi : supprimée avec ses fiches (confirmation, comme
+   *  depuis sa page). Boîte de la Librairie : la copie et sa progression
+   *  sont effacées (elle reste dans la Librairie) ; une boîte gratuite
+   *  libère sa place. */
+  async function removeSubjectFromOrganisation(subjectId) {
+    const s = subjects.find((x) => x.id === subjectId);
+    if (!s || s.sharedBoxId) return;
+    if (s.fromLibrary && s.libraryOriginId) {
+      const ok = await robotConfirm(
+        `Retirer « ${s.name} » de ton organisation ? Elle reste dans la Librairie et tu pourras la reprendre, mais tu perdras ta progression sur cette boîte.`,
+        { okLabel: "Retirer", danger: true }
+      );
+      if (!ok) return;
+      if (!hasLibraryRevisionAccess() && isFreeLibraryPick(s.libraryOriginId) && Sync.library && Sync.library.releaseFree) {
+        const r = await Sync.library.releaseFree(s.libraryOriginId);
+        if (r && r.error) {
+          await robotAlert(`La boîte n'a pas pu être retirée : ${r.error}`);
+          return;
+        }
+        if (r && r.data) libraryRights = r.data;
+      }
+      await forgetLibraryMirror(s);
+      showToast("Boîte retirée de ton organisation");
+      return;
+    }
+    await deleteSubjectFromCreations(subjectId, isOwnSubjectPublished(s));
+    renderSubjectManageList();
   }
 
   async function deleteSubjectFromCreations(subjectId, published) {
@@ -19776,6 +19638,7 @@
             subjects.sort((a, b) => a.name.localeCompare(b.name, "fr"));
           }
           s.updatedAt = now;
+          ensureAutoFolders();
           await persistSubject(s);
           await pushSharedBoxUpdatesForSubject(s.id);
           renderSubjectManageList();
@@ -19787,27 +19650,28 @@
       }
       const subject = newSubject(name, ROOT_FOLDER_ID);
       subject.taxonomy = taxonomyValueFromSelection(boxCreateCascade ? boxCreateCascade.getSelection() : {});
-      // Pas encore rangée : elle entre dans Mes fiches de révision quand on
-      // choisit son dossier (tout de suite, ou plus tard).
-      subject.outOfRevisions = true;
-      await persistSubject(subject);
+      // v311 (spéc. §5.3) : plus de choix du dossier — la boîte se range
+      // toute seule d'après sa classification. Depuis l'organisation, elle
+      // entre dans les révisions (compte élève) ; dans le compte
+      // enseignant, elle reste hors des révisions (v256).
+      subject.outOfRevisions = !boxCreateFromManage || activeRole() === "teacher";
       subjects.push(subject);
       subjects.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      ensureAutoFolders();
+      await persistSubject(subject);
       renderStatsSubjectSelect();
-      // v248 : depuis l'organisation, pas de question — on choisit
-      // directement le dossier où la ranger (annuler la laisse à la racine,
-      // hors de mes révisions).
       if (boxCreateFromManage) {
         closeBoxCreateView();
-        openAddToRevisionsPicker(subject.id, { justCreated: true });
+        showToast(subject.outOfRevisions ? "Boîte créée et rangée" : "Boîte créée et ajoutée à tes révisions");
         return;
       }
       closeBoxCreateView();
+      if (activeRole() === "teacher") return;
       const add = await robotConfirm(`Boîte « ${name} » créée. Veux-tu l'ajouter à tes révisions ?`, {
         okLabel: "Oui",
         cancelLabel: "Non, pas maintenant",
       });
-      if (add) openAddToRevisionsPicker(subject.id, { justCreated: true });
+      if (add) await putSubjectBackInRevisions(subject);
     });
   }
   const boxCreateCancelBtn = el("box-create-cancel-btn");

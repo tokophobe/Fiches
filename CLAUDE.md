@@ -258,6 +258,18 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   il reste du code mort `manageMode === "creations"` dans `app.js`.
 - Pages d'une boîte et d'une classe : blocs repliables `.info-block`
   (`applyInfoBlockStates`, `infoRowBlock`).
+- v311 (spéc. §5.3) : rangement **automatique** — plus de dossiers faits
+  à la main. Règle pure et testée dans `js/org-tree.js` (`OrgTree.plan` :
+  niveau → matière, pas de dossier s'il est seul, « Autres »,
+  « À classer ») ; `ensureAutoFolders` (dans `app.js`) en fait de vrais
+  dossiers marqués `auto` (ids stables `auto-n-NIV…`, `auto-m-NIV…-MAT…`,
+  `auto-autres`, `auto-a-classer`, ordre `autoOrder`), range chaque boîte
+  (pas les boîtes de classe, `sharedBoxId`) et supprime les autres
+  dossiers personnels ; appelée au chargement, à l'affichage de
+  l'Organisation et des sélecteurs, après création / classification /
+  ajout depuis la Librairie. Agenda, révisions et synchro utilisent ces
+  dossiers comme avant. Les dossiers de classe (`sharedClassId`) ne
+  bougent pas.
 
 ## Backend : Supabase + Stripe
 
@@ -413,6 +425,15 @@ testables ainsi.
   d'un niveau, écrire un lot (`applique`), relancer `qualite`, corriger
   le reste, `accepte` les alertes où le mot commun est la notion même. Corriger avant d'écrire les formes
   poussées d'une boîte.
+- Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
+  ses propositions, une question n'attend qu'une réponse (sinon la
+  resserrer, demander la liste entière ou la retourner ; les autres
+  réponses vont dans le complément). `qualite` signale un complément qui
+  cite d'autres bonnes réponses (« Aussi : », « Ou ») ; acceptation à part :
+  `accepte-unique` → champ `unique_ok`. Toute la Librairie relue le 21 déc.
+  2026 (89 fiches, `Fiches-contenu/outils/corrections/reponses_uniques_r1.py`,
+  repérage `plusieurs_reponses.py`) ; **se poser la question à chaque
+  nouvelle fiche**.
 - Fiches datées (14 nov. 2026) : `tools/fiches_a_verifier.py` retrouve, par
   thèmes, les fiches dont le contenu change avec le temps (zone euro,
   population, tourisme, CO₂…) et écrit la liste dans le dépôt privé
@@ -497,10 +518,35 @@ testables ainsi.
   2nde. `run.py` écrit le lot construit dans `$FORMES_SORTIE`. Lot 16
   (`lot16/`, 19 déc. 2026) : les 4 boîtes de SES et de SNT de 2nde (66
   fiches) ; vidéos de SES (1 et 2 min) à remplacer ; reste 27 boîtes en 2nde. Lot 17 (`lot17/`, 19 déc. 2026) : les 4 boîtes
-  de maths de 2nde (72 fiches) ; **textes (c)/(d) courts** (2-3 trous, une
-  info de plus que (b), remarque Afrique australe) ; dans les lots, crochet
+  de maths de 2nde (72 fiches) ; textes (c)/(d) courts écrits
+  après une remarque « réponses trop longues » retirée ensuite (elle visait
+  la forme (d) prise pour le QCM : Afrique australe remise dans sa
+  1re version, plus de consigne « textes courts ») ; dans les lots, crochet
   d'intervalle écrit ⟦ ⟧, jamais de |x| dans un trou ; reste 23 boîtes en
-  2nde. Lot 6 (`lot6/`) : 8 boîtes
+  2nde. Archive de 1 080 transcriptions déposée le 19 déc. 2026 (890 boîtes
+  sans formes (c)/(d) ont maintenant leur vidéo transcrite). Lot 18
+  (`lot18/`) : 4 boîtes de maths de 2nde (66 fiches) ; reste 45 boîtes en
+  2nde. Lot 19 (`lot19/`) : 4 boîtes de physique-chimie de 2nde (74
+  fiches) ; vidéos partielles (mouvement, atome, entités et mole) ; reste
+  41 boîtes en 2nde. Lot 20 (`lot20/`) : 4 autres boîtes de physique-chimie
+  (68 fiches) ; vidéos partielles (transformations, lumière) ; reste 37
+  boîtes en 2nde. Lot 21 (`lot21/`) : forces, synthèse, ADN, agrosystèmes (67
+  fiches) ; vidéos partielles (synthèse, ADN) ; reste 33 boîtes en 2nde. Lot 22
+  (`lot22/`) : SVT (paysages, métabolisme, microbiote, procréation ; 67
+  fiches) ; vidéo de la procréation (moins de 2 min) à remplacer ; reste 29
+  boîtes en 2nde. Lot 23 (`lot23/`) : français (figures de style, poésie,
+  théâtre, roman ; 69 fiches) ; vidéos de survol trop courtes ; reste 25
+  boîtes en 2nde. Lot 24 (`lot24/`, 20 déc.) : idées, grammaire, argumentation,
+  EMC (69 fiches) ; reste 21 boîtes en 2nde. Lot 25 (`lot25/`) : langues
+  (anglais, espagnol, allemand, italien ; 67 fiches) ; vidéos partielles
+  (allemand, italien) ; reste 17 boîtes en 2nde. Lot 26 (`lot26/`) :
+  langues (suite, 68 fiches) ; vidéos à remplacer : espagnol ville, anglais
+  travail, allemand générations (vidéo en anglais) ; reste 13 boîtes en 2nde. Lot 27 (`lot27/`) :
+  Python, probabilités, SES (démarche, marché ; 73 fiches). Lot 28
+  (`lot28/`) : SNT, SES, anglais (70 fiches) ; Lot 29 (`lot29/`) : France
+  (mobilités, milieux), géométrie, pluricellulaire (69 fiches ; dans un trou,
+  « le segment AB », jamais « [AB] ») ; reste 8 boîtes en 2nde (1 transcrite,
+  7 sans transcription). Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
@@ -588,6 +634,14 @@ testables ainsi.
   chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
   les commentaires. Lecture par `claude_youtube_channels` (même code
   d'accès que les remarques).
+- Vidéos candidates (20 déc. 2026) : `Fiches-contenu/outils/candidates.py`
+  cherche des vidéos sur YouTube et les note dans
+  `Fiches-contenu/videos-candidates.json` ; l'outil de transcription du
+  propriétaire les traite après les vidéos des boîtes. Une fois
+  transcrites : comparer aux fiches, garder la meilleure, noter dans
+  `verifications-videos.json`, retirer les autres de la liste. 1re liste :
+  43 candidates pour 18 boîtes à vidéo trop courte ou inadaptée ; 2e
+  vague : ~80 boîtes à vidéo partielle.
 - Vidéos des boîtes toutes prêtes : chaque vidéo doit être publique,
   intégrable et venir d'une chaîne d'enseignement (pas de webinaire,
   rediffusion en direct, interview, chaîne pour étrangers apprenant le

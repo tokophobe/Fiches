@@ -12,6 +12,8 @@ Utilisation :
   python3 tools/maj_boites.py accepte CLE#N...   -> alerte de qualité relue et acceptée
   python3 tools/maj_boites.py accepte-rappel CLE#N... -> réponse de la fiche volontairement
                                                     absente des trous (relu, 25 nov. 2026)
+  python3 tools/maj_boites.py accepte-unique CLE#N... -> question relue : elle n'attend bien
+                                                    qu'une réponse (21 déc. 2026)
   python3 tools/maj_boites.py decoupe PLAN.json  -> découpe des boîtes trop larges
 
 Format d'un lot (LOT.json) :
@@ -452,13 +454,30 @@ def complement_redit(reponse, complement):
     return bool(lignes) and all(l in rep for l in lignes)
 
 
+# 21 déc. 2026 (remarques du propriétaire, spéc. §5.7 règle 12) : posée sans
+# ses propositions (forme (b)), une question ne doit attendre qu'UNE réponse.
+# Signe d'alerte : le complément cite d'autres bonnes réponses (« Aussi : … »,
+# « Ou … », « Autres … ») alors que la question n'est ni une définition, ni
+# une question qui écrit elle-même ses choix.
+DEFINITION_Q = re.compile(r"^(Comment (appelle|dit|nomme|s'appelle|désigne|traduit|écrit|se nomme)|Qu'est-ce qu|Que (désigne|signifie|veut dire|représente)|Quel(le)? (type|sorte|nom|mot|terme|genre)|Traduis|Complète|Conjugue|Combien|En quelle|Quand|Qui |Calcule|Que vaut|Cite|Donne)", re.I)
+AUTRES_REPONSES = re.compile(r"^\s*(Aussi|Autres?|Ou |Ou bien|Et aussi|Également)\b", re.I)
+
+
+def plusieurs_reponses_possibles(c):
+    """Vrai si la question (b) risque d'admettre plusieurs bonnes réponses."""
+    q = c.get("question", "").strip()
+    if DEFINITION_Q.match(q) or re.search(r":.+\bou\b.+\?", q):
+        return False  # définition, ou choix écrits dans la question
+    return bool(AUTRES_REPONSES.match(c.get("more") or ""))
+
+
 def qualite(keys=None):
     """Défauts de qualité des fiches QCM (remarques du 18 nov. 2026, spéc.
     §5.7) : indice dans la question, bonne réponse plus détaillée que les
     fausses ; et textes à trous (article qui trahit, trous collés).
     Liste à relire : une alerte n'est pas toujours une erreur."""
     d = charge()
-    stats = {"indice": 0, "détail": 0, "forme": 0, "texte à trous": 0, "formes poussées": 0, "infos hors trous": 0, "réponse hors trous": 0, "seul": 0}
+    stats = {"indice": 0, "détail": 0, "forme": 0, "texte à trous": 0, "formes poussées": 0, "infos hors trous": 0, "réponse hors trous": 0, "seul": 0, "plusieurs réponses": 0}
     for b in d["boxes"]:
         if keys and b["key"] not in keys:
             continue
@@ -488,6 +507,12 @@ def qualite(keys=None):
                 for msg in fausses_en_seul(c):
                     stats["seul"] += 1
                     print(f"[{b['key']}#{i}] {msg} : {c['question'][:60]}")
+            # 21 déc. 2026 : plusieurs bonnes réponses possibles sans les
+            # propositions ; acceptation à part (« accepte-unique », champ
+            # unique_ok) quand la question attend bien une seule réponse.
+            if plusieurs_reponses_possibles(c) and c["question"] not in set(as_list(b.get("unique_ok"))):
+                stats["plusieurs réponses"] += 1
+                print(f"[{b['key']}#{i}] le complément cite d'autres bonnes réponses : préciser la question pour qu'elle n'en attende qu'une (ou « accepte-unique ») : {c['question'][:60]}")
             if complement_redit(c["answer"], c.get("more")) and c["question"] not in acceptees:
                 stats["détail"] += 1
                 print(f"[{b['key']}#{i}] le complément répète la réponse : le retirer ou y mettre une vraie explication : {c['question'][:70]}")
@@ -795,6 +820,8 @@ def main():
         accepte(sys.argv[2:], "rappel_ok")
     elif cmd == "accepte-seul":
         accepte(sys.argv[2:], "seul_ok")
+    elif cmd == "accepte-unique":
+        accepte(sys.argv[2:], "unique_ok")
     elif cmd == "decoupe":
         decoupe(sys.argv[2])
 
