@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v310";
+const CACHE_NAME = "fiches-cache-v311";
 
 const CORE_ASSETS = [
   "./",
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./js/profile-rules.js",
   "./js/library-rules.js",
   "./js/card-forms.js",
+  "./js/org-tree.js",
   "./js/publication-rules.js",
   "./js/db.js",
   "./js/sync.js",

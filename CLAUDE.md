@@ -258,6 +258,18 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   il reste du code mort `manageMode === "creations"` dans `app.js`.
 - Pages d'une boîte et d'une classe : blocs repliables `.info-block`
   (`applyInfoBlockStates`, `infoRowBlock`).
+- v311 (spéc. §5.3) : rangement **automatique** — plus de dossiers faits
+  à la main. Règle pure et testée dans `js/org-tree.js` (`OrgTree.plan` :
+  niveau → matière, pas de dossier s'il est seul, « Autres »,
+  « À classer ») ; `ensureAutoFolders` (dans `app.js`) en fait de vrais
+  dossiers marqués `auto` (ids stables `auto-n-NIV…`, `auto-m-NIV…-MAT…`,
+  `auto-autres`, `auto-a-classer`, ordre `autoOrder`), range chaque boîte
+  (pas les boîtes de classe, `sharedBoxId`) et supprime les autres
+  dossiers personnels ; appelée au chargement, à l'affichage de
+  l'Organisation et des sélecteurs, après création / classification /
+  ajout depuis la Librairie. Agenda, révisions et synchro utilisent ces
+  dossiers comme avant. Les dossiers de classe (`sharedClassId`) ne
+  bougent pas.
 
 ## Backend : Supabase + Stripe
 
