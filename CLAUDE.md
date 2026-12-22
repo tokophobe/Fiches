@@ -548,7 +548,10 @@ testables ainsi.
   « le segment AB », jamais « [AB] ») ; reste 8 boîtes en 2nde (1 transcrite,
   7 sans transcription). Lot 30 (`lot30/`) : 1re, maths (dérivées,
   second degré, suites, probabilités ; 68 fiches) ; reste 108 boîtes de 1re
-  transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  transcrites. Lot 31 (`lot31/`, 22 déc. 2026) : 1re, maths
+  (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65
+  fiches), 1er lot sans application numérique (remarques du 21 déc.) ;
+  normes écrites ‖u‖ dans les lots ; reste 104 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
