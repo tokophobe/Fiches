@@ -24,10 +24,14 @@
   /* Chaque son = liste d'éléments :
      - { f, t, d, v, type, to } : une note de fréquence f (glissant vers
        `to` si donné), qui démarre à t secondes, dure d secondes, volume v ;
-     - { noise: true, t, d, v, from, to } : un souffle filtré (retournement). */
+     - { noise: true, t, d, v, from, to, q } : un souffle filtré (retournement) ;
+     - `a` (facultatif) : durée de la montée du son, en secondes (8 ms sinon). */
   const RECIPES = {
-    // Retournement de la fiche : petit souffle de papier.
-    flip: [{ noise: true, t: 0, d: 0.16, v: 0.5, from: 2200, to: 700 }],
+    // Retournement de la fiche : souffle de papier doux et feutré (v317 :
+    // plus grave, montée et extinction lentes, moins fort).
+    flip: [{ noise: true, t: 0, d: 0.26, v: 0.32, from: 1100, to: 380, q: 0.55, a: 0.07 }],
+    // v317 : petit clic doux pour tous les autres boutons et liens.
+    click: [{ f: N.E6 * 0.8, t: 0, d: 0.035, v: 0.2, type: "sine", a: 0.003 }],
     // Choix d'une réponse (texte à trous) ou d'un trou dévoilé : petit « tic ».
     select: [{ f: N.A5, t: 0, d: 0.06, v: 0.35, type: "sine" }],
     // Bonne réponse : deux notes qui montent.
@@ -106,11 +110,11 @@
     return noiseBuffer;
   }
 
-  // Enveloppe douce : montée en 8 ms, extinction exponentielle.
-  function envelope(ac, gain, start, dur, vol) {
+  // Enveloppe douce : montée en 8 ms (ou `a`), extinction exponentielle.
+  function envelope(ac, gain, start, dur, vol, attack) {
     const g = gain.gain;
     g.setValueAtTime(0.0001, start);
-    g.exponentialRampToValueAtTime(Math.max(0.0002, vol), start + 0.008);
+    g.exponentialRampToValueAtTime(Math.max(0.0002, vol), start + (attack || 0.008));
     g.exponentialRampToValueAtTime(0.0001, start + dur);
   }
 
@@ -126,14 +130,14 @@
       parts.forEach((p) => {
         const start = now + p.t;
         const gain = ac.createGain();
-        envelope(ac, gain, start, p.d, p.v * MASTER);
+        envelope(ac, gain, start, p.d, p.v * MASTER, p.a);
         gain.connect(ac.destination);
         if (p.noise) {
           const src = ac.createBufferSource();
           src.buffer = noise(ac);
           const filter = ac.createBiquadFilter();
           filter.type = "bandpass";
-          filter.Q.value = 0.9;
+          filter.Q.value = p.q || 0.9;
           filter.frequency.setValueAtTime(p.from, start);
           filter.frequency.exponentialRampToValueAtTime(p.to, start + p.d);
           src.connect(filter);

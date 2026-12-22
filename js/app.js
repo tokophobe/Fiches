@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v316";
+  const APP_VERSION = "v317";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -8592,6 +8592,18 @@
     const ratingRowEl = el("rating-row");
     if (ratingRowEl) ratingRowEl.classList.toggle("hide-days", !loadShowRatingDays());
   }
+  // v317 : petit clic sur tous les boutons et liens qui n'ont pas déjà
+  // leur propre son (fiche retournée, boutons d'évaluation, réponses du QCM).
+  const OWN_SOUND = "#flip-card, .stamp, .qcm-choice, #setting-sounds";
+  document.addEventListener(
+    "click",
+    (e) => {
+      const t = e.target && e.target.closest && e.target.closest('button, a[href], [role="button"], summary, input[type="checkbox"], input[type="radio"]');
+      if (!t || t.disabled || t.closest(OWN_SOUND)) return;
+      playSound("click");
+    },
+    true
+  );
   // v316 : sons des révisions (js/sounds.js), activés par défaut.
   const settingSoundsEl = el("setting-sounds");
   if (settingSoundsEl && window.Sounds) {

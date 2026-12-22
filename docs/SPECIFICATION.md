@@ -260,13 +260,14 @@ Une séance continue tant qu'on répond. Ordre de passage :
   et la fiche **reste affichée** avec un bouton « Continuer », même quand
   on a répondu juste du premier coup (v271). Sans complément, la fiche
   passe seule à la suivante après une bonne réponse.
-- **Sons** (v316) : petits sons doux pendant la séance — fiche retournée
-  (souffle de papier), choix d'une réponse dans un texte à trous ou trou
+- **Sons** (v316, v317) : petits sons doux pendant la séance — fiche retournée
+  (souffle de papier feutré, v317), choix d'une réponse dans un texte à trous ou trou
   dévoilé (« tic »), bonne réponse (deux notes qui montent), « encore un
   essai » (note grave et brève), raté (deux notes qui descendent), et un
   son par bouton d'auto-évaluation, de plus en plus aigu de « je ne savais
-  pas » à « parfaitement ». Ils se coupent dans Réglages (« Sons pendant
-  les révisions », activé par défaut ; choix gardé sur l'appareil).
+  pas » à « parfaitement ». Partout ailleurs dans l'appli, chaque bouton
+  ou lien fait un petit clic discret (v317). Ils se coupent dans Réglages
+  (« Sons de l'appli », activé par défaut ; choix gardé sur l'appareil).
 
 ### 4.5 Où se révise-t-on ? (page « Réviser »)
 
@@ -1781,6 +1782,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| v317 | 22 déc. 2026 | Sons : retournement de fiche plus doux (souffle plus grave et feutré) ; petit clic discret sur tous les autres boutons et liens de l'appli ; le réglage devient « Sons de l'appli ». |
 | v316 | 22 déc. 2026 | Sons pendant les révisions : fiche retournée, choix d'une réponse dans un texte à trous (ou trou dévoilé), bonne réponse, « encore un essai », raté, et un son par bouton d'auto-évaluation (de plus en plus aigu de « je ne savais pas » à « parfaitement »). Sons doux fabriqués par l'appli, sans fichier ; réglage « Sons pendant les révisions » (activé par défaut) dans Réglages. |
 | v315 | 22 déc. 2026 | Organisation : le bouton de filtre « révision » a 3 états (toutes les boîtes, en cours seulement, en pause seulement), avec un picto pause + lecture dont les couleurs montrent l'état ; picto pause orange à côté des noms de boîtes. |
 | v314 | 21 déc. 2026 | Organisation : par défaut, les boîtes en pause sont grisées ; le bouton de filtre « pause » les masque (avec les dossiers qui n'ont que des boîtes en pause) pour n'afficher que les boîtes en cours de révision. |
@@ -1940,7 +1942,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | **Mon agenda / Agenda de la classe** | Accueil / page d'une classe | §6.4 |
 | **Librairie** | Accueil | §7.1 |
 | **Statistiques** | Accueil | Chiffres de révision |
-| **Réglages** | Accueil | Préférences de l'appareil (dont les sons des révisions, v316), mises à jour (numéro de version) |
+| **Réglages** | Accueil | Préférences de l'appareil (dont les sons de l'appli, v316-v317), mises à jour (numéro de version) |
 | **Mon compte** | Accueil | Profil, usages, niveau, abonnement, déconnexion, suppression |
 | **Défi du jour** | Accueil | §7.5 |
 
