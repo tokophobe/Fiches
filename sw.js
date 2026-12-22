@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v315";
+const CACHE_NAME = "fiches-cache-v316";
 
 const CORE_ASSETS = [
   "./",
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   "./data/taxonomie.xlsx",
   "./data/chapitres.json",
   "./js/learn-links.js",
+  "./js/sounds.js",
   "./js/app.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

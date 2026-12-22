@@ -144,7 +144,9 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `config.js`, `error-report.js`, `user-scope.js` (dans le `<head>`),
   puis supabase-js (CDN), `sm2.js`, `revision-algo.js`, `profile-rules.js`, `library-rules.js`, `card-forms.js`, `db.js`, `sync.js`, `taxonomy.js`,
   `settings-model.js`, `defi-questions.js`, `defi.js`, `learn-links.js`,
-  `app.js`.
+  `sounds.js` (v316 : sons des révisions, Web Audio sans fichier, réglage
+  `#setting-sounds`, testé dans `tests/sounds.test.js` ; `playSound` dans
+  `app.js`), `app.js`.
 - `js/app.js` (~18 000 lignes) : toute la logique de l'interface, dans une
   IIFE. Ne pas le lire en entier : chercher (`grep`) la fonction ou le
   libellé concerné.
@@ -548,7 +550,12 @@ testables ainsi.
   « le segment AB », jamais « [AB] ») ; reste 8 boîtes en 2nde (1 transcrite,
   7 sans transcription). Lot 30 (`lot30/`) : 1re, maths (dérivées,
   second degré, suites, probabilités ; 68 fiches) ; reste 108 boîtes de 1re
-  transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  transcrites. Lot 31 (`lot31/`, 22 déc. 2026) : 1re, maths
+  (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65
+  fiches), 1er lot sans application numérique (remarques du 21 déc.) ;
+  normes écrites ‖u‖ dans les lots. Lot 32 (`lot32/`) : 1re,
+  physique-chimie (énergie et ondes, matière, champs, électricité ; 70
+  fiches) ; vidéos partielles (ondes, matière) ; reste 100 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
@@ -636,6 +643,12 @@ testables ainsi.
   chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
   les commentaires. Lecture par `claude_youtube_channels` (même code
   d'accès que les remarques).
+  Contrôle automatique (22 déc. 2026) : à chaque demande, le hook de
+  `.claude/settings.json` lance `tools/chaines.py controle`, qui liste les
+  boîtes de `bibliotheque.json` utilisant encore une vidéo d'une chaîne
+  `bannie` ou `a_remplacer` (rien s'il n'y en a pas) : les remplacer en
+  premier. 1re chaîne bannie : « Mon Prof IA » (nom qui évoque des vidéos
+  faites par IA ; prévenir le propriétaire de toute chaîne qui semble l'être).
 - Vidéos candidates (20 déc. 2026) : `Fiches-contenu/outils/candidates.py`
   cherche des vidéos sur YouTube et les note dans
   `Fiches-contenu/videos-candidates.json` ; l'outil de transcription du
