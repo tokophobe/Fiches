@@ -555,7 +555,9 @@ testables ainsi.
   fiches), 1er lot sans application numérique (remarques du 21 déc.) ;
   normes écrites ‖u‖ dans les lots. Lot 32 (`lot32/`) : 1re,
   physique-chimie (énergie et ondes, matière, champs, électricité ; 70
-  fiches) ; vidéos partielles (ondes, matière) ; reste 100 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  fiches) ; vidéos partielles (ondes, matière). Lot 33 (`lot33/`) :
+  oxydoréduction, méiose, expression des gènes, immunité (69 fiches) ;
+  vidéos partielles (titrages, brassages) ; reste 96 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
