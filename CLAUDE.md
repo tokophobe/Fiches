@@ -559,7 +559,9 @@ testables ainsi.
   oxydoréduction, méiose, expression des gènes, immunité (69 fiches) ;
   vidéos partielles (titrages, brassages). Lot 34 (`lot34/`) : SVT
   (écosystèmes, génétique et santé, lithosphère, enzymes ; 63 fiches) ;
-  reste 92 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  vidéos partielles (écosystèmes, lithosphère). Lot 35 (`lot35/`) : SES
+  (marchés et monnaie, socialisation, contrôle social, risques ; 64 fiches) ;
+  reste 88 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
