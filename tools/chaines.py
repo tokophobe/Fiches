@@ -9,6 +9,11 @@ youtube_videos, supabase/v310_chaines_youtube_migration.sql).
                                               ou un commentaire
   python3 tools/chaines.py video ID|URL…   -> chaîne de chaque vidéo (demandée à
                                               YouTube) et avis du propriétaire
+  python3 tools/chaines.py controle        -> boîtes de bibliotheque.json qui
+                                              utilisent encore une chaîne bannie
+                                              ou à remplacer (rien si aucune) ;
+                                              lancé à chaque demande par le hook
+                                              de .claude/settings.json (22 déc. 2026)
 
 Avis : « bannie » = ne jamais l'utiliser (et remplacer ses vidéos) ;
 « a_remplacer » = changer ses vidéos quand c'est possible, ne pas en
@@ -50,6 +55,34 @@ def ligne(c):
     return txt
 
 
+def controle(liste):
+    """22 déc. 2026 : signale les vidéos des chaînes « bannie » ou
+    « à remplacer » encore utilisées dans la copie de travail de
+    bibliotheque.json (lien de boîte ou de fiche). Silencieux sinon."""
+    from pathlib import Path
+    bib = Path(__file__).resolve().parent.parent / "bibliotheque.json"
+    if not bib.exists():
+        return
+    mauvaises = {}
+    for c in liste:
+        if c["verdict"] in ("bannie", "a_remplacer"):
+            for v in c.get("videos") or []:
+                mauvaises[v] = c
+    if not mauvaises:
+        return
+    trouve = []
+    for b in json.loads(bib.read_text(encoding="utf-8")).get("boxes", []):
+        for i, x in enumerate([b] + b.get("cards", [])):
+            m = re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})", x.get("link") or "")
+            if m and m.group(1) in mauvaises:
+                c = mauvaises[m.group(1)]
+                ou = "lien de la boîte" if i == 0 else f"fiche {i - 1}"
+                trouve.append(f"- {b['key']} ({ou}) : {m.group(1)}, chaîne {c['channel_name']} — {LIBELLES[c['verdict']]}")
+    if trouve:
+        print(f"VIDÉOS DE CHAÎNES BANNIES OU À REMPLACER encore dans la Librairie ({len(trouve)}) — à remplacer (python3 tools/chaines.py avis pour les commentaires) :")
+        print("\n".join(trouve))
+
+
 def main():
     args = sys.argv[1:]
     try:
@@ -66,6 +99,9 @@ def main():
             print(f"{vid}  {nom} — {avis}" + (f"\n   « {titre} »" if titre else ""))
             if c and c.get("comment"):
                 print("   → " + c["comment"])
+        return
+    if args[:1] == ["controle"]:
+        controle(liste)
         return
     if args[:1] == ["avis"]:
         liste = [c for c in liste if c["verdict"] != "a_verifier" or c.get("comment")]

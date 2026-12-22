@@ -639,6 +639,12 @@ testables ainsi.
   chaîne `bannie`, pas de nouvelle vidéo d'une chaîne `a_remplacer`, suivre
   les commentaires. Lecture par `claude_youtube_channels` (même code
   d'accès que les remarques).
+  Contrôle automatique (22 déc. 2026) : à chaque demande, le hook de
+  `.claude/settings.json` lance `tools/chaines.py controle`, qui liste les
+  boîtes de `bibliotheque.json` utilisant encore une vidéo d'une chaîne
+  `bannie` ou `a_remplacer` (rien s'il n'y en a pas) : les remplacer en
+  premier. 1re chaîne bannie : « Mon Prof IA » (nom qui évoque des vidéos
+  faites par IA ; prévenir le propriétaire de toute chaîne qui semble l'être).
 - Vidéos candidates (20 déc. 2026) : `Fiches-contenu/outils/candidates.py`
   cherche des vidéos sur YouTube et les note dans
   `Fiches-contenu/videos-candidates.json` ; l'outil de transcription du
