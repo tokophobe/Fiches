@@ -29,8 +29,9 @@
      - `a` (facultatif) : durée de la montée du son, en secondes (8 ms sinon). */
   const RECIPES = {
     // Retournement de la fiche : souffle de papier très feutré (v318 : filtre
-    // passe-bas qui ne garde que le grave, montée lente, volume bas).
-    flip: [{ noise: true, filter: "lowpass", t: 0, d: 0.3, v: 0.22, from: 800, to: 260, q: 0.4, a: 0.1 }],
+    // passe-bas qui ne garde que le grave, montée lente ; un peu plus fort
+    // qu'en v318 pour bien l'entendre).
+    flip: [{ noise: true, filter: "lowpass", t: 0, d: 0.3, v: 0.42, from: 800, to: 260, q: 0.4, a: 0.1 }],
     // Petit clic sec pour tous les autres boutons et liens (v318 : comme
     // deux baguettes de batterie qui se touchent — un claquement de bois
     // très bref, sans note).
