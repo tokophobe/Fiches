@@ -29,9 +29,12 @@ test("les sons de l'évaluation montent de « je ne savais pas » à « parfaite
 
 test("le retournement de fiche et le clic des boutons restent feutrés", () => {
   const flip = Sounds.recipe("flip")[0];
-  assert.ok(flip.from <= 1200 && flip.a >= 0.05, "souffle grave, montée lente");
-  const click = Sounds.recipe("click")[0];
-  assert.ok(click.d <= 0.05 && click.v * Sounds.MASTER <= 0.05, "clic très court et discret");
+  assert.ok(flip.filter === "lowpass" && flip.from <= 900 && flip.a >= 0.08, "souffle grave, filtré, montée lente");
+  assert.ok(flip.v * Sounds.MASTER <= 0.1, "souffle discret");
+  for (const p of Sounds.recipe("click")) {
+    assert.ok(p.noise, "clic de baguettes : un claquement, pas une note");
+    assert.ok(p.d <= 0.03 && p.v * Sounds.MASTER <= 0.08, "clic très court et discret");
+  }
 });
 
 test("les sons sont activés par défaut et se coupent", () => {
