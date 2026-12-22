@@ -551,7 +551,9 @@ testables ainsi.
   transcrites. Lot 31 (`lot31/`, 22 déc. 2026) : 1re, maths
   (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65
   fiches), 1er lot sans application numérique (remarques du 21 déc.) ;
-  normes écrites ‖u‖ dans les lots ; reste 104 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  normes écrites ‖u‖ dans les lots. Lot 32 (`lot32/`) : 1re,
+  physique-chimie (énergie et ondes, matière, champs, électricité ; 70
+  fiches) ; vidéos partielles (ondes, matière) ; reste 100 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
