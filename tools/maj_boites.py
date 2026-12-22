@@ -289,6 +289,11 @@ def probleme_texte_a_trous(cloze):
     trous = len(re.findall(r"_{3,}", str(cloze.get("text", ""))))
     if trous != len(cloze["blanks"]):
         out.append(f"{trous} trou(s) « ___ » dans le texte pour {len(cloze['blanks'])} réponse(s)")
+    # 22 déc. 2026 (remarques du propriétaire, spéc. §5.7 règle 11) : pas
+    # d'application numérique qui renvoie à un exemple de la question (d),
+    # invisible au moment du texte à trous (« soit ici … », « ici 3 … »).
+    if re.search(r"\bsoit ici\b|\bici,? ?[−-]?\d|\bici [A-ZÉ(Δ]", str(cloze.get("text", ""))):
+        out.append("le texte renvoie à un exemple qu'on ne voit pas (« soit ici … ») : énoncer la règle, sans calcul")
     for k, t in enumerate(cloze["blanks"], 1):
         props = [str(t.get("answer", "")).strip()] + [str(w).strip() for w in t.get("wrongs") or []]
         if len(props) != 4 or not all(props):

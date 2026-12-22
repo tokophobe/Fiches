@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v314";
+  const APP_VERSION = "v315";
   window.FICHES_APP_VERSION = APP_VERSION;
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
@@ -3332,6 +3332,8 @@
       const allIds = allSubjectIdsInFolder(f.id);
       const n = allIds.length;
       if (n > 0 && !allIds.some((id) => isSubjectIdInRevisions(id))) li.classList.add("is-out-of-revisions");
+      // v315 : dossier gardé par le filtre « en pause seulement ».
+      if (allIds.some((id) => !isSubjectIdInRevisions(id))) li.classList.add("has-paused");
       // v254 : dossier non grisé par le filtre de publication s'il contient
       // au moins une de mes boîtes concernées.
       const ownInside = allIds.map((id) => subjects.find((x) => x.id === id)).filter((x) => isOwnCreatedSubject(x));
@@ -8692,14 +8694,15 @@
      body[data-org-pub-display]). */
   let orgFilter = "none";
   function setOrgFilter(mode) {
-    orgFilter = ["rev", "published", "unpublished"].includes(mode) ? mode : "none";
-    // v314 : par défaut, les boîtes en pause sont grisées ; le filtre
-    // « rev » les masque (ainsi que les dossiers qui n'ont que des boîtes
-    // en pause), voir css/style.css.
-    document.body.dataset.orgRevDisplay = orgFilter === "rev" ? "hide" : "dim";
+    orgFilter = ["rev", "paused", "published", "unpublished"].includes(mode) ? mode : "none";
+    // v315 : bouton « révision » à 3 états (voir css/style.css) — par défaut
+    // tout est affiché, boîtes en pause grisées (« dim ») ; « rev » : boîtes
+    // en cours de révision seulement (« hide ») ; « paused » : boîtes en
+    // pause seulement, toujours grisées (« only-paused »).
+    document.body.dataset.orgRevDisplay = orgFilter === "rev" ? "hide" : orgFilter === "paused" ? "only-paused" : "dim";
     document.body.dataset.orgPubDisplay = orgFilter === "published" || orgFilter === "unpublished" ? orgFilter : "none";
     document.querySelectorAll(".org-filter-btn").forEach((b) => {
-      const on = b.dataset.orgFilter === orgFilter;
+      const on = b.dataset.orgFilter === orgFilter || (b.dataset.orgFilter === "rev" && orgFilter === "paused");
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
@@ -8713,6 +8716,7 @@
   // affichée tant qu'on ne la ferme pas (croix ou toucher sur la bulle).
   const ORG_FILTER_TIPS = {
     rev: "Affichage des boîtes en cours de révision seulement : celles en pause sont masquées.",
+    paused: "Affichage des boîtes en pause seulement.",
     published: "Affichage de mes boîtes publiées dans la Librairie.",
     unpublished: "Affichage de mes boîtes non publiées dans la Librairie.",
   };
@@ -8724,7 +8728,12 @@
   }
   document.querySelectorAll(".org-filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const mode = orgFilter === btn.dataset.orgFilter ? "none" : btn.dataset.orgFilter;
+      // v315 : le bouton « révision » passe par 3 états : tout → en cours
+      // seulement → en pause seulement → tout.
+      const f = btn.dataset.orgFilter;
+      const mode = f === "rev"
+        ? (orgFilter === "rev" ? "paused" : orgFilter === "paused" ? "none" : "rev")
+        : (orgFilter === f ? "none" : f);
       setOrgFilter(mode);
       if (ORG_FILTER_TIPS[mode]) showRobotTip(ORG_FILTER_TIPS[mode]);
       else if (bodyLogoSpeechTip) closeBodyLogoSpeech();
