@@ -546,7 +546,9 @@ testables ainsi.
   (`lot28/`) : SNT, SES, anglais (70 fiches) ; Lot 29 (`lot29/`) : France
   (mobilités, milieux), géométrie, pluricellulaire (69 fiches ; dans un trou,
   « le segment AB », jamais « [AB] ») ; reste 8 boîtes en 2nde (1 transcrite,
-  7 sans transcription). Lot 6 (`lot6/`) : 8 boîtes
+  7 sans transcription). Lot 30 (`lot30/`) : 1re, maths (dérivées,
+  second degré, suites, probabilités ; 68 fiches) ; reste 108 boîtes de 1re
+  transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;

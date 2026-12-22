@@ -637,7 +637,7 @@ personnages.
 |---|---|---|
 | L'algorithme s'applique | Oui | Non (progression gardée) |
 | Proposée dans Réviser, Révisions prioritaires, Renforcer | Oui | Non |
-| Visible dans l'organisation | Oui, picto « lecture » (triangle) **vert** : révision en cours | Oui, picto « pause » (deux barres) **gris** : révision en pause ; la boîte est grisée (ou masquée avec le filtre « en cours de révision », v314) |
+| Visible dans l'organisation | Oui, picto « lecture » (triangle) **vert** : révision en cours | Oui, picto « pause » (deux barres) **orange** (v315) : révision en pause ; la boîte est grisée, sauf le picto (ou masquée avec le filtre « en cours de révision seulement ») |
 
 ```mermaid
 stateDiagram-v2
@@ -697,10 +697,17 @@ leur place dans l'arborescence.
 - **Barre d'outils** : trois filtres
   **exclusifs** (un seul à la fois, aucun par défaut, enlevés à chaque
   retour sur la page ; re-toucher le filtre actif l'enlève) :
-  - « N'afficher que les boîtes en cours de révision » (compte élève,
-    picto « pause », v314) : les boîtes en pause **disparaissent**, ainsi
-    que les dossiers qui n'ont que des boîtes en pause. Sans ce filtre,
-    les boîtes en pause sont **grisées** ;
+  - bouton « révision » (compte élève, v315), à **3 états** : chaque
+    toucher passe à l'état suivant. Son picto montre côte à côte une pause
+    et un triangle de lecture :
+    1. toutes les boîtes (par défaut) : boîtes en pause **grisées** ;
+       pause orange, lecture verte ;
+    2. boîtes en cours de révision seulement : les boîtes en pause
+       **disparaissent**, ainsi que les dossiers qui n'ont que des boîtes
+       en pause ; pause grise, lecture verte ;
+    3. boîtes en pause seulement, toujours grisées : les boîtes en cours
+       disparaissent, ainsi que les dossiers sans boîte en pause ; pause
+       orange, lecture grise ;
   - « Afficher mes boîtes publiées » (compte enseignant, v275) ;
   - « Afficher mes boîtes non publiées » (compte enseignant, v275) ;
     ces deux-là grisent ce qui n'est pas concerné.
@@ -1125,6 +1132,14 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    la même forme que la bonne, et les formes (c)/(d) des deux boîtes
    d'essai de 6e (débuts du christianisme, Rome et la Chine des Han),
    réécrites selon la règle 11.
+   - **Pas d'application numérique dans les formes (c) et (d)**
+     (remarques du 22 déc. 2026, boîte « Le second degré ») : le texte à
+     trous énonce la règle ou la formule en entier, sans renvoyer à un
+     exemple chiffré de la question (d) (« soit ici Δ = … »), qu'on ne
+     voit pas au moment de répondre. La question (d) demande toujours
+     **plus** que la question (b) : la règle et ce qui va avec (condition,
+     sens, conséquence, unité). Le contrôle automatique signale les textes
+     à trous qui renvoient à un exemple invisible.
 12. **Une question, une seule bonne réponse** (remarques du propriétaire
    du 20 déc. 2026). Posée **sans ses propositions** (forme (b)), une
    question ne doit attendre qu'**une** réponse : sinon l'élève donne une
@@ -1755,6 +1770,9 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fausses réponses des textes à trous — 362 fiches corrigées : plus de fausse réponse qui est la bonne réponse d'un autre trou (sauf boîtes de langue), plus de « seulement » / « uniquement » qui trahit la bonne réponse (§5.7, règle 9) ; contrôle automatique ajouté. Formes (c)/(d) de 12 boîtes de français de 3e de plus. |
 | — | 23 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : 84 questions de QCM qui citaient encore une partie de leurs propositions (« Le cuivre est-il conducteur ou isolant ? », « joyeux ou fâché ? »), surtout au primaire, reformulées (§5.7, règle 9), et les fausses réponses « Ni l'un ni l'autre », « Les deux », « Aucun des deux » remplacées ; le contrôle automatique les repère maintenant. Formes (c)/(d) de 7 nouvelles boîtes de 3e. |
 | — | 25 nov. 2026 | Contenu seulement (remarques du soir) : nouvelles règles des textes à trous (§5.7, règle 11) — énumérations entières en trous, groupe nominal entier, calculs qui disent ce qu'ils calculent, langues reliées à la question (a) ; boîte d'anglais des temps réécrite ; 8 textes bancals du passage précédent réécrits ; 81 textes corrigés dans toute la Librairie (24 calculs, 55 énumérations, 2 groupes nominaux). |
+| — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
+| — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| v315 | 22 déc. 2026 | Organisation : le bouton de filtre « révision » a 3 états (toutes les boîtes, en cours seulement, en pause seulement), avec un picto pause + lecture dont les couleurs montrent l'état ; picto pause orange à côté des noms de boîtes. |
 | v314 | 21 déc. 2026 | Organisation : par défaut, les boîtes en pause sont grisées ; le bouton de filtre « pause » les masque (avec les dossiers qui n'ont que des boîtes en pause) pour n'afficher que les boîtes en cours de révision. |
 | v313 | 21 déc. 2026 | Mots et pictos des révisions : « Retirer de mes révisions » devient « Mettre en pause la révision » (picto pause, deux barres), « Ajouter à mes révisions » devient « Continuer à réviser » (picto lecture, triangle) dans le menu d'une boîte ; mêmes pictos à côté des noms de boîtes et sur le bouton de filtre qui grise les boîtes en pause ; messages de confirmation et Librairie (boîte déjà prise) dans les mêmes mots. |
 | v312 | 21 déc. 2026 | Organisation : « Retirer de mon organisation » dans le menu ⌄ d'une boîte (boîte à moi supprimée avec ses fiches ; boîte de la Librairie : copie et progression effacées, place gratuite libérée). |
