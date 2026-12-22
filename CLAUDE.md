@@ -144,7 +144,9 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `config.js`, `error-report.js`, `user-scope.js` (dans le `<head>`),
   puis supabase-js (CDN), `sm2.js`, `revision-algo.js`, `profile-rules.js`, `library-rules.js`, `card-forms.js`, `db.js`, `sync.js`, `taxonomy.js`,
   `settings-model.js`, `defi-questions.js`, `defi.js`, `learn-links.js`,
-  `app.js`.
+  `sounds.js` (v316 : sons des révisions, Web Audio sans fichier, réglage
+  `#setting-sounds`, testé dans `tests/sounds.test.js` ; `playSound` dans
+  `app.js`), `app.js`.
 - `js/app.js` (~18 000 lignes) : toute la logique de l'interface, dans une
   IIFE. Ne pas le lire en entier : chercher (`grep`) la fonction ou le
   libellé concerné.

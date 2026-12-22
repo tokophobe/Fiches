@@ -5,8 +5,12 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v315";
+  const APP_VERSION = "v316";
   window.FICHES_APP_VERSION = APP_VERSION;
+  // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
+  function playSound(name) {
+    if (window.Sounds) window.Sounds.play(name);
+  }
 
   // Valeurs par défaut, libellés et banque d'icônes des réglages communs :
   // voir js/settings-model.js (partagé avec l'appli d'administration).
@@ -4975,6 +4979,7 @@
     }
     isFlipped = !isFlipped;
     flipCardEl.classList.toggle("is-flipped", isFlipped);
+    playSound("flip");
     if (isFlipped && answerSeenCardId !== currentCard.id && !(qcmState && qcmState.cardId === currentCard.id)) {
       answerSeenCardId = currentCard.id;
       setRatingInvite(false);
@@ -4988,6 +4993,7 @@
     btn.blur();
     const rating = btn.dataset.rating;
     if (!(await confirmUnusualRating(currentCard, rating))) return;
+    playSound("rate-" + rating);
     await rateCurrentCard(rating);
   });
 
@@ -5497,6 +5503,7 @@
     const b = st && st.blanks[st.active];
     if (!b || b.locked || st.checking || b.choices[i] === b.tried) return;
     b.value = b.choices[i];
+    playSound("select");
     // Au trou suivant encore vide (dans l'ordre, en revenant au début).
     const n = st.blanks.length;
     for (let k = 1; k <= n; k++) {
@@ -5554,6 +5561,7 @@
       });
       st.active = st.blanks.findIndex((x) => !x.locked);
       drawCloze(wrong === 1 ? "Un trou n'est pas juste. Encore un essai !" : `${wrong} trous ne sont pas justes. Encore un essai !`, "wrong");
+      playSound("wrong");
       return;
     }
     st.done = true;
@@ -5563,6 +5571,7 @@
     const idx = CardForms.clozeRating(st.attempt === 1 && !wrong, !wrong);
     const rating = REVISION_ALGO_RATING_ORDER[idx];
     drawCloze(idx === 2 ? "Tout est juste !" : idx === 1 ? "Tout est juste, au deuxième essai." : "Raté… Les bonnes réponses sont en vert.", idx ? "ok" : "fail");
+    playSound(idx ? "good" : "fail");
     revealQcmAnswer();
     const hasMore = !!(currentCard.more && stripHtml(currentCard.more).trim()) || !!learnLinkInfo(currentCard.link);
     const cont = el("qcm-continue");
@@ -5590,6 +5599,7 @@
         st.done = true;
         const firstTry = st.wrong.length === 0;
         drawQcm(firstTry ? "Bonne réponse !" : "Bonne réponse, au deuxième essai.", "ok");
+        playSound("good");
         revealQcmAnswer();
         // Round 61 : avec un complément de réponse, on attend que la personne
         // l'ait lu (bouton « Continuer »).
@@ -5617,6 +5627,7 @@
       if (st.wrong.length >= 2) {
         st.done = true;
         drawQcm("Raté… La bonne réponse est en vert.", "fail");
+        playSound("fail");
         revealQcmAnswer();
         if (cont) {
           cont.hidden = false;
@@ -5625,6 +5636,7 @@
         return;
       }
       drawQcm("Ce n'est pas ça. Encore un essai !", "wrong");
+      playSound("wrong");
       const b = qcmChoicesEl.querySelector(`.qcm-choice[data-i="${i}"]`);
       if (b) b.classList.add("is-shaking");
     });
@@ -6088,6 +6100,7 @@
     const total = card.cloze.blanks.length;
     if (revealState.shown >= total) return false;
     revealState.shown += 1;
+    playSound("select");
     questionTextEl.innerHTML = clozeRevealHtml(card);
     scrollRevealIntoView();
     if (revealState.shown >= total) {
@@ -8578,6 +8591,15 @@
   function applyShowRatingDays() {
     const ratingRowEl = el("rating-row");
     if (ratingRowEl) ratingRowEl.classList.toggle("hide-days", !loadShowRatingDays());
+  }
+  // v316 : sons des révisions (js/sounds.js), activés par défaut.
+  const settingSoundsEl = el("setting-sounds");
+  if (settingSoundsEl && window.Sounds) {
+    settingSoundsEl.checked = Sounds.isEnabled();
+    settingSoundsEl.addEventListener("change", () => {
+      Sounds.setEnabled(settingSoundsEl.checked);
+      if (settingSoundsEl.checked) playSound("rate-good");
+    });
   }
   const settingShowRatingDaysEl = el("setting-show-rating-days");
   if (settingShowRatingDaysEl) {
