@@ -24,14 +24,20 @@
   /* Chaque son = liste d'éléments :
      - { f, t, d, v, type, to } : une note de fréquence f (glissant vers
        `to` si donné), qui démarre à t secondes, dure d secondes, volume v ;
-     - { noise: true, t, d, v, from, to, q } : un souffle filtré (retournement) ;
+     - { noise: true, t, d, v, from, to, q, filter } : un souffle filtré
+       (« bandpass » par défaut, ou « lowpass ») ;
      - `a` (facultatif) : durée de la montée du son, en secondes (8 ms sinon). */
   const RECIPES = {
-    // Retournement de la fiche : souffle de papier doux et feutré (v317 :
-    // plus grave, montée et extinction lentes, moins fort).
-    flip: [{ noise: true, t: 0, d: 0.26, v: 0.32, from: 1100, to: 380, q: 0.55, a: 0.07 }],
-    // v317 : petit clic doux pour tous les autres boutons et liens.
-    click: [{ f: N.E6 * 0.8, t: 0, d: 0.035, v: 0.2, type: "sine", a: 0.003 }],
+    // Retournement de la fiche : souffle de papier très feutré (v318 : filtre
+    // passe-bas qui ne garde que le grave, montée lente, volume bas).
+    flip: [{ noise: true, filter: "lowpass", t: 0, d: 0.3, v: 0.22, from: 800, to: 260, q: 0.4, a: 0.1 }],
+    // Petit clic sec pour tous les autres boutons et liens (v318 : comme
+    // deux baguettes de batterie qui se touchent — un claquement de bois
+    // très bref, sans note).
+    click: [
+      { noise: true, filter: "bandpass", t: 0, d: 0.022, v: 0.3, from: 3400, to: 2600, q: 2.2, a: 0.001 },
+      { noise: true, filter: "bandpass", t: 0, d: 0.012, v: 0.18, from: 1200, to: 1000, q: 3, a: 0.001 },
+    ],
     // Choix d'une réponse (texte à trous) ou d'un trou dévoilé : petit « tic ».
     select: [{ f: N.A5, t: 0, d: 0.06, v: 0.35, type: "sine" }],
     // Bonne réponse : deux notes qui montent.
@@ -136,7 +142,7 @@
           const src = ac.createBufferSource();
           src.buffer = noise(ac);
           const filter = ac.createBiquadFilter();
-          filter.type = "bandpass";
+          filter.type = p.filter || "bandpass";
           filter.Q.value = p.q || 0.9;
           filter.frequency.setValueAtTime(p.from, start);
           filter.frequency.exponentialRampToValueAtTime(p.to, start + p.d);
