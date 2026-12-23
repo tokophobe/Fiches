@@ -5,8 +5,11 @@
    TERMES IMPORTANTS (champ `keys` de la fiche, écrits à la main : par ex.
    « recueil de Lamartine », « poésie romantique ») ; les fausses réponses
    s'effacent en même temps. Puis chaque terme important est mis en avant
-   l'un après l'autre, puis la réponse ; enfin tout disparaît et la fiche
-   suivante arrive.
+   l'un après l'autre, puis la réponse ; le reste de la question
+   réapparaît progressivement, puis tout disparaît et la fiche suivante
+   arrive. Mise en avant (v323) : sans surlignage ni couleur — le reste
+   est légèrement estompé et le terme mis en avant redevient net
+   progressivement.
    - forme (a), QCM : après la bonne réponse, le 2e essai ou le raté ;
    - forme (b) : la réponse s'affiche sous la question (la fiche ne se
      retourne plus), et l'effet se joue après l'auto-évaluation.
@@ -70,8 +73,9 @@
   }
 
   /** Minutage (millisecondes) pour n termes importants : effacement du
-   *  reste, puis chaque terme, puis la réponse, puis disparition. */
-  const TIMING = { fade: 1200, perKey: 900, answer: 1100, hold: 500, out: 450 };
+   *  reste, puis chaque terme, puis la réponse, puis retour du reste de la
+   *  question, puis disparition. */
+  const TIMING = { fade: 1200, perKey: 1100, answer: 1200, restore: 1300, hold: 500, out: 450 };
   function timeline(nKeys) {
     const t = [];
     let at = 0;
@@ -82,7 +86,9 @@
       at += TIMING.perKey;
     }
     t.push({ step: "answer", at });
-    at += TIMING.answer + TIMING.hold;
+    at += TIMING.answer;
+    t.push({ step: "restore", at });
+    at += TIMING.restore + TIMING.hold;
     t.push({ step: "out", at });
     at += TIMING.out;
     t.push({ step: "end", at });

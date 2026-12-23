@@ -5486,16 +5486,22 @@
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
       steps.forEach((st) => {
         at(st.at, () => {
+          // v323 : pas de surlignage — le reste est estompé, l'élément mis
+          // en avant redevient net progressivement.
           if (st.step === "fade") {
             questionEl.classList.add("memo-run");
+            if (answerEl) answerEl.classList.add("memo-soft");
             others.forEach((n) => n.classList.add("memo-fade"));
           } else if (st.step === "key") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             const k = questionEl.querySelector(`.memo-key[data-k="${st.index}"]`);
-            if (k) k.classList.add("is-on", "is-seen");
+            if (k) k.classList.add("is-on");
           } else if (st.step === "answer") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
-            if (answerEl) answerEl.classList.add("memo-answer-on");
+            if (answerEl) answerEl.classList.remove("memo-soft");
+          } else if (st.step === "restore") {
+            // Le reste de la question réapparaît progressivement.
+            questionEl.classList.remove("memo-run");
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
           } else if (st.step === "end") {
@@ -5517,7 +5523,7 @@
   /** Remet la fiche dans son état normal (fiche suivante, annulation). */
   function resetMemoEffect() {
     memoEffectToken++;
-    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-answer-on").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-answer-on"));
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft"));
     const ma = el("memo-answer-text");
     if (ma) {
       ma.hidden = true;

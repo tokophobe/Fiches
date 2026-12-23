@@ -278,8 +278,11 @@ Une séance continue tant qu'on répond. Ordre de passage :
   (par exemple « recueil de Lamartine » et « poésie romantique »). Une fois
   la réponse connue, la question s'efface lentement, sauf ses termes
   importants ; les fausses réponses s'effacent en même temps. Puis chaque
-  terme important est mis en avant l'un après l'autre, puis la réponse ;
-  enfin tout disparaît et la fiche suivante arrive (en environ 5 secondes).
+  terme important est mis en avant l'un après l'autre, puis la réponse :
+  sans surlignage ni couleur, le reste est légèrement estompé et l'élément
+  mis en avant redevient net progressivement. Ensuite le reste de la
+  question réapparaît progressivement, puis tout disparaît et la fiche
+  suivante arrive (en environ 7 secondes).
   - Forme (a), QCM : l'effet se joue après la bonne réponse, au 2e essai
     comme après un raté. S'il y a un complément à lire, la fiche reste
     affichée après l'effet, avec le bouton « Continuer ».
@@ -1822,7 +1825,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
-| v322 | 23 déc. 2026 | Effet de mémorisation (en essai) : avec des termes importants, la question s'efface sauf ces termes, qui sont mis en avant un par un, puis la réponse, avant la fiche suivante ; en forme (b), la réponse s'affiche sous la question (plus de retournement) et l'effet suit l'évaluation. Termes écrits pour les 17 fiches de « 1ère — Français : la poésie du XIXe au XXIe siècle ». |
+| v322 | 23 déc. 2026 | Effet de mémorisation (en essai) : avec des termes importants, la question s'efface sauf ces termes, qui sont mis en avant un par un, puis la réponse, avant la fiche suivante (mise en avant par estompement, sans surlignage ; la question revient à la fin) ; en forme (b), la réponse s'affiche sous la question (plus de retournement) et l'effet suit l'évaluation. Termes écrits pour les 17 fiches de « 1ère — Français : la poésie du XIXe au XXIe siècle ». |
 | v321 | 23 déc. 2026 | Corrigé : les boîtes à réviser d'un évènement de classe n'arrivaient pas chez les élèves — en ouvrant « Mes classes », l'appli renvoyait la liste sans les boîtes choisies dans la classe (liste vide) ; et les boîtes liées depuis « Mon agenda » étaient ignorées dans le compte enseignant (boîtes « en pause »). Il suffit que l'enseignant rouvre « Mes classes » pour que ses évènements soient renvoyés avec leurs boîtes. |
 | v320 | 23 déc. 2026 | Page d'une boîte : bloc Librairie / Classification avant le bloc Fiches ; « Retirer de la Librairie » pour l'administrateur (pour reclasser une boîte publiée sans classification). Agenda : avec un même compte enseignant et élève, l'échéance donnée à sa propre classe apparaît aussi dans l'agenda du profil élève quand on a rejoint cette classe. |
 | v319 | 23 déc. 2026 | Classes : plus de bouton « + Dossier », boîtes d'une classe rangées automatiquement (niveau, matière), chez l'élève avec ses autres boîtes (picto de classe) ; « + Ajouter une boîte » et « + Ajouter un évènement » à la place des nombres de boîtes et d'évènements ; évènement de classe : choix parmi les boîtes partagées avec la classe (Librairie comprise), blocs « Boîtes à réviser » et « Commentaires » séparés, échec d'envoi à la classe signalé ; réception des évènements par l'élève fiabilisée (une boîte en erreur ne bloque plus l'agenda). Sons : volume identique d'une fois sur l'autre (sons calculés une seule fois), sons propres aux boutons « Valider / Confirmer / OK » et « Annuler ». Script à exécuter : supabase/v319_classes_rangement_migration.sql. |
