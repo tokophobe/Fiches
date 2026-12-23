@@ -642,6 +642,9 @@
               <div class="card-face card-face--question">
                 <span class="card-label">Question <span class="qcm-chip card-qcm-badge" id="card-qcm-badge" hidden>QCM</span><span class="qcm-chip qcm-chip--level2 card-qcm-badge" id="card-level-badge" hidden>Approfondie</span></span>
                 <p class="card-text" id="question-text"></p>
+                <!-- v322 : effet de mémorisation, forme (b) : la réponse
+                     s'affiche sous la question (la fiche ne se retourne pas). -->
+                <p class="card-text memo-answer" id="memo-answer-text" hidden></p>
                 <span class="tap-hint">Touche la fiche pour voir la réponse</span>
               </div>
               <div class="card-face card-face--answer">
@@ -2224,6 +2227,7 @@
 <script src="js/defi.js"></script>
 <script src="js/learn-links.js"></script>
 <script src="js/sounds.js"></script>
+<script src="js/memo-effect.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

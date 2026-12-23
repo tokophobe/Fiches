@@ -125,6 +125,8 @@ function shareableCard(card) {
     out.a2 = card.a2;
   }
   if (card.cloze && typeof card.cloze === "object") out.cloze = JSON.parse(JSON.stringify(card.cloze));
+  // v322 : termes importants de la question (effet de mémorisation).
+  if (Array.isArray(card.keys) && card.keys.length) out.keys = card.keys.slice();
   return out;
 }
 

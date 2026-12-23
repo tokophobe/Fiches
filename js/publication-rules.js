@@ -111,6 +111,8 @@
   function cardContentKey(c) {
     const key = [c.question || "", c.answer || "", Array.isArray(c.wrongs) ? c.wrongs : null, c.more || "", c.link || ""];
     if (c.q2 || c.a2 || c.cloze) key.push(c.q2 || "", c.a2 || "", c.cloze || null);
+    // v322 : termes importants (seulement si la fiche en a).
+    if (Array.isArray(c.keys) && c.keys.length) key.push(c.keys);
     return JSON.stringify(key);
   }
 

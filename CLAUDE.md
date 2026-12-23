@@ -146,7 +146,12 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `settings-model.js`, `defi-questions.js`, `defi.js`, `learn-links.js`,
   `sounds.js` (v316 : sons des révisions, Web Audio sans fichier, réglage
   `#setting-sounds`, testé dans `tests/sounds.test.js` ; `playSound` dans
-  `app.js`), `app.js`.
+  `app.js`), `memo-effect.js` (v322 : effet de mémorisation, découpage et
+  minutage testés dans `tests/memo-effect.test.js` ; champ `keys` des
+  fiches = termes importants de la question, dans `LEVEL2_FIELDS`,
+  `shareableCard`, `cardContentKey`, `packLevel2` et `tools/maj_boites.py` ;
+  dans `app.js` : `playMemoEffect`, `runQcmMemo`, `isMemoNormalCard`,
+  `#memo-answer-text` pour la forme (b) sans retournement), `app.js`.
 - `js/app.js` (~18 000 lignes) : toute la logique de l'interface, dans une
   IIFE. Ne pas le lire en entier : chercher (`grep`) la fonction ou le
   libellé concerné.
