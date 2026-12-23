@@ -22,8 +22,13 @@
   }
 
   /** L'évènement s'affiche-t-il dans l'agenda du profil `role`
-   *  ("student" | "teacher") ? */
-  function eventVisibleInProfile(ev, role) {
+   *  ("student" | "teacher") ? v320 : `studentClassIds` (facultatif) =
+   *  classes rejointes en élève ; une échéance qu'on a soi-même donnée à
+   *  une classe dont on est aussi élève (même compte dans les deux
+   *  profils) s'affiche aussi côté élève — l'appli ne crée pas de copie
+   *  « élève » des classes dont on est l'enseignant. */
+  function eventVisibleInProfile(ev, role, studentClassIds) {
+    if (role !== "teacher" && ev && ev.classShare && ev.classShare.classId && studentClassIds && studentClassIds.has(ev.classShare.classId)) return true;
     return eventProfile(ev) === (role === "teacher" ? "teacher" : "student");
   }
 

@@ -39,3 +39,11 @@ test("Révisions : seuls les évènements du profil élève déclenchent le spri
   assert.equal(R.eventCountsForRevisions(persoProf), false);
   assert.equal(R.eventCountsForRevisions(donneeALaClasse), false);
 });
+
+test("une échéance donnée à sa propre classe s'affiche aussi côté élève si l'on a rejoint cette classe en élève", () => {
+  const donnee = { id: "e9", title: "Contrôle", date: "2026-12-30", classShare: { classId: "k1" } };
+  assert.equal(R.eventVisibleInProfile(donnee, "student", new Set(["k1"])), true);
+  assert.equal(R.eventVisibleInProfile(donnee, "student", new Set(["k2"])), false);
+  assert.equal(R.eventVisibleInProfile(donnee, "student"), false);
+  assert.equal(R.eventVisibleInProfile(donnee, "teacher", new Set(["k1"])), true);
+});

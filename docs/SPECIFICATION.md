@@ -766,10 +766,7 @@ leur place dans l'arborescence.
    mes révisions.
 4. **Pour aller plus loin** : lien vers un contenu externe (vidéo,
    cours…) + « Ajouter un lien » / « Modifier ».
-5. Bloc **Fiches** (replié : nombre de fiches ; déplié : recherche par
-   mot-clé, filtre des fiches signalées 🚩, liste des fiches avec leur
-   menu ⌄ : éditer, déplacer, supprimer).
-6. Bloc **Librairie** : « Publiée » / « Non publiée », puis la
+5. Bloc **Librairie** (placé avant le bloc Fiches depuis la v320) : « Publiée » / « Non publiée », puis la
    classification ou « Classification à définir ». Un seul bouton :
    **Classifier** → **Publier dans la Librairie** → **Voir dans la
    Librairie**. En compte élève (v275), le bloc s'appelle
@@ -778,7 +775,14 @@ leur place dans l'arborescence.
    autrefois (« Voir dans la Librairie »). Tant que la boîte n'est pas publiée, un lien
    **« Modifier »** à côté de la classification permet de la changer
    (une fois publiée, c'est la classification de la publication qui
-   compte).
+   compte). L'administrateur (darwin) a un lien
+   **« Retirer de la Librairie »** sous une boîte publiée (v320) : la
+   boîte reste chez lui avec ses fiches, et le bouton « Classifier »
+   revient pour la classer puis la publier de nouveau. Publier exige
+   toujours une classification complète.
+6. Bloc **Fiches** (replié : nombre de fiches ; déplié : recherche par
+   mot-clé, filtre des fiches signalées 🚩, liste des fiches avec leur
+   menu ⌄ : éditer, déplacer, supprimer).
 7. Bouton « Supprimer la boîte » (définitif, avec ses fiches).
 
 **Boîte de classe ou de la Librairie** : titre + picto, Ma progression
@@ -1802,6 +1806,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| v320 | 23 déc. 2026 | Page d'une boîte : bloc Librairie / Classification avant le bloc Fiches ; « Retirer de la Librairie » pour l'administrateur (pour reclasser une boîte publiée sans classification). Agenda : avec un même compte enseignant et élève, l'échéance donnée à sa propre classe apparaît aussi dans l'agenda du profil élève quand on a rejoint cette classe. |
 | v319 | 23 déc. 2026 | Classes : plus de bouton « + Dossier », boîtes d'une classe rangées automatiquement (niveau, matière), chez l'élève avec ses autres boîtes (picto de classe) ; « + Ajouter une boîte » et « + Ajouter un évènement » à la place des nombres de boîtes et d'évènements ; évènement de classe : choix parmi les boîtes partagées avec la classe (Librairie comprise), blocs « Boîtes à réviser » et « Commentaires » séparés, échec d'envoi à la classe signalé ; réception des évènements par l'élève fiabilisée (une boîte en erreur ne bloque plus l'agenda). Sons : volume identique d'une fois sur l'autre (sons calculés une seule fois), sons propres aux boutons « Valider / Confirmer / OK » et « Annuler ». Script à exécuter : supabase/v319_classes_rangement_migration.sql. |
 | v318 | 22 déc. 2026 | Sons : retournement de fiche encore plus doux (souffle grave, filtré, plus bas) ; le clic des boutons devient un claquement sec façon baguettes de batterie, sans note. |
 | v317 | 22 déc. 2026 | Sons : retournement de fiche plus doux (souffle plus grave et feutré) ; petit clic discret sur tous les autres boutons et liens de l'appli ; le réglage devient « Sons de l'appli ». |
