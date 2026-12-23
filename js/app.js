@@ -4996,7 +4996,11 @@
       if (memoRevealCardId !== currentCard.id) {
         const ma = el("memo-answer-text");
         if (ma) {
-          ma.innerHTML = `<span class="memo-answer-inner">${reviewAnswerHtml(currentCard)}</span>`;
+          // Réponse et complément séparés : le complément ne revient qu'à
+          // la fin de l'effet.
+          const parts = qcmAnswerParts(currentCard);
+          const extra = [parts.rest ? toDisplayHtml(parts.rest) : "", currentCard.more && stripHtml(currentCard.more).trim() ? toDisplayHtml(currentCard.more) : ""].filter(Boolean).join("<br>");
+          ma.innerHTML = `<span class="memo-answer-inner">${toDisplayHtml(parts.main)}</span>` + (extra ? `<span class="card-more memo-answer-more">${extra}</span>` : "");
           ma.hidden = false;
         }
         flipCardEl.classList.add("memo-revealed");
@@ -5034,6 +5038,7 @@
         keys: memoKeysFor(currentCard),
         answerEl: document.querySelector("#memo-answer-text .memo-answer-inner"),
         fadeEls: [document.querySelector("#flip-card .card-face--question > .card-label")],
+        laterEls: [document.querySelector("#memo-answer-text .memo-answer-more")],
         outEl: flipCardEl,
       });
       ratingRowEl.classList.remove("is-memo-busy");
@@ -5472,7 +5477,9 @@
     return typeof MemoEffect !== "undefined" && card ? MemoEffect.keysFor(card) : [];
   }
   let memoEffectToken = 0;
-  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, outEl, keepAtEnd }) {
+  // v322 : `laterEls` (complément de réponse) s'efface au début et ne
+  // revient qu'à la fin, avec le reste de la question.
+  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, laterEls, outEl, keepAtEnd }) {
     const token = ++memoEffectToken;
     return new Promise((resolve) => {
       if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
@@ -5480,7 +5487,8 @@
       questionEl.innerHTML = MemoEffect.segments(plain, keys)
         .map((sg) => (sg.key >= 0 ? `<span class="memo-key" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
         .join("");
-      const others = (fadeEls || []).filter(Boolean);
+      const later = (laterEls || []).filter(Boolean);
+      const others = (fadeEls || []).filter(Boolean).concat(later);
       const steps = MemoEffect.timeline(keys.length);
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
@@ -5500,8 +5508,10 @@
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             if (answerEl) answerEl.classList.remove("memo-soft");
           } else if (st.step === "restore") {
-            // Le reste de la question réapparaît progressivement.
+            // Le reste de la question réapparaît progressivement, avec le
+            // complément de réponse.
             questionEl.classList.remove("memo-run");
+            later.forEach((n) => n.classList.remove("memo-fade"));
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
           } else if (st.step === "end") {
@@ -5545,20 +5555,20 @@
     const box = el("qcm-choices");
     const right = box && box.querySelector(".qcm-choice.is-right");
     const fades = box ? [...box.querySelectorAll(".qcm-choice:not(.is-right)")] : [];
-    fades.push(el("qcm-msg"), el("qcm-more"), el("qcm-learn-link"));
+    fades.push(el("qcm-msg"));
     const ok = await playMemoEffect({
       questionEl: el("qcm-question"),
       text: card.question,
       keys,
       answerEl: right,
       fadeEls: fades,
+      laterEls: [el("qcm-more"), el("qcm-learn-link")],
       outEl: el("qcm-sheet"),
       keepAtEnd: hasMore,
     });
     if (!ok || !currentCard || currentCard.id !== cardId) return;
     if (hasMore) {
-      // Le complément revient pour être lu, puis « Continuer ».
-      [el("qcm-more"), el("qcm-learn-link"), el("qcm-msg")].forEach((n) => n && n.classList.remove("memo-fade"));
+      // Le complément est revenu à la fin de l'effet : « Continuer ».
       const cont = el("qcm-continue");
       if (cont) {
         cont.hidden = false;

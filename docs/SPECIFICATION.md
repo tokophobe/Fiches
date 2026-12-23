@@ -281,8 +281,10 @@ Une séance continue tant qu'on répond. Ordre de passage :
   terme important est mis en avant l'un après l'autre, puis la réponse :
   sans surlignage ni couleur, le reste est légèrement estompé et l'élément
   mis en avant redevient net progressivement. Ensuite le reste de la
-  question réapparaît progressivement, puis tout disparaît et la fiche
-  suivante arrive (en environ 7 secondes).
+  question réapparaît progressivement, avec le complément de réponse
+  (2e ligne de la réponse, « Pour aller plus loin ») qui s'était effacé au
+  début ; puis tout disparaît et la fiche suivante arrive (en environ 7
+  secondes).
   - Forme (a), QCM : l'effet se joue après la bonne réponse, au 2e essai
     comme après un raté. S'il y a un complément à lire, la fiche reste
     affichée après l'effet, avec le bouton « Continuer ».
