@@ -1161,7 +1161,14 @@ async function shareBoxToClass(classId, subjectName, cards, folderPath, extra) {
   // partage quand même.
   if (extra && extra.libraryCollectionId) row.library_collection_id = extra.libraryCollectionId;
   if (extra && extra.link) row.link = extra.link;
+  // v319 : classification de la boîte (rangement automatique chez l'élève
+  // et sur la page de la classe) ; sans la colonne, on partage quand même.
+  if (extra && extra.taxonomy && typeof extra.taxonomy === "object") row.taxonomy = extra.taxonomy;
   let { data, error } = await c.from("shared_boxes").insert(row).select().single();
+  if (isMissingTaxonomyColumn(error)) {
+    delete row.taxonomy;
+    ({ data, error } = await c.from("shared_boxes").insert(row).select().single());
+  }
   if (isMissingLinkColumn(error)) {
     delete row.link;
     ({ data, error } = await c.from("shared_boxes").insert(row).select().single());
@@ -1194,7 +1201,12 @@ async function listSharedBoxesForClass(classId) {
 // appels existants — quand fourni (le prof a réorganisé ses dossiers), il
 // est repoussé en même temps que les fiches, sinon seul `cards` est mis à
 // jour et le chemin de dossiers distant reste inchangé.
-async function updateSharedBoxCards(boxId, cards, folderPath, subjectName, boxLink) {
+/** v319 : colonne `taxonomy` des boîtes partagées
+ *  (supabase/v319_classes_rangement_migration.sql). */
+function isMissingTaxonomyColumn(error) {
+  return !!error && /taxonomy/i.test(error.message || "");
+}
+async function updateSharedBoxCards(boxId, cards, folderPath, subjectName, boxLink, taxonomy) {
   const c = getClient();
   if (!c) return { error: "Sync non configurée." };
   const payload = {
@@ -1206,7 +1218,13 @@ async function updateSharedBoxCards(boxId, cards, folderPath, subjectName, boxLi
   if (subjectName) payload.subject_name = subjectName;
   // v237 : lien de la boîte (null = retiré) ; non transmis si absent.
   if (boxLink !== undefined) payload.link = boxLink || null;
+  // v319 : classification (non transmise si absente).
+  if (taxonomy !== undefined) payload.taxonomy = taxonomy && typeof taxonomy === "object" ? taxonomy : {};
   let { error } = await c.from("shared_boxes").update(payload).eq("id", boxId);
+  if (isMissingTaxonomyColumn(error)) {
+    delete payload.taxonomy;
+    ({ error } = await c.from("shared_boxes").update(payload).eq("id", boxId));
+  }
   if (isMissingLinkColumn(error)) {
     delete payload.link;
     ({ error } = await c.from("shared_boxes").update(payload).eq("id", boxId));
@@ -1239,22 +1257,9 @@ async function deleteSharedBox(boxId) {
   return { error: error ? error.message : null };
 }
 
-/** Round 53 : arborescence propre à la classe. `folderPath` d'une boîte
- *  partagée = son dossier DANS LA CLASSE (rangé par l'enseignant depuis la
- *  page de la classe), indépendant de son organisation personnelle. */
-async function updateSharedBoxPath(boxId, folderPath) {
-  const c = getClient();
-  if (!c) return { error: "Sync non configurée." };
-  const { error } = await c
-    .from("shared_boxes")
-    .update({ folder_path: Array.isArray(folderPath) ? folderPath : [], updated_at: new Date().toISOString() })
-    .eq("id", boxId);
-  return { error: error ? error.message : null };
-}
-/** Round 53 : dossiers de la classe (y compris vides) — colonne
- *  `box_folders` ajoutée par supabase/round53_migration.sql. Sans elle :
- *  `missing` (les dossiers qui contiennent des boîtes restent gérés par le
- *  chemin de chaque boîte). */
+/* v319 : plus de dossiers faits à la main dans une classe (ancien
+   Round 53 : updateSharedBoxPath, updateClassBoxFolders) — les boîtes sont
+   rangées automatiquement d'après leur classification. */
 /** v242 : renommer une classe (enseignant). */
 async function renameClass(classId, name) {
   const c = getClient();
@@ -1263,13 +1268,6 @@ async function renameClass(classId, name) {
   if (!n) return { error: "Nom vide." };
   const { error } = await c.from("classes").update({ name: n }).eq("id", classId);
   return { error: error ? error.message : null };
-}
-async function updateClassBoxFolders(classId, folders) {
-  const c = getClient();
-  if (!c) return { error: "Sync non configurée." };
-  const { error } = await c.from("classes").update({ box_folders: Array.isArray(folders) ? folders : [] }).eq("id", classId);
-  if (error) return { error: error.message, missing: /box_folders/i.test(error.message || "") };
-  return { error: null };
 }
 
 /* ---- Round 3, item 4 (squelette) : événements de calendrier partagés ---- */
@@ -2058,12 +2056,10 @@ window.Sync = {
     shareBox: shareBoxToClass,
     listSharedBoxes: listSharedBoxesForClass,
     updateSharedBoxCards,
-    updateSharedBoxPath,
     deleteSharedBox,
     leave: leaveClass,
     remove: deleteClass,
     rename: renameClass,
-    updateBoxFolders: updateClassBoxFolders,
     shareEvent: shareEventToClass,
     listSharedEvents: listSharedEventsForClass,
     updateSharedEvent,

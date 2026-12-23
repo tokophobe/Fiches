@@ -1,16 +1,21 @@
 /* ============================================================
-   v316 : sons des révisions (retournement de fiche, choix d'une
-   réponse, bonne / mauvaise réponse, boutons d'auto-évaluation).
+   v316 : sons de l'appli (retournement de fiche, choix d'une réponse,
+   bonne / mauvaise réponse, boutons d'auto-évaluation, clic des
+   boutons). v319 : sons « valider » et « annuler », et volume
+   identique d'une fois sur l'autre.
 
-   Les sons sont fabriqués par le navigateur (Web Audio), sans fichier
-   à télécharger : de petites notes douces (sinusoïdes avec une attaque
-   et une extinction progressives) et un léger souffle pour le
-   retournement. Volume général bas, pour rester agréable.
+   Les sons sont fabriqués par l'appli, sans fichier à télécharger :
+   de petites notes douces et des souffles filtrés. v319 : chaque son est
+   CALCULÉ UNE SEULE FOIS (échantillons, avec un bruit « tiré au sort »
+   toujours de la même façon), puis rejoué tel quel — avant, il était
+   recomposé à chaque clic par le navigateur, et son volume variait selon
+   le moment exact où le navigateur le lançait (remarque du propriétaire).
 
-   Sounds.recipe(nom) donne la « partition » d'un son (testée dans
-   tests/sounds.test.js) ; Sounds.play(nom) la joue si les sons sont
-   activés (réglage « Sons pendant les révisions », activé par défaut,
-   gardé dans le navigateur).
+   Sounds.recipe(nom) donne la « partition » d'un son, Sounds.render(nom,
+   fréquence) ses échantillons, Sounds.kindForLabel(texte) le son d'un
+   bouton d'après son texte (testés dans tests/sounds.test.js) ;
+   Sounds.play(nom) le joue si les sons sont activés (réglage « Sons de
+   l'appli », activé par défaut, gardé dans le navigateur).
    ============================================================ */
 (function (root) {
   "use strict";
@@ -28,16 +33,27 @@
        (« bandpass » par défaut, ou « lowpass ») ;
      - `a` (facultatif) : durée de la montée du son, en secondes (8 ms sinon). */
   const RECIPES = {
-    // Retournement de la fiche : souffle de papier très feutré (v318 : filtre
-    // passe-bas qui ne garde que le grave, montée lente ; un peu plus fort
-    // qu'en v318 pour bien l'entendre).
+    // Retournement de la fiche : souffle de papier très feutré (filtre
+    // passe-bas qui ne garde que le grave, montée lente).
     flip: [{ noise: true, filter: "lowpass", t: 0, d: 0.3, v: 0.42, from: 800, to: 260, q: 0.4, a: 0.1 }],
-    // Petit clic sec pour tous les autres boutons et liens (v318 : comme
-    // deux baguettes de batterie qui se touchent — un claquement de bois
-    // très bref, sans note).
+    // Petit clic sec pour les autres boutons et liens : comme deux
+    // baguettes de batterie qui se touchent — un claquement de bois très
+    // bref, sans note.
     click: [
       { noise: true, filter: "bandpass", t: 0, d: 0.022, v: 0.3, from: 3400, to: 2600, q: 2.2, a: 0.001 },
       { noise: true, filter: "bandpass", t: 0, d: 0.012, v: 0.18, from: 1200, to: 1000, q: 3, a: 0.001 },
+    ],
+    // v319 : « Valider / Confirmer / OK » : le claquement de bois suivi
+    // d'un petit « pop » qui monte.
+    confirm: [
+      { noise: true, filter: "bandpass", t: 0, d: 0.02, v: 0.26, from: 3200, to: 2600, q: 2.2, a: 0.001 },
+      { f: N.E5, to: N.A5, t: 0.012, d: 0.11, v: 0.36, type: "sine", a: 0.004 },
+    ],
+    // v319 : « Annuler » : le claquement de bois suivi d'un petit « pop »
+    // qui descend.
+    cancel: [
+      { noise: true, filter: "bandpass", t: 0, d: 0.02, v: 0.24, from: 2400, to: 1800, q: 2.2, a: 0.001 },
+      { f: N.A4, to: N.E4, t: 0.012, d: 0.12, v: 0.34, type: "sine", a: 0.004 },
     ],
     // Choix d'une réponse (texte à trous) ou d'un trou dévoilé : petit « tic ».
     select: [{ f: N.A5, t: 0, d: 0.06, v: 0.35, type: "sine" }],
@@ -75,6 +91,84 @@
     return Object.keys(RECIPES);
   }
 
+  /** v319 : son d'un bouton d'après son texte — « confirm » pour Valider,
+   *  Confirmer, OK…, « cancel » pour Annuler, « click » sinon. */
+  function kindForLabel(label) {
+    const t = String(label || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[’]/g, "'")
+      .trim();
+    if (/^(annuler|non)\b/.test(t)) return "cancel";
+    if (/^(valider|confirmer|ok|oui|enregistrer|d'accord|appliquer)\b/.test(t)) return "confirm";
+    return "click";
+  }
+
+  /** v319 : échantillons d'un son (Float32Array, valeurs entre -1 et 1),
+   *  toujours identiques pour un même son et une même fréquence
+   *  d'échantillonnage. */
+  function render(name, sampleRate) {
+    const parts = recipe(name);
+    if (!parts) return null;
+    const sr = sampleRate || 44100;
+    const total = Math.max(...parts.map((p) => p.t + p.d)) + 0.02;
+    const out = new Float32Array(Math.ceil(total * sr));
+    let seed = 12345; // bruit pseudo-aléatoire, toujours le même
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed / 2147483647) * 2 - 1;
+    };
+    parts.forEach((p) => {
+      const start = Math.floor(p.t * sr);
+      const len = Math.floor(p.d * sr);
+      const attack = p.a || 0.008;
+      const vol = p.v * MASTER;
+      let phase = 0;
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let i = 0; i < len && start + i < out.length; i++) {
+        const tt = i / sr;
+        // Montée en douceur puis extinction exponentielle (jusqu'à -80 dB).
+        const env = tt < attack ? Math.pow(10, -4 * (1 - tt / attack)) : Math.exp((Math.log(0.0001) * (tt - attack)) / Math.max(p.d - attack, 0.001));
+        let v;
+        if (p.noise) {
+          const f = p.from * Math.pow(p.to / p.from, tt / p.d);
+          const w = (2 * Math.PI * f) / sr;
+          const q = p.q || 0.9;
+          const al = Math.sin(w) / (2 * q);
+          const c = Math.cos(w);
+          let b0, b1, b2;
+          if (p.filter === "lowpass") {
+            b0 = (1 - c) / 2;
+            b1 = 1 - c;
+            b2 = (1 - c) / 2;
+          } else {
+            b0 = al;
+            b1 = 0;
+            b2 = -al;
+          }
+          const a0 = 1 + al;
+          const a1 = -2 * c;
+          const a2 = 1 - al;
+          const x = rnd();
+          const y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+          x2 = x1;
+          x1 = x;
+          y2 = y1;
+          y1 = y;
+          v = p.filter === "lowpass" ? y : y * 3;
+        } else {
+          const f = p.to ? p.f * Math.pow(p.to / p.f, tt / p.d) : p.f;
+          phase += (2 * Math.PI * f) / sr;
+          v = p.type === "triangle" ? (2 / Math.PI) * Math.asin(Math.sin(phase)) : Math.sin(phase);
+        }
+        out[start + i] += v * env * vol * 2.2;
+      }
+    });
+    for (let i = 0; i < out.length; i++) out[i] = Math.max(-1, Math.min(1, out[i]));
+    return out;
+  }
+
   function readEnabled() {
     try {
       return root.localStorage && root.localStorage.getItem(STORAGE_KEY) === "0" ? false : true;
@@ -96,7 +190,7 @@
   }
 
   let ctx = null;
-  let noiseBuffer = null;
+  const buffers = new Map();
   function context() {
     if (ctx) return ctx;
     const AC = root.AudioContext || root.webkitAudioContext;
@@ -108,65 +202,39 @@
     }
     return ctx;
   }
-  function noise(ac) {
-    if (noiseBuffer) return noiseBuffer;
-    const len = Math.floor(ac.sampleRate * 0.3);
-    noiseBuffer = ac.createBuffer(1, len, ac.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    return noiseBuffer;
+  function bufferFor(ac, name) {
+    if (buffers.has(name)) return buffers.get(name);
+    const data = render(name, ac.sampleRate);
+    if (!data) return null;
+    const buf = ac.createBuffer(1, data.length, ac.sampleRate);
+    buf.getChannelData(0).set(data);
+    buffers.set(name, buf);
+    return buf;
   }
-
-  // Enveloppe douce : montée en 8 ms (ou `a`), extinction exponentielle.
-  function envelope(ac, gain, start, dur, vol, attack) {
-    const g = gain.gain;
-    g.setValueAtTime(0.0001, start);
-    g.exponentialRampToValueAtTime(Math.max(0.0002, vol), start + (attack || 0.008));
-    g.exponentialRampToValueAtTime(0.0001, start + dur);
+  function start(ac, buf) {
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    src.connect(ac.destination);
+    src.start();
   }
 
   function play(name) {
-    if (!enabled) return;
-    const parts = recipe(name);
-    if (!parts) return;
+    if (!enabled || !recipe(name)) return;
     const ac = context();
     if (!ac) return;
     try {
-      if (ac.state === "suspended") ac.resume();
-      const now = ac.currentTime + 0.005;
-      parts.forEach((p) => {
-        const start = now + p.t;
-        const gain = ac.createGain();
-        envelope(ac, gain, start, p.d, p.v * MASTER, p.a);
-        gain.connect(ac.destination);
-        if (p.noise) {
-          const src = ac.createBufferSource();
-          src.buffer = noise(ac);
-          const filter = ac.createBiquadFilter();
-          filter.type = p.filter || "bandpass";
-          filter.Q.value = p.q || 0.9;
-          filter.frequency.setValueAtTime(p.from, start);
-          filter.frequency.exponentialRampToValueAtTime(p.to, start + p.d);
-          src.connect(filter);
-          filter.connect(gain);
-          src.start(start);
-          src.stop(start + p.d + 0.02);
-        } else {
-          const osc = ac.createOscillator();
-          osc.type = p.type || "sine";
-          osc.frequency.setValueAtTime(p.f, start);
-          if (p.to) osc.frequency.exponentialRampToValueAtTime(p.to, start + p.d);
-          osc.connect(gain);
-          osc.start(start);
-          osc.stop(start + p.d + 0.02);
-        }
-      });
+      const buf = bufferFor(ac, name);
+      if (!buf) return;
+      // Contexte endormi (après un moment sans son, surtout sur iPhone) :
+      // on le réveille d'abord, puis on joue le son en entier.
+      if (ac.state === "suspended" && ac.resume) ac.resume().then(() => start(ac, buf), () => {});
+      else start(ac, buf);
     } catch (e) {
-      /* un son raté ne doit jamais gêner la révision */
+      /* un son raté ne doit jamais gêner l'appli */
     }
   }
 
-  const api = { play, recipe, names, isEnabled, setEnabled, MASTER, STORAGE_KEY };
+  const api = { play, recipe, names, render, kindForLabel, isEnabled, setEnabled, MASTER, STORAGE_KEY };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Sounds = api;
 })(typeof window !== "undefined" ? window : globalThis);

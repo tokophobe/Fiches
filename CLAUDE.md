@@ -266,12 +266,18 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   « À classer ») ; `ensureAutoFolders` (dans `app.js`) en fait de vrais
   dossiers marqués `auto` (ids stables `auto-n-NIV…`, `auto-m-NIV…-MAT…`,
   `auto-autres`, `auto-a-classer`, ordre `autoOrder`), range chaque boîte
-  (pas les boîtes de classe, `sharedBoxId`) et supprime les autres
+  (boîtes de classe comprises depuis la v319) et supprime les autres
   dossiers personnels ; appelée au chargement, à l'affichage de
   l'Organisation et des sélecteurs, après création / classification /
   ajout depuis la Librairie. Agenda, révisions et synchro utilisent ces
-  dossiers comme avant. Les dossiers de classe (`sharedClassId`) ne
-  bougent pas.
+  dossiers comme avant. v319 : les boîtes de classe de l'élève
+  (`sharedBoxId`) sont aussi rangées (classification reçue dans
+  `shared_boxes.taxonomy`, `supabase/v319_classes_rangement_migration.sql`) ;
+  plus de dossiers « classe » chez l'élève (anciens dossiers
+  `sharedClassId` retirés une fois vides par `pruneStaleClassMirrorFolders`) ;
+  page d'une classe rangée par `buildClassTree` (OrgTree), plus de
+  dossiers faits par l'enseignant. Évènement de classe : liens
+  `classbox:ID` (boîtes partagées, noms dans `classBoxNames`).
 
 ## Backend : Supabase + Stripe
 
@@ -555,7 +561,13 @@ testables ainsi.
   fiches), 1er lot sans application numérique (remarques du 21 déc.) ;
   normes écrites ‖u‖ dans les lots. Lot 32 (`lot32/`) : 1re,
   physique-chimie (énergie et ondes, matière, champs, électricité ; 70
-  fiches) ; vidéos partielles (ondes, matière) ; reste 100 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  fiches) ; vidéos partielles (ondes, matière). Lot 33 (`lot33/`) :
+  oxydoréduction, méiose, expression des gènes, immunité (69 fiches) ;
+  vidéos partielles (titrages, brassages). Lot 34 (`lot34/`) : SVT
+  (écosystèmes, génétique et santé, lithosphère, enzymes ; 63 fiches) ;
+  vidéos partielles (écosystèmes, lithosphère). Lot 35 (`lot35/`) : SES
+  (marchés et monnaie, socialisation, contrôle social, risques ; 64 fiches) ;
+  reste 88 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;

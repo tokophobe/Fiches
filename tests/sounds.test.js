@@ -4,7 +4,7 @@ const assert = require("node:assert");
 const Sounds = require("../js/sounds.js");
 
 test("chaque moment de la révision a son son", () => {
-  for (const n of ["flip", "click", "select", "good", "wrong", "fail", "rate-again", "rate-hard", "rate-good", "rate-easy"]) {
+  for (const n of ["flip", "click", "confirm", "cancel", "select", "good", "wrong", "fail", "rate-again", "rate-hard", "rate-good", "rate-easy"]) {
     assert.ok(Sounds.recipe(n), n);
   }
   assert.strictEqual(Sounds.recipe("inconnu"), null);
@@ -35,6 +35,28 @@ test("le retournement de fiche et le clic des boutons restent feutrés", () => {
     assert.ok(p.noise, "clic de baguettes : un claquement, pas une note");
     assert.ok(p.d <= 0.03 && p.v * Sounds.MASTER <= 0.08, "clic très court et discret");
   }
+});
+
+test("un même son est toujours identique (volume constant)", () => {
+  for (const n of ["click", "flip", "confirm", "cancel"]) {
+    const a = Sounds.render(n, 44100);
+    const b = Sounds.render(n, 44100);
+    assert.ok(a && a.length > 0, n);
+    assert.deepStrictEqual(Array.from(a), Array.from(b), n);
+    assert.ok(Math.max(...a.map(Math.abs)) <= 1, n);
+  }
+});
+
+test("les boutons Valider / OK et Annuler ont leur propre son", () => {
+  assert.strictEqual(Sounds.kindForLabel("Valider"), "confirm");
+  assert.strictEqual(Sounds.kindForLabel(" OK "), "confirm");
+  assert.strictEqual(Sounds.kindForLabel("Confirmer la suppression"), "confirm");
+  assert.strictEqual(Sounds.kindForLabel("Enregistrer les modifications"), "confirm");
+  assert.strictEqual(Sounds.kindForLabel("Annuler"), "cancel");
+  assert.strictEqual(Sounds.kindForLabel("Non"), "cancel");
+  assert.strictEqual(Sounds.kindForLabel("+ Ajouter une boîte"), "click");
+  assert.strictEqual(Sounds.kindForLabel("Notifications"), "click");
+  assert.ok(Sounds.recipe("confirm") && Sounds.recipe("cancel"));
 });
 
 test("les sons sont activés par défaut et se coupent", () => {

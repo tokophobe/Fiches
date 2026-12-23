@@ -1075,13 +1075,16 @@
         <!-- v280 : le choix actuel est un simple texte ; le bouton « + Ajouter »
              (« Modifier » quand des boîtes sont choisies) ouvre le choix. -->
         <div class="field">
-          <span>Boîtes ou dossiers à réviser <small class="field-optional">(facultatif)</small></span>
+          <span>Boîtes à réviser <small class="field-optional">(facultatif)</small></span>
           <div class="calendar-link-row">
-            <div class="calendar-link-value" id="calendar-event-subject-btn">Aucune boîte/dossier liés</div>
+            <div class="calendar-link-value" id="calendar-event-subject-btn">Aucune boîte</div>
             <button type="button" class="btn btn--small" id="calendar-event-subject-add">+ Ajouter</button>
           </div>
         </div>
-
+        </section>
+        <!-- v319 : « Boîtes à réviser » et « Commentaires » dans deux blocs
+             distincts (demande du propriétaire, plus clair). -->
+        <section class="form-block">
         <!-- Round 21, item 2 : champ libre pour des précisions (salle,
              matériel à apporter, chapitres concernés...), optionnel. -->
         <label class="field">
@@ -1709,27 +1712,24 @@
       </div>
       <section class="info-block is-collapsible" data-block="class-boxes">
         <div class="info-block-head">
-          <button type="button" class="info-block-toggle"><svg class="info-block-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg><span class="info-block-title">Boîtes partagées</span><span class="info-block-summary" id="class-detail-boxes-summary"></span></button>
-          <!-- Round 48 : « + Partager » mène à une page qui propose « Depuis
-               mes boîtes » et « Depuis la Librairie ». Round 53 : dossiers
-               propres à la classe (enseignant). -->
+          <button type="button" class="info-block-toggle"><svg class="info-block-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg><span class="info-block-title">Boîtes partagées</span></button>
+          <!-- Round 48 : mène à une page qui propose « Depuis mes boîtes » et
+               « Depuis la Librairie ». v319 : « + Ajouter une boîte », à la
+               place du nombre de boîtes ; plus de dossiers faits à la main
+               (rangement automatique par niveau et matière). -->
+          <button type="button" class="btn btn--small class-detail-section-action" id="class-detail-share-open-btn" hidden>+ Ajouter une boîte</button>
         </div>
         <div class="info-block-body">
-          <div class="info-block-actions">
-            <button type="button" class="btn btn--small class-detail-section-action" id="class-detail-new-folder-btn" hidden>+ Dossier</button>
-            <button type="button" class="btn btn--small class-detail-section-action" id="class-detail-share-open-btn" hidden>+ Partager</button>
-          </div>
           <div class="class-tree" id="class-detail-boxes"></div>
         </div>
       </section>
       <section class="info-block is-collapsible" data-block="class-agenda">
         <div class="info-block-head">
-          <button type="button" class="info-block-toggle"><svg class="info-block-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg><span class="info-block-title">Agenda de la classe</span><span class="info-block-summary" id="class-detail-agenda-summary"></span></button>
+          <button type="button" class="info-block-toggle"><svg class="info-block-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg><span class="info-block-title">Agenda de la classe</span></button>
+          <!-- v319 : « + Ajouter un évènement », à la place du nombre d'évènements. -->
+          <button type="button" class="btn btn--small class-detail-section-action" id="class-detail-add-event-btn" hidden>+ Ajouter un évènement</button>
         </div>
         <div class="info-block-body">
-          <div class="info-block-actions">
-            <button type="button" class="btn btn--small class-detail-section-action" id="class-detail-add-event-btn" hidden>+ Ajouter</button>
-          </div>
           <ul class="class-event-list" id="class-detail-events"></ul>
           <p class="class-detail-empty" id="class-detail-events-empty" hidden>Aucun évènement à venir pour cette classe.</p>
         </div>
