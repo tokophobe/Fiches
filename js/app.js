@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v321";
+  const APP_VERSION = "v322";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -4990,6 +4990,23 @@
       }
       return;
     }
+    // v322 : forme (b) avec termes importants — la réponse apparaît sous la
+    // question, sur la même face (l'effet de mémorisation suit l'évaluation).
+    if (!isFlipped && isMemoNormalCard(currentCard)) {
+      if (memoRevealCardId !== currentCard.id) {
+        const ma = el("memo-answer-text");
+        if (ma) {
+          ma.innerHTML = `<span class="memo-answer-inner">${reviewAnswerHtml(currentCard)}</span>`;
+          ma.hidden = false;
+        }
+        flipCardEl.classList.add("memo-revealed");
+        memoRevealCardId = currentCard.id;
+        answerSeenCardId = currentCard.id;
+        setRatingInvite(false);
+        playSound("flip");
+      }
+      return;
+    }
     isFlipped = !isFlipped;
     flipCardEl.classList.toggle("is-flipped", isFlipped);
     playSound("flip");
@@ -5007,6 +5024,20 @@
     const rating = btn.dataset.rating;
     if (!(await confirmUnusualRating(currentCard, rating))) return;
     playSound("rate-" + rating);
+    // v322 : forme (b) avec termes importants — effet de mémorisation après
+    // l'évaluation, puis la fiche suivante.
+    if (isMemoNormalCard(currentCard) && memoRevealCardId === currentCard.id) {
+      ratingRowEl.classList.add("is-memo-busy");
+      await playMemoEffect({
+        questionEl: questionTextEl,
+        text: reviewQuestion(currentCard),
+        keys: memoKeysFor(currentCard),
+        answerEl: document.querySelector("#memo-answer-text .memo-answer-inner"),
+        fadeEls: [document.querySelector("#flip-card .card-face--question > .card-label")],
+        outEl: flipCardEl,
+      });
+      ratingRowEl.classList.remove("is-memo-busy");
+    }
     await rateCurrentCard(rating);
   });
 
@@ -5252,6 +5283,8 @@
     if (q && !(qcmState && qcmState.done && card && qcmState.cardId === card.id)) q.hidden = true;
   }
   function renderReviewMode(card) {
+    resetMemoEffect(); // v322
+    if (flipCardEl) flipCardEl.classList.remove("memo-revealed");
     renderCardLearnLink(card);
     updateReviewRemarkBtn(card); // v305 : remarque pour Claude (administrateur)
     const panel = el("qcm-panel");
@@ -5428,6 +5461,106 @@
     if (!currentCard || currentCard.id !== cardId) return;
     qcmState = null;
     await rateCurrentCard(rating);
+  }
+
+  /* ---------- v322 : effet de mémorisation (js/memo-effect.js) ----------
+     La question s'efface sauf ses termes importants (champ `keys`), les
+     éléments de `fadeEls` (fausses réponses, consignes) s'effacent en même
+     temps ; puis chaque terme important est mis en avant, puis la réponse
+     (`answerEl`) ; enfin tout disparaît (`outEl`), sauf si `keepAtEnd`. */
+  function memoKeysFor(card) {
+    return typeof MemoEffect !== "undefined" && card ? MemoEffect.keysFor(card) : [];
+  }
+  let memoEffectToken = 0;
+  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, outEl, keepAtEnd }) {
+    const token = ++memoEffectToken;
+    return new Promise((resolve) => {
+      if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
+      const plain = stripHtml(text || "");
+      questionEl.innerHTML = MemoEffect.segments(plain, keys)
+        .map((sg) => (sg.key >= 0 ? `<span class="memo-key" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
+        .join("");
+      const others = (fadeEls || []).filter(Boolean);
+      const steps = MemoEffect.timeline(keys.length);
+      const timers = [];
+      const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
+      steps.forEach((st) => {
+        at(st.at, () => {
+          if (st.step === "fade") {
+            questionEl.classList.add("memo-run");
+            others.forEach((n) => n.classList.add("memo-fade"));
+          } else if (st.step === "key") {
+            questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
+            const k = questionEl.querySelector(`.memo-key[data-k="${st.index}"]`);
+            if (k) k.classList.add("is-on", "is-seen");
+          } else if (st.step === "answer") {
+            questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
+            if (answerEl) answerEl.classList.add("memo-answer-on");
+          } else if (st.step === "out") {
+            if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
+          } else if (st.step === "end") {
+            resolve(true);
+          }
+        });
+      });
+      // Une autre fiche s'affiche entre-temps : l'effet s'arrête.
+      const guard = setInterval(() => {
+        if (token !== memoEffectToken) {
+          timers.forEach(clearTimeout);
+          clearInterval(guard);
+          resolve(false);
+        }
+      }, 200);
+      at(steps[steps.length - 1].at + 50, () => clearInterval(guard));
+    });
+  }
+  /** Remet la fiche dans son état normal (fiche suivante, annulation). */
+  function resetMemoEffect() {
+    memoEffectToken++;
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-answer-on").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-answer-on"));
+    const ma = el("memo-answer-text");
+    if (ma) {
+      ma.hidden = true;
+      ma.innerHTML = "";
+    }
+    memoRevealCardId = null;
+  }
+  // v322 : forme (b) avec termes importants — la réponse est montrée sous
+  // la question (la fiche ne se retourne pas) ; l'effet suit l'évaluation.
+  let memoRevealCardId = null;
+  function isMemoNormalCard(card) {
+    return !!card && reviewForm(card) === "b" && !isClozeRevealCard(card) && memoKeysFor(card).length > 0;
+  }
+  /** Forme (a) : effet après la réponse, puis la fiche suivante (ou
+   *  « Continuer » s'il y a un complément à lire). */
+  async function runQcmMemo(cardId, rating, hasMore) {
+    const card = currentCard;
+    const keys = memoKeysFor(card);
+    const box = el("qcm-choices");
+    const right = box && box.querySelector(".qcm-choice.is-right");
+    const fades = box ? [...box.querySelectorAll(".qcm-choice:not(.is-right)")] : [];
+    fades.push(el("qcm-msg"), el("qcm-more"), el("qcm-learn-link"));
+    const ok = await playMemoEffect({
+      questionEl: el("qcm-question"),
+      text: card.question,
+      keys,
+      answerEl: right,
+      fadeEls: fades,
+      outEl: el("qcm-sheet"),
+      keepAtEnd: hasMore,
+    });
+    if (!ok || !currentCard || currentCard.id !== cardId) return;
+    if (hasMore) {
+      // Le complément revient pour être lu, puis « Continuer ».
+      [el("qcm-more"), el("qcm-learn-link"), el("qcm-msg")].forEach((n) => n && n.classList.remove("memo-fade"));
+      const cont = el("qcm-continue");
+      if (cont) {
+        cont.hidden = false;
+        cont.onclick = () => finishQcm(cardId, rating);
+      }
+      return;
+    }
+    finishQcm(cardId, rating);
   }
 
   /* ---------- v298 : texte à trous (forme c, spéc. §4.7) ----------
@@ -5624,6 +5757,11 @@
           !!qcmAnswerParts(currentCard).rest ||
           !!(currentCard.more && stripHtml(currentCard.more).trim()) ||
           !!learnLinkInfo(currentCard.link);
+        // v322 : effet de mémorisation (termes importants), puis la suite.
+        if (memoKeysFor(currentCard).length) {
+          runQcmMemo(cardId, firstTry ? "good" : "hard", hasMore);
+          return;
+        }
         if (firstTry && !hasMore) {
           // « Je sais » : la fiche repassera en mode normal.
           st.timer = setTimeout(() => finishQcm(cardId, "good"), 1300);
@@ -5642,6 +5780,13 @@
         drawQcm("Raté… La bonne réponse est en vert.", "fail");
         playSound("fail");
         revealQcmAnswer();
+        // v322 : effet de mémorisation aussi après un raté.
+        if (memoKeysFor(currentCard).length) {
+          const hasMoreFail =
+            !!qcmAnswerParts(currentCard).rest || !!(currentCard.more && stripHtml(currentCard.more).trim()) || !!learnLinkInfo(currentCard.link);
+          runQcmMemo(cardId, "again", hasMoreFail);
+          return;
+        }
         if (cont) {
           cont.hidden = false;
           cont.onclick = () => finishQcm(cardId, "again");
@@ -14500,7 +14645,8 @@
   /* v296 : champs des formes poussées d'une fiche (§4.7) — (c) texte à
      trous `cloze`, (d) question et réponse `q2` / `a2` — recopiés comme
      les autres champs dans les copies (classe, Librairie). */
-  const LEVEL2_FIELDS = ["q2", "a2", "cloze"];
+  // v322 : + termes importants de la question (`keys`, effet de mémorisation).
+  const LEVEL2_FIELDS = ["q2", "a2", "cloze", "keys"];
   function copyLevel2Fields(from, to) {
     LEVEL2_FIELDS.forEach((k) => {
       const v = from && from[k];

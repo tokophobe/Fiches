@@ -179,7 +179,8 @@ def nouvelle_fiche(src, ch, garder_marques):
         out["link"] = link
     # Formes poussées (spéc. §4.7, v296) : question poussée q2/a2 et texte à
     # trous cloze ; gardées si le lot ne les change pas.
-    for champ in ("q2", "a2", "cloze"):
+    # v322 : termes importants de la question (effet de mémorisation).
+    for champ in ("q2", "a2", "cloze", "keys"):
         val = ch.get(champ, src.get(champ) if src else None)
         if val:
             out[champ] = val
