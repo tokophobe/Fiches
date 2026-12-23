@@ -136,7 +136,7 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
 | | Compte élève | Compte enseignant |
 |---|---|---|
 | Bouton d'accueil « Mes classes » | Classes rejointes ; « Rejoindre une classe » s'il n'y en a aucune | Classes créées ; « Créer une classe » s'il n'y en a aucune |
-| Organisation des boîtes | Dossier « Mes classes » en tête : boîtes des classes rejointes | Dossier « Mes classes » en tête : classes animées et leurs boîtes partagées |
+| Organisation des boîtes | Boîtes des classes rejointes rangées avec les autres boîtes (picto différent, v319) | Dossier « Mes classes » en tête : classes animées et leurs boîtes partagées |
 | Autres dossiers et boîtes | Communs aux deux comptes | Communs aux deux comptes |
 | Révisions (v256) | Oui | **Non** : bouton « Réviser » grisé (un message explique de passer au compte élève), sans ses pastilles |
 | Dans / hors de mes révisions (v256, v313) | Pictos « lecture » / « pause », affichage grisé, menu « Mettre en pause la révision » / « Continuer à réviser » | Rien de tout cela |
@@ -267,7 +267,10 @@ Une séance continue tant qu'on répond. Ordre de passage :
   son par bouton d'auto-évaluation, de plus en plus aigu de « je ne savais
   pas » à « parfaitement ». Partout ailleurs dans l'appli, chaque bouton
   ou lien fait un petit clic sec et discret, comme deux baguettes de
-  batterie qui se touchent (v317, v318). Ils se coupent dans Réglages
+  batterie qui se touchent (v317, v318). Les boutons « Valider », « Confirmer »,
+  « OK » ont leur propre son (le clic suivi d'un petit « pop » qui monte),
+  comme « Annuler » (un « pop » qui descend) ; chaque son a toujours le
+  même volume (v319). Ils se coupent dans Réglages
   (« Sons de l'appli », activé par défaut ; choix gardé sur l'appareil).
 
 ### 4.5 Où se révise-t-on ? (page « Réviser »)
@@ -670,11 +673,15 @@ Cas particuliers :
 C'est la page centrale : **toutes** les boîtes de l'utilisateur y sont, à
 leur place dans l'arborescence.
 
-- **En tête : « Mes classes »**, rangé automatiquement, non modifiable :
-  - compte élève : les classes rejointes et leurs boîtes ;
-  - compte enseignant : les classes animées et l'arborescence de leurs
-    boîtes partagées (lecture seule ; toucher une boîte ouvre la boîte
-    d'origine de l'enseignant).
+- **Boîtes des classes** (v319, demande du 23 déc. 2026) :
+  - compte élève : les boîtes partagées par un enseignant sont **rangées
+    avec ses autres boîtes**, selon la même règle (niveau, puis matière),
+    avec un picto différent qui montre qu'elles viennent d'une classe
+    (plus de dossier « Mes classes ») ;
+  - compte enseignant : en tête, « Mes classes », les classes animées et
+    leurs boîtes partagées, rangées automatiquement de la même façon
+    (lecture seule ; toucher une boîte ouvre la boîte d'origine de
+    l'enseignant).
 - Puis les boîtes de l'utilisateur (à lui et prises dans la Librairie),
   **rangées automatiquement** (v311, demande du 21 déc. 2026) : on ne
   crée plus, ne renomme plus et ne déplace plus de dossier, c'est l'appli
@@ -1192,10 +1199,15 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
   - « Renommer » juste sous le nom de la classe ; code d'invitation
     (copiable) affiché comme une simple information ;
   - bouton rond **Messagerie de la classe** (pastille : messages non lus) ;
-  - bloc **Boîtes partagées** : arborescence propre à la classe,
-    « + Dossier », « + Partager » (depuis mes boîtes ou depuis la
-    Librairie), menu ⌄ pour ranger ;
-  - bloc **Agenda de la classe** : échéances à venir, « + Ajouter » ;
+  - bloc **Boîtes partagées** : bouton « + Ajouter une boîte » (depuis
+    mes boîtes ou depuis la Librairie) dans l'en-tête du bloc, à la place
+    du nombre de boîtes ; boîtes **rangées automatiquement** comme
+    l'Organisation (dossier du niveau s'il y en a plusieurs, sous-dossier
+    de la matière s'il y en a plusieurs), plus de dossiers faits à la main
+    (v319) ; menu ⌄ d'une boîte : « Retirer de la classe » ;
+  - bloc **Agenda de la classe** : échéances à venir, bouton « + Ajouter
+    un évènement » dans l'en-tête du bloc, à la place du nombre
+    d'évènements (v319) ;
   - bloc **Élèves** (nombre, puis la liste : prénom et nom, jamais
     l'email) ;
   - bouton « Supprimer la classe ».
@@ -1204,15 +1216,19 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
   Un message automatique l'annonce dans la messagerie.
 - **Partager une boîte de la Librairie** dans une classe : soumis aux
   droits de son abonnement (§7.4).
-- **Échéance de classe** : en l'ajoutant, l'enseignant relie des boîtes ;
-  celles qui ne sont pas encore partagées le sont automatiquement.
+- **Échéance de classe** : en l'ajoutant, l'enseignant choisit les boîtes
+  à réviser **parmi les boîtes partagées avec la classe** (y compris
+  celles de la Librairie, v319). La page de l'évènement a deux blocs
+  distincts : « Boîtes à réviser » et « Commentaires ». Si l'envoi à la
+  classe échoue, le robot le dit (avant, l'évènement restait dans le
+  seul agenda de l'enseignant, sans avertissement).
 
 ### 6.2 Côté élève
 
 - **Rejoindre une classe** avec le code donné par l'enseignant.
 - Les boîtes partagées apparaissent **toutes seules** dans
-  l'organisation, dossier « Mes classes », en lecture seule, toujours à
-  jour.
+  l'organisation, rangées avec ses autres boîtes (niveau, matière ; picto
+  de classe), en lecture seule, toujours à jour (v319).
 - Les échéances de la classe arrivent dans **Mon agenda** et déclenchent
   le mode sprint sur les boîtes concernées.
 - **Quitter la classe** retire ses boîtes de l'appareil.
@@ -1786,6 +1802,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| v319 | 23 déc. 2026 | Classes : plus de bouton « + Dossier », boîtes d'une classe rangées automatiquement (niveau, matière), chez l'élève avec ses autres boîtes (picto de classe) ; « + Ajouter une boîte » et « + Ajouter un évènement » à la place des nombres de boîtes et d'évènements ; évènement de classe : choix parmi les boîtes partagées avec la classe (Librairie comprise), blocs « Boîtes à réviser » et « Commentaires » séparés, échec d'envoi à la classe signalé ; réception des évènements par l'élève fiabilisée (une boîte en erreur ne bloque plus l'agenda). Sons : volume identique d'une fois sur l'autre (sons calculés une seule fois), sons propres aux boutons « Valider / Confirmer / OK » et « Annuler ». Script à exécuter : supabase/v319_classes_rangement_migration.sql. |
 | v318 | 22 déc. 2026 | Sons : retournement de fiche encore plus doux (souffle grave, filtré, plus bas) ; le clic des boutons devient un claquement sec façon baguettes de batterie, sans note. |
 | v317 | 22 déc. 2026 | Sons : retournement de fiche plus doux (souffle plus grave et feutré) ; petit clic discret sur tous les autres boutons et liens de l'appli ; le réglage devient « Sons de l'appli ». |
 | v316 | 22 déc. 2026 | Sons pendant les révisions : fiche retournée, choix d'une réponse dans un texte à trous (ou trou dévoilé), bonne réponse, « encore un essai », raté, et un son par bouton d'auto-évaluation (de plus en plus aigu de « je ne savais pas » à « parfaitement »). Sons doux fabriqués par l'appli, sans fichier ; réglage « Sons pendant les révisions » (activé par défaut) dans Réglages. |

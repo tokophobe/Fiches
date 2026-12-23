@@ -7426,7 +7426,6 @@ body.layout-v2 :is(#classes-teacher-actions, #classes-student-actions) .classes-
 .class-tree-row--menu { position: relative; }
 .class-tree-popover { top: calc(100% - 4px); right: 0; min-width: 190px; max-height: 50vh; overflow-y: auto; }
 .org-actions-popover-item--sub { font-size: 12.5px; }
-.class-tree-popover-head { padding: 6px 10px 4px; font-size: 11px; color: var(--ink-soft); font-family: var(--font-type); }
 .library-detail-meta-row > * { margin-top: 0 !important; margin-bottom: 0 !important; align-self: center; }
 #view-library-detail .library-detail-meta-row #library-detail-meta { font-size: 16px !important; color: var(--main-text-color, var(--ink)); }
 #view-library .library-tools-row { top: calc(var(--sticky-header-h, 96px) - 1px); }
@@ -8598,6 +8597,10 @@ body.has-two-roles:not(.is-picking-role) .topbar-darwin-logo { display: none; }
 /* Page d'une classe : les en-têtes de blocs gardent leurs boutons
    d'action (+ Dossier, + Partager, + Ajouter). */
 #view-class-detail .info-block-head .class-detail-section-action { flex-shrink: 0; }
+/* v319 : « + Ajouter une boîte / un évènement » dans l'en-tête des blocs ;
+   le titre passe à la ligne plutôt que d'être coupé. */
+#view-class-detail .info-block-head .info-block-title { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 auto; min-width: 0; text-align: left; }
+#view-class-detail .info-block-head .class-detail-section-action { white-space: nowrap; }
 #view-class-detail .info-block-body .class-tree,
 #view-class-detail .info-block-body .class-event-list,
 #view-class-detail .info-block-body .class-student-list { margin-top: 8px; }

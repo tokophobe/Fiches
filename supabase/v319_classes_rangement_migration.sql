@@ -1,0 +1,21 @@
+-- ============================================================
+-- v319 — Boîtes d'une classe rangées automatiquement
+-- (demande du propriétaire, 23 déc. 2026).
+--
+-- QUOI : l'enseignant ne crée plus de dossiers dans une classe. Les
+-- boîtes partagées sont rangées automatiquement, comme l'Organisation :
+-- dossier du niveau s'il y en a plusieurs, sous-dossier de la matière
+-- s'il y en a plusieurs. Chez l'élève, elles sont rangées avec ses
+-- autres boîtes. Pour cela, chaque boîte partagée garde sa
+-- classification (colonne `taxonomy`).
+--
+-- À FAIRE : exécuter ce script dans l'éditeur SQL de la base de TEST,
+-- puis de la base RÉELLE (il peut être rejoué sans risque). Sans lui,
+-- l'appli fonctionne, mais les boîtes partagées vont dans « À classer ».
+--
+-- Les anciennes colonnes `shared_boxes.folder_path` et
+-- `classes.box_folders` (dossiers faits à la main, Round 53) ne servent
+-- plus ; elles sont laissées en place (rien n'est effacé).
+-- ============================================================
+
+alter table public.shared_boxes add column if not exists taxonomy jsonb not null default '{}'::jsonb;

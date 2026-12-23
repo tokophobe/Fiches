@@ -266,12 +266,18 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   « À classer ») ; `ensureAutoFolders` (dans `app.js`) en fait de vrais
   dossiers marqués `auto` (ids stables `auto-n-NIV…`, `auto-m-NIV…-MAT…`,
   `auto-autres`, `auto-a-classer`, ordre `autoOrder`), range chaque boîte
-  (pas les boîtes de classe, `sharedBoxId`) et supprime les autres
+  (boîtes de classe comprises depuis la v319) et supprime les autres
   dossiers personnels ; appelée au chargement, à l'affichage de
   l'Organisation et des sélecteurs, après création / classification /
   ajout depuis la Librairie. Agenda, révisions et synchro utilisent ces
-  dossiers comme avant. Les dossiers de classe (`sharedClassId`) ne
-  bougent pas.
+  dossiers comme avant. v319 : les boîtes de classe de l'élève
+  (`sharedBoxId`) sont aussi rangées (classification reçue dans
+  `shared_boxes.taxonomy`, `supabase/v319_classes_rangement_migration.sql`) ;
+  plus de dossiers « classe » chez l'élève (anciens dossiers
+  `sharedClassId` retirés une fois vides par `pruneStaleClassMirrorFolders`) ;
+  page d'une classe rangée par `buildClassTree` (OrgTree), plus de
+  dossiers faits par l'enseignant. Évènement de classe : liens
+  `classbox:ID` (boîtes partagées, noms dans `classBoxNames`).
 
 ## Backend : Supabase + Stripe
 

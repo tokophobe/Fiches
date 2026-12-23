@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v318";
+  const APP_VERSION = "v319";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -730,6 +730,8 @@
           (b.primary ? " robot-modal-btn--primary" : "") +
           (b.danger ? " robot-modal-btn--danger" : "");
         btn.textContent = b.label;
+        // v319 : son « annuler » / « valider » des boutons du robot.
+        btn.dataset.sound = b.value === false || b.value === null ? "cancel" : b.primary || b.danger ? "confirm" : "click";
         btn.addEventListener("click", () => {
           if (hasInput && b.value === true) close((inputEl.value || "").trim() || null);
           else close(b.value);
@@ -1682,8 +1684,10 @@
     const n = parseInt(String(nivId || "").replace(/\D+/g, ""), 10);
     return Number.isFinite(n) ? n : 4000;
   }
+  // v319 : les boîtes partagées par un enseignant sont rangées avec les
+  // autres boîtes de l'élève (même règle, picto différent).
   function isAutoArrangedSubject(s) {
-    return !!s && !s.deleted && !s.sharedBoxId;
+    return !!s && !s.deleted;
   }
   function ensureAutoFolders() {
     if (typeof OrgTree === "undefined") return null;
@@ -1691,7 +1695,9 @@
     const own = subjects.filter(isAutoArrangedSubject);
     const p = OrgTree.plan(own.map((x) => ({ id: x.id, taxonomy: x.taxonomy || {} })), niveauRank);
     const wanted = new Map(p.folders.map((f) => [f.id, f]));
-    const toRemove = folders.filter((f) => !f.sharedClassId && !f.sharedClassRoot && !wanted.has(f.id));
+    // v319 : les anciens dossiers « classe » de l'élève sont retirés eux
+    // aussi (ses boîtes de classe sont désormais rangées comme les autres).
+    const toRemove = folders.filter((f) => !wanted.has(f.id));
     const toPersist = [];
     p.folders.forEach((w) => {
       const parentId = w.parentId === OrgTree.ROOT ? ROOT_FOLDER_ID : w.parentId;
@@ -1928,13 +1934,6 @@
     // Round 30 : un dossier-boîte vidé de ses fiches reste une boîte
     // (keepAsBox) — on ne transforme plus un dossier en boîte, ni l'inverse.
     return !!s.keepAsBox || cards.some((c) => !c.deleted && c.subject === s.id);
-  }
-  /** Un dossier est "vide" (éligible pour devenir une boîte) s'il n'a NI
-   *  sous-dossier NI boîte parmi ses enfants directs. */
-  function folderIsEmpty(folderId) {
-    const hasSubFolders = folders.some((f) => f.parentId === folderId);
-    const hasSubjectChildren = subjects.some((s) => s.folderId === folderId && isSubjectInRevisions(s) && !folders.some((f) => f.id === s.id));
-    return !hasSubFolders && !hasSubjectChildren;
   }
   /** Crée (si besoin) la boîte auto-liée à un dossier vide, prête à
    *  recevoir des fiches — c'est cet appel qui fait "devenir boîte" un
@@ -2871,7 +2870,7 @@
       const tree = buildClassTree(klass, boxes);
       const draw = (node, ul, depth) => {
         [...node.children.values()]
-          .sort((a, b) => a.name.localeCompare(b.name, "fr"))
+          .sort(compareOrgFolders)
           .forEach((child) => {
             const fkey = `${key}:${classPathKey(child.path)}`;
             const n = (function count(nd) {
@@ -3829,6 +3828,18 @@
     function rerender() {
       container.innerHTML = "";
       container.classList.add("picker-tree");
+      // v319 : liste imposée (boîtes partagées d'une classe, pour un
+      // évènement de cette classe) : seules ces boîtes sont proposées.
+      if (opts && Array.isArray(opts.onlyItems)) {
+        if (!opts.onlyItems.length) {
+          const none = document.createElement("li");
+          none.className = "field-hint";
+          none.textContent = "Aucune boîte n'est encore partagée avec cette classe.";
+          container.appendChild(none);
+        }
+        opts.onlyItems.forEach((it) => appendPickerBoiteRow(container, 0, it.id, it.name, it.count, ctx));
+        return;
+      }
       // v280 : « Toutes les boîtes » seulement s'il y a des boîtes dans les
       // révisions (dans le compte enseignant, toutes sont hors révisions).
       if (subjectIdsInFolder(ROOT_FOLDER_ID).length > 0) prependAllBoxesRootRow(container, ctx);
@@ -4034,7 +4045,7 @@
 
     if (ctx.mode === "multi") {
       const selection = new Set(ctx.initialSelection || []);
-      renderMultiBoitePicker(list, selection, undefined, { greyEmpty: !!ctx.greyEmpty, includeOutOfRevisions: !!ctx.includeOutOfRevisions });
+      renderMultiBoitePicker(list, selection, undefined, { greyEmpty: !!ctx.greyEmpty, includeOutOfRevisions: !!ctx.includeOutOfRevisions, onlyItems: ctx.onlyItems });
       if (actions) actions.hidden = false;
       if (confirmBtn) {
         confirmBtn.hidden = false;
@@ -4045,7 +4056,7 @@
         noneBtn.onclick = ctx.showNoneButton
           ? () => {
               selection.clear();
-              renderMultiBoitePicker(list, selection, undefined, { greyEmpty: !!ctx.greyEmpty, includeOutOfRevisions: !!ctx.includeOutOfRevisions });
+              renderMultiBoitePicker(list, selection, undefined, { greyEmpty: !!ctx.greyEmpty, includeOutOfRevisions: !!ctx.includeOutOfRevisions, onlyItems: ctx.onlyItems });
             }
           : null;
       }
@@ -4292,7 +4303,7 @@
     // page de la classe — on ne repousse plus le chemin personnel.
     for (const share of subject.sharedShares) {
       try {
-        await Sync.classes.updateSharedBoxCards(share.boxId, boxCards, undefined, subject.name, subject.link || null);
+        await Sync.classes.updateSharedBoxCards(share.boxId, boxCards, undefined, subject.name, subject.link || null, subject.taxonomy || {});
       } catch (e) {
         console.warn("Classes: échec de la mise à jour de la boîte partagée", e);
       }
@@ -4312,10 +4323,12 @@
         const rb = byId.get(share.boxId);
         if (!rb) continue;
         // Round 53 : seul le nom suit (plus le chemin personnel).
-        if (rb.subject_name === s.name && (rb.link === undefined || (rb.link || "") === (s.link || ""))) continue;
+        // v319 : la classification suit aussi (rangement automatique).
+        const sameTaxonomy = rb.taxonomy === undefined || JSON.stringify(rb.taxonomy || {}) === JSON.stringify(s.taxonomy || {});
+        if (rb.subject_name === s.name && (rb.link === undefined || (rb.link || "") === (s.link || "")) && sameTaxonomy) continue;
         const boxCards = cards.filter((c) => !c.deleted && c.subject === s.id);
         try {
-          await Sync.classes.updateSharedBoxCards(share.boxId, boxCards, undefined, s.name, s.link || null);
+          await Sync.classes.updateSharedBoxCards(share.boxId, boxCards, undefined, s.name, s.link || null, s.taxonomy || {});
         } catch (e) {
           console.warn("Classes : mise à jour d'une boîte partagée impossible", e);
         }
@@ -6163,12 +6176,12 @@
       if (input) input.value = wrongs[i] || "";
     });
   }
-  /* v262 : « Choisir une date » et « Aucune boîte/dossier liés » sont des
+  /* v262 : « Choisir une date » et « Aucune boîte » sont des
      textes d'exemple : même gris que les autres tant que rien n'est choisi
      (le texte change à plusieurs endroits — on le surveille). */
   [
     ["calendar-event-date-label", "Choisir une date"],
-    ["calendar-event-subject-btn", "Aucune boîte/dossier liés"],
+    ["calendar-event-subject-btn", "Aucune boîte"],
   ].forEach(([id, emptyText]) => {
     const node = el(id);
     if (!node) return;
@@ -8600,7 +8613,10 @@
     (e) => {
       const t = e.target && e.target.closest && e.target.closest('button, a[href], [role="button"], summary, input[type="checkbox"], input[type="radio"]');
       if (!t || t.disabled || t.closest(OWN_SOUND)) return;
-      playSound("click");
+      // v319 : son propre aux boutons « Valider / Confirmer / OK » et
+      // « Annuler » (attribut data-sound, sinon d'après le texte).
+      const kind = t.dataset.sound || (window.Sounds && t.tagName === "BUTTON" ? Sounds.kindForLabel(t.textContent) : "click");
+      playSound(kind);
     },
     true
   );
@@ -10046,20 +10062,32 @@
   let calendarMonthsAnchor = new Date();
   let calendarYearAnchor = new Date().getFullYear();
 
+  /* v319 : boîte partagée d'une classe liée à un évènement de cette classe
+     (lien « classbox:ID », ID = boîte partagée) ; son nom est gardé dans
+     l'évènement (classBoxNames) et dans ce cache. */
+  const classBoxNameCache = new Map();
+  function classBoxLinkName(id) {
+    if (classBoxNameCache.has(id)) return classBoxNameCache.get(id);
+    const ev = loadCalendarEvents().find((x) => x.classBoxNames && x.classBoxNames[id]);
+    if (ev) return ev.classBoxNames[id];
+    const own = subjects.find((s) => !s.deleted && (s.sharedShares || []).some((sh) => sh.boxId === id));
+    return own ? own.name : "Boîte de la classe";
+  }
   function calendarLinkLabel(linkId) {
-    if (!linkId) return "Aucune boîte/dossier liés";
+    if (!linkId) return "Aucune boîte";
     const [type, id] = linkId.split(":");
+    if (type === "classbox") return classBoxLinkName(id);
     if (type === "subject") return subjectName(id);
     const f = folders.find((x) => x.id === id);
     if (!f && subjects.some((x) => x.id === id)) return subjectName(id);
-    return f ? `${f.name} (dossier)` : "Aucune boîte/dossier liés";
+    return f ? `${f.name} (dossier)` : "Aucune boîte";
   }
   /** Round 18, item 13 : libellé du bouton pour un ENSEMBLE de liens
-   *  (0, 1 ou plusieurs boîtes) — "Aucune boîte/dossier liés" si vide, le
+   *  (0, 1 ou plusieurs boîtes) — "Aucune boîte" si vide, le
    *  nom direct s'il n'y en a qu'un, sinon un décompte. */
   function calendarLinkIdsLabel(linkIds) {
     const arr = Array.from(linkIds || []);
-    if (arr.length === 0) return "Aucune boîte/dossier liés";
+    if (arr.length === 0) return "Aucune boîte";
     if (arr.length === 1) return calendarLinkLabel(arr[0]);
     return `${arr.length} boîtes liées`;
   }
@@ -10113,6 +10141,7 @@
     if (!linkId) return false;
     const [type, id] = linkId.split(":");
     if (type === "subject") return subjects.some((x) => x.id === id && !x.deleted);
+    if (type === "classbox") return true;
     if (type === "folder") return folders.some((x) => x.id === id && !x.deleted) || subjects.some((x) => x.id === id && !x.deleted);
     return false;
   }
@@ -10339,7 +10368,37 @@
     };
     new MutationObserver(syncAddLabel).observe(calendarEventSubjectBtn, { attributes: true, attributeFilter: ["class"] });
     syncAddLabel();
-    calendarEventSubjectAdd.addEventListener("click", () => {
+    calendarEventSubjectAdd.addEventListener("click", async () => {
+      // v319 : évènement d'une classe → seules les boîtes partagées avec
+      // cette classe sont proposées (y compris celles de la Librairie).
+      const classSelect = el("calendar-event-class-select");
+      const classField = el("calendar-event-class-field");
+      const classId = classSelect && classField && (!classField.hidden || classField.dataset.forced === "1") ? classSelect.value : "";
+      if (classId && Sync.isConfigured()) {
+        const rows = dedupeSharedBoxRows(await Sync.classes.listSharedBoxes(classId));
+        rows.forEach((b) => classBoxNameCache.set(b.id, b.subject_name || "Boîte"));
+        const items = rows
+          .map((b) => ({ id: `classbox:${b.id}`, name: b.subject_name || "Boîte", count: (b.cards || []).length }))
+          .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+        openBoitePickerView({
+          mode: "multi",
+          robotMessage: "Quelles boîtes de la classe faut-il réviser ?",
+          initialSelection: Array.from(calendarEventLinkIds).filter((l) => l.startsWith("classbox:")),
+          showNoneButton: true,
+          onlyItems: items,
+          onConfirm: (selection) => {
+            calendarEventLinkIds = new Set(Array.from(selection));
+            calendarEventSubjectBtn.textContent = calendarLinkIdsLabel(calendarEventLinkIds);
+            closeBoitePickerView();
+          },
+          onNone: () => {
+            calendarEventLinkIds = new Set();
+            calendarEventSubjectBtn.textContent = calendarLinkIdsLabel(calendarEventLinkIds);
+            closeBoitePickerView();
+          },
+        });
+        return;
+      }
       openBoitePickerView({
         mode: "multi",
         // Round 18, item 13 : ce message est donné par le robot plutôt
@@ -10442,6 +10501,11 @@
       el("calendar-event-date").value = eventToEdit.date;
       el("calendar-event-date-label").textContent = formatCalendarDate(eventToEdit.date);
       calendarEventLinkIds = new Set(eventLinkIds(eventToEdit));
+      // v319 : évènement de classe → ses boîtes sont les boîtes partagées
+      // envoyées aux élèves (classShare.boxIds).
+      if (eventToEdit.classShare && Array.isArray(eventToEdit.classShare.boxIds) && eventToEdit.classShare.boxIds.length) {
+        calendarEventLinkIds = new Set(eventToEdit.classShare.boxIds.map((id) => `classbox:${id}`));
+      }
       el("calendar-event-subject-btn").textContent = calendarLinkIdsLabel(calendarEventLinkIds);
       if (commentInput) commentInput.value = eventToEdit.comment || "";
       if (title) title.textContent = "Modifier l'événement";
@@ -10684,15 +10748,25 @@
         // partages avec cette classe — une boîte pas encore partagée l'est
         // automatiquement).
         const klassForBoxes = (await Sync.classes.listAsTeacher()).find((k) => k.id === selectedClassId);
-        const boxIds = await ensureEventBoxesSharedWithClass(ev, selectedClassId, klassForBoxes ? klassForBoxes.name : "");
+        // v319 : boîtes déjà partagées avec la classe, choisies directement.
+        const classBoxIds = linkIdsArr.filter((l) => l.startsWith("classbox:")).map((l) => l.slice("classbox:".length));
+        ev.classBoxNames = Object.fromEntries(classBoxIds.map((id) => [id, classBoxLinkName(id)]));
+        const ownBoxIds = await ensureEventBoxesSharedWithClass(ev, selectedClassId, klassForBoxes ? klassForBoxes.name : "");
+        const boxIds = [...new Set([...classBoxIds, ...ownBoxIds])];
         if (ev.classShare && ev.classShare.classId === selectedClassId) {
           const res = await Sync.classes.updateSharedEvent(ev.classShare.remoteId, titleVal, dateVal, boxIds);
           if (res && !res.error) ev.classShare = { ...ev.classShare, boxIds: res.boxIdsMissing ? null : boxIds };
           if (res && res.boxIdsMissing) warnSharedEventBoxesMigration();
+          // v319 : un échec n'est plus silencieux (les élèves ne verraient
+          // pas la modification).
+          if (res && res.error) await robotAlert("L'évènement est enregistré dans ton agenda, mais n'a pas pu être mis à jour pour la classe : " + res.error);
         } else {
           const klass = klassForBoxes;
           const { data, error, boxIdsMissing } = await Sync.classes.shareEvent(selectedClassId, titleVal, dateVal, boxIds);
           if (boxIdsMissing) warnSharedEventBoxesMigration();
+          // v319 : un échec n'est plus silencieux (avant, l'évènement restait
+          // seulement dans l'agenda de l'enseignant, sans que rien ne le dise).
+          if (error || !data) await robotAlert("L'évènement est enregistré dans ton agenda, mais n'a pas pu être envoyé à la classe : " + (error || "erreur inconnue") + ". Vérifie ta connexion puis enregistre-le de nouveau.");
           if (!error && data) {
             ev.classShare = { classId: selectedClassId, className: klass ? klass.name : "", remoteId: data.id, boxIds: boxIdsMissing ? null : boxIds };
             // Round 10, item 10 : message automatique dans la messagerie de
@@ -14281,13 +14355,21 @@
         await removeClassMirrors(klass.id);
       }
       for (const klass of myClasses.filter((k) => !meId || k.teacher_id !== meId)) {
-        const rootId = await ensureClassMirrorFolder(klass);
-        usedMirrorFolderIds.add(rootId);
-        const boxes = dedupeSharedBoxRows(await Sync.classes.listSharedBoxes(klass.id));
-        for (const box of boxes) {
-          const pathNames = Array.isArray(box.folder_path) ? box.folder_path : [];
-          const targetFolderId = await ensureClassMirrorFolderPath(klass, rootId, pathNames, usedMirrorFolderIds);
-          await reconcileSharedBox(klass, box, targetFolderId);
+        // v319 : plus de dossiers « classe » chez l'élève — les boîtes
+        // partagées sont rangées avec ses autres boîtes (ensureAutoFolders).
+        // Une boîte qui échoue ne bloque plus le reste de la classe, ni ses
+        // évènements (agenda de l'élève).
+        try {
+          const boxes = dedupeSharedBoxRows(await Sync.classes.listSharedBoxes(klass.id));
+          for (const box of boxes) {
+            try {
+              await reconcileSharedBox(klass, box, null);
+            } catch (e) {
+              console.warn("Classes : boîte partagée non reçue", box && box.id, e);
+            }
+          }
+        } catch (e) {
+          console.warn("Classes : boîtes partagées non reçues pour cette classe", e);
         }
         try {
           const remoteEvents = await Sync.classes.listSharedEvents(klass.id);
@@ -14307,6 +14389,9 @@
         }
       }
       pruneStaleSharedEvents(remoteEventIds, fetchedEventClassIds);
+      // v319 : range les boîtes reçues, puis retire les anciens dossiers
+      // de classe, désormais vides.
+      ensureAutoFolders();
       await pruneStaleClassMirrorFolders(usedMirrorFolderIds);
       // Round 10, item 2 : les collections prises dans la Bibliothèque sont
       // maintenant, elles aussi, des miroirs en lecture seule — synchronisées
@@ -14585,7 +14670,7 @@
       let share = subject.sharedShares.find((x) => x.classId === classId);
       if (!share) {
         const boxCards = cards.filter((c) => !c.deleted && c.subject === id);
-        const { data, error } = await Sync.classes.shareBox(classId, subject.name, boxCards, [], { link: subject.link || "" }); // round 53 : racine de la classe
+        const { data, error } = await Sync.classes.shareBox(classId, subject.name, boxCards, [], { link: subject.link || "", taxonomy: subject.taxonomy || {} }); // round 53 : racine de la classe
         if (error || !data) continue;
         share = { classId, className, boxId: data.id };
         subject.sharedShares.push(share);
@@ -14704,47 +14789,10 @@
     if (kept.length !== events.length) saveCalendarEvents(kept);
   }
 
-  /** Round 3, item 1 : dossier racine (auto-créé, une fois par classe) qui
-   *  représente une classe suivie dans l'arborescence Organisation — porte
-   *  l'icône "classe" (voir renderTreeLevel) et sert de racine à la
-   *  reconstitution de l'organisation du prof. */
-  async function ensureClassMirrorFolder(klass) {
-    let root = folders.find((f) => f.sharedClassId === klass.id && f.sharedClassRoot);
-    if (!root) {
-      root = newFolder(klass.name, ROOT_FOLDER_ID);
-      root.sharedClassId = klass.id;
-      root.sharedClassRoot = true;
-      await persistFolder(root);
-      folders.push(root);
-    } else if (root.name !== klass.name) {
-      root.name = klass.name;
-      root.updatedAt = new Date().toISOString();
-      await persistFolder(root);
-    }
-    return root.id;
-  }
-
-  /** Round 3, item 1 : recrée (ou réutilise) la chaîne de sous-dossiers
-   *  `pathNames` sous le dossier racine de la classe, chacun marqué
-   *  `sharedClassId` (donc en lecture seule côté élève) — reflète
-   *  l'organisation faite par le prof, sans que l'élève ait la main
-   *  dessus. Retourne l'id du dossier local où placer la boîte. */
-  async function ensureClassMirrorFolderPath(klass, rootId, pathNames, usedMirrorFolderIds) {
-    let parentId = rootId;
-    for (const name of pathNames) {
-      let f = folders.find((x) => x.sharedClassId === klass.id && x.parentId === parentId && x.name === name);
-      if (!f) {
-        f = newFolder(name, parentId);
-        f.sharedClassId = klass.id;
-        await persistFolder(f);
-        folders.push(f);
-      }
-      usedMirrorFolderIds.add(f.id);
-      parentId = f.id;
-    }
-    return parentId;
-  }
-
+  /* v319 : les dossiers « classe » de l'élève (ensureClassMirrorFolder,
+     ensureClassMirrorFolderPath) ont été supprimés : les boîtes partagées
+     sont rangées avec les autres boîtes (ensureAutoFolders). Les anciens
+     dossiers, une fois vides, sont retirés ci-dessous. */
   /** Round 3, item 1 : nettoie les dossiers de miroir de classe qu'une
    *  réorganisation côté prof a rendus obsolètes (boîte déplacée ailleurs,
    *  classe quittée...). Ne supprime que des dossiers effectivement vides
@@ -14757,6 +14805,7 @@
     for (const f of stale) {
       if (!folderIsEmpty(f.id)) continue;
       folders = folders.filter((x) => x.id !== f.id);
+      await pushFolderDeleted(f);
       await DB.removeFolder(f.id);
     }
   }
@@ -14861,6 +14910,7 @@
       subject.sharedClassName = klass.name;
       subject.sharedFromLibrary = !!box.library_collection_id;
       if (box.link) subject.link = String(box.link);
+      if (box.taxonomy && typeof box.taxonomy === "object") subject.taxonomy = box.taxonomy;
       await persistSubject(subject);
       subjects.push(subject);
     } else {
@@ -14881,9 +14931,9 @@
         else delete subject.link;
         changed = true;
       }
-      if (targetFolderId != null && subject.folderId !== targetFolderId) {
-        // Le prof a réorganisé ses dossiers : la copie miroir suit aussi.
-        subject.folderId = targetFolderId;
+      // v319 : la classification suit (rangement automatique chez l'élève).
+      if (box.taxonomy && typeof box.taxonomy === "object" && JSON.stringify(subject.taxonomy || {}) !== JSON.stringify(box.taxonomy)) {
+        subject.taxonomy = box.taxonomy;
         changed = true;
       }
       if (changed) {
@@ -15177,81 +15227,49 @@
       .sort((a, b) => a.date.localeCompare(b.date));
   }
 
-  /** Regroupe une liste de boîtes partagées (chacune avec `folder_path`,
-   *  un tableau de noms de dossiers) en arbre, pour un rendu indenté sans
-   *  dépendre de l'arborescence Organisation (qui n'existe que côté prof
-   *  — côté élève, elle est reconstituée en local mais pas nécessairement
-   *  à jour au moment d'ouvrir cette page). */
-  function buildSharedBoxesTree(boxes) {
-    const root = { name: null, children: new Map(), boxes: [] };
-    for (const box of boxes) {
-      let node = root;
-      for (const segment of Array.isArray(box.folder_path) ? box.folder_path : []) {
-        if (!node.children.has(segment)) node.children.set(segment, { name: segment, children: new Map(), boxes: [] });
-        node = node.children.get(segment);
-      }
-      node.boxes.push(box);
-    }
-    return root;
-  }
-  function renderSharedBoxesTreeHtml(node, depth) {
-    // Même logique visuelle que l'explorateur de Fiches : dossiers d'abord,
-    // puis boîtes ; nom aligné à gauche, nombre de fiches à droite.
-    let html = "";
-    for (const child of node.children.values()) {
-      html += `<div class="class-tree-row class-tree-row--folder" style="--depth:${depth}">${iconSvgMarkup("folder", "class-tree-icon")}<span class="class-tree-name">${escapeHtml(child.name)}</span></div>`;
-      html += renderSharedBoxesTreeHtml(child, depth + 1);
-    }
-    for (const box of node.boxes) {
-      const n = (box.cards || []).length;
-      html += `<div class="class-tree-row" style="--depth:${depth}">${orgIconMarkup("orgBoite")}<span class="class-tree-name">${escapeHtml(box.subject_name)}</span><span class="class-tree-count">${n} fiche${n > 1 ? "s" : ""}</span></div>`;
-    }
-    return html;
-  }
-
   /* ---------------------------------------------------------
-     Round 53 : arborescence propre à la classe. Les boîtes partagées
-     arrivent à la racine de la classe ; l'enseignant crée des dossiers et
-     range les boîtes comme dans l'organisation des boîtes (menu « ⌄ » de
-     chaque ligne : renommer, déplacer, supprimer, sous-dossier). Chaque
-     dossier = un chemin de noms ; les dossiers vides sont gardés dans
-     classes.box_folders, le dossier d'une boîte dans son folder_path.
+     v319 : boîtes d'une classe rangées AUTOMATIQUEMENT, comme
+     l'Organisation (règle OrgTree : dossier du niveau s'il y a plusieurs
+     niveaux, sous-dossier de la matière s'il y a plusieurs matières,
+     « Autres », « À classer »), d'après la classification de chaque boîte
+     partagée (colonne `taxonomy`). Plus de dossiers faits à la main par
+     l'enseignant (ancien `folder_path` / `classes.box_folders`, Round 53,
+     ignorés). Nœud : { name, path (ids des dossiers), autoOrder,
+     children: Map, boxes }.
   --------------------------------------------------------- */
   const classPathKey = (p) => JSON.stringify(p || []);
-  const classPathLabel = (p) => (p && p.length ? p.join(" › ") : "Racine de la classe");
-  const classPathStartsWith = (p, prefix) => prefix.length <= p.length && prefix.every((x, i) => p[i] === x);
-  function classFolderList(klass, boxes) {
-    const map = new Map();
-    const add = (p) => {
-      for (let i = 1; i <= p.length; i++) map.set(classPathKey(p.slice(0, i)), p.slice(0, i));
-    };
-    (Array.isArray(klass.box_folders) ? klass.box_folders : []).forEach((p) => Array.isArray(p) && p.length && add(p));
-    boxes.forEach((b) => Array.isArray(b.folder_path) && b.folder_path.length && add(b.folder_path));
-    return [...map.values()].sort((a, b) => a.join("\u0000").localeCompare(b.join("\u0000"), "fr"));
-  }
   function buildClassTree(klass, boxes) {
     const root = { name: null, path: [], children: new Map(), boxes: [] };
-    const nodeFor = (path) => {
-      let node = root;
-      path.forEach((seg, i) => {
-        if (!node.children.has(seg)) node.children.set(seg, { name: seg, path: path.slice(0, i + 1), children: new Map(), boxes: [] });
-        node = node.children.get(seg);
-      });
-      return node;
+    if (typeof OrgTree === "undefined") {
+      root.boxes = boxes.slice();
+      return root;
+    }
+    const p = OrgTree.plan(boxes.map((b) => ({ id: b.id, taxonomy: b.taxonomy || {} })), niveauRank);
+    const byId = new Map(p.folders.map((f) => [f.id, f]));
+    const nodes = new Map();
+    const nodeOf = (fid) => {
+      if (fid == null || fid === OrgTree.ROOT || !byId.has(fid)) return root;
+      if (nodes.has(fid)) return nodes.get(fid);
+      const f = byId.get(fid);
+      const parent = nodeOf(f.parentId);
+      const n = { name: f.name, path: [...parent.path, f.id], autoOrder: f.order, children: new Map(), boxes: [] };
+      parent.children.set(f.id, n);
+      nodes.set(fid, n);
+      return n;
     };
-    classFolderList(klass, boxes).forEach(nodeFor);
-    boxes.forEach((b) => nodeFor(Array.isArray(b.folder_path) ? b.folder_path : []).boxes.push(b));
+    p.folders.forEach((f) => nodeOf(f.id));
+    boxes.forEach((b) => nodeOf(p.place[b.id]).boxes.push(b));
     return root;
   }
   function renderClassBoxesTree(container, klass, boxes, isTeacher) {
     container.innerHTML = "";
-    const tree = buildClassTree(klass, boxes);
-    if (boxes.length === 0 && tree.children.size === 0) {
+    if (boxes.length === 0) {
       container.innerHTML = `<p class="class-detail-empty">Aucune boîte partagée pour l'instant.</p>`;
       return;
     }
+    const tree = buildClassTree(klass, boxes);
     // Round 54 : menu « ⌄ » comme dans l'organisation des boîtes (petite
-    // liste sous la ligne), plus de choix posés par le robot.
+    // liste sous la ligne). v319 : seul « Retirer de la classe » reste.
     const attachMenu = (row, items) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -15261,35 +15279,23 @@
       const pop = document.createElement("div");
       pop.className = "org-actions-popover class-tree-popover";
       pop.hidden = true;
-      const fill = (list) => {
-        pop.innerHTML = "";
-        list.forEach((it) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "org-actions-popover-item" + (it.danger ? " org-actions-popover-item--danger" : "") + (it.sub ? " org-actions-popover-item--sub" : "");
-          b.innerHTML = `${it.icon || ""}<span>${escapeHtml(it.label)}</span>`;
-          b.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (it.children) {
-              fill(it.children);
-              const head = document.createElement("span");
-              head.className = "class-tree-popover-head";
-              head.textContent = it.children.length ? "Déplacer vers :" : "Aucun autre dossier : crée-en un avec « + Dossier ».";
-              pop.prepend(head);
-              return;
-            }
-            closeAllOrgActionPopovers();
-            it.run();
-          });
-          pop.appendChild(b);
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "org-actions-popover-item" + (it.danger ? " org-actions-popover-item--danger" : "");
+        b.innerHTML = `${it.icon || ""}<span>${escapeHtml(it.label)}</span>`;
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeAllOrgActionPopovers();
+          it.run();
         });
-      };
+        pop.appendChild(b);
+      });
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         const willOpen = pop.hidden;
         closeAllOrgActionPopovers();
         if (!willOpen) return;
-        fill(items);
         pop.hidden = false;
         const r = btn.getBoundingClientRect();
         pop.classList.toggle("org-actions-popover--flip-up", window.innerHeight - r.bottom < pop.offsetHeight + 12);
@@ -15298,40 +15304,15 @@
       row.appendChild(btn);
       row.appendChild(pop);
     };
-    const destinations = (excludePath, current, onPick) =>
-      [[], ...classFolderList(klass, boxes)]
-        .filter((p) => !excludePath || !classPathStartsWith(p, excludePath))
-        .filter((p) => classPathKey(p) !== classPathKey(current))
-        .map((p) => ({
-          label: p.length ? p.join(" › ") : "Racine de la classe",
-          icon: iconSvgMarkup("folder", "icon-inline-svg"),
-          sub: true,
-          run: () => onPick(p),
-        }));
     const draw = (node, depth) => {
-      [...node.children.values()]
-        .sort((a, b) => a.name.localeCompare(b.name, "fr"))
-        .forEach((child) => {
-          const row = document.createElement("div");
-          row.className = "class-tree-row class-tree-row--folder";
-          row.style.setProperty("--depth", depth);
-          row.innerHTML = `${iconSvgMarkup("folder", "class-tree-icon")}<span class="class-tree-name">${escapeHtml(child.name)}</span>`;
-          if (isTeacher) {
-            const parent = child.path.slice(0, -1);
-            attachMenu(row, [
-              { label: "Nouveau sous-dossier", icon: iconSvgMarkup("folder", "icon-inline-svg"), run: () => classTreeCreateFolder(klass, boxes, child.path) },
-              { label: "Renommer", icon: orgIconMarkup("orgRename"), run: () => classTreeRenameFolder(klass, boxes, child.path) },
-              {
-                label: "Déplacer",
-                icon: orgIconMarkup("orgMove"),
-                children: destinations(child.path, parent, (dest) => classTreeMoveFolder(klass, boxes, child.path, dest)),
-              },
-              { label: "Supprimer", icon: orgIconMarkup("orgDelete"), danger: true, run: () => classTreeDeleteFolder(klass, boxes, child.path) },
-            ]);
-          }
-          container.appendChild(row);
-          draw(child, depth + 1);
-        });
+      [...node.children.values()].sort(compareOrgFolders).forEach((child) => {
+        const row = document.createElement("div");
+        row.className = "class-tree-row class-tree-row--folder";
+        row.style.setProperty("--depth", depth);
+        row.innerHTML = `${iconSvgMarkup("folder", "class-tree-icon")}<span class="class-tree-name">${escapeHtml(child.name)}</span>`;
+        container.appendChild(row);
+        draw(child, depth + 1);
+      });
       [...node.boxes]
         .sort((a, b) => (a.subject_name || "").localeCompare(b.subject_name || "", "fr"))
         .forEach((box) => {
@@ -15341,104 +15322,12 @@
           row.style.setProperty("--depth", depth);
           row.innerHTML = `<span class="class-tree-name">${escapeHtml(box.subject_name)}</span><span class="class-tree-count">${n} fiche${n > 1 ? "s" : ""}</span>`;
           if (isTeacher) {
-            attachMenu(row, [
-              {
-                label: "Déplacer",
-                icon: orgIconMarkup("orgMove"),
-                children: destinations(null, box.folder_path || [], (dest) => classTreeApply(klass, boxes, classFolderList(klass, boxes), [[box, dest]])),
-              },
-              { label: "Retirer de la classe", icon: orgIconMarkup("orgDelete"), danger: true, run: () => classTreeRemoveBox(klass, boxes, box) },
-            ]);
+            attachMenu(row, [{ label: "Retirer de la classe", icon: orgIconMarkup("orgDelete"), danger: true, run: () => classTreeRemoveBox(klass, boxes, box) }]);
           }
           container.appendChild(row);
         });
     };
     draw(tree, 0);
-  }
-  /** Applique un renommage/déplacement de dossier (préfixe `from` → `to`) aux
-   *  dossiers de la classe et aux boîtes concernées, puis enregistre. */
-  async function classTreeApply(klass, boxes, nextFolders, boxChanges) {
-    const res = await Sync.classes.updateBoxFolders(klass.id, nextFolders);
-    if (res.error && !res.missing) {
-      await robotAlert("Erreur lors de l'enregistrement des dossiers : " + res.error);
-      return false;
-    }
-    if (!res.error) klass.box_folders = nextFolders;
-    for (const [box, path] of boxChanges) {
-      const r = await Sync.classes.updateSharedBoxPath(box.id, path);
-      if (r.error) {
-        await robotAlert("Erreur lors du rangement de « " + box.subject_name + " » : " + r.error);
-        return false;
-      }
-      box.folder_path = path;
-    }
-    if (res.missing && nextFolders.some((p) => !boxes.some((b) => classPathStartsWith(b.folder_path || [], p)))) {
-      await robotAlert("Les dossiers vides seront gardés après la mise à jour du serveur (script round53_migration.sql). Les dossiers qui contiennent des boîtes fonctionnent déjà.");
-    }
-    if (classDetailContext && classDetailContext.klass.id === klass.id) renderClassDetailView();
-    return true;
-  }
-  function classTreeRePrefix(klass, boxes, from, to) {
-    const swap = (p) => (classPathStartsWith(p, from) ? [...to, ...p.slice(from.length)] : p);
-    const seen = new Set();
-    const nextFolders = classFolderList(klass, boxes)
-      .map(swap)
-      .filter((p) => p.length && !seen.has(classPathKey(p)) && seen.add(classPathKey(p)));
-    const boxChanges = boxes
-      .filter((b) => classPathStartsWith(b.folder_path || [], from))
-      .map((b) => [b, swap(b.folder_path || [])]);
-    return { nextFolders, boxChanges };
-  }
-  function classSiblingNames(klass, boxes, parentPath) {
-    return classFolderList(klass, boxes)
-      .filter((p) => p.length === parentPath.length + 1 && classPathStartsWith(p, parentPath))
-      .map((p) => p[p.length - 1].toLowerCase());
-  }
-  async function classTreeAskName(klass, boxes, parentPath, question, current) {
-    const raw = await robotPrompt(question, current || "");
-    const name = (raw || "").trim();
-    if (!name || name === current) return null;
-    if (classSiblingNames(klass, boxes, parentPath).includes(name.toLowerCase())) {
-      await robotAlert(`Il y a déjà un dossier « ${name} » à cet endroit.`);
-      return null;
-    }
-    return name;
-  }
-  async function classTreeCreateFolder(klass, boxes, parentPath) {
-    const name = await classTreeAskName(klass, boxes, parentPath, "Nom du nouveau dossier :");
-    if (!name) return;
-    await classTreeApply(klass, boxes, [...classFolderList(klass, boxes), [...parentPath, name]], []);
-  }
-  async function classTreeRenameFolder(klass, boxes, path) {
-    const name = path[path.length - 1];
-    const parent = path.slice(0, -1);
-    const next = await classTreeAskName(klass, boxes, parent, "Nouveau nom du dossier :", name);
-    if (!next) return;
-    const { nextFolders, boxChanges } = classTreeRePrefix(klass, boxes, path, [...parent, next]);
-    return classTreeApply(klass, boxes, nextFolders, boxChanges);
-  }
-  async function classTreeMoveFolder(klass, boxes, path, dest) {
-    const name = path[path.length - 1];
-    if (classSiblingNames(klass, boxes, dest).includes(name.toLowerCase())) {
-      await robotAlert(`Il y a déjà un dossier « ${name} » à cet endroit.`);
-      return;
-    }
-    const { nextFolders, boxChanges } = classTreeRePrefix(klass, boxes, path, [...dest, name]);
-    return classTreeApply(klass, boxes, nextFolders, boxChanges);
-  }
-  async function classTreeDeleteFolder(klass, boxes, path) {
-    const name = path[path.length - 1];
-    const parent = path.slice(0, -1);
-    const inside = boxes.filter((b) => classPathStartsWith(b.folder_path || [], path)).length;
-    const ok = await robotConfirm(
-      inside
-        ? `Supprimer le dossier « ${name} » ? Son contenu (${inside} boîte${inside > 1 ? "s" : ""}) remonte d'un niveau ; aucune boîte n'est retirée de la classe.`
-        : `Supprimer le dossier « ${name} » ?`,
-      { okLabel: "Supprimer", danger: true }
-    );
-    if (!ok) return;
-    const { nextFolders, boxChanges } = classTreeRePrefix(klass, boxes, path, parent);
-    return classTreeApply(klass, boxes, nextFolders, boxChanges);
   }
   /** Round 54 : retirer une boîte partagée de la classe (les élèves n'en
    *  ont plus la copie ; la boîte de l'enseignant n'est pas touchée). */
@@ -15615,11 +15504,6 @@
 
     const boxesEl = el("class-detail-boxes");
     if (boxesEl) renderClassBoxesTree(boxesEl, klass, sharedBoxes, isTeacher);
-    const newFolderBtn = el("class-detail-new-folder-btn");
-    if (newFolderBtn) {
-      newFolderBtn.hidden = !isTeacher;
-      newFolderBtn.onclick = () => classTreeCreateFolder(klass, sharedBoxes, []);
-    }
 
     const events = classUpcomingEvents(klass.id, role);
     const eventsList = el("class-detail-events");
@@ -15661,8 +15545,8 @@
     if (eventsEmpty) eventsEmpty.hidden = events.length > 0;
     // v248 : résumés des blocs (visibles même blocs fermés).
     const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
-    setInfoBlockSummary("class-detail-boxes-summary", plural(sharedBoxes.length, "boîte", "boîtes"));
-    setInfoBlockSummary("class-detail-agenda-summary", events.length ? plural(events.length, "évènement à venir", "évènements à venir") : "rien à venir");
+    // v319 : plus de résumé pour les boîtes et l'agenda (les boutons
+    // « + Ajouter… » de l'enseignant prennent leur place).
     setInfoBlockSummary("class-detail-students-summary", typeof count === "number" ? plural(count, "élève", "élèves") : "");
     applyInfoBlockStates(el("view-class-detail"));
     renderClassStudents(klass, isTeacher);
@@ -15830,7 +15714,7 @@
       await robotAlert("Impossible de charger les fiches de cette boîte. Vérifie ta connexion et réessaie.");
       return;
     }
-    const { error } = await Sync.classes.shareBox(ctx.klass.id, name, boxCards, [], { libraryCollectionId: col.id, link: col.link || "" });
+    const { error } = await Sync.classes.shareBox(ctx.klass.id, name, boxCards, [], { libraryCollectionId: col.id, link: col.link || "", taxonomy: col.taxonomy || {} });
     if (error) {
       if (/library_class_limit|library_class_box_limit/.test(error)) {
         const r = await Sync.billing.classUsage();
@@ -15920,13 +15804,14 @@
         libraryOptions,
         includeOutOfRevisions: true,
         onPick: async (kind, id) => {
-          let name, boxCards, folderPathNames, afterShare, boxLink;
+          let name, boxCards, folderPathNames, afterShare, boxLink, boxTaxonomy;
           if (kind === "library") {
             const col = libraryOptions.find((c) => c.id === id);
             if (!col) return;
             if (await blockLibraryShareToClass(klass.id)) return;
             name = col.name;
             boxLink = col.link || "";
+            boxTaxonomy = col.taxonomy || {};
             boxCards = await fetchFullLibraryCards(col, "Il faut être abonné pour partager cette boîte de la Librairie avec une classe.");
             if (!boxCards) return;
             folderPathNames = [];
@@ -15950,6 +15835,7 @@
             }
             name = subject.name;
             boxLink = subject.link || "";
+            boxTaxonomy = subject.taxonomy || {};
             boxCards = cards.filter((c) => !c.deleted && c.subject === id);
             // Round 53 : n'hérite d'aucune arborescence (racine de la classe).
             folderPathNames = [];
@@ -15965,7 +15851,7 @@
               } catch (e) { /* best-effort */ }
             };
           }
-          const { data, error } = await Sync.classes.shareBox(klass.id, name, boxCards, folderPathNames, kind === "library" ? { libraryCollectionId: id, link: boxLink } : { link: boxLink });
+          const { data, error } = await Sync.classes.shareBox(klass.id, name, boxCards, folderPathNames, kind === "library" ? { libraryCollectionId: id, link: boxLink, taxonomy: boxTaxonomy } : { link: boxLink, taxonomy: boxTaxonomy });
           closeBoitePickerView();
           if (error) {
             await robotAlert("Erreur lors du partage : " + error);
@@ -16002,7 +15888,7 @@
         if (meta.name && meta.name !== subject.name) subject.name = meta.name;
         subject.updatedAt = new Date().toISOString();
         await persistSubject(subject);
-        const { data, error } = await Sync.classes.shareBox(klass.id, subject.name, boxCards, [], { link: subject.link || "" });
+        const { data, error } = await Sync.classes.shareBox(klass.id, subject.name, boxCards, [], { link: subject.link || "", taxonomy: subject.taxonomy || {} });
         if (error) {
           await robotAlert("Erreur lors du partage : " + error);
           return;
