@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v320";
+  const APP_VERSION = "v321";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -10761,8 +10761,7 @@
         // v319 : boîtes déjà partagées avec la classe, choisies directement.
         const classBoxIds = linkIdsArr.filter((l) => l.startsWith("classbox:")).map((l) => l.slice("classbox:".length));
         ev.classBoxNames = Object.fromEntries(classBoxIds.map((id) => [id, classBoxLinkName(id)]));
-        const ownBoxIds = await ensureEventBoxesSharedWithClass(ev, selectedClassId, klassForBoxes ? klassForBoxes.name : "");
-        const boxIds = [...new Set([...classBoxIds, ...ownBoxIds])];
+        const boxIds = await eventClassBoxIds(ev, selectedClassId, klassForBoxes ? klassForBoxes.name : "");
         if (ev.classShare && ev.classShare.classId === selectedClassId) {
           const res = await Sync.classes.updateSharedEvent(ev.classShare.remoteId, titleVal, dateVal, boxIds);
           if (res && !res.error) ev.classShare = { ...ev.classShare, boxIds: res.boxIdsMissing ? null : boxIds };
@@ -14671,10 +14670,32 @@
      de l'évènement reçu (Révisions conseillées, mode sprint).
   --------------------------------------------------------- */
   function eventOwnBoxSubjectIds(ev) {
-    return revisionTreeBoxIds(revisionTreeForEvent(ev)).filter((id) => {
+    // v321 : boîtes liées lues directement dans les liens de l'évènement
+    // (avant : via l'arbre des révisions, qui écartait les boîtes « en
+    // pause » — donc toutes celles du compte enseignant).
+    const ids = new Set();
+    eventLinkIds(ev).forEach((linkId) => {
+      const [type, id] = String(linkId || "").split(":");
+      if (type === "subject") ids.add(id);
+      else if (type === "folder") {
+        if (subjects.some((x) => x.id === id)) ids.add(id);
+        allSubjectIdsInFolder(id).forEach((x) => ids.add(x));
+      }
+    });
+    return [...ids].filter((id) => {
       const s = subjects.find((x) => x.id === id);
       return s && !s.deleted && !s.sharedBoxId && !(s.fromLibrary && s.libraryOriginId);
     });
+  }
+  /** v321 : boîtes partagées (ids `shared_boxes`) à envoyer avec un
+   *  évènement de classe : celles choisies dans la liste de la classe
+   *  (liens « classbox: ») et les boîtes à soi liées (partagées au besoin). */
+  async function eventClassBoxIds(ev, classId, className) {
+    const picked = eventLinkIds(ev)
+      .filter((l) => String(l).startsWith("classbox:"))
+      .map((l) => String(l).slice("classbox:".length));
+    const own = await ensureEventBoxesSharedWithClass(ev, classId, className);
+    return [...new Set([...picked, ...own])];
   }
   async function ensureEventBoxesSharedWithClass(ev, classId, className) {
     const out = [];
@@ -14716,7 +14737,10 @@
       let changed = false;
       for (const ev of events) {
         if (!ev.classShare || !ev.classShare.remoteId || !ev.date || calendarDiffDays(ev.date) < 0) continue;
-        const boxIds = await ensureEventBoxesSharedWithClass(ev, ev.classShare.classId, ev.classShare.className || "");
+        // v321 : sans les boîtes choisies dans la liste de la classe, ce
+        // rattrapage renvoyait une liste vide et effaçait les boîtes chez
+        // les élèves.
+        const boxIds = await eventClassBoxIds(ev, ev.classShare.classId, ev.classShare.className || "");
         if (JSON.stringify(ev.classShare.boxIds || null) === JSON.stringify(boxIds)) continue;
         const res = await Sync.classes.updateSharedEvent(ev.classShare.remoteId, ev.title, ev.date, boxIds);
         if (!res || res.error) continue;
