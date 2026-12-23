@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v322";
+  const APP_VERSION = "v323";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5189,6 +5189,15 @@
    *  montre les autres (classe card-forms-all sur <body>). `full` :
    *  réponses entières (sinon aperçu de la Librairie : question et début
    *  de réponse seulement). */
+  /** v323 : question d'une liste de fiches, termes importants (effet de
+   *  mémorisation, champ `keys`) en gras souligné de pointillés. */
+  function cardRowQuestionHtml(card) {
+    const keys = memoKeysFor(card);
+    if (!keys.length) return toDisplayHtml(card.question || "");
+    return MemoEffect.segments(stripHtml(card.question || ""), keys)
+      .map((sg) => (sg.key >= 0 ? `<span class="card-row-key" title="Terme important (effet de mémorisation)">${escapeHtml(sg.text)}</span>` : escapeHtml(sg.text)))
+      .join("");
+  }
   function cardSectionsHtml(card, full) {
     const f = CardForms.forms(card || {});
     const top = f.d ? "d" : "b";
@@ -5199,7 +5208,7 @@
     let html = sec(
       "b",
       "Question",
-      `<p class="card-row-q">${toDisplayHtml(card.question || "")}</p><p class="card-row-a${full ? "" : " library-card-answer--cut"}">${full ? answerWithMoreHtml(card) : escapeHtml(card.answer || "")}</p>`
+      `<p class="card-row-q">${cardRowQuestionHtml(card)}</p><p class="card-row-a${full ? "" : " library-card-answer--cut"}">${full ? answerWithMoreHtml(card) : escapeHtml(card.answer || "")}</p>`
     );
     if (full && cardWrongs(card).length === 3) html += sec("a", "QCM — réponses fausses", qcmWrongsListHtml(cardWrongs(card)));
     if (full && f.c) {
