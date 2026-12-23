@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v319";
+  const APP_VERSION = "v320";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -9920,7 +9920,17 @@
    *  seulement) — règles dans js/profile-rules.js. */
   function profileCalendarEvents() {
     const role = activeRole();
-    return loadCalendarEvents().filter((ev) => ProfileRules.eventVisibleInProfile(ev, role));
+    const joined = studentClassIdsSet();
+    return loadCalendarEvents().filter((ev) => ProfileRules.eventVisibleInProfile(ev, role, joined));
+  }
+  /** v320 : classes rejointes en élève (dernière liste connue) — sert à
+   *  montrer côté élève les échéances qu'on a données soi-même à une
+   *  classe qu'on a aussi rejointe (même compte dans les deux profils). */
+  let studentClassIdsKnown = null;
+  function studentClassIdsSet() {
+    if (studentClassIdsKnown) return studentClassIdsKnown;
+    const cached = (loadClassesCache().student || {}).classes;
+    return new Set(Array.isArray(cached) ? cached.map((k) => k && k.id).filter(Boolean) : []);
   }
   function revisionCalendarEvents() {
     return loadCalendarEvents().filter((ev) => ProfileRules.eventCountsForRevisions(ev));
@@ -10892,7 +10902,10 @@
   function calendarVisibleEvents() {
     const all = loadCalendarEvents();
     // v256 : « Mon agenda » ne montre que les évènements du profil utilisé.
-    if (!calendarClassFilter) return all.filter((ev) => ProfileRules.eventVisibleInProfile(ev, activeRole()));
+    if (!calendarClassFilter) {
+      const joined = studentClassIdsSet();
+      return all.filter((ev) => ProfileRules.eventVisibleInProfile(ev, activeRole(), joined));
+    }
     const { klass, role } = calendarClassFilter;
     return all.filter((e) => eventBelongsToClass(e, klass.id, role));
   }
@@ -14331,6 +14344,7 @@
       // (même depuis un autre appareil) : boîtes, dossiers et évènements.
       const strict = Sync.classes.listAsStudentStrict ? await Sync.classes.listAsStudentStrict() : null;
       const myClasses = strict || (await Sync.classes.listAsStudent());
+      studentClassIdsKnown = new Set(myClasses.map((k) => k.id));
       if (strict) await removeLeftClassLeftovers(new Set(strict.map((k) => k.id)));
       // Round 3, item 1 : dossiers de miroir de classe encore utiles à la
       // fin de cette synchro (racine de chaque classe + tous les
@@ -15213,7 +15227,8 @@
   function eventBelongsToClass(e, classId, role) {
     if (!e) return false;
     if (role === "teacher") return !!e.classShare && e.classShare.classId === classId;
-    return e.sharedClassId === classId;
+    // v320 : sa propre échéance, vue depuis le profil élève (même compte).
+    return e.sharedClassId === classId || (!!e.classShare && e.classShare.classId === classId);
   }
   function classUpcomingEvents(classId, role) {
     const today = new Date();
@@ -19057,6 +19072,11 @@
       col && !accountIsAdminFlag && ProfileRules.canPublishToLibrary(activeRole())
         ? `<p class="info-block-note"><button type="button" class="info-block-link" data-act="withdraw">Demander le retrait de la Librairie</button></p>`
         : "",
+      // v320 : l'administrateur retire lui-même sa boîte de la Librairie
+      // (par ex. pour la classifier puis la republier).
+      col && accountIsAdminFlag
+        ? `<p class="info-block-note"><button type="button" class="info-block-link" data-act="unpublish">Retirer de la Librairie</button></p>`
+        : "",
       tags.length ? `<span class="tag-chips tag-chips--row">${tagChipsHtml(tags)}</span>` : "",
     ].join("");
     // v250 : « Ma progression » et « Pour aller plus loin » hors des
@@ -19078,7 +19098,7 @@
       // v256 (Q6) : pas de progression ni de « Réviser » en profil enseignant.
       activeRole() === "teacher" ? "" : creationDetailPlainRow("Ma progression", gauge, n && inRev ? actBtn("review", "Réviser") : ""),
       creationDetailPlainRow("Pour aller plus loin", linkValue, actBtn("link", s.link ? "Modifier" : "Ajouter un lien")),
-      creationDetailCardsBlockHtml(n),
+      // v320 : bloc Librairie / Classification AVANT le bloc des fiches.
       `<section class="info-block info-block--library">
         <div class="info-block-head"><span class="info-block-title">${canPublish || col ? "Librairie" : "Classification"}</span></div>
         <div class="info-block-lines">
@@ -19095,6 +19115,7 @@
           <span class="info-block-action">${libraryAction}</span>
         </div>
       </section>`,
+      creationDetailCardsBlockHtml(n),
     ];
     const manageMode = false;
     wrap.innerHTML = `
@@ -19126,6 +19147,20 @@
           renderCreationDetail();
         } else if (act === "withdraw") {
           await requestLibraryWithdrawal(s.id);
+        } else if (act === "unpublish") {
+          const ok = await robotConfirm(
+            `Retirer « ${col.name || s.name} » de la Librairie ? Ta boîte et ses fiches sont gardées ; tu pourras la classifier puis la publier de nouveau. Les personnes qui l'avaient prise dans la Librairie ne la recevront plus à jour.`,
+            { okLabel: "Retirer", danger: true }
+          );
+          if (!ok) return;
+          const res = await Sync.library.delete(col.id);
+          if (res && res.error) {
+            await robotAlert("Impossible de retirer la boîte de la Librairie : " + res.error);
+            return;
+          }
+          await refreshMyPublishedSubjects();
+          showToast("Boîte retirée de la Librairie");
+          renderCreationDetail();
         } else if (act === "author") {
           if (await editAuthorMention(s.id)) renderCreationDetail();
         } else if (act === "classify") {
