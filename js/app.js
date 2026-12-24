@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v323";
+  const APP_VERSION = "v324";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1012,7 +1012,8 @@
     Object.keys(DEFAULT_NAV_ICONS).forEach((view) => {
       const square = document.querySelector(`.home-circle[data-key="${view}"] .home-circle-icon`);
       const iconId = settings.navIcons[view];
-      if (square && iconId && ICON_LIBRARY[iconId]) {
+      // v324 : un picto illustré (image) garde sa place.
+      if (square && square.tagName !== "IMG" && iconId && ICON_LIBRARY[iconId]) {
         square.outerHTML = iconSvgMarkup(iconId, "home-circle-icon");
       }
     });
@@ -1226,7 +1227,13 @@
     // (posée juste sous ce bandeau) plus une marge confortable.
     const stickyHeaderH =
       parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-h")) || 96;
-    const MIN_CARD_TOP_PX = stickyHeaderH + 60;
+    // v324 (remarque du propriétaire) : sur un écran large et peu haut (PC,
+    // tablette à l'horizontale), la fiche est plus large et remonte un peu,
+    // pour que son contenu tienne sans ascenseur (l'effet de mémorisation a
+    // besoin de voir toute la fiche).
+    const wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight * 1.1;
+    document.body.classList.toggle("review-wide", wide);
+    const MIN_CARD_TOP_PX = stickyHeaderH + (wide ? 44 : 60);
     const cardTopPctPx = r.cardTopPct * vh;
     const cardTopPx = Math.max(cardTopPctPx, MIN_CARD_TOP_PX);
     // Round 15 (suite) : quand le plancher ci-dessus pousse la fiche plus
@@ -1239,7 +1246,8 @@
     // espacement relatif d'origine.
     const extraOffsetPx = cardTopPx - cardTopPctPx;
     root.setProperty("--review-card-height", `${Math.round(r.cardHeightPct * vh)}px`);
-    root.setProperty("--review-card-width", `${Math.round(r.cardWidthPct * vw)}px`);
+    const cardWidthPx = wide ? Math.min(window.innerWidth * 0.9, 680) : r.cardWidthPct * vw;
+    root.setProperty("--review-card-width", `${Math.round(cardWidthPx)}px`);
     root.setProperty("--review-card-top", `${Math.round(cardTopPx)}px`);
     root.setProperty("--review-rating-row-top", `${Math.round(r.ratingRowTopPct * vh + extraOffsetPx)}px`);
     root.setProperty("--review-score-info-top", `${Math.round(r.scoreInfoTopPct * vh + extraOffsetPx)}px`);
@@ -5084,7 +5092,8 @@
   let qcmState = null; // { cardId, items: [{ html, ok }], wrong: [indices], done, timer }
   // v298 : texte à trous dans la même fiche : { kind: "cloze", cardId,
   // blanks: [{ answer, choices, value, locked, failed }], active, attempt, done, timer }.
-  /* Round 61 : « Cherche la réponse, tourne la fiche, puis évalue-toi »
+  /* Round 61 : « Réponds dans ta tête, touche la fiche pour voir la
+     réponse, puis évalue-toi » (texte de la v324)
      à la place des boutons tant que la réponse de la fiche en cours n'a pas
      été vue ; une fois vue, les boutons restent (même si on retourne la
      fiche côté question). */
@@ -5210,7 +5219,7 @@
       "Question",
       `<p class="card-row-q">${cardRowQuestionHtml(card)}</p><p class="card-row-a${full ? "" : " library-card-answer--cut"}">${full ? answerWithMoreHtml(card) : escapeHtml(card.answer || "")}</p>`
     );
-    if (full && cardWrongs(card).length === 3) html += sec("a", "QCM — réponses fausses", qcmWrongsListHtml(cardWrongs(card)));
+    if (full && CardForms.hasQcmWrongs(card.wrongs)) html += sec("a", "QCM — réponses fausses", qcmWrongsListHtml(cardWrongs(card)));
     if (full && f.c) {
       const blanks = card.cloze.blanks;
       const sentence = CardForms.clozeSegments(card.cloze.text)
@@ -5345,7 +5354,8 @@
     answerSeenCardId = null;
     setRatingInvite(false, true);
     ratingRowEl.hidden = true;
-    const items = shuffledCopy([{ html: toDisplayHtml(qcmAnswerParts(card).main), ok: true }].concat(cardWrongs(card).map((w) => ({ html: escapeHtml(w), ok: false }))));
+    // v324 : 3 réponses fausses tirées au hasard parmi celles de la fiche (3 à 6).
+    const items = shuffledCopy([{ html: toDisplayHtml(qcmAnswerParts(card).main), ok: true }].concat(CardForms.pickQcmWrongs(card.wrongs).map((w) => ({ html: escapeHtml(w), ok: false }))));
     qcmState = { cardId: card.id, items, wrong: [], done: false, timer: null };
     // Round 62 : la question, les réponses et le complément sont dans la
     // fiche QCM (la fiche ne se retourne plus).
@@ -6330,7 +6340,7 @@
       // v297 : dernière note à chaque forme, pour la jauge (§4.6).
       formRatings: CardForms.withFormRating(card, posed, idx, cardLastRating(card)),
     };
-    if (cardWrongs(card).length === 3) fields.qcmMode = step.form === "a";
+    if (CardForms.hasQcmWrongs(card.wrongs)) fields.qcmMode = step.form === "a";
     if (step.change === "up") {
       const up = CardForms.scheduleFormUp(card, new Date());
       return { ...fields, ...up, lastRating: idx, formUp: true, previewMin: CardForms.FORM_UP_DELAY_MIN };
@@ -6492,7 +6502,12 @@
             // v296 : retour à la forme (a) pour une fiche en (b).
             if (updated.form === "b") delete updated.form;
           }
-          updated.wrongs = qcm.wrongs;
+          // v324 : l'écran ne montre que 3 réponses fausses ; celles en plus
+          // (4e à 6e, boîtes toutes prêtes) sont gardées, sauf doublon.
+          const norm = (t) => String(t || "").replace(/\s+/g, " ").trim().toLowerCase();
+          const seen = new Set([...qcm.wrongs, stripHtml(answer)].map(norm));
+          const extra = cardWrongs(prev).slice(3).filter((w) => !seen.has(norm(w)));
+          updated.wrongs = qcm.wrongs.concat(extra).slice(0, CardForms.QCM_WRONGS_MAX);
         } else {
           delete updated.wrongs;
           delete updated.qcmMode;
@@ -14653,7 +14668,7 @@
     const next = { ...before, question: updated.question, answer: updated.answer, corr: { at: new Date().toISOString(), from: corrFrom } };
     if (updated.more) next.more = updated.more;
     else delete next.more;
-    if (Array.isArray(updated.wrongs) && updated.wrongs.length === 3) next.wrongs = updated.wrongs;
+    if (CardForms.hasQcmWrongs(updated.wrongs)) next.wrongs = updated.wrongs;
     else delete next.wrongs;
     if (updated.link) next.link = updated.link;
     else delete next.link;
@@ -14697,7 +14712,7 @@
       const idx = cards.findIndex((c) => c.subject === subject.id && mirrorSourceId(c) === rc.srcId);
       if (idx >= 0) {
         const existing = cards[idx];
-        const rcWrongs = Array.isArray(rc.wrongs) && rc.wrongs.length === 3 ? rc.wrongs.map(String) : null;
+        const rcWrongs = CardForms.hasQcmWrongs(rc.wrongs) ? rc.wrongs.map(String) : null;
         const contentChanged =
           existing.question !== (rc.question || "") ||
           existing.answer !== (rc.answer || "") ||
@@ -14719,7 +14734,7 @@
         }
       } else {
         const card = { ...newCard(rc.question || "", rc.answer || "", subject.id), id: mirrorCardId(subject.id, rc.srcId), mirrorSrcId: rc.srcId };
-        if (Array.isArray(rc.wrongs) && rc.wrongs.length === 3) card.wrongs = rc.wrongs.map(String);
+        if (CardForms.hasQcmWrongs(rc.wrongs)) card.wrongs = rc.wrongs.map(String);
         if (rc.more) card.more = String(rc.more);
         if (rc.link) card.link = String(rc.link);
         copyLevel2Fields(rc, card);
@@ -20555,7 +20570,7 @@
     if (!ok) return false;
     const copyContent = (target, src) => {
       const next = { ...target, question: src.question || "", answer: src.answer || "" };
-      if (Array.isArray(src.wrongs) && src.wrongs.length === 3) next.wrongs = src.wrongs.slice();
+      if (CardForms.hasQcmWrongs(src.wrongs)) next.wrongs = src.wrongs.slice();
       else delete next.wrongs;
       if (src.more) next.more = src.more;
       else delete next.more;

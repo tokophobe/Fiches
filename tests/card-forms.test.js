@@ -380,3 +380,26 @@ test("jauge (cbis) : une fiche déjà en (d) compte sa case (cbis) comme sue", (
     assert.deepEqual(F.gaugeNotes(card), [3, 3, 3, 3, 3]);
   });
 });
+
+// v324 : QCM à 3 à 6 réponses fausses, 3 tirées au hasard (demande du 24 déc. 2026).
+test("un QCM accepte de 3 à 6 réponses fausses", () => {
+  assert.equal(F.forms({ wrongs: ["a", "b"] }).a, false);
+  assert.equal(F.forms({ wrongs: ["a", "b", "c"] }).a, true);
+  assert.equal(F.forms({ wrongs: ["a", "b", "c", "d", "e", "f"] }).a, true);
+  assert.equal(F.forms({ wrongs: ["a", "b", "c", "d", "e", "f", "g"] }).a, false);
+});
+
+test("le QCM tire 3 réponses fausses différentes parmi celles de la fiche", () => {
+  const six = ["a", "b", "c", "d", "e", "f"];
+  const vues = new Set();
+  let graine = 1;
+  const rnd = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 50; k++) {
+    const t = F.pickQcmWrongs(six, rnd);
+    assert.equal(t.length, 3);
+    assert.equal(new Set(t).size, 3);
+    t.forEach((w) => vues.add(w));
+  }
+  assert.equal(vues.size, 6, "au fil des révisions, toutes les fausses réponses apparaissent");
+  assert.deepEqual(F.pickQcmWrongs(["x", "y", "z"], rnd).sort(), ["x", "y", "z"]);
+});

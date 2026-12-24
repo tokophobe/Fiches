@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v323";
+const CACHE_NAME = "fiches-cache-v324";
 
 const CORE_ASSETS = [
   "./",
@@ -35,6 +35,7 @@ const CORE_ASSETS = [
   "./icons/logo.png",
   "./icons/logo-enseignant.png",
   "./icons/darwin-logo.png",
+  "./icons/picto-reviser.png",
 ];
 
 self.addEventListener("install", (event) => {

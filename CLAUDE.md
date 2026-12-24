@@ -451,6 +451,14 @@ testables ainsi.
   suites (15 boîtes, 241 fiches) ; reste 91 boîtes de 1re. Le propriétaire
   ajoute volontiers des notions (« crise ») : ne pas être trop avare tant
   que les termes restent séparés.
+- QCM à 6 réponses fausses (v324, 24 déc. 2026, spéc. §5.7 règle 14) :
+  `wrongs` peut compter de 3 à 6 réponses (`CardForms.hasQcmWrongs`,
+  `pickQcmWrongs` tire 3 au hasard ; `okWrongs` dans Darwin Admin,
+  `shareableCard`, `maj_boites verifie`). L'éditeur de l'appli n'a que 3
+  cases et garde les réponses en plus. Une question qui cite ses
+  propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
+  pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
+  propriétaire le demande.
 - Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
   ses propositions, une question n'attend qu'une réponse (sinon la
   resserrer, demander la liste entière ou la retourner ; les autres

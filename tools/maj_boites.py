@@ -557,6 +557,12 @@ def qualite(keys=None):
             if complement_redit(c["answer"], c.get("more")) and c["question"] not in acceptees:
                 stats["détail"] += 1
                 print(f"[{b['key']}#{i}] le complément répète la réponse : le retirer ou y mettre une vraie explication : {c['question'][:70]}")
+            # 24 déc. 2026 (v324) : une question qui cite ses propositions
+            # (« Laquelle… : A, B, C ou D ? ») garde exactement ces 3 fausses
+            # réponses ; on ne lui en ajoute pas d'autres.
+            if len(w) > 3 and sum(1 for x in w if sans_accents(x).strip(" .") in sans_accents(c["question"])) >= 2:
+                stats["indice"] += 1
+                print(f"[{b['key']}#{i}] la question cite ses propositions : garder seulement ces 3 fausses réponses : {c['question'][:60]}")
             # 24 déc. 2026 : termes importants (effet de mémorisation) ; ne
             # s'acceptent pas : corriger le champ `keys`.
             for msg in termes_importants(c):
@@ -588,7 +594,7 @@ def qualite(keys=None):
                 # donne la forme de la bonne réponse.
                 forme = set.intersection(*({m[:6] for m in mots(x)} for x in w)) - {m[:6] for m in mots(c["answer"])}
                 forme &= {"seulem", "unique", "toujou", "jamais", "aucune"}  # mots qui restreignent
-                if len(w) == 3 and forme:
+                if len(w) >= 3 and forme:
                     stats["forme"] += 1
                     print(f"[{b['key']}#{i}] fausses réponses de même forme ({', '.join(sorted(forme))}) : {c['question'][:70]}")
             if c.get("cloze"):
@@ -808,10 +814,11 @@ def verifie(keys=None):
         for i, c in enumerate(b["cards"]):
             w = c.get("wrongs")
             if keys:
-                if not w or len(w) != 3:
+                # v324 : de 3 à 6 réponses fausses (3 tirées au hasard).
+                if not w or not 3 <= len(w) <= 6:
                     print(f"[{b['key']}#{i}] QCM incomplet : {c['question'][:60]}")
                     pb += 1
-                elif len({norm(x) for x in w} | {norm(c["answer"])}) != 4:
+                elif len({norm(x) for x in w} | {norm(c["answer"])}) != len(w) + 1:
                     print(f"[{b['key']}#{i}] réponses en double : {c['question'][:60]}")
                     pb += 1
             if hors_sujet(c["question"], b.get("name", "")) or (c.get("q2") and hors_sujet(c["q2"], b.get("name", ""))):

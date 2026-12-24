@@ -115,7 +115,8 @@ function withPayload(row, mapped) {
  *  réponses fausses si elle est en mode QCM (round 59). */
 function shareableCard(card) {
   const out = { id: card.id, question: card.question, answer: card.answer };
-  if (Array.isArray(card.wrongs) && card.wrongs.length === 3) out.wrongs = card.wrongs.slice();
+  // v324 : de 3 à 6 réponses fausses (3 tirées au hasard à chaque QCM).
+  if (Array.isArray(card.wrongs) && card.wrongs.length >= 3 && card.wrongs.length <= 6) out.wrongs = card.wrongs.slice();
   if (card.more) out.more = card.more;
   // v237 : lien « Pour aller plus loin ».
   if (card.link) out.link = card.link;
