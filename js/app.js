@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v327";
+  const APP_VERSION = "v328";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -14605,6 +14605,26 @@
           keep = null;
         }
         if (keep) await removeClassMirrors(klass.id, keep);
+        // v328 : boîtes de ses échéances données à cette classe, telles que
+        // le serveur les connaît (la liste gardée sur l'appareil peut être
+        // vide ou ancienne) — sert aux révisions prioritaires de l'élève
+        // qu'on est aussi.
+        try {
+          const remoteEvents = await Sync.classes.listSharedEvents(klass.id);
+          const byRemoteId = new Map(remoteEvents.map((re) => [re.id, re]));
+          const events = loadCalendarEvents();
+          let changed = false;
+          events.forEach((ev, i) => {
+            const re = ev.classShare && ev.classShare.classId === klass.id ? byRemoteId.get(ev.classShare.remoteId) : null;
+            if (!re || !Array.isArray(re.box_ids)) return;
+            if (JSON.stringify(ev.classShare.boxIds || []) === JSON.stringify(re.box_ids)) return;
+            events[i] = { ...ev, classShare: { ...ev.classShare, boxIds: re.box_ids.slice() } };
+            changed = true;
+          });
+          if (changed) saveCalendarEvents(events);
+        } catch (e) {
+          console.warn("Classes : échéances de sa propre classe non relues", e);
+        }
       }
       for (const klass of myClasses.filter((k) => !meId || k.teacher_id !== meId)) {
         // v319 : plus de dossiers « classe » chez l'élève — les boîtes
