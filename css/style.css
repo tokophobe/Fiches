@@ -1731,7 +1731,9 @@ body.is-login-locked .home-circle:not([data-key="account"]) { display: none; }
   max-height: 40px;
 }
 /* v324 : robot qui révise, un peu plus grand que les autres icônes. */
-.home-circle-icon--fixed { max-width: 48px; max-height: 48px; }
+/* Plus grand que les autres icônes, trait aminci pour garder la même
+   épaisseur à l'écran. */
+.home-circle-icon--fixed { width: 52%; height: 52%; max-width: 104px; max-height: 104px; stroke-width: 0.9; }
 
 .home-circle span {
   font-family: var(--font-type);
