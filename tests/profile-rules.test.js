@@ -47,3 +47,10 @@ test("une échéance donnée à sa propre classe s'affiche aussi côté élève 
   assert.equal(R.eventVisibleInProfile(donnee, "student"), false);
   assert.equal(R.eventVisibleInProfile(donnee, "teacher", new Set(["k1"])), true);
 });
+
+test("Révisions : une échéance donnée à sa propre classe compte aussi si l'on a rejoint cette classe en élève", () => {
+  const donnee = { id: "e10", title: "Contrôle", date: "2026-12-30", classShare: { classId: "k1" } };
+  assert.equal(R.eventCountsForRevisions(donnee, new Set(["k1"])), true);
+  assert.equal(R.eventCountsForRevisions(donnee, new Set(["k2"])), false);
+  assert.equal(R.eventCountsForRevisions(donnee), false);
+});
