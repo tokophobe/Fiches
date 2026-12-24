@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v323";
+  const ADMIN_VERSION = "v324";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -1800,7 +1800,7 @@
       const out = [];
       (Array.isArray(cards) ? cards : []).forEach((c, index) => {
         const hit = detect(c && c.question);
-        if (hit) out.push({ ...base, index, hit, question: stripHtml(c.question), qcm: Array.isArray(c.wrongs) && c.wrongs.length === 3 });
+        if (hit) out.push({ ...base, index, hit, question: stripHtml(c.question), qcm: Array.isArray(c.wrongs) && c.wrongs.length >= 3 });
       });
       return out;
     };
@@ -1962,11 +1962,13 @@
     return JSON.stringify(v === undefined ? null : v);
   }
   /* Round 59 : réponses fausses (mode QCM) des boîtes toutes prêtes. */
+  // v324 : de 3 à 6 réponses fausses (l'appli en tire 3 au hasard).
+  const okWrongs = (w) => Array.isArray(w) && w.length >= 3 && w.length <= 6;
   function packWrongs(c) {
-    return Array.isArray(c.wrongs) && c.wrongs.length === 3 ? c.wrongs.map(String) : null;
+    return okWrongs(c.wrongs) ? c.wrongs.map(String) : null;
   }
   function sameWrongs(a, b) {
-    return JSON.stringify(Array.isArray(a) && a.length === 3 ? a : null) === JSON.stringify(b || null);
+    return JSON.stringify(okWrongs(a) ? a : null) === JSON.stringify(b || null);
   }
   /* Round 60 : complément de réponse (séparé de la réponse). */
   /* v237 : lien « Pour aller plus loin » d'une fiche. */
@@ -2941,7 +2943,7 @@
         else delete next.wq;
         if (c.more) next.more = c.more;
         else delete next.more;
-        if (Array.isArray(c.wrongs) && c.wrongs.length === 3) next.wrongs = c.wrongs;
+        if (okWrongs(c.wrongs)) next.wrongs = c.wrongs;
         else delete next.wrongs;
         if (c.link) next.link = c.link;
         else delete next.link;

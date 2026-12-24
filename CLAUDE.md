@@ -438,6 +438,27 @@ testables ainsi.
   d'un niveau, écrire un lot (`applique`), relancer `qualite`, corriger
   le reste, `accepte` les alertes où le mot commun est la notion même. Corriger avant d'écrire les formes
   poussées d'une boîte.
+- Termes importants de l'effet de mémorisation (24 déc. 2026, spéc. §5.7
+  règle 13) : champ `keys` des fiches, termes courts et séparés, jamais
+  presque toute la question, pas de mot déjà dans la réponse ni de mot qui
+  annonce seulement le genre de réponse, rien pour un calcul ; `qualite`
+  le contrôle (`termes_importants`, alertes non acceptables). Boîtes
+  faites (lot 1, 23-24 déc.) : poésie, Première Guerre mondiale,
+  métropolisation, immunité, mouvement et Newton, socialisation, second
+  degré (1re) ; lot 2 (24 déc., demandé par le propriétaire : « étends à
+  d'autres boîtes de 1re ») : théâtre, roman, Révolution et Empire, espaces
+  productifs, expression des gènes, électricité, marchés et monnaie,
+  suites (15 boîtes, 241 fiches) ; reste 91 boîtes de 1re. Le propriétaire
+  ajoute volontiers des notions (« crise ») : ne pas être trop avare tant
+  que les termes restent séparés.
+- QCM à 6 réponses fausses (v324, 24 déc. 2026, spéc. §5.7 règle 14) :
+  `wrongs` peut compter de 3 à 6 réponses (`CardForms.hasQcmWrongs`,
+  `pickQcmWrongs` tire 3 au hasard ; `okWrongs` dans Darwin Admin,
+  `shareableCard`, `maj_boites verifie`). L'éditeur de l'appli n'a que 3
+  cases et garde les réponses en plus. Une question qui cite ses
+  propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
+  pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
+  propriétaire le demande.
 - Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
   ses propositions, une question n'attend qu'une réponse (sinon la
   resserrer, demander la liste entière ou la retourner ; les autres

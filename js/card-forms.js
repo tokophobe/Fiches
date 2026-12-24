@@ -41,6 +41,30 @@
   function hasWrongs(list) {
     return Array.isArray(list) && list.map(clean).filter(Boolean).length === 3;
   }
+  /* v324 (demande du propriétaire, 24 déc. 2026) : un QCM peut avoir de 3 à
+     6 réponses fausses ; à chaque fois, 3 sont tirées au hasard. Ainsi
+     l'élève ne revoit pas toujours la même fausse réponse et ne finit pas
+     par la croire juste. */
+  const QCM_WRONGS_MIN = 3;
+  const QCM_WRONGS_MAX = 6;
+  function qcmWrongs(list) {
+    return Array.isArray(list) ? list.map(clean).filter(Boolean) : [];
+  }
+  function hasQcmWrongs(list) {
+    const n = qcmWrongs(list).length;
+    return n >= QCM_WRONGS_MIN && n <= QCM_WRONGS_MAX;
+  }
+  /** 3 réponses fausses tirées au hasard parmi celles de la fiche
+   *  (`rnd` : fonction qui renvoie un nombre entre 0 et 1, pour les tests). */
+  function pickQcmWrongs(list, rnd) {
+    const pool = qcmWrongs(list);
+    const r = typeof rnd === "function" ? rnd : Math.random;
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, QCM_WRONGS_MIN);
+  }
 
   /** Texte à trous valable : autant de trous « ___ » dans le texte que de
    *  réponses, chacune avec ses 3 mauvaises réponses. */
@@ -119,7 +143,7 @@
   function forms(card) {
     const c = card || {};
     return {
-      a: hasWrongs(c.wrongs),
+      a: hasQcmWrongs(c.wrongs),
       b: true,
       c: validCloze(c.cloze),
       cbis: cbisEnabled && validCloze(c.cloze),
@@ -294,6 +318,7 @@
   const api = {
     ORDER, FORM_UP_DELAY_MIN, setCbisEnabled, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
     legacyFormRatings, withFormRating, gaugeNotes, gaugeCounts,
+    QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardForms = api;

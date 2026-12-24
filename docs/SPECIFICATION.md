@@ -61,7 +61,7 @@ serveur dès que le réseau revient. Une connexion à un compte est
 | **Compte** | Une adresse email + mot de passe. Toutes les données personnelles (boîtes, fiches, progression, agenda) appartiennent au compte et se retrouvent sur tous ses appareils. |
 | **Usage** | « Élève » et/ou « Enseignant », choisis dans Mon compte. |
 | **Compte élève / compte enseignant** | L'environnement utilisé, quand le compte a les deux usages (voir §3.2). |
-| **Fiche** | Une question, une réponse ; en option : un complément (« en savoir plus »), 3 réponses fausses (mode QCM), un lien « Pour aller plus loin ». |
+| **Fiche** | Une question, une réponse ; en option : un complément (« en savoir plus »), 3 à 6 réponses fausses (mode QCM, 3 tirées au hasard à chaque fois), un lien « Pour aller plus loin ». |
 | **Boîte** | Un ensemble de fiches. Trois types, voir §5.1 : **à moi**, **de classe**, **de la Librairie**. |
 | **Dossier** | Range des boîtes et d'autres dossiers, dans l'organisation. |
 | **Dans / hors de mes révisions** | État d'une boîte : l'algorithme s'applique à ses fiches, ou non (la progression est gardée). Voir §5.2. |
@@ -242,7 +242,9 @@ Une séance continue tant qu'on répond. Ordre de passage :
   en « Révisions prioritaires »).
 - **Annuler** la dernière note est possible juste après.
 - **Évaluation** (v272) : tant que la réponse n'a pas été vue, le texte
-  « Cherche la réponse, tourne la fiche, puis évalue-toi » remplace les
+  « Réponds dans ta tête, touche la fiche pour voir la réponse, puis
+  évalue-toi » (v324 ; avant : « Cherche la réponse, tourne la fiche… »,
+  qui n'allait plus avec la réponse affichée sous la question) remplace les
   quatre boutons. Quand la fiche se retourne, le texte s'efface et les
   boutons apparaissent l'un après l'autre ; à la fiche suivante, les
   boutons s'effacent et le texte revient. En mode jour, les smileys des
@@ -254,6 +256,13 @@ Une séance continue tant qu'on répond. Ordre de passage :
   les fiches difficiles » ; le robot l'explique alors par un message (une
   fois par séance, v271).
 - **Fiche QCM** : si elle a 3 réponses fausses, elle se présente en QCM.
+  **De 3 à 6 réponses fausses** (v324, demande du propriétaire) : à chaque
+  QCM, 3 sont tirées au hasard parmi celles de la fiche. L'élève ne revoit
+  donc pas toujours la même fausse réponse, et ne finit pas par la croire
+  juste à force de l'avoir choisie. L'écran d'une fiche ne montre que 3
+  cases : les réponses fausses en plus (boîtes toutes prêtes) sont gardées
+  quand on modifie la fiche. Essai le 24 déc. 2026 sur deux boîtes de 1re
+  (poésie, Première Guerre mondiale).
   Une fiche QCM repassée en mode normal puis ratée repasse en QCM.
   Quand la fiche a un complément de réponse (suite de la réponse, « en
   savoir plus » ou lien), il s'affiche une fois la bonne réponse trouvée,
@@ -297,9 +306,11 @@ Une séance continue tant qu'on répond. Ordre de passage :
     prêtes (pas encore modifiables dans l'appli). Dans les listes de fiches
     (page d'une boîte, Librairie), ils sont soulignés de pointillés dans la
     question ; Darwin Admin les montre dans le suivi des modifications à
-    l'import (v323). Boîtes concernées au 23 déc. 2026 : poésie, Première
-    Guerre mondiale, métropolisation, système immunitaire, mouvement et
-    deuxième loi de Newton, socialisation, second degré (1re).
+    l'import (v323). Boîtes concernées au 24 déc. 2026 (15 boîtes de 1re) :
+    poésie, théâtre, roman, Révolution et Empire, Première Guerre
+    mondiale, métropolisation, espaces productifs, système immunitaire,
+    expression des gènes, mouvement et deuxième loi de Newton,
+    électricité, socialisation, marchés et monnaie, second degré, suites.
 
 ### 4.5 Où se révise-t-on ? (page « Réviser »)
 
@@ -1218,6 +1229,41 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      s'accepte à part.
    Le 21 déc. 2026, toute la Librairie a été relue sous cet angle :
    1 146 questions repérées, 89 reformulées.
+13. **Termes importants de l'effet de mémorisation** (remarques du
+   propriétaire du 24 déc. 2026, voir §4.4). Ce sont les mots que le
+   cerveau doit relier à la réponse.
+   - **Des termes courts et séparés** : un ou deux mots chacun, trois au
+     plus pour un nom qui va ensemble (« traité de Versailles », « somme
+     des forces », « Société des Nations »). Quand on peut fractionner,
+     c'est mieux : « favorise » et « périurbanisation », pas « favorise la
+     périurbanisation » ; « individu intériorise », « normes » et
+     « valeurs ».
+   - **Jamais presque toute la question** : il doit rester des mots
+     estompés entre les termes, sinon l'effet ne sert plus à rien. Dans une
+     question courte, un ou deux termes suffisent.
+   - **Le sujet, l'action et les notions** : qui ou quoi (« Allemagne »,
+     « États-Unis »), ce qui se passe (« perd », « démantèle », « entrent
+     en guerre »), les notions, noms propres et dates qui situent la
+     réponse. Ne pas en oublier une (« pathogènes », « métropoles »,
+     « vitesse », « somme des forces »).
+   - **Pas les mots qui annoncent seulement le genre de réponse**
+     (« région », « recueil », « bataille ») **ni un mot qui est déjà dans
+     la réponse** (« traité » quand la réponse est « le traité de
+     Trianon »).
+   - **Pas de termes pour une question de calcul ou de conversion**
+     (« Un chariot de 2 kg subit 10 N… », « Combien font 72 km/h en
+     m/s ? ») : l'effet n'y apporte rien.
+   - Le contrôle automatique signale un terme trop long, un mot déjà dans
+     la réponse, des termes qui couvrent plus des deux tiers de la question
+     et une question de calcul avec des termes. Ces alertes ne s'acceptent
+     pas : on corrige les termes.
+14. **Six réponses fausses** (v324, 24 déc. 2026). Un QCM peut avoir
+   jusqu'à 6 réponses fausses, toutes crédibles et de même forme que la
+   bonne (règle 9). Une question qui cite elle-même ses propositions
+   (« Laquelle… : A, B, C ou D ? ») garde **exactement** ces 3 fausses
+   réponses. Ce genre de question est à éviter : ne l'écrire que quand on
+   ne peut pas faire autrement (le contrôle automatique signale une telle
+   question qui aurait plus de 3 réponses fausses).
 
 ---
 
@@ -1834,6 +1880,8 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v324 | 24 déc. 2026 | QCM : de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (essai sur la poésie et la Première Guerre mondiale de 1re) ; règle 14 du §5.7. Page de révision sur PC (écran large et peu haut) : fiche plus large (jusqu'à 680 px) et un peu plus haute, pour éviter l'ascenseur. Nouveau texte : « Réponds dans ta tête, touche la fiche pour voir la réponse, puis évalue-toi ». |
 | v323 | 23 déc. 2026 | Termes importants soulignés de pointillés dans les listes de fiches ; Darwin Admin les montre à l'import. Termes écrits pour 6 nouvelles boîtes de 1re (histoire, géographie, SVT, physique, SES, maths). |
 | v322 | 23 déc. 2026 | Effet de mémorisation (en essai) : avec des termes importants, la question s'efface sauf ces termes, qui sont mis en avant un par un, puis la réponse, avant la fiche suivante (mise en avant par estompement, sans surlignage ; la question revient à la fin) ; en forme (b), la réponse s'affiche sous la question (plus de retournement) et l'effet suit l'évaluation. Termes écrits pour les 17 fiches de « 1ère — Français : la poésie du XIXe au XXIe siècle ». |
 | v321 | 23 déc. 2026 | Corrigé : les boîtes à réviser d'un évènement de classe n'arrivaient pas chez les élèves — en ouvrant « Mes classes », l'appli renvoyait la liste sans les boîtes choisies dans la classe (liste vide) ; et les boîtes liées depuis « Mon agenda » étaient ignorées dans le compte enseignant (boîtes « en pause »). Il suffit que l'enseignant rouvre « Mes classes » pour que ses évènements soient renvoyés avec leurs boîtes. |
