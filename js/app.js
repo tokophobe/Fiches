@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v326";
+  const APP_VERSION = "v327";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -10352,6 +10352,8 @@
     return false;
   }
   function calendarEventHasNoBox(ev) {
+    // v327 : les boîtes partagées avec la classe comptent aussi.
+    if (ev && ev.classShare && Array.isArray(ev.classShare.boxIds) && ev.classShare.boxIds.length) return false;
     return !eventLinkIds(ev).some(calendarLinkExists);
   }
   /** Évènements à venir (aujourd'hui compris) sans boîte associée, du plus
@@ -11529,7 +11531,11 @@
   }
   function revisionTreeForEvent(ev) {
     const roots = [];
-    eventLinkIds(ev).forEach((linkId) => {
+    // v327 : une échéance donnée à une classe garde aussi les boîtes
+    // réellement partagées (classShare.boxIds) — utiles quand la boîte
+    // d'origine liée a été supprimée : on retrouve alors la copie de l'élève.
+    const shareBoxLinks = ev && ev.classShare && Array.isArray(ev.classShare.boxIds) ? ev.classShare.boxIds.map((id) => `classbox:${id}`) : [];
+    [...eventLinkIds(ev), ...shareBoxLinks.filter((l) => !eventLinkIds(ev).includes(l))].forEach((linkId) => {
       if (!calendarLinkExists(linkId)) return;
       const [type, id] = linkId.split(":");
       if (type === "classbox") {
@@ -11542,6 +11548,7 @@
       if (type === "subject") {
         const subj = subjects.find((x) => x.id === id);
         if (subj && !isSubjectInRevisions(subj)) return;
+        if (roots.some((r) => r.kind === "box" && r.id === id)) return;
         roots.push({ kind: "box", id, name: subj ? subj.name : subjectName(id) });
       } else if (type === "folder") {
         // Round 30 : un dossier-boîte retiré de mes révisions n'a plus de
