@@ -293,6 +293,13 @@ Une séance continue tant qu'on répond. Ordre de passage :
     l'effet se joue avant la fiche suivante.
   - Une fiche sans termes importants s'affiche comme avant. Les formes (c),
     (cbis) et (d) ne sont pas encore concernées.
+  - Les termes importants sont écrits par Claude dans les boîtes toutes
+    prêtes (pas encore modifiables dans l'appli). Dans les listes de fiches
+    (page d'une boîte, Librairie), ils sont soulignés de pointillés dans la
+    question ; Darwin Admin les montre dans le suivi des modifications à
+    l'import (v323). Boîtes concernées au 23 déc. 2026 : poésie, Première
+    Guerre mondiale, métropolisation, système immunitaire, mouvement et
+    deuxième loi de Newton, socialisation, second degré (1re).
 
 ### 4.5 Où se révise-t-on ? (page « Réviser »)
 
@@ -1827,6 +1834,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| v323 | 23 déc. 2026 | Termes importants soulignés de pointillés dans les listes de fiches ; Darwin Admin les montre à l'import. Termes écrits pour 6 nouvelles boîtes de 1re (histoire, géographie, SVT, physique, SES, maths). |
 | v322 | 23 déc. 2026 | Effet de mémorisation (en essai) : avec des termes importants, la question s'efface sauf ces termes, qui sont mis en avant un par un, puis la réponse, avant la fiche suivante (mise en avant par estompement, sans surlignage ; la question revient à la fin) ; en forme (b), la réponse s'affiche sous la question (plus de retournement) et l'effet suit l'évaluation. Termes écrits pour les 17 fiches de « 1ère — Français : la poésie du XIXe au XXIe siècle ». |
 | v321 | 23 déc. 2026 | Corrigé : les boîtes à réviser d'un évènement de classe n'arrivaient pas chez les élèves — en ouvrant « Mes classes », l'appli renvoyait la liste sans les boîtes choisies dans la classe (liste vide) ; et les boîtes liées depuis « Mon agenda » étaient ignorées dans le compte enseignant (boîtes « en pause »). Il suffit que l'enseignant rouvre « Mes classes » pour que ses évènements soient renvoyés avec leurs boîtes. |
 | v320 | 23 déc. 2026 | Page d'une boîte : bloc Librairie / Classification avant le bloc Fiches ; « Retirer de la Librairie » pour l'administrateur (pour reclasser une boîte publiée sans classification). Agenda : avec un même compte enseignant et élève, l'échéance donnée à sa propre classe apparaît aussi dans l'agenda du profil élève quand on a rejoint cette classe. |

@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v322";
+  const ADMIN_VERSION = "v323";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -2242,6 +2242,8 @@
       "Texte à trous": window.CardForms ? window.CardForms.clozeSummary(c.cloze) : "",
       "Question poussée": c.q2 || "",
       "Réponse à la question poussée": c.a2 || "",
+      // v323 : termes importants (effet de mémorisation).
+      "Termes importants": Array.isArray(c.keys) ? c.keys.join(" · ") : "",
     };
   }
   /** Changements d'une fiche (suivi des modifications) ; null si aucun. */
