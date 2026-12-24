@@ -1012,8 +1012,9 @@
     Object.keys(DEFAULT_NAV_ICONS).forEach((view) => {
       const square = document.querySelector(`.home-circle[data-key="${view}"] .home-circle-icon`);
       const iconId = settings.navIcons[view];
-      // v324 : une icône dessinée exprès (classe --fixed) garde sa place.
-      if (square && !square.classList.contains("home-circle-icon--fixed") && iconId && ICON_LIBRARY[iconId]) {
+      // v324 : une icône dessinée exprès (classes --fixed / --keep) garde sa place.
+      const keep = square && (square.classList.contains("home-circle-icon--fixed") || square.classList.contains("home-circle-icon--keep"));
+      if (square && !keep && iconId && ICON_LIBRARY[iconId]) {
         square.outerHTML = iconSvgMarkup(iconId, "home-circle-icon");
       }
     });
@@ -12643,10 +12644,11 @@
   /* v248 : bouton d'accueil « Mes classes » → « Rejoindre une classe » /
      « Créer une classe » tant que le compte utilisé n'a aucune classe. */
   const homeClassCounts = { student: null, teacher: null };
+  // v324 : robots dessinés au trait, comme les autres icônes de l'accueil.
   const HOME_CLASSES_ICON =
-    '<svg class="home-circle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.6 2.5-6.2 5.5-6.2s5.5 2.6 5.5 6.2"/><circle cx="17" cy="9" r="2.2"/><path d="M15.3 14.3c2.5.5 4.2 2.7 4.2 5.7"/></svg>';
+    '<svg class="home-circle-icon home-circle-icon--fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.3" cy="4.4" r="0.7"/><line x1="6.3" y1="5.1" x2="6.3" y2="6"/><rect x="2" y="6" width="8.6" height="6" rx="1.8"/><path d="M4 9.6q.8-1.1 1.6 0"/><path d="M6.9 9.6q.8-1.1 1.6 0"/><line x1="6.3" y1="12" x2="6.3" y2="15.6"/><path d="M2.0 21c0-3.2 1.9-5.4 4.3-5.4s4.3 2.2 4.3 5.4"/><circle cx="17.7" cy="4.4" r="0.7"/><line x1="17.7" y1="5.1" x2="17.7" y2="6"/><rect x="13.4" y="6" width="8.6" height="6" rx="1.8"/><path d="M15.4 9.6q.8-1.1 1.6 0"/><path d="M18.3 9.6q.8-1.1 1.6 0"/><line x1="17.7" y1="12" x2="17.7" y2="15.6"/><path d="M13.4 21c0-3.2 1.9-5.4 4.3-5.4s4.3 2.2 4.3 5.4"/></svg>';
   const HOME_CLASSES_ADD_ICON =
-    '<svg class="home-circle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.6 2.5-6.2 5.5-6.2s5.5 2.6 5.5 6.2"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>';
+    '<svg class="home-circle-icon home-circle-icon--fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="4.2" r="0.8"/><line x1="7.5" y1="5" x2="7.5" y2="6"/><rect x="2.5" y="6" width="10" height="7" rx="2"/><path d="M4.9 10.2q1-1.3 2 0"/><path d="M8.1 10.2q1-1.3 2 0"/><line x1="7.5" y1="13" x2="7.5" y2="14.6"/><path d="M2.7 20.8c0-3.6 2-6.2 4.8-6.2s4.8 2.6 4.8 6.2"/><line x1="18.5" y1="8" x2="18.5" y2="15"/><line x1="15" y1="11.5" x2="22" y2="11.5"/></svg>';
   function renderHomeClassesCircle() {
     const circle = document.querySelector('.home-circle[data-key="classes"]');
     if (!circle) return;
