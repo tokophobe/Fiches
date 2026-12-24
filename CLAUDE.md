@@ -593,7 +593,11 @@ testables ainsi.
   (écosystèmes, génétique et santé, lithosphère, enzymes ; 63 fiches) ;
   vidéos partielles (écosystèmes, lithosphère). Lot 35 (`lot35/`) : SES
   (marchés et monnaie, socialisation, contrôle social, risques ; 64 fiches) ;
-  reste 88 boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  reste 88 boîtes de 1re transcrites. Lot 36 (`lot36/`, 24 déc. 2026) :
+  histoire-géographie (Révolution et Empire, IIIe République, Première
+  Guerre mondiale, métropolisation ; 67 fiches, 44 extraits) ; questions
+  (d) sous un autre angle que (b) (le contrôle compare les mots) ; reste 84
+  boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
