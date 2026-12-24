@@ -597,7 +597,10 @@ testables ainsi.
   histoire-géographie (Révolution et Empire, IIIe République, Première
   Guerre mondiale, métropolisation ; 67 fiches, 44 extraits) ; questions
   (d) sous un autre angle que (b) (le contrôle compare les mots) ; reste 84
-  boîtes de 1re transcrites. Lot 6 (`lot6/`) : 8 boîtes
+  boîtes de 1re transcrites. Lot 37 (`lot37/`) : histoire (1814-1848, 1848-1871,
+  société et empire colonial, sortir de la guerre ; 66 fiches) ; ne pas
+  laisser en clair dans (c) les mots du complément (reprendre ceux de la
+  question (d)) ; vidéos de 2 min à compléter ; reste 80 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
