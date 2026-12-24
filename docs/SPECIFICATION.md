@@ -297,9 +297,11 @@ Une séance continue tant qu'on répond. Ordre de passage :
     prêtes (pas encore modifiables dans l'appli). Dans les listes de fiches
     (page d'une boîte, Librairie), ils sont soulignés de pointillés dans la
     question ; Darwin Admin les montre dans le suivi des modifications à
-    l'import (v323). Boîtes concernées au 23 déc. 2026 : poésie, Première
-    Guerre mondiale, métropolisation, système immunitaire, mouvement et
-    deuxième loi de Newton, socialisation, second degré (1re).
+    l'import (v323). Boîtes concernées au 24 déc. 2026 (15 boîtes de 1re) :
+    poésie, théâtre, roman, Révolution et Empire, Première Guerre
+    mondiale, métropolisation, espaces productifs, système immunitaire,
+    expression des gènes, mouvement et deuxième loi de Newton,
+    électricité, socialisation, marchés et monnaie, second degré, suites.
 
 ### 4.5 Où se révise-t-on ? (page « Réviser »)
 

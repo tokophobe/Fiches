@@ -443,9 +443,14 @@ testables ainsi.
   presque toute la question, pas de mot déjà dans la réponse ni de mot qui
   annonce seulement le genre de réponse, rien pour un calcul ; `qualite`
   le contrôle (`termes_importants`, alertes non acceptables). Boîtes
-  faites : poésie, Première Guerre mondiale, métropolisation, immunité,
-  mouvement et Newton, socialisation, second degré (1re) ; à étendre
-  seulement quand le propriétaire le demande.
+  faites (lot 1, 23-24 déc.) : poésie, Première Guerre mondiale,
+  métropolisation, immunité, mouvement et Newton, socialisation, second
+  degré (1re) ; lot 2 (24 déc., demandé par le propriétaire : « étends à
+  d'autres boîtes de 1re ») : théâtre, roman, Révolution et Empire, espaces
+  productifs, expression des gènes, électricité, marchés et monnaie,
+  suites (15 boîtes, 241 fiches) ; reste 91 boîtes de 1re. Le propriétaire
+  ajoute volontiers des notions (« crise ») : ne pas être trop avare tant
+  que les termes restent séparés.
 - Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
   ses propositions, une question n'attend qu'une réponse (sinon la
   resserrer, demander la liste entière ou la retourner ; les autres
