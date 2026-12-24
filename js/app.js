@@ -1012,8 +1012,8 @@
     Object.keys(DEFAULT_NAV_ICONS).forEach((view) => {
       const square = document.querySelector(`.home-circle[data-key="${view}"] .home-circle-icon`);
       const iconId = settings.navIcons[view];
-      // v324 : un picto illustré (image) garde sa place.
-      if (square && square.tagName !== "IMG" && iconId && ICON_LIBRARY[iconId]) {
+      // v324 : une icône dessinée exprès (classe --fixed) garde sa place.
+      if (square && !square.classList.contains("home-circle-icon--fixed") && iconId && ICON_LIBRARY[iconId]) {
         square.outerHTML = iconSvgMarkup(iconId, "home-circle-icon");
       }
     });

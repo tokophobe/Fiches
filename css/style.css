@@ -1730,16 +1730,8 @@ body.is-login-locked .home-circle:not([data-key="account"]) { display: none; }
   max-width: 40px;
   max-height: 40px;
 }
-/* v324 : pictos illustrés (images) — plus grands que les icônes au trait. */
-.home-circle-picto {
-  width: 52%;
-  height: auto;
-  max-width: 110px;
-  max-height: none;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-}
+/* v324 : robot qui révise, un peu plus grand que les autres icônes. */
+.home-circle-icon--fixed { max-width: 48px; max-height: 48px; }
 
 .home-circle span {
   font-family: var(--font-type);

@@ -35,7 +35,6 @@ const CORE_ASSETS = [
   "./icons/logo.png",
   "./icons/logo-enseignant.png",
   "./icons/darwin-logo.png",
-  "./icons/picto-reviser.png",
 ];
 
 self.addEventListener("install", (event) => {
