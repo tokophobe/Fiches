@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v324";
+  const APP_VERSION = "v325";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -10117,7 +10117,8 @@
     return new Set(Array.isArray(cached) ? cached.map((k) => k && k.id).filter(Boolean) : []);
   }
   function revisionCalendarEvents() {
-    return loadCalendarEvents().filter((ev) => ProfileRules.eventCountsForRevisions(ev));
+    const mine = studentClassIdsSet();
+    return loadCalendarEvents().filter((ev) => ProfileRules.eventCountsForRevisions(ev, mine));
   }
   /** Round 29 : enregistrement local + envoi au serveur des seuls
    *  évènements ajoutés, modifiés ou supprimés (comparés à la version
@@ -11508,11 +11509,25 @@
       .forEach((x) => children.push({ kind: "box", id: x.id, name: x.name }));
     return { kind: "folder", id: folderId, name: f ? f.name : "Dossier", children };
   }
+  /** v325 : boîte de l'appareil derrière un lien « classbox:ID » d'une
+   *  échéance de classe : la copie reçue par l'élève (sharedBoxId), ou la
+   *  boîte d'origine de l'enseignant (sharedShares). */
+  function classBoxSubject(boxId) {
+    const live = subjects.filter((s) => !s.deleted);
+    return live.find((s) => s.sharedBoxId === boxId) || live.find((s) => (s.sharedShares || []).some((sh) => sh.boxId === boxId)) || null;
+  }
   function revisionTreeForEvent(ev) {
     const roots = [];
     eventLinkIds(ev).forEach((linkId) => {
       if (!calendarLinkExists(linkId)) return;
       const [type, id] = linkId.split(":");
+      if (type === "classbox") {
+        // v325 : les boîtes de classe d'une échéance comptent dans les
+        // révisions prioritaires (avant, elles étaient ignorées).
+        const subj = classBoxSubject(id);
+        if (subj && isSubjectInRevisions(subj) && !roots.some((r) => r.kind === "box" && r.id === subj.id)) roots.push({ kind: "box", id: subj.id, name: subj.name });
+        return;
+      }
       if (type === "subject") {
         const subj = subjects.find((x) => x.id === id);
         if (subj && !isSubjectInRevisions(subj)) return;

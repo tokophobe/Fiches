@@ -32,8 +32,11 @@
     return eventProfile(ev) === (role === "teacher" ? "teacher" : "student");
   }
 
-  /** L'évènement compte-t-il pour les révisions (sprint, priorités) ? */
-  function eventCountsForRevisions(ev) {
+  /** L'évènement compte-t-il pour les révisions (sprint, priorités) ?
+   *  v325 : comme pour l'agenda (v320), une échéance donnée à une classe
+   *  dont on est aussi élève compte aussi pour ses révisions. */
+  function eventCountsForRevisions(ev, studentClassIds) {
+    if (ev && ev.classShare && ev.classShare.classId && studentClassIds && studentClassIds.has(ev.classShare.classId)) return true;
     return eventProfile(ev) === "student";
   }
 
