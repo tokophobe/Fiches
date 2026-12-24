@@ -1731,12 +1731,6 @@ body.is-login-locked .home-circle:not([data-key="account"]) { display: none; }
   max-height: 40px;
 }
 /* v324 : robot qui révise, un peu plus grand que les autres icônes. */
-/* v324 : robots dessinés au trait — plus grands que les anciennes icônes,
-   trait aminci pour garder à l'écran une épaisseur proche dans tous les
-   ronds (le rond « Réviser » est le plus grand). */
-.home-circle .home-circle-icon--fixed { width: 56%; height: 56%; max-width: 104px; max-height: 104px; stroke-width: 1.15; }
-.home-circle[data-key="review"] .home-circle-icon--fixed { width: 52%; height: 52%; stroke-width: 0.9; }
-.home-circle[data-key="library"] .home-circle-icon--fixed { width: 64%; height: 64%; stroke-width: 1.05; }
 
 .home-circle span {
   font-family: var(--font-type);
