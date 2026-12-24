@@ -438,6 +438,14 @@ testables ainsi.
   d'un niveau, écrire un lot (`applique`), relancer `qualite`, corriger
   le reste, `accepte` les alertes où le mot commun est la notion même. Corriger avant d'écrire les formes
   poussées d'une boîte.
+- Termes importants de l'effet de mémorisation (24 déc. 2026, spéc. §5.7
+  règle 13) : champ `keys` des fiches, termes courts et séparés, jamais
+  presque toute la question, pas de mot déjà dans la réponse ni de mot qui
+  annonce seulement le genre de réponse, rien pour un calcul ; `qualite`
+  le contrôle (`termes_importants`, alertes non acceptables). Boîtes
+  faites : poésie, Première Guerre mondiale, métropolisation, immunité,
+  mouvement et Newton, socialisation, second degré (1re) ; à étendre
+  seulement quand le propriétaire le demande.
 - Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
   ses propositions, une question n'attend qu'une réponse (sinon la
   resserrer, demander la liste entière ou la retourner ; les autres

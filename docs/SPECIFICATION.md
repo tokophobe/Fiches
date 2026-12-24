@@ -1218,6 +1218,34 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      s'accepte à part.
    Le 21 déc. 2026, toute la Librairie a été relue sous cet angle :
    1 146 questions repérées, 89 reformulées.
+13. **Termes importants de l'effet de mémorisation** (remarques du
+   propriétaire du 24 déc. 2026, voir §4.4). Ce sont les mots que le
+   cerveau doit relier à la réponse.
+   - **Des termes courts et séparés** : un ou deux mots chacun, trois au
+     plus pour un nom qui va ensemble (« traité de Versailles », « somme
+     des forces », « Société des Nations »). Quand on peut fractionner,
+     c'est mieux : « favorise » et « périurbanisation », pas « favorise la
+     périurbanisation » ; « individu intériorise », « normes » et
+     « valeurs ».
+   - **Jamais presque toute la question** : il doit rester des mots
+     estompés entre les termes, sinon l'effet ne sert plus à rien. Dans une
+     question courte, un ou deux termes suffisent.
+   - **Le sujet, l'action et les notions** : qui ou quoi (« Allemagne »,
+     « États-Unis »), ce qui se passe (« perd », « démantèle », « entrent
+     en guerre »), les notions, noms propres et dates qui situent la
+     réponse. Ne pas en oublier une (« pathogènes », « métropoles »,
+     « vitesse », « somme des forces »).
+   - **Pas les mots qui annoncent seulement le genre de réponse**
+     (« région », « recueil », « bataille ») **ni un mot qui est déjà dans
+     la réponse** (« traité » quand la réponse est « le traité de
+     Trianon »).
+   - **Pas de termes pour une question de calcul ou de conversion**
+     (« Un chariot de 2 kg subit 10 N… », « Combien font 72 km/h en
+     m/s ? ») : l'effet n'y apporte rien.
+   - Le contrôle automatique signale un terme trop long, un mot déjà dans
+     la réponse, des termes qui couvrent plus des deux tiers de la question
+     et une question de calcul avec des termes. Ces alertes ne s'acceptent
+     pas : on corrige les termes.
 
 ---
 
@@ -1834,6 +1862,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : lot 31 — formes (c) et (d) de 4 boîtes de maths de 1re (exponentielle, géométrie repérée, produit scalaire, trigonométrie ; 65 fiches), sans application numérique. |
 | — | 21 déc. 2026 | Contenu seulement : lot 30 — formes (c) et (d) de 4 boîtes de maths de 1re (dérivées, second degré, suites, probabilités ; 68 fiches). |
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
+| — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
 | v323 | 23 déc. 2026 | Termes importants soulignés de pointillés dans les listes de fiches ; Darwin Admin les montre à l'import. Termes écrits pour 6 nouvelles boîtes de 1re (histoire, géographie, SVT, physique, SES, maths). |
 | v322 | 23 déc. 2026 | Effet de mémorisation (en essai) : avec des termes importants, la question s'efface sauf ces termes, qui sont mis en avant un par un, puis la réponse, avant la fiche suivante (mise en avant par estompement, sans surlignage ; la question revient à la fin) ; en forme (b), la réponse s'affiche sous la question (plus de retournement) et l'effet suit l'évaluation. Termes écrits pour les 17 fiches de « 1ère — Français : la poésie du XIXe au XXIe siècle ». |
 | v321 | 23 déc. 2026 | Corrigé : les boîtes à réviser d'un évènement de classe n'arrivaient pas chez les élèves — en ouvrant « Mes classes », l'appli renvoyait la liste sans les boîtes choisies dans la classe (liste vide) ; et les boîtes liées depuis « Mon agenda » étaient ignorées dans le compte enseignant (boîtes « en pause »). Il suffit que l'enseignant rouvre « Mes classes » pour que ses évènements soient renvoyés avec leurs boîtes. |
