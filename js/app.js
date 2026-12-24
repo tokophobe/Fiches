@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v325";
+  const APP_VERSION = "v326";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -8977,7 +8977,18 @@
   /** Boîte affichée dans l'organisation : toutes ; les boîtes en pause
    *  sont grisées ou masquées en CSS selon le filtre (v314). */
   function orgShowsSubject(s) {
-    return !!s && !s.deleted;
+    if (!s || s.deleted) return false;
+    // v326 : en profil enseignant, pas de copie « élève » des boîtes de ses
+    // propres classes (elles sont déjà dans la page de la classe).
+    if (activeRole() === "teacher" && s.sharedBoxId && taughtClassIdsSet().has(s.sharedClassId)) return false;
+    return true;
+  }
+  /** v326 : classes dont on est l'enseignant (dernière liste connue). */
+  let taughtClassIds = null;
+  function taughtClassIdsSet() {
+    if (taughtClassIds) return taughtClassIds;
+    const cached = (loadClassesCache().teacher || {}).classes;
+    return new Set(Array.isArray(cached) ? cached.map((k) => k && k.id).filter(Boolean) : []);
   }
 
   function renderSettingsView() {
@@ -14564,8 +14575,29 @@
       // Round 54 : une classe dont je suis l'enseignant ne crée pas de copies
       // « élève » de mes propres boîtes (doublons dans l'organisation) —
       // celles déjà créées sont retirées.
+      // v326 : sauf pour les boîtes de la classe dont l'original n'existe
+      // plus sur ce compte (supprimé après partage) : l'élève qu'on est aussi
+      // en reçoit une copie, sinon l'échéance de la classe n'aurait rien à
+      // réviser. Ces copies restent cachées dans le profil enseignant.
+      taughtClassIds = new Set(myClasses.filter((k) => meId && k.teacher_id === meId).map((k) => k.id));
       for (const klass of myClasses.filter((k) => meId && k.teacher_id === meId)) {
-        await removeClassMirrors(klass.id);
+        let keep = new Set();
+        try {
+          const boxes = dedupeSharedBoxRows(await Sync.classes.listSharedBoxes(klass.id));
+          const hasOriginal = (box) => subjects.some((s) => !s.deleted && !s.sharedBoxId && (s.sharedShares || []).some((sh) => sh.boxId === box.id));
+          for (const box of boxes.filter((b) => !hasOriginal(b))) {
+            try {
+              await reconcileSharedBox(klass, box, null);
+              keep.add(box.id);
+            } catch (e) {
+              console.warn("Classes : copie de sa propre boîte non reçue", box && box.id, e);
+            }
+          }
+        } catch (e) {
+          // Liste indisponible : on garde les copies existantes.
+          keep = null;
+        }
+        if (keep) await removeClassMirrors(klass.id, keep);
       }
       for (const klass of myClasses.filter((k) => !meId || k.teacher_id !== meId)) {
         // v319 : plus de dossiers « classe » chez l'élève — les boîtes
@@ -15079,8 +15111,11 @@
     for (const classId of left) if (!taught.has(classId)) await removeClassMirrors(classId);
     if (left.size) refreshAfterSharedBoxesSync();
   }
-  async function removeClassMirrors(classId) {
-    const mirrors = subjects.filter((s) => s.sharedBoxId && s.sharedClassId === classId);
+  async function removeClassMirrors(classId, keepBoxIds) {
+    // v326 : `keepBoxIds` (facultatif) = copies à garder (boîtes de sa propre
+    // classe dont l'original a disparu) ; on ne touche alors ni aux dossiers
+    // ni aux évènements de la classe.
+    const mirrors = subjects.filter((s) => s.sharedBoxId && s.sharedClassId === classId && !(keepBoxIds && keepBoxIds.has(s.sharedBoxId)));
     for (const s of mirrors) {
       for (const c of cards.filter((x) => !x.deleted && x.subject === s.id)) {
         const updated = touch({ ...c, deleted: true });
@@ -15096,6 +15131,7 @@
         localStorage.setItem(CURRENT_SUBJECT_KEY, currentSubjectId);
       }
     }
+    if (keepBoxIds) return mirrors.length;
     const mirrorFolders = folders.filter((f) => f.sharedClassId === classId).sort((a, b) => folderPath(b.id).length - folderPath(a.id).length);
     for (const f of mirrorFolders) {
       if (Sync.isConfigured()) await Sync.pushFolder({ ...f, deleted: true, updatedAt: new Date().toISOString() });
