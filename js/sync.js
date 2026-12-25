@@ -196,8 +196,11 @@ function setPending(ids) {
 }
 
 function addPending(id) {
+  // v334 : sans doublon — avant, chaque échec ajoutait l'id une fois de
+  // plus, et la file pouvait doubler à chaque ouverture (démarrage bloqué
+  // de longues minutes à tout renvoyer, agenda jamais relu).
   const ids = getPending();
-  ids.push(id);
+  if (!ids.includes(id)) ids.push(id);
   setPending(ids);
 }
 
@@ -298,15 +301,37 @@ function isMissingColumnError(error, columnName) {
 }
 
 async function flushPending(getCardById) {
-  const ids = getPending();
-  for (const id of ids) {
+  // v334 : file dédoublonnée, puis envoi par paquets de 200 (comme
+  // pushCardsBulk) au lieu d'une requête par fiche.
+  const ids = Array.from(new Set(getPending()));
+  setPending(ids);
+  const list = [];
+  ids.forEach((id) => {
     const card = getCardById(id);
-    if (!card) {
-      removePending(id);
-      continue;
+    if (card) list.push(card);
+    else removePending(id);
+  });
+  const c = getClient();
+  const uid = currentUid();
+  if (!c || !uid || !list.length) return;
+  for (let i = 0; i < list.length; i += 200) {
+    const chunk = list.slice(i, i + 200);
+    const { error } = await c.from("cards").upsert(chunk.map((card) => cardToRow(card, uid)), { onConflict: "owner_id,id" });
+    if (!error) {
+      const done = new Set(chunk.map((card) => card.id));
+      setPending(getPending().filter((x) => !done.has(x)));
+      lastError = "";
+    } else {
+      // Un paquet refusé : on renvoie ses fiches une à une (l'erreur peut
+      // ne venir que d'une seule), celles qui échouent restent en attente.
+      noteError(error);
+      for (const card of chunk) await pushCard(card);
     }
-    await pushCard(card);
   }
+}
+/** v334 : nombre de fiches en attente d'envoi (pour le diagnostic). */
+function pendingCount() {
+  return new Set(getPending()).size;
 }
 
 function subscribeRealtime(onRemoteChange) {
@@ -2023,6 +2048,7 @@ window.Sync = {
   pushCalendarEvent,
   subscribeCalendarRealtime,
   currentUid,
+  pendingCount,
   accountMigrationMissing: () => accountMigrationMissing,
   pushSubject,
   subscribeSubjectsRealtime,
