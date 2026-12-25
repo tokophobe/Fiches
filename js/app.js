@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v328";
+  const APP_VERSION = "v329";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -7231,6 +7231,16 @@
       const sendBtn = e.currentTarget;
       sendBtn.disabled = true;
       sendBtn.textContent = "Envoi…";
+      // v329 : « #diag » dans la remarque joint un état des échéances et des
+      // boîtes de classe (sans contenu de fiche) pour aider à un diagnostic.
+      let diag = null;
+      if (/#diag/i.test(body)) {
+        try {
+          diag = revisionDiagnostic();
+        } catch (err) {
+          diag = { erreur: String(err && err.message || err) };
+        }
+      }
       const row = {
         scope: target.scope,
         context: target.context || "boite",
@@ -7246,6 +7256,7 @@
             : null,
         body,
       };
+      if (diag) row.card_snapshot = Object.assign(row.card_snapshot || {}, { diag });
       const res = await Sync.remarks.add(row);
       sendBtn.disabled = false;
       sendBtn.textContent = "Envoyer";
@@ -11567,6 +11578,31 @@
       }
     });
     return roots;
+  }
+  /** v329 : état des échéances et des boîtes de classe, joint à une
+   *  remarque « #diag » (identifiants, noms et réglages ; pas de fiche). */
+  function revisionDiagnostic() {
+    const box = (s) => s && { id: s.id, nom: s.name, sharedBoxId: s.sharedBoxId || null, sharedClassId: s.sharedClassId || null, shares: (s.sharedShares || []).map((sh) => sh.boxId), pause: !!s.outOfRevisions, verrou: isSubjectLocked(s), supprimee: !!s.deleted, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length };
+    return {
+      version: APP_VERSION,
+      role: activeRole(),
+      classesEleve: Array.from(studentClassIdsSet()),
+      classesProf: Array.from(taughtClassIdsSet()),
+      echeances: loadCalendarEvents()
+        .filter((ev) => ev && ev.date && calendarDiffDays(ev.date) >= 0)
+        .map((ev) => ({
+          titre: ev.title,
+          date: ev.date,
+          profil: ev.profile || null,
+          liens: eventLinkIds(ev),
+          liensExistants: eventLinkIds(ev).filter(calendarLinkExists),
+          classShare: ev.classShare ? { classId: ev.classShare.classId, remoteId: ev.classShare.remoteId, boxIds: ev.classShare.boxIds } : null,
+          sharedEventId: ev.sharedEventId || null,
+          compteRevisions: ProfileRules.eventCountsForRevisions(ev, studentClassIdsSet()),
+          boitesTrouvees: revisionTreeBoxIds(revisionTreeForEvent(ev)),
+        })),
+      boitesDeClasse: subjects.filter((s) => s.sharedBoxId || (s.sharedShares || []).length).map(box),
+    };
   }
   function revisionTreeBoxIds(nodes, out) {
     out = out || [];
