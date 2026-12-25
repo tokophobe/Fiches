@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v332";
+  const APP_VERSION = "v333";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -11669,6 +11669,14 @@
           boitesTrouvees: revisionTreeBoxIds(revisionTreeForEvent(ev)),
         })),
       suppressionsAgenda: loadCalendarDeletionLog().slice(-8),
+      demarrage: bootLog.slice(),
+      demarragePrecedent: (() => {
+        try {
+          return JSON.parse(localStorage.getItem("fiches_boot_prev") || "null");
+        } catch (e) {
+          return null;
+        }
+      })(),
       // v331 : toutes les boîtes du même nom que celle de la remarque.
       memeNom: boxName
         ? subjects
@@ -21604,6 +21612,26 @@
     );
   }
 
+  /** v333 : étapes du dernier démarrage (pour « #diag ») — un démarrage
+   *  qui reste bloqué sans erreur laisse sinon aucune trace. */
+  const BOOT_T0 = Date.now();
+  const bootLog = [];
+  function bootStage(name) {
+    if (!bootLog.length) {
+      try {
+        const prev = localStorage.getItem("fiches_boot_log");
+        if (prev) localStorage.setItem("fiches_boot_prev", prev);
+      } catch (e) {
+        /* facultatif */
+      }
+    }
+    bootLog.push(`${name} (+${Math.round((Date.now() - BOOT_T0) / 100) / 10} s)`);
+    try {
+      localStorage.setItem("fiches_boot_log", JSON.stringify({ at: new Date(BOOT_T0).toISOString(), version: APP_VERSION, etapes: bootLog }));
+    } catch (e) {
+      /* facultatif */
+    }
+  }
   async function connectSync() {
     // Round 29 : les données appartiennent au compte — sans compte
     // connecté, rien à synchroniser.
@@ -21616,12 +21644,16 @@
     // Round 16 : réglages développeur (canal unique, partagé par tout le
     // monde) — récupérés AVANT le reste.
     await syncDevSettingsFromServer();
+    bootStage("réglages reçus");
 
     await reconcileWithRemote();
+    bootStage("fiches reçues");
     await Sync.flushPending((id) => cards.find((c) => c.id === id));
+    bootStage("envois faits");
     // Round 29 : calendrier synchronisé par compte.
     try {
       await reconcileCalendarWithRemote();
+      bootStage("agenda reçu");
     } catch (e) {
       console.warn("Calendrier : synchro impossible", e);
     }
@@ -21913,6 +21945,20 @@
       // synchro ci-dessous (avant, il n'arrivait qu'après connectSync()).
       lastHomeReportsRefresh = Date.now();
       refreshReportsBadge().catch(() => {});
+      // v333 : droits d'administrateur lus dès maintenant, sans attendre la
+      // synchro (avant, une synchro qui n'aboutissait pas laissait
+      // l'administrateur sans ses bulles de remarque).
+      bootStage("droits demandés");
+      Sync.isAdmin()
+        .then((v) => {
+          bootStage(v ? "administrateur" : "pas administrateur");
+          if (v && !accountIsAdminFlag) {
+            accountIsAdminFlag = true;
+            renderAll();
+            renderSubjectManageList();
+          }
+        })
+        .catch(() => bootStage("droits : échec"));
     }
     if (Sync.isConfigured()) {
       // Correctif : ce bloc n'était protégé par aucun try/catch — un
@@ -21922,7 +21968,9 @@
       // la reconnexion automatique au compte Classes). On l'isole donc
       // pour que la sync perso ne puisse plus jamais bloquer le reste.
       try {
+        bootStage("synchro perso");
         await connectSync();
+        bootStage("synchro perso faite");
         // Doublons "Général" : reconcileWithRemote() peut faire apparaître un
         // second sujet "Général" arrivé du serveur (fiches distantes sans
         // boîte) en plus de celui créé localement par défaut avant même que
@@ -21932,7 +21980,9 @@
         await dedupeEmptySubjects();
         await purgeAutoGeneralBoxes();
         await dedupeIdenticalBoxes();
+        bootStage("doublons faits");
         await reconcileSprintState();
+        bootStage("sprint fait");
         renderSubjectSelect();
         renderStatsSubjectSelect();
         // Ne relance pas startReviewSession() ici : reconcileWithRemote() a déjà
@@ -21954,7 +22004,9 @@
     // obligatoire (voir enforceLoginGate) — sans quoi l'appli serait
     // brièvement utilisable, sans connexion, entre l'affichage de
     // l'accueil et la résolution de cette promesse.
+    bootStage("compte");
     await initAccountState();
+    bootStage("compte fait");
     handleBillingReturn().catch(() => {});
     // Round 67 : état d'abonnement et droits d'administrateur au démarrage
     // (verrou des boîtes de la Librairie), puis réaffichage.
