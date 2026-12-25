@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v329";
+  const APP_VERSION = "v330";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -11536,9 +11536,17 @@
   /** v325 : boîte de l'appareil derrière un lien « classbox:ID » d'une
    *  échéance de classe : la copie reçue par l'élève (sharedBoxId), ou la
    *  boîte d'origine de l'enseignant (sharedShares). */
-  function classBoxSubject(boxId) {
+  function classBoxSubject(boxId, ev) {
     const live = subjects.filter((s) => !s.deleted);
-    return live.find((s) => s.sharedBoxId === boxId) || live.find((s) => (s.sharedShares || []).some((sh) => sh.boxId === boxId)) || null;
+    const direct = live.find((s) => subjectMatchesClassBox(s, boxId)) || live.find((s) => (s.sharedShares || []).some((sh) => sh.boxId === boxId));
+    if (direct) return direct;
+    // v330 : boîte de classe disparue (doublon supprimé) — même nom dans la
+    // même classe.
+    const name = ev && ev.classBoxNames && ev.classBoxNames[boxId];
+    const classId = ev && ev.classShare && ev.classShare.classId;
+    if (!name || !classId) return null;
+    const norm = (t) => String(t || "").trim().toLowerCase();
+    return live.find((s) => s.sharedBoxId && s.sharedClassId === classId && norm(s.name) === norm(name)) || null;
   }
   function revisionTreeForEvent(ev) {
     const roots = [];
@@ -11552,7 +11560,7 @@
       if (type === "classbox") {
         // v325 : les boîtes de classe d'une échéance comptent dans les
         // révisions prioritaires (avant, elles étaient ignorées).
-        const subj = classBoxSubject(id);
+        const subj = classBoxSubject(id, ev);
         if (subj && isSubjectInRevisions(subj) && !roots.some((r) => r.kind === "box" && r.id === subj.id)) roots.push({ kind: "box", id: subj.id, name: subj.name });
         return;
       }
@@ -11582,7 +11590,7 @@
   /** v329 : état des échéances et des boîtes de classe, joint à une
    *  remarque « #diag » (identifiants, noms et réglages ; pas de fiche). */
   function revisionDiagnostic() {
-    const box = (s) => s && { id: s.id, nom: s.name, sharedBoxId: s.sharedBoxId || null, sharedClassId: s.sharedClassId || null, shares: (s.sharedShares || []).map((sh) => sh.boxId), pause: !!s.outOfRevisions, verrou: isSubjectLocked(s), supprimee: !!s.deleted, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length };
+    const box = (s) => s && { id: s.id, nom: s.name, sharedBoxId: s.sharedBoxId || null, sharedClassId: s.sharedClassId || null, alias: s.sharedBoxAliases || [], shares: (s.sharedShares || []).map((sh) => sh.boxId), pause: !!s.outOfRevisions, verrou: isSubjectLocked(s), supprimee: !!s.deleted, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length };
     return {
       version: APP_VERSION,
       role: activeRole(),
@@ -11597,6 +11605,7 @@
           liens: eventLinkIds(ev),
           liensExistants: eventLinkIds(ev).filter(calendarLinkExists),
           classShare: ev.classShare ? { classId: ev.classShare.classId, remoteId: ev.classShare.remoteId, boxIds: ev.classShare.boxIds } : null,
+          nomsBoitesClasse: ev.classBoxNames || null,
           sharedEventId: ev.sharedEventId || null,
           compteRevisions: ProfileRules.eventCountsForRevisions(ev, studentClassIdsSet()),
           boitesTrouvees: revisionTreeBoxIds(revisionTreeForEvent(ev)),
@@ -14625,8 +14634,10 @@
       taughtClassIds = new Set(myClasses.filter((k) => meId && k.teacher_id === meId).map((k) => k.id));
       for (const klass of myClasses.filter((k) => meId && k.teacher_id === meId)) {
         let keep = new Set();
+        let classBoxRows = null;
         try {
           const boxes = dedupeSharedBoxRows(await Sync.classes.listSharedBoxes(klass.id));
+          classBoxRows = boxes;
           const hasOriginal = (box) => subjects.some((s) => !s.deleted && !s.sharedBoxId && (s.sharedShares || []).some((sh) => sh.boxId === box.id));
           for (const box of boxes.filter((b) => !hasOriginal(b))) {
             try {
@@ -14658,6 +14669,30 @@
             changed = true;
           });
           if (changed) saveCalendarEvents(events);
+          // v330 : réparation — une échéance qui vise une boîte de classe
+          // disparue (doublon supprimé) vise la boîte du même nom encore
+          // partagée ; corrigé aussi sur le serveur, pour tous les élèves.
+          if (classBoxRows) {
+            const alive = new Set();
+            classBoxRows.forEach((b) => {
+              alive.add(b.id);
+              (b._aliases || []).forEach((x) => alive.add(x));
+            });
+            const norm = (t) => String(t || "").trim().toLowerCase();
+            const keptFor = new Map();
+            loadCalendarEvents().forEach((ev) => {
+              if (!ev.classShare || ev.classShare.classId !== klass.id) return;
+              const ids = [...(ev.classShare.boxIds || []), ...eventLinkIds(ev).filter((l) => l.startsWith("classbox:")).map((l) => l.slice(9))];
+              ids.forEach((id) => {
+                if (alive.has(id) || keptFor.has(id)) return;
+                const name = ev.classBoxNames && ev.classBoxNames[id];
+                const row = name && classBoxRows.find((b) => norm(b.subject_name) === norm(name));
+                if (row) keptFor.set(id, row.id);
+              });
+              classBoxRows.forEach((b) => (b._aliases || []).forEach((x) => ids.includes(x) && keptFor.set(x, b.id)));
+            });
+            if (keptFor.size) await remapClassEventBoxes(klass.id, keptFor);
+          }
         } catch (e) {
           console.warn("Classes : échéances de sa propre classe non relues", e);
         }
@@ -15059,7 +15094,7 @@
     const ids = Array.isArray(re.box_ids) ? re.box_ids : [];
     const out = [];
     ids.forEach((bid) => {
-      const s = subjects.find((x) => x.sharedBoxId === bid && !x.deleted);
+      const s = subjects.find((x) => subjectMatchesClassBox(x, bid));
       if (s && !out.includes(`subject:${s.id}`)) out.push(`subject:${s.id}`);
     });
     return out;
@@ -15156,9 +15191,17 @@
       .sort((a, b) => String(a.shared_at || "").localeCompare(String(b.shared_at || "")))
       .forEach((b) => {
         const k = sharedBoxSignature(b);
-        if (!seen.has(k)) seen.set(k, b);
+        // v330 : la ligne gardée retient les ids de ses doublons (`_aliases`) —
+        // une échéance peut viser l'un d'eux.
+        if (!seen.has(k)) seen.set(k, { ...b, _aliases: [] });
+        else seen.get(k)._aliases.push(b.id);
       });
     return [...seen.values()];
+  }
+  /** v330 : la boîte locale correspond-elle à cette boîte de classe (même
+   *  id, ou id d'un doublon de la même boîte) ? */
+  function subjectMatchesClassBox(s, boxId) {
+    return !!s && !s.deleted && (s.sharedBoxId === boxId || (s.sharedBoxAliases || []).includes(boxId));
   }
   /** Retire les copies locales (boîtes, fiches, dossiers) d'une classe. */
   /** v286 : restes (boîtes, dossiers, évènements reçus) des classes dont
@@ -15218,25 +15261,68 @@
     const mine = remote.filter((b) => !meId || b.shared_by === meId);
     const keepBySig = new Map();
     const removed = new Set();
+    // v330 : doublon supprimé → boîte gardée (pour reporter les échéances).
+    const keptFor = new Map();
     [...mine]
       .sort((a, b) => String(a.shared_at || "").localeCompare(String(b.shared_at || "")))
       .forEach((b) => {
         const k = sharedBoxSignature(b);
         if (!keepBySig.has(k)) keepBySig.set(k, b);
-        else removed.add(b.id);
+        else {
+          removed.add(b.id);
+          keptFor.set(b.id, keepBySig.get(k).id);
+        }
       });
     if (!removed.size) return remote;
+    // v330 : les échéances de la classe qui visaient un doublon visent
+    // d'abord la boîte gardée (sinon les élèves n'y trouvent plus la boîte).
+    await remapClassEventBoxes(classId, keptFor);
     for (const id of removed) {
       const { error } = await Sync.classes.deleteSharedBox(id);
       if (error) removed.delete(id);
     }
     for (const s of subjects.filter((x) => (x.sharedShares || []).some((sh) => removed.has(sh.boxId)))) {
-      const kept = (s.sharedShares || []).filter((sh) => !removed.has(sh.boxId));
+      // v330 : le partage pointe vers la boîte gardée au lieu d'être perdu.
+      const kept = (s.sharedShares || []).map((sh) => (removed.has(sh.boxId) ? { ...sh, boxId: keptFor.get(sh.boxId) } : sh));
       s.sharedShares = kept.filter((sh, i) => kept.findIndex((o) => o.classId === sh.classId && o.boxId === sh.boxId) === i);
       s.updatedAt = new Date().toISOString();
       await persistSubject(s);
     }
     return remote.filter((b) => !removed.has(b.id));
+  }
+  /** v330 : remplace, dans les échéances données à la classe, les boîtes
+   *  `keptFor` (ancien id → nouvel id), sur l'appareil et sur le serveur. */
+  async function remapClassEventBoxes(classId, keptFor) {
+    const swap = (id) => keptFor.get(id) || id;
+    const uniq = (arr) => arr.filter((x, i) => arr.indexOf(x) === i);
+    const events = loadCalendarEvents();
+    let changed = false;
+    for (let i = 0; i < events.length; i++) {
+      const ev = events[i];
+      if (!ev.classShare || ev.classShare.classId !== classId) continue;
+      const boxIds = Array.isArray(ev.classShare.boxIds) ? ev.classShare.boxIds : null;
+      const links = eventLinkIds(ev);
+      const hits = (boxIds || []).some((id) => keptFor.has(id)) || links.some((l) => l.startsWith("classbox:") && keptFor.has(l.slice(9)));
+      if (!hits) continue;
+      const nextBoxIds = boxIds ? uniq(boxIds.map(swap)) : boxIds;
+      const nextLinks = uniq(links.map((l) => (l.startsWith("classbox:") ? `classbox:${swap(l.slice(9))}` : l)));
+      const names = { ...(ev.classBoxNames || {}) };
+      keptFor.forEach((to, from) => {
+        if (names[from] && !names[to]) names[to] = names[from];
+      });
+      const next = { ...ev, linkIds: nextLinks, classBoxNames: names, classShare: { ...ev.classShare, boxIds: nextBoxIds } };
+      delete next.linkId;
+      events[i] = next;
+      changed = true;
+      if (nextBoxIds && ev.classShare.remoteId) {
+        try {
+          await Sync.classes.updateSharedEvent(ev.classShare.remoteId, ev.title, ev.date, nextBoxIds);
+        } catch (e) {
+          console.warn("Classes : échéance non mise à jour après dédoublonnage", e);
+        }
+      }
+    }
+    if (changed) saveCalendarEvents(events);
   }
 
   async function reconcileSharedBox(klass, box, targetFolderId) {
@@ -15249,10 +15335,19 @@
       subject.sharedFromLibrary = !!box.library_collection_id;
       if (box.link) subject.link = String(box.link);
       if (box.taxonomy && typeof box.taxonomy === "object") subject.taxonomy = box.taxonomy;
+      if (Array.isArray(box._aliases) && box._aliases.length) subject.sharedBoxAliases = box._aliases.slice();
       await persistSubject(subject);
       subjects.push(subject);
     } else {
       let changed = false;
+      // v330 : ids des doublons de cette boîte (voir dedupeSharedBoxRows).
+      if (Array.isArray(box._aliases)) {
+        const merged = Array.from(new Set([...(subject.sharedBoxAliases || []), ...box._aliases]));
+        if (merged.length !== (subject.sharedBoxAliases || []).length) {
+          subject.sharedBoxAliases = merged;
+          changed = true;
+        }
+      }
       // Round 67 : boîte partagée depuis la Librairie (verrouillable).
       if (!!subject.sharedFromLibrary !== !!box.library_collection_id) {
         subject.sharedFromLibrary = !!box.library_collection_id;
