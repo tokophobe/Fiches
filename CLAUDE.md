@@ -157,7 +157,10 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   fiches = termes importants de la question, dans `LEVEL2_FIELDS`,
   `shareableCard`, `cardContentKey`, `packLevel2` et `tools/maj_boites.py` ;
   dans `app.js` : `playMemoEffect`, `runQcmMemo`, `isMemoNormalCard`,
-  `#memo-answer-text` pour la forme (b) sans retournement), `app.js`.
+  `#memo-answer-text` pour la forme (b) sans retournement),
+  `vector-arrows.js` (v331 : flèche des vecteurs U+20D7 dessinée en CSS
+  `.vec`, règle testée dans `tests/vector-arrows.test.js` ; chargé aussi
+  par Darwin Admin), `app.js`.
 - `js/app.js` (~18 000 lignes) : toute la logique de l'interface, dans une
   IIFE. Ne pas le lire en entier : chercher (`grep`) la fonction ou le
   libellé concerné.

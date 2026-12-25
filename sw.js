@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v330";
+const CACHE_NAME = "fiches-cache-v331";
 
 const CORE_ASSETS = [
   "./",
@@ -27,6 +27,7 @@ const CORE_ASSETS = [
   "./js/learn-links.js",
   "./js/sounds.js",
   "./js/memo-effect.js",
+  "./js/vector-arrows.js",
   "./js/app.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
