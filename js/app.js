@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v333";
+  const APP_VERSION = "v334";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -21648,15 +21648,19 @@
 
     await reconcileWithRemote();
     bootStage("fiches reçues");
-    await Sync.flushPending((id) => cards.find((c) => c.id === id));
-    bootStage("envois faits");
     // Round 29 : calendrier synchronisé par compte.
+    // v334 : relu AVANT l'envoi des fiches en attente, qui ne bloque plus
+    // le démarrage (il se fait en tâche de fond).
     try {
       await reconcileCalendarWithRemote();
       bootStage("agenda reçu");
     } catch (e) {
       console.warn("Calendrier : synchro impossible", e);
     }
+    bootStage(`envois en attente : ${Sync.pendingCount ? Sync.pendingCount() : "?"}`);
+    Sync.flushPending((id) => cards.find((c) => c.id === id))
+      .then(() => bootStage("envois faits"))
+      .catch(() => bootStage("envois : échec"));
     if (unsubscribeCalendarRealtime) unsubscribeCalendarRealtime();
     unsubscribeCalendarRealtime = Sync.subscribeCalendarRealtime((remote) => {
       if (mergeRemoteCalendarEvent(remote)) {
