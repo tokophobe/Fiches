@@ -65,6 +65,12 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   chat). Dans `app.js` : `remarkButton`, `openRemarkSheet`,
   `updateReviewRemarkBtn`, `loadAdminRemarks`, bulles de la Librairie dans `loadLibraryDetailCards` (v306, `snapshot.lieu = "librairie"`) (bulles visibles si
   `accountIsAdminFlag`) ; dans `sync.js` : `Sync.remarks`.
+- Diagnostic (v329) : une remarque qui contient « #diag » joint
+  `revisionDiagnostic()` (échéances à venir, liens, boîtes trouvées, boîtes
+  de classe et leurs ids ; pas de contenu de fiche), affiché par
+  `tools/remarques.py`. Pour un bug qu'on ne peut pas reproduire, le
+  demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
+  cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
 ## Spécification fonctionnelle (à lire en premier)
 
