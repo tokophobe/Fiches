@@ -612,7 +612,11 @@ testables ainsi.
   est faite. Lot 39 (`lot39/`, 25 déc. 2026) : maths (nombre dérivé,
   variations, opérations sur les dérivées, suites et algorithmes ; 64
   fiches) ; fiches-calculs acceptées par `accepte-rappel` ; vidéos partielles
-  (dérivées, suites) ; reste 72 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
+  (dérivées, suites) ; reste 72 boîtes de 1re. Lot 40 (`lot40/`) :
+  physique (couleurs, lentilles, mouvement et Newton, ondes ; 63 fiches) ;
+  remarques du 25 déc. (nombre dérivé) : question (a) avec son contexte
+  (que sont h, A, M ?), (a) qui demande f'(x) plutôt qu'une application
+  numérique, et (c)/(d) dans le prolongement de (b) ; reste 68 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
