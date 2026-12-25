@@ -65,6 +65,12 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   chat). Dans `app.js` : `remarkButton`, `openRemarkSheet`,
   `updateReviewRemarkBtn`, `loadAdminRemarks`, bulles de la Librairie dans `loadLibraryDetailCards` (v306, `snapshot.lieu = "librairie"`) (bulles visibles si
   `accountIsAdminFlag`) ; dans `sync.js` : `Sync.remarks`.
+- Diagnostic (v329) : une remarque qui contient « #diag » joint
+  `revisionDiagnostic()` (échéances à venir, liens, boîtes trouvées, boîtes
+  de classe et leurs ids ; pas de contenu de fiche), affiché par
+  `tools/remarques.py`. Pour un bug qu'on ne peut pas reproduire, le
+  demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
+  cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
 ## Spécification fonctionnelle (à lire en premier)
 
@@ -151,7 +157,10 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   fiches = termes importants de la question, dans `LEVEL2_FIELDS`,
   `shareableCard`, `cardContentKey`, `packLevel2` et `tools/maj_boites.py` ;
   dans `app.js` : `playMemoEffect`, `runQcmMemo`, `isMemoNormalCard`,
-  `#memo-answer-text` pour la forme (b) sans retournement), `app.js`.
+  `#memo-answer-text` pour la forme (b) sans retournement),
+  `vector-arrows.js` (v331 : flèche des vecteurs U+20D7 dessinée en CSS
+  `.vec`, règle testée dans `tests/vector-arrows.test.js` ; chargé aussi
+  par Darwin Admin), `app.js`.
 - `js/app.js` (~18 000 lignes) : toute la logique de l'interface, dans une
   IIFE. Ne pas le lire en entier : chercher (`grep`) la fonction ou le
   libellé concerné.
@@ -603,7 +612,14 @@ testables ainsi.
   question (d)) ; vidéos de 2 min à compléter ; reste 80 boîtes de 1re.
   Lot 38 (`lot38/`) : géographie (espaces productifs, espaces ruraux,
   Chine, notions clés ; 64 fiches) ; toute la géographie de 1re transcrite
-  est faite ; reste 76 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
+  est faite. Lot 39 (`lot39/`, 25 déc. 2026) : maths (nombre dérivé,
+  variations, opérations sur les dérivées, suites et algorithmes ; 64
+  fiches) ; fiches-calculs acceptées par `accepte-rappel` ; vidéos partielles
+  (dérivées, suites) ; reste 72 boîtes de 1re. Lot 40 (`lot40/`) :
+  physique (couleurs, lentilles, mouvement et Newton, ondes ; 63 fiches) ;
+  remarques du 25 déc. (nombre dérivé) : question (a) avec son contexte
+  (que sont h, A, M ?), (a) qui demande f'(x) plutôt qu'une application
+  numérique, et (c)/(d) dans le prolongement de (b) ; reste 68 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;

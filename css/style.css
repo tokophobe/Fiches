@@ -9405,3 +9405,24 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 }
 #flip-card.memo-revealed .tap-hint { visibility: hidden; }
 .rating-row.is-memo-busy { pointer-events: none; opacity: 0.6; }
+
+/* v331 : flèche des vecteurs dessinée par l'appli (js/vector-arrows.js) —
+   la flèche « combinante » U+20D7 s'affichait en carrés sur téléphone. */
+.vec {
+  display: inline-block;
+  position: relative;
+  padding-top: 0.34em;
+  line-height: 1;
+}
+.vec::before {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: 0;
+  top: 0;
+  min-width: 0.7em;
+  height: 0.36em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4h21M17 1l5 3-5 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4h21M17 1l5 3-5 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}

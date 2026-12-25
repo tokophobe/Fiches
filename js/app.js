@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v330";
+  const APP_VERSION = "v331";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -7236,7 +7236,7 @@
       let diag = null;
       if (/#diag/i.test(body)) {
         try {
-          diag = revisionDiagnostic();
+          diag = revisionDiagnostic(boxName);
         } catch (err) {
           diag = { erreur: String(err && err.message || err) };
         }
@@ -10159,9 +10159,35 @@
       before.delete(ev.id);
     });
     const removed = [...before.values()].map((ev) => ({ ...ev, updatedAt: now }));
+    if (removed.length) logCalendarDeletions(removed);
     saveCalendarEventsLocal(events);
     changed.forEach((ev) => pushCalendarEventSafe(ev, false));
     removed.forEach((ev) => pushCalendarEventSafe(ev, true));
+  }
+  /** v331 : journal des échéances retirées de l'agenda (titre, date, et
+   *  d'où vient la suppression), joint aux remarques « #diag » — des
+   *  échéances de classe ont disparu sans que l'on sache pourquoi. */
+  function calendarDeletionLogKey() {
+    const uid = (window.UserScope && window.UserScope.uid) || (accountCurrentUser && accountCurrentUser.id);
+    return `fiches_calendar_deletions__${uid || "anon"}`;
+  }
+  function loadCalendarDeletionLog() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(calendarDeletionLogKey()) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function logCalendarDeletions(removed) {
+    try {
+      const stack = String(new Error().stack || "").split("\n").slice(2, 9).map((l) => l.trim()).join(" < ");
+      const log = loadCalendarDeletionLog();
+      log.push({ at: new Date().toISOString(), version: APP_VERSION, role: activeRole(), events: removed.map((ev) => ({ titre: ev.title, date: ev.date, classe: !!ev.classShare })), origine: stack });
+      localStorage.setItem(calendarDeletionLogKey(), JSON.stringify(log.slice(-20)));
+    } catch (e) {
+      /* journal facultatif */
+    }
   }
   function saveCalendarEventsLocal(events) {
     localStorage.setItem(calendarEventsStorageKey(), JSON.stringify(events));
@@ -10226,6 +10252,9 @@
   }
   /** Au démarrage de la synchro : récupère les évènements du compte et
    *  envoie ceux de l'appareil que le serveur n'a pas encore. */
+  // v331 : l'agenda du compte a été relu sur le serveur dans cette session
+  // (sinon une échéance pas encore reçue passerait pour perdue).
+  let calendarPulledOnce = false;
   async function reconcileCalendarWithRemote() {
     if (!Sync.isConfigured() || !Sync.currentUid()) return;
     const remote = await Sync.pullCalendarEvents();
@@ -10238,6 +10267,7 @@
       }
     }
     await flushCalendarPending();
+    calendarPulledOnce = true;
     if (el("view-calendar") && el("view-calendar").classList.contains("is-active")) renderCalendarEvents();
     refreshHomeEventWarning();
   }
@@ -11589,7 +11619,7 @@
   }
   /** v329 : état des échéances et des boîtes de classe, joint à une
    *  remarque « #diag » (identifiants, noms et réglages ; pas de fiche). */
-  function revisionDiagnostic() {
+  function revisionDiagnostic(boxName) {
     const box = (s) => s && { id: s.id, nom: s.name, sharedBoxId: s.sharedBoxId || null, sharedClassId: s.sharedClassId || null, alias: s.sharedBoxAliases || [], shares: (s.sharedShares || []).map((sh) => sh.boxId), pause: !!s.outOfRevisions, verrou: isSubjectLocked(s), supprimee: !!s.deleted, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length };
     return {
       version: APP_VERSION,
@@ -11610,6 +11640,13 @@
           compteRevisions: ProfileRules.eventCountsForRevisions(ev, studentClassIdsSet()),
           boitesTrouvees: revisionTreeBoxIds(revisionTreeForEvent(ev)),
         })),
+      suppressionsAgenda: loadCalendarDeletionLog().slice(-8),
+      // v331 : toutes les boîtes du même nom que celle de la remarque.
+      memeNom: boxName
+        ? subjects
+            .filter((s) => s.name && s.name.trim().toLowerCase() === String(boxName).trim().toLowerCase())
+            .map((s) => ({ id: s.id, supprimee: !!s.deleted, librairie: s.libraryOriginId || null, classe: s.sharedBoxId || null, taxonomie: s.taxonomy || null, dossier: folderPath(s.folderId || ROOT_FOLDER_ID).map((f) => f.name).join(" / "), creee: s.createdAt || null, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length }))
+        : null,
       boitesDeClasse: subjects.filter((s) => s.sharedBoxId || (s.sharedShares || []).length).map(box),
     };
   }
@@ -14669,6 +14706,11 @@
             changed = true;
           });
           if (changed) saveCalendarEvents(events);
+          // v331 : une échéance encore partagée avec la classe (les élèves la
+          // voient) mais absente de son propre agenda est remise dans
+          // l'agenda (supprimer soi-même une échéance la retire aussi de la
+          // classe : une telle échéance a donc été perdue, pas supprimée).
+          restoreLostOwnClassEvents(klass, remoteEvents, classBoxRows);
           // v330 : réparation — une échéance qui vise une boîte de classe
           // disparue (doublon supprimé) vise la boîte du même nom encore
           // partagée ; corrigé aussi sur le serveur, pour tous les élèves.
@@ -15289,6 +15331,31 @@
       await persistSubject(s);
     }
     return remote.filter((b) => !removed.has(b.id));
+  }
+  /** v331 : recrée dans son agenda les échéances données à la classe
+   *  `klass` que le serveur connaît encore mais que l'agenda a perdues. */
+  function restoreLostOwnClassEvents(klass, remoteEvents, classBoxRows) {
+    if (!calendarPulledOnce) return 0;
+    const events = loadCalendarEvents();
+    const known = new Set(events.filter((ev) => ev.classShare && ev.classShare.remoteId).map((ev) => ev.classShare.remoteId));
+    const names = new Map((classBoxRows || []).flatMap((b) => [b.id, ...(b._aliases || [])].map((id) => [id, b.subject_name || "Boîte"])));
+    const lost = (remoteEvents || []).filter((re) => re && re.id && !known.has(re.id));
+    if (!lost.length) return 0;
+    lost.forEach((re) => {
+      const boxIds = Array.isArray(re.box_ids) ? re.box_ids.slice() : [];
+      events.push({
+        id: uid(),
+        title: re.title,
+        date: re.date,
+        comment: "",
+        profile: "teacher",
+        linkIds: boxIds.map((id) => `classbox:${id}`),
+        classBoxNames: Object.fromEntries(boxIds.map((id) => [id, names.get(id) || classBoxLinkName(id)])),
+        classShare: { classId: klass.id, className: klass.name || "", remoteId: re.id, boxIds },
+      });
+    });
+    saveCalendarEvents(events);
+    return lost.length;
   }
   /** v330 : remplace, dans les échéances données à la classe, les boîtes
    *  `keptFor` (ancien id → nouvel id), sur l'appareil et sur le serveur. */
