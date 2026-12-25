@@ -609,7 +609,10 @@ testables ainsi.
   question (d)) ; vidéos de 2 min à compléter ; reste 80 boîtes de 1re.
   Lot 38 (`lot38/`) : géographie (espaces productifs, espaces ruraux,
   Chine, notions clés ; 64 fiches) ; toute la géographie de 1re transcrite
-  est faite ; reste 76 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
+  est faite. Lot 39 (`lot39/`, 25 déc. 2026) : maths (nombre dérivé,
+  variations, opérations sur les dérivées, suites et algorithmes ; 64
+  fiches) ; fiches-calculs acceptées par `accepte-rappel` ; vidéos partielles
+  (dérivées, suites) ; reste 72 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
