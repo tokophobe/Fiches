@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v331";
+  const APP_VERSION = "v332";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -7256,6 +7256,15 @@
             : null,
         body,
       };
+      // v332 : ce que le serveur sait des échéances (agenda du compte, avec
+      // les suppressions, et échéances enregistrées dans ses classes).
+      if (diag) {
+        try {
+          diag.serveur = await revisionDiagnosticServer();
+        } catch (err) {
+          diag.serveur = { erreur: String((err && err.message) || err) };
+        }
+      }
       if (diag) row.card_snapshot = Object.assign(row.card_snapshot || {}, { diag });
       const res = await Sync.remarks.add(row);
       sendBtn.disabled = false;
@@ -11619,6 +11628,25 @@
   }
   /** v329 : état des échéances et des boîtes de classe, joint à une
    *  remarque « #diag » (identifiants, noms et réglages ; pas de fiche). */
+  async function revisionDiagnosticServer() {
+    if (!Sync.isConfigured() || !Sync.currentUid()) return { erreur: "hors ligne" };
+    const remote = await Sync.pullCalendarEvents();
+    const agenda = remote
+      .filter((r) => r.classShare || r.deleted || r.sharedEventId)
+      .map((r) => ({ id: String(r.id).slice(0, 8), titre: r.title, date: r.date, supprimee: !!r.deleted, maj: r.updatedAt, classe: r.classShare ? r.classShare.classId : null, recue: !!r.sharedEventId }))
+      .slice(-40);
+    const classes = [];
+    const taught = (await Sync.classes.listAsTeacher()) || [];
+    for (const k of taught) {
+      try {
+        const evs = await Sync.classes.listSharedEvents(k.id);
+        classes.push({ classe: k.name, id: k.id, echeances: evs.map((re) => ({ id: re.id, titre: re.title, date: re.date, boites: (re.box_ids || []).length })) });
+      } catch (err) {
+        classes.push({ classe: k.name, id: k.id, erreur: String((err && err.message) || err) });
+      }
+    }
+    return { agenda, classes, agendaRelu: calendarPulledOnce };
+  }
   function revisionDiagnostic(boxName) {
     const box = (s) => s && { id: s.id, nom: s.name, sharedBoxId: s.sharedBoxId || null, sharedClassId: s.sharedClassId || null, alias: s.sharedBoxAliases || [], shares: (s.sharedShares || []).map((sh) => sh.boxId), pause: !!s.outOfRevisions, verrou: isSubjectLocked(s), supprimee: !!s.deleted, fiches: cards.filter((c) => !c.deleted && c.subject === s.id).length };
     return {
