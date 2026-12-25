@@ -90,6 +90,8 @@ def affiche(r):
         if snap.get("q2"):
             print(f"  Question poussée : {snap['q2']}")
     print(f"  Remarque : {r.get('body', '')}")
+    if snap.get("diag"):  # v329 : remarque « #diag »
+        print("  Diagnostic : " + json.dumps(snap["diag"], ensure_ascii=False, indent=1))
     if r.get("reply"):
         print(f"  Réponse déjà donnée : {r['reply']}")
 
