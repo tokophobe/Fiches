@@ -80,6 +80,8 @@ def affiche(r):
     lieu = "boîte" if r.get("scope") == "boite" else ("révision" if r.get("context") == "revision" else "page de la boîte")
     if snap.get("lieu") == "librairie":  # v306 : remarque faite dans la Librairie
         lieu += " (Librairie)"
+    if snap.get("lieu") == "page":  # v335 : bulle de page
+        lieu = f"page de l'appli « {snap.get('titre', '')} » (vue {snap.get('vue', '')}" + (f", boîte ouverte : {snap['boite']}" if snap.get("boite") else "") + ")"
     forme = f", forme affichée : {FORMES.get(r.get('form'), r.get('form'))}" if r.get("form") else ""
     print(f"- id {r['id']} (base {r['_base']}, {r.get('created_at', '')[:16]}, {lieu}{forme}, statut {r.get('status')})")
     print(f"  Boîte : {r.get('box_name') or '?'}")
