@@ -321,7 +321,7 @@ Une séance continue tant qu'on répond. Ordre de passage :
 
 | Entrée | Ce qui est révisé |
 |---|---|
-| **Révisions prioritaires** | Les boîtes reliées aux échéances à venir, échéance la plus proche d'abord. On peut décocher des boîtes. Pour chaque échéance : le titre à gauche, le compte à rebours, la date et la jauge d'apprentissage à droite ; le nombre de fiches est dans le bouton « Réviser » (v336 : plus de boutons « nombre / jauge » ; v338 : plus de nombre de fiches sous le titre). |
+| **Révisions prioritaires** | Les boîtes reliées aux échéances à venir, échéance la plus proche d'abord ; une échéance dont toutes les fiches prévues des boîtes cochées sont déjà revues passe après les autres (v339, Q27), et remonte dès que des fiches sont de nouveau prévues. On peut décocher des boîtes. Pour chaque échéance : le titre à gauche, le compte à rebours, la date et la jauge d'apprentissage à droite ; le nombre de fiches est dans le bouton « Réviser » (v336 : plus de boutons « nombre / jauge » ; v338 : plus de nombre de fiches sous le titre). |
 | **Renforcer mes connaissances** | Les boîtes **sans** échéance, triées par **retard moyen** (le plus en retard d'abord). |
 | **Sélection manuelle** | Une boîte, un dossier, ou une sélection de boîtes, au choix. |
 
@@ -1809,18 +1809,7 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
-**Q26 — Largeur de l'appli sur PC** (posée le 26 déc. 2026, après une
-remarque sur la page de révision). Aujourd'hui, sur PC, l'appli garde une
-colonne de téléphone (560 px) et seule la page de révision s'élargit, d'où
-une fiche qui semble « sortir du cadre ». Proposition : élargir toutes les
-pages sur PC, avec une colonne d'environ 760 px.
-> Réponse :
 
-**Q27 — Ordre des échéances dans « Révisions prioritaires »** (posée le
-26 déc. 2026). L'échéance la plus proche est toujours en tête, même quand
-toutes ses fiches prévues sont déjà revues. Faut-il qu'une telle échéance
-passe après les autres ?
-> Réponse :
 
 **Q17 — Relecture du texte de licence par un juriste.** Une première
 analyse a été reçue le 11 nov. 2026 (résumé et propositions :
@@ -1858,6 +1847,8 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q26 — Largeur de l'appli sur PC | Oui (26 déc. 2026) : sur PC (grand écran avec souris), toutes les pages s'élargissent à une colonne de 760 px ; téléphones et tablettes gardent 560 px au plus. | Toutes les pages (v339) |
+| Q27 — Ordre des échéances dans « Révisions prioritaires » | Oui (26 déc. 2026) : une échéance dont toutes les fiches prévues sont déjà revues passe après les autres ; elle remonte dès que des fiches sont de nouveau prévues. | §2, écran « Révisions prioritaires » (v339) |
 | Q22 — Formes d'une fiche : passage d'une forme à l'autre | Tableau du §4.7 (17 nov. 2026) : (a) juste du 1er coup → (b) ; (b) « Parfaitement » ou « Je sais » 2 fois de suite → (c) ou (d) ; (c) tout juste à la 1re tentative 2 fois de suite → (d) ; « Je ne sais pas » redescend d'une forme ; texte à trous noté par tentatives. |
 | Q23 — Retour périodique en (b) une fois en (d) | Pas pour l'instant : la fiche reste à sa forme la plus haute (17 nov. 2026), à revoir après essai. |
 | Q24 — Formes d'une fiche : délai à la montée de forme | Lecture 2 (17 nov. 2026) : retour 1 heure plus tard sous la nouvelle forme, le dernier délai restant celui d'avant ; la note suivante repart de ce délai (≈ 5 jours au lieu de 10 dans l'exemple du §4.7). |
@@ -1920,6 +1911,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v339 | 26 déc. 2026 | Décisions Q26 et Q27 : sur PC, toutes les pages s'élargissent à 760 px (téléphones et tablettes inchangés) ; dans « Révisions prioritaires », une échéance dont toutes les fiches prévues sont déjà revues passe après les autres. |
 | v338 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : le nombre de fiches sous le titre de chaque échéance est retiré, il figure déjà dans le bouton « Réviser ». Contenu : règle 15 du §5.7 (plus d'application numérique au collège et au lycée : la fiche demande la formule ou la méthode, l'exemple chiffré passe dans le complément ; 160 fiches de physique-chimie et de maths reprises). |
 | v337 | 26 déc. 2026 | Remarques du propriétaire : au QCM, une fausse réponse choisie par l'élève est écartée des 2 QCM suivants de la fiche (s'il reste assez d'autres fausses réponses), pour ne pas entretenir le doute ; en « Révisions prioritaires », le robot conseille aussi de passer à une autre boîte quand celle-ci est revue (avant, seul le message sous la fiche) ; export et import de fiches retirés des Réglages (une demande de copie des données se traite par courriel, voir la feuille de route d'exploitation). |
 | v336 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : les deux boutons « nombre de fiches / barre d'apprentissage » sont retirés ; la jauge de chaque échéance passe à droite, sous la date, et le nombre de fiches s'affiche à gauche, sous le titre. La bulle de remarque des pages donne maintenant le vrai titre de la page. |

@@ -376,7 +376,9 @@ structure de référence est l'export de la base réelle
   390 px de large puis agrandie/réduite pour remplir la largeur. Petite
   dette technique (la norme est une mise en page fluide), gardée tant
   qu'elle donne satisfaction.
-- Pages de contenu : colonne fluide de 560 px maximum (`.desk`).
+- Pages de contenu : colonne fluide de 560 px maximum (`.desk`), 760 px
+  sur PC (v339, Q26 : variable CSS `--desk-max`, élargie par une
+  `@media` souris + écran ≥ 900 px en fin de `style.css`).
 - Accueil (v264) : un seul dessin de référence (`#home-stage`, 390 × hauteur
   utile) mis à l'échelle par `fitHomeStage` pour tenir en largeur ET en
   hauteur ; sans défilement quand il tient (`body.home-fits`). Repères inchangés pour Darwin Admin : ronds en % de 354 × 640

@@ -238,3 +238,22 @@ test("Délais lisibles : minutes, heures, semaines", () => {
   assert.equal(RA.delayLabel(120), "2 heures");
   assert.equal(RA.delayLabel(1440 * 21), "3 semaines");
 });
+
+// v339 (Q27) : ordre des échéances de « Révisions prioritaires ».
+test("une échéance dont toutes les fiches prévues sont revues passe après les autres", () => {
+  const RA = require(path.join(__dirname, "..", "js", "revision-algo.js"));
+  const items = [
+    { id: "anglais", date: "2027-01-22", hasDue: false },
+    { id: "maths", date: "2027-02-10", hasDue: true },
+    { id: "histoire", date: "2027-01-30", hasDue: true },
+    { id: "svt", date: "2027-01-25", hasDue: false },
+  ];
+  assert.deepEqual(RA.orderDeadlines(items).map((x) => x.id), ["histoire", "maths", "anglais", "svt"]);
+  assert.equal(items[0].id, "anglais", "la liste de départ n'est pas modifiée");
+});
+
+test("sans fiche revue d'avance, les échéances restent dans l'ordre des dates", () => {
+  const RA = require(path.join(__dirname, "..", "js", "revision-algo.js"));
+  const items = [{ id: "b", date: "2027-03-01", hasDue: true }, { id: "a", date: "2027-01-01", hasDue: true }];
+  assert.deepEqual(RA.orderDeadlines(items).map((x) => x.id), ["a", "b"]);
+});
