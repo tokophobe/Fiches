@@ -316,7 +316,7 @@ Une séance continue tant qu'on répond. Ordre de passage :
 
 | Entrée | Ce qui est révisé |
 |---|---|
-| **Révisions prioritaires** | Les boîtes reliées aux échéances à venir, échéance la plus proche d'abord. On peut décocher des boîtes. |
+| **Révisions prioritaires** | Les boîtes reliées aux échéances à venir, échéance la plus proche d'abord. On peut décocher des boîtes. Pour chaque échéance : le titre et le nombre de fiches à gauche, le compte à rebours, la date et la jauge d'apprentissage à droite (v336 : plus de boutons « nombre / jauge »). |
 | **Renforcer mes connaissances** | Les boîtes **sans** échéance, triées par **retard moyen** (le plus en retard d'abord). |
 | **Sélection manuelle** | Une boîte, un dossier, ou une sélection de boîtes, au choix. |
 
@@ -1890,6 +1890,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v336 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : les deux boutons « nombre de fiches / barre d'apprentissage » sont retirés ; la jauge de chaque échéance passe à droite, sous la date, et le nombre de fiches s'affiche à gauche, sous le titre. La bulle de remarque des pages donne maintenant le vrai titre de la page. |
 | v335 | 26 déc. 2026 | Nouveau (demande du propriétaire) : pour l'administrateur, une bulle ronde en bas à gauche de chaque page permet d'envoyer une remarque ou une demande sur la page affichée, pendant qu'il utilise l'appli. Claude la reçoit avec le nom de la page (et de la boîte ouverte, s'il y en a une). « #diag » fonctionne aussi depuis cette bulle. |
 | v334 | 26 déc. 2026 | Corrigé (trouvé grâce au diagnostic) : la liste des fiches à envoyer au serveur gardait la même fiche en plusieurs exemplaires, et grossissait à chaque ouverture ; leur envoi, fiche par fiche, bloquait le démarrage si longtemps que l'agenda n'était jamais relu sur le serveur. Les échéances de classe, intactes sur le serveur, n'apparaissaient donc plus. La liste n'a plus de doublons, l'envoi se fait par paquets et en tâche de fond, et l'agenda est relu avant. |
 | v333 | 25 déc. 2026 | Corrigé : l'administrateur pouvait perdre ses bulles de remarque quand la synchronisation du démarrage n'aboutissait pas ; ses droits sont maintenant lus dès l'ouverture, sans attendre la synchronisation. Le diagnostic « #diag » montre aussi les étapes du démarrage (celui en cours et le précédent), pour voir où il s'arrête. |

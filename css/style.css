@@ -5350,11 +5350,6 @@ button.home-btn {
   line-height: 1.25;
   overflow-wrap: break-word;
 }
-.revision-tree-count {
-  flex-shrink: 0;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
 .revision-event-gauge {
   margin: 10px 0 4px;
   display: flex;
@@ -6971,12 +6966,14 @@ input[type="radio"],
 /* --- Round 52 : Révisions prioritaires --------------------------------- */
 :root { --event-comment-color: #8a6a3a; }
 :root.is-night-mode { --event-comment-color: #d9bd8c; }
-.revision-program-display-toggle { justify-content: flex-end; margin: 0 0 4px; }
 #view-revision-program .revision-event-head { align-items: flex-start; }
 .revision-event-head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .revision-event-head-side { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
 body:not(.v1-pages) #view-revision-program .revision-event-head-side .revision-event-date { margin: 0; }
-body:not(.v1-pages) #view-revision-program .revision-event-head-main .revision-event-gauge { margin: 0; justify-content: flex-start; }
+/* v336 : jauge de l'échéance à droite (sous la date), nombre de fiches à
+   gauche sous le titre. */
+body:not(.v1-pages) #view-revision-program .revision-event-head-side .revision-event-gauge { margin: 4px 0 0; justify-content: flex-end; }
+.revision-event-count { display: block; margin-top: 4px; font-size: 13px; opacity: 0.75; }
 .revision-event-comment {
   margin: 8px 0 0;
   font-size: 13px;
@@ -7003,12 +7000,6 @@ body:not(.v1-pages) #view-revision-program .revision-event-head-main .revision-e
 .revision-event-toggle-chevron { display: flex; color: var(--action-color); transition: transform 0.2s ease; }
 .revision-event-toggle.is-open .revision-event-toggle-chevron { transform: rotate(180deg); }
 .revision-event-tree[hidden] { display: none; }
-.revision-tree-info { flex-shrink: 0; display: flex; align-items: center; }
-.revision-tree-gauge { display: none; }
-.revision-tree-gauge svg { display: block; }
-#view-revision-program .revision-tree-count { display: none; }
-#view-revision-program[data-prio-display="count"] .revision-tree-count { display: inline; }
-#view-revision-program[data-prio-display="gauge"] .revision-tree-gauge { display: flex; }
 
 /* --- Round 52 : Librairie -------------------------------------------- */
 .library-row-in-revisions { text-align: right; align-self: flex-end; }

@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v335";
+  const APP_VERSION = "v336";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -7116,8 +7116,11 @@
   function currentPageInfo() {
     const view = document.querySelector(".view.is-active");
     const vue = view ? view.id.replace(/^view-/, "") : "accueil";
+    // v336 : titre affiché en haut de la page (à droite du robot), sinon un
+    // titre dans la page.
+    const top = el("page-header-title");
     const head = view && view.querySelector("h1, h2, .view-title, .page-title");
-    let titre = head ? head.textContent.replace(/\s+/g, " ").trim() : "";
+    let titre = top && top.textContent.trim() ? top.textContent.replace(/\s+/g, " ").trim() : head ? head.textContent.replace(/\s+/g, " ").trim() : "";
     if (!titre) titre = vue === "home" || vue === "accueil" ? "Accueil" : vue;
     const box = currentSubjectId && currentSubjectId !== ALL_SUBJECTS_ID ? subjects.find((x) => x.id === currentSubjectId) : null;
     return { vue, titre: titre.slice(0, 80), boite: box && /creation|subject|box|cards/.test(vue) ? box.name : null };
@@ -11565,22 +11568,9 @@
   });
   setPickerDisplayMode("none");
   // Round 52 : évènements dont la liste des boîtes est dépliée (repliée
-  // par défaut) et affichage à droite de chaque ligne (nombre / jauge /
-  // rien), comme sur la page Organisation.
+  // par défaut). v336 : plus de choix « nombre / jauge » par ligne (la jauge
+  // de l'échéance suffit).
   const revisionProgramExpanded = new Set();
-  let prioDisplayMode = "gauge"; // round 53 : jauges affichées par défaut
-  function setPrioDisplayMode(mode) {
-    prioDisplayMode = mode === "count" || mode === "gauge" ? mode : "none";
-    const view = el("view-revision-program");
-    if (view) view.dataset.prioDisplay = prioDisplayMode;
-    document.querySelectorAll(".org-display-toggle-btn[data-prio-display]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.prioDisplay === prioDisplayMode);
-    });
-  }
-  document.querySelectorAll(".org-display-toggle-btn[data-prio-display]").forEach((btn) => {
-    btn.addEventListener("click", () => setPrioDisplayMode(prioDisplayMode === btn.dataset.prioDisplay ? "none" : btn.dataset.prioDisplay));
-  });
-  setPrioDisplayMode("gauge");
 
   function upcomingEventsWithBoxes() {
     // v256 : révisions → évènements du profil élève seulement.
@@ -11847,11 +11837,12 @@
       <div class="revision-event-head">
         <div class="revision-event-head-main">
           <span class="revision-event-title">${escapeHtml(ev.title || "Évènement")}</span>
-          <div class="revision-event-gauge"></div>
+          <span class="revision-event-count"></span>
         </div>
         <div class="revision-event-head-side">
           <span class="revision-event-when${diff <= 3 ? " is-soon" : ""}">${calendarCountdownLabel(ev.date)}</span>
           <span class="revision-event-date">${formatCalendarDate(ev.date)}</span>
+          <div class="revision-event-gauge"></div>
         </div>
       </div>
       ${comment ? `<p class="revision-event-comment">${escapeHtml(comment)}</p>` : ""}
@@ -11864,6 +11855,7 @@
     `;
     const treeEl = li.querySelector(".revision-event-tree");
     const gaugeEl = li.querySelector(".revision-event-gauge");
+    const countEl = li.querySelector(".revision-event-count");
     const goBtn = li.querySelector(".revision-event-go");
     const toggleBtn = li.querySelector(".revision-event-toggle");
     const toggleLabel = li.querySelector(".revision-event-toggle-label");
@@ -11901,6 +11893,8 @@
       const ids = selectedIds();
       const pool = cards.filter((c) => !c.deleted && ids.includes(c.subject));
       gaugeEl.innerHTML = pool.length > 0 ? buildPersGaugeSvg(pool, { width: 70, barHeight: 8 }) : "";
+      // v336 : nombre de fiches à gauche, sous le titre (la jauge est à droite).
+      if (countEl) countEl.textContent = `${pool.length} fiche${pool.length > 1 ? "s" : ""}`;
       toggleLabel.textContent = `${ids.length} boîte${ids.length > 1 ? "s" : ""} à réviser`;
       goBtn.disabled = pool.length === 0;
       goBtn.textContent =
@@ -11926,19 +11920,9 @@
         cb.addEventListener("change", () => toggleNode(node, cb.checked));
         row.appendChild(cb);
         // Round 52 : plus de picto devant les boîtes (le dossier garde le
-        // sien) ; à droite, comme dans Organisation : nombre, jauge ou rien
-        // (choix en haut de la page).
+        // sien). v336 : plus de nombre ni de jauge par ligne.
         const icon = node.kind === "folder" ? `<span class="revision-tree-icon">${iconSvgMarkup("folder", "icon-inline-svg")}</span>` : "";
-        const boxIds = node.kind === "box" ? [node.id] : revisionTreeBoxIds(node.children);
-        const pool = cards.filter((c) => !c.deleted && boxIds.includes(c.subject));
-        const countTxt =
-          node.kind === "box"
-            ? `${pool.length} fiche${pool.length > 1 ? "s" : ""}`
-            : `${boxIds.length} boîte${boxIds.length > 1 ? "s" : ""}`;
-        row.insertAdjacentHTML(
-          "beforeend",
-          `${icon}<span class="revision-tree-name">${escapeHtml(node.name)}</span><span class="revision-tree-info"><span class="revision-tree-count">${countTxt}</span><span class="revision-tree-gauge">${buildPersGaugeSvg(pool, { width: 60, barHeight: 6 })}</span></span>`
-        );
+        row.insertAdjacentHTML("beforeend", `${icon}<span class="revision-tree-name">${escapeHtml(node.name)}</span>`);
         treeEl.appendChild(row);
         if (node.kind === "folder") renderNodes(node.children, depth + 1);
       });
