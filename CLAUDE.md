@@ -63,7 +63,9 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   `claude_access` envoyé dans l'en-tête `x-remarques-token` (secret réseau
   de l'environnement, une valeur par base ; jamais dans le dépôt ni le
   chat). Dans `app.js` : `remarkButton`, `openRemarkSheet`,
-  `updateReviewRemarkBtn`, `loadAdminRemarks`, bulles de la Librairie dans `loadLibraryDetailCards` (v306, `snapshot.lieu = "librairie"`) (bulles visibles si
+  `updateReviewRemarkBtn`, `loadAdminRemarks`, bulle de page v335
+  (`applyAdminPageRemarkBtn`, `currentPageInfo` : remarque « boîte » nommée
+  « Page « … » », `snapshot.lieu = "page"`), bulles de la Librairie dans `loadLibraryDetailCards` (v306, `snapshot.lieu = "librairie"`) (bulles visibles si
   `accountIsAdminFlag`) ; dans `sync.js` : `Sync.remarks`.
 - Diagnostic (v329) : une remarque qui contient « #diag » joint
   `revisionDiagnostic()` (échéances à venir, liens, boîtes trouvées, boîtes

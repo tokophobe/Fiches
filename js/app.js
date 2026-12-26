@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v334";
+  const APP_VERSION = "v335";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -7109,6 +7109,42 @@
      redessiné (MutationObserver), touches et clics isolés du reste. */
   const remarkDrafts = {};
   let closeCurrentRemarkSheet = null;
+  /** v335 : bulle de remarque sur chaque page (administrateur seulement),
+   *  pour noter une remarque ou une demande sur l'appli pendant qu'on
+   *  l'utilise. Enregistrée comme une remarque « boîte » nommée
+   *  « Page « … » » (lieu = page dans la photo), sans changer la base. */
+  function currentPageInfo() {
+    const view = document.querySelector(".view.is-active");
+    const vue = view ? view.id.replace(/^view-/, "") : "accueil";
+    const head = view && view.querySelector("h1, h2, .view-title, .page-title");
+    let titre = head ? head.textContent.replace(/\s+/g, " ").trim() : "";
+    if (!titre) titre = vue === "home" || vue === "accueil" ? "Accueil" : vue;
+    const box = currentSubjectId && currentSubjectId !== ALL_SUBJECTS_ID ? subjects.find((x) => x.id === currentSubjectId) : null;
+    return { vue, titre: titre.slice(0, 80), boite: box && /creation|subject|box|cards/.test(vue) ? box.name : null };
+  }
+  function applyAdminPageRemarkBtn() {
+    let btn = el("admin-page-remark-btn");
+    if (!accountIsAdminFlag || IS_ADMIN_PREVIEW) {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "admin-page-remark-btn";
+      btn.className = "admin-page-remark-btn";
+      btn.title = "Remarque ou demande sur cette page (pour Claude)";
+      btn.setAttribute("aria-label", btn.title);
+      btn.innerHTML = REMARK_ICON;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const page = currentPageInfo();
+        openRemarkSheet({ scope: "boite", boxName: `Page « ${page.titre} »`, context: "boite", page }, null);
+      });
+      document.body.appendChild(btn);
+    }
+    btn.hidden = false;
+  }
   async function openRemarkSheet(target, fromBtn) {
     if (!target || (target.scope === "fiche" && !target.card)) return;
     const boxName = remarkBoxName(target);
@@ -7118,14 +7154,15 @@
     const anchor = fromBtn && fromBtn.closest("li");
     const overlay = document.createElement(anchor ? "li" : "div");
     overlay.className = "admin-remark-overlay " + (anchor ? "is-inline" : "is-docked");
-    const where =
-      target.scope === "boite"
+    const where = target.page
+      ? `Page « ${escapeHtml(target.page.titre)} »`
+      : target.scope === "boite"
         ? `Boîte « ${escapeHtml(boxName)} »`
         : `${escapeHtml(stripHtml(target.card.question || "").slice(0, 140))}<br><span class="admin-remark-meta">Boîte « ${escapeHtml(boxName)} »${
             target.form ? ` · forme affichée : ${escapeHtml(REMARK_FORM_LABELS[target.form] || target.form)}` : ""
           }</span>`;
     overlay.innerHTML = `<div class="admin-remark-sheet" role="dialog" aria-modal="true" aria-label="Remarque pour Claude">
-      <p class="admin-remark-title">${target.scope === "boite" ? "Remarque sur la boîte" : "Remarque sur la fiche"}</p>
+      <p class="admin-remark-title">${target.page ? "Remarque ou demande sur cette page" : target.scope === "boite" ? "Remarque sur la boîte" : "Remarque sur la fiche"}</p>
       <p class="admin-remark-where">${where}</p>
       <ul class="admin-remark-list"></ul>
       <textarea class="admin-remark-input" rows="4" placeholder="Ta remarque pour Claude (ce qui ne va pas, ce que tu voudrais)…"></textarea>
@@ -7266,6 +7303,8 @@
         }
       }
       if (diag) row.card_snapshot = Object.assign(row.card_snapshot || {}, { diag });
+      // v335 : remarque faite depuis la bulle de page (pas de fiche ni de boîte).
+      if (target.page) row.card_snapshot = Object.assign(row.card_snapshot || {}, { lieu: "page", vue: target.page.vue, titre: target.page.titre, boite: target.page.boite || null });
       const res = await Sync.remarks.add(row);
       sendBtn.disabled = false;
       sendBtn.textContent = "Envoyer";
@@ -21958,6 +21997,7 @@
           bootStage(v ? "administrateur" : "pas administrateur");
           if (v && !accountIsAdminFlag) {
             accountIsAdminFlag = true;
+            applyAdminPageRemarkBtn();
             renderAll();
             renderSubjectManageList();
           }
@@ -22015,7 +22055,10 @@
     // Round 67 : état d'abonnement et droits d'administrateur au démarrage
     // (verrou des boîtes de la Librairie), puis réaffichage.
     if (accountCurrentUser) {
-      Promise.all([refreshMySubscription(), refreshCoveredClasses(), refreshLibraryRights(), Sync.isAdmin().then((v) => (accountIsAdminFlag = !!v))])
+      Promise.all([refreshMySubscription(), refreshCoveredClasses(), refreshLibraryRights(), Sync.isAdmin().then((v) => {
+        accountIsAdminFlag = !!v;
+        applyAdminPageRemarkBtn();
+      })])
         .catch(() => {})
         .then(() => {
           renderAll();

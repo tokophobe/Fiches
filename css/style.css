@@ -9426,3 +9426,25 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4h21M17 1l5 3-5 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4h21M17 1l5 3-5 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
+
+/* v335 : bulle de remarque sur chaque page (administrateur). */
+.admin-page-remark-btn {
+  position: fixed;
+  left: 10px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--blue, #2f6fde);
+  background: #fff;
+  color: var(--blue, #2f6fde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0.85;
+  cursor: pointer;
+}
+.admin-page-remark-btn[hidden] { display: none; }
+.admin-page-remark-btn svg { width: 20px; height: 20px; }
