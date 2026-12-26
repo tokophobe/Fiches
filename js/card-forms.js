@@ -56,14 +56,41 @@
   }
   /** 3 réponses fausses tirées au hasard parmi celles de la fiche
    *  (`rnd` : fonction qui renvoie un nombre entre 0 et 1, pour les tests). */
-  function pickQcmWrongs(list, rnd) {
-    const pool = qcmWrongs(list);
+  function pickQcmWrongs(list, rnd, avoid) {
     const r = typeof rnd === "function" ? rnd : Math.random;
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(r() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    return pool.slice(0, QCM_WRONGS_MIN);
+    const shuffle = (arr) => {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
+    // v337 : les fausses réponses choisies récemment par l'élève (`avoid`)
+    // ne sont reprises que s'il n'en reste pas assez d'autres.
+    const skip = new Set((avoid || []).map(clean));
+    const pool = qcmWrongs(list);
+    const fresh = shuffle(pool.filter((w) => !skip.has(clean(w))));
+    const old = shuffle(pool.filter((w) => skip.has(clean(w))));
+    return fresh.concat(old).slice(0, QCM_WRONGS_MIN);
+  }
+  /** v337 : mémoire des fausses réponses choisies au QCM d'une fiche
+   *  (remarque du propriétaire) : une fausse réponse choisie est écartée
+   *  des 2 QCM suivants de cette fiche, pour ne pas entretenir le doute.
+   *  Liste [{ w, left }] gardée sur la fiche (champ qcmAvoid). */
+  const QCM_AVOID_ROUNDS = 2;
+  function qcmAvoidTexts(avoid) {
+    return (Array.isArray(avoid) ? avoid : []).filter((a) => a && a.left > 0).map((a) => a.w);
+  }
+  /** Un QCM de la fiche vient d'être posé : chaque réponse écartée l'a été
+   *  une fois de plus. */
+  function tickQcmAvoid(avoid) {
+    return (Array.isArray(avoid) ? avoid : []).map((a) => ({ w: a.w, left: a.left - 1 })).filter((a) => a.left > 0);
+  }
+  /** L'élève vient de choisir la fausse réponse `w` : écartée des 2 QCM
+   *  suivants. */
+  function noteQcmWrong(avoid, w) {
+    const rest = (Array.isArray(avoid) ? avoid : []).filter((a) => clean(a.w) !== clean(w));
+    return rest.concat([{ w, left: QCM_AVOID_ROUNDS }]);
   }
 
   /** Texte à trous valable : autant de trous « ___ » dans le texte que de
@@ -319,6 +346,7 @@
     ORDER, FORM_UP_DELAY_MIN, setCbisEnabled, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
     legacyFormRatings, withFormRating, gaugeNotes, gaugeCounts,
     QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
+    QCM_AVOID_ROUNDS, qcmAvoidTexts, tickQcmAvoid, noteQcmWrong,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardForms = api;

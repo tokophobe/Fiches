@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v336";
+  const APP_VERSION = "v337";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1621,9 +1621,6 @@
     card.maxIntervalReached = Math.max(card.maxIntervalReached || 0, intervalDays);
   }
 
-  const exportBtn = el("export-btn");
-  const importInput = el("import-input");
-  const importTargetSelect = el("import-target-select");
 
 
   const subjectListEl = el("subject-list");
@@ -2354,20 +2351,6 @@
     if (cardsSubjectSelectBtnEl) {
       cardsSubjectSelectBtnEl.textContent = newCardSubjectId ? subjectName(newCardSubjectId) : "Sélection de la boîte";
     }
-
-    // Le sélecteur d'import propose en plus la création d'une nouvelle boîte à la volée.
-    const importOpts =
-      opts + `<option value="__new__">+ Nouvelle boîte…</option>`;
-    const prevImportTarget = importTargetSelect.value || currentSubjectId;
-    importTargetSelect.innerHTML = importOpts;
-    if ([...importTargetSelect.options].some((o) => o.value === prevImportTarget)) {
-      importTargetSelect.value = prevImportTarget;
-    } else {
-      importTargetSelect.value = currentSubjectId;
-    }
-    if (typeof updateImportTargetLabel === "function") updateImportTargetLabel();
-
-    renderExportSubjectSelect();
   }
 
   function escapeHtml(str) {
@@ -4248,18 +4231,6 @@
     });
   }
 
-  // Item 1 : "+ Nouvelle boîte" retiré — une boîte ne naît plus que d'un
-  // dossier vide auquel on ajoute une première fiche (voir
-  // ensureFolderIsBoite, utilisé par le sélecteur de la page Fiches).
-
-  importTargetSelect.addEventListener("change", async () => {
-    if (importTargetSelect.value === "__new__") {
-      const s = await createSubjectFlow();
-      renderSubjectSelect();
-      importTargetSelect.value = s ? s.id : currentSubjectId;
-    }
-  });
-
   function touch(card) {
     return { ...card, updatedAt: new Date().toISOString() };
   }
@@ -5354,7 +5325,17 @@
     setRatingInvite(false, true);
     ratingRowEl.hidden = true;
     // v324 : 3 réponses fausses tirées au hasard parmi celles de la fiche (3 à 6).
-    const items = shuffledCopy([{ html: toDisplayHtml(qcmAnswerParts(card).main), ok: true }].concat(CardForms.pickQcmWrongs(card.wrongs).map((w) => ({ html: escapeHtml(w), ok: false }))));
+    // v337 : sans les fausses réponses que l'élève a choisies aux 2 derniers
+    // QCM de cette fiche (s'il en reste assez d'autres).
+    const items = shuffledCopy(
+      [{ html: toDisplayHtml(qcmAnswerParts(card).main), ok: true }].concat(
+        CardForms.pickQcmWrongs(card.wrongs, null, CardForms.qcmAvoidTexts(card.qcmAvoid)).map((w) => ({ html: escapeHtml(w), w, ok: false }))
+      )
+    );
+    if (Array.isArray(card.qcmAvoid) && card.qcmAvoid.length) {
+      card.qcmAvoid = CardForms.tickQcmAvoid(card.qcmAvoid);
+      persist(card);
+    }
     qcmState = { cardId: card.id, items, wrong: [], done: false, timer: null };
     // Round 62 : la question, les réponses et le complément sont dans la
     // fiche QCM (la fiche ne se retourne plus).
@@ -5809,6 +5790,11 @@
         return;
       }
       st.wrong.push(i);
+      // v337 : cette fausse réponse est écartée des 2 prochains QCM de la fiche.
+      if (st.items[i].w != null) {
+        currentCard.qcmAvoid = CardForms.noteQcmWrong(currentCard.qcmAvoid, st.items[i].w);
+        persist(currentCard);
+      }
       if (st.wrong.length >= 2) {
         st.done = true;
         drawQcm("Raté… La bonne réponse est en vert.", "fail");
@@ -6016,9 +6002,9 @@
   let proposalOpen = false;
   async function maybeProposeNextBox() {
     if (proposalOpen || !currentCard) return;
-    // Round 47 : pas de proposition en « Révisions prioritaires » — seulement en
-    // « Renforcer mes connaissances » et en « Sélection manuelle ».
-    if (reviewEntryFromProgram === "urgent") return;
+    // v337 (remarque du propriétaire) : le robot le conseille aussi en
+    // « Révisions prioritaires » (avant, seulement le message sous la fiche).
+    const urgent = reviewEntryFromProgram === "urgent";
     const met = sessionProposalConditionMet();
     if (!met) {
       if (sessionState.proposalShown) sessionState.proposalArmed = true;
@@ -6034,7 +6020,9 @@
     proposalOpen = true;
     try {
       const choice = await showRobotMessage(
-        "Tu as fini l'exercice de renforcement de connaissances pour cette boîte. Tu peux continuer à travailler sur cette boîte si tu le souhaites. Je te conseille de passer à d'autres boîtes.",
+        urgent
+          ? "Tu as revu toutes les fiches prévues de cette boîte pour ton échéance. Tu peux continuer si tu le souhaites, mais je te conseille de passer à une autre boîte."
+          : "Tu as fini l'exercice de renforcement de connaissances pour cette boîte. Tu peux continuer à travailler sur cette boîte si tu le souhaites. Je te conseille de passer à d'autres boîtes.",
         {
           buttons: [
             { label: "Continuer", value: "stay" },
@@ -7441,141 +7429,6 @@
     }
     renderAll();
   }
-
-  /* ---------------------------------------------------------
-     Import / export JSON (item 8 : sélecteur de boîte dédié à l'export,
-     indépendant de la page Réviser).
-  --------------------------------------------------------- */
-  const exportSubjectSelectEl = el("export-subject-select");
-  const settingsIoCountEl = el("settings-io-count");
-
-  function renderExportSubjectSelect() {
-    if (!exportSubjectSelectEl) return;
-    const prev = exportSubjectSelectEl.value;
-    exportSubjectSelectEl.innerHTML = subjects
-      .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
-      .join("");
-    exportSubjectSelectEl.value = subjects.some((s) => s.id === prev) ? prev : currentSubjectId;
-    updateExportCount();
-  }
-  function updateExportCount() {
-    if (!settingsIoCountEl || !exportSubjectSelectEl) return;
-    const n = cards.filter((c) => !c.deleted && c.subject === exportSubjectSelectEl.value).length;
-    settingsIoCountEl.textContent = String(n);
-    const btn = el("export-subject-btn");
-    if (btn) btn.textContent = exportSubjectSelectEl.value ? subjectName(exportSubjectSelectEl.value) : "Choisir la boîte…";
-  }
-  /** Round 26, item 4 : export et import choisissent leur boîte dans
-   *  l'explorateur (la liste déroulante masquée garde la valeur). */
-  function openIoSubjectPicker(selectEl, robotMessage, excludeReadonly, onDone) {
-    openBoitePickerView({
-      mode: "single",
-      robotMessage,
-      excludeSubjectIds: excludeReadonly ? new Set(subjects.filter((s) => s.sharedBoxId || s.fromLibrary).map((s) => s.id)) : undefined,
-      onPick: async (kind, id) => {
-        let subjId = id;
-        if (kind === "folder") {
-          const s = await ensureFolderIsBoite(id);
-          if (!s) return;
-          subjId = s.id;
-          renderSubjectSelect();
-        }
-        if (![...selectEl.options].some((o) => o.value === subjId)) {
-          const opt = document.createElement("option");
-          opt.value = subjId;
-          opt.textContent = subjectName(subjId);
-          selectEl.appendChild(opt);
-        }
-        selectEl.value = subjId;
-        closeBoitePickerView();
-        onDone();
-      },
-    });
-  }
-  const exportSubjectBtnEl = el("export-subject-btn");
-  if (exportSubjectBtnEl && exportSubjectSelectEl) {
-    exportSubjectBtnEl.addEventListener("click", () =>
-      openIoSubjectPicker(exportSubjectSelectEl, "Quelle boîte exporter ?", false, updateExportCount)
-    );
-  }
-  function updateImportTargetLabel() {
-    const btn = el("import-target-btn");
-    if (btn) btn.textContent = importTargetSelect.value && importTargetSelect.value !== "__new__" ? subjectName(importTargetSelect.value) : "Choisir la boîte…";
-  }
-  const importTargetBtnEl = el("import-target-btn");
-  if (importTargetBtnEl) {
-    importTargetBtnEl.addEventListener("click", () =>
-      openIoSubjectPicker(importTargetSelect, "Dans quelle boîte importer les fiches ?", true, updateImportTargetLabel)
-    );
-  }
-  if (exportSubjectSelectEl) {
-    exportSubjectSelectEl.addEventListener("change", updateExportCount);
-  }
-
-  exportBtn.addEventListener("click", () => {
-    const exportSubjectId = exportSubjectSelectEl ? exportSubjectSelectEl.value : currentSubjectId;
-    const subj = subjects.find((s) => s.id === exportSubjectId);
-    const exportCards = cards.filter((c) => !c.deleted && c.subject === exportSubjectId);
-    const blob = new Blob([JSON.stringify(exportCards, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    const slug = (subj ? subj.name : "fiches")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-    a.download = `fiches-${slug || "export"}-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  importInput.addEventListener("change", async () => {
-    const file = importInput.files[0];
-    if (!file) return;
-    try {
-      let targetId = importTargetSelect.value;
-      if (targetId === "__new__" || !subjects.some((s) => s.id === targetId)) {
-        targetId = currentSubjectId;
-      }
-
-      const text = await file.text();
-      const imported = JSON.parse(text);
-      if (!Array.isArray(imported)) throw new Error("Format inattendu");
-
-      // Chaque import crée de nouvelles fiches avec de nouveaux identifiants :
-      // rien parmi les fiches déjà présentes n'est jamais modifié ni supprimé.
-      const normalized = imported.map((item) =>
-        touch({
-          ...newCard(item.question ?? "", item.answer ?? "", targetId),
-          ...item,
-          id: uid(),
-          subject: targetId,
-        })
-      );
-
-      await DB.bulkPut(normalized);
-      cards.push(...normalized);
-      if (Sync.isConfigured()) {
-        for (const card of normalized) {
-          Sync.pushCard(card);
-        }
-      }
-      renderAll();
-      if (targetId === currentSubjectId) {
-        startReviewSession();
-      }
-      await robotAlert(`${normalized.length} fiche(s) ajoutée(s) à « ${subjectName(targetId)} ». Les fiches existantes n'ont pas été touchées.`);
-    } catch (err) {
-      await robotAlert("Import impossible : le fichier ne semble pas être un export valide.");
-    } finally {
-      importInput.value = "";
-      importTargetSelect.value = currentSubjectId;
-    }
-  });
 
   /* ---------------------------------------------------------
      Vue Stats
