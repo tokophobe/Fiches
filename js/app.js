@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v338";
+  const APP_VERSION = "v339";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -11427,9 +11427,17 @@
 
   function upcomingEventsWithBoxes() {
     // v256 : révisions → évènements du profil élève seulement.
-    return revisionCalendarEvents()
-      .filter((ev) => ev && ev.date && calendarDiffDays(ev.date) >= 0 && !calendarEventHasNoBox(ev))
-      .sort((a, b) => a.date.localeCompare(b.date));
+    const events = revisionCalendarEvents()
+      .filter((ev) => ev && ev.date && calendarDiffDays(ev.date) >= 0 && !calendarEventHasNoBox(ev));
+    // v339 (Q27) : une échéance dont toutes les fiches prévues (dues) des
+    // boîtes cochées sont déjà revues passe après les autres.
+    const items = events.map((ev) => ({ ev, date: ev.date, hasDue: eventHasDueCards(ev) }));
+    return RevisionAlgo.orderDeadlines(items).map((x) => x.ev);
+  }
+  function eventHasDueCards(ev) {
+    const unchecked = revisionProgramUnchecked.get(ev.id) || new Set();
+    const ids = new Set(revisionTreeBoxIds(revisionTreeForEvent(ev)).filter((id) => !unchecked.has(id)));
+    return cards.some((c) => !c.deleted && ids.has(c.subject) && SM2.isDue(c));
   }
 
   /** Arbre d'un lien d'évènement : { kind: "box", id, name } ou

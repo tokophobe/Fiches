@@ -184,7 +184,19 @@
     return a === b ? a : `${a} à ${b}`;
   }
 
-  const api = { eventReferenceTime, dayAfter, elapsedMinutes, fondDelayMinutes, computeNext, sprintUpdate, pickNextSessionCard, delayLabel, delayRangeLabel };
+  /** v339 (Q27, décision du propriétaire) : ordre des échéances de
+   *  « Révisions prioritaires ». Les échéances qui ont encore des fiches
+   *  prévues (dues) d'abord, la plus proche en tête ; celles dont toutes les
+   *  fiches prévues sont déjà revues passent après, elles aussi par date.
+   *  items : [{ date: "AAAA-MM-JJ", hasDue: booléen, … }] (non modifié). */
+  function orderDeadlines(items) {
+    return items
+      .map((it, i) => ({ it, i }))
+      .sort((a, b) => (Number(!!b.it.hasDue) - Number(!!a.it.hasDue)) || String(a.it.date).localeCompare(String(b.it.date)) || a.i - b.i)
+      .map((x) => x.it);
+  }
+
+  const api = { eventReferenceTime, orderDeadlines, dayAfter, elapsedMinutes, fondDelayMinutes, computeNext, sprintUpdate, pickNextSessionCard, delayLabel, delayRangeLabel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RevisionAlgo = api;
 })(typeof window !== "undefined" ? window : globalThis);

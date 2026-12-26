@@ -74,6 +74,18 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
   cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
+## Questions au propriétaire (26 déc. 2026)
+
+- Toute question qui attend une décision du propriétaire est notée tout
+  de suite dans « Questions ouvertes » (§8 de la spécification), avec un
+  numéro (Q26, Q27…).
+- Tant qu'elle n'a pas de réponse, elle est **rappelée à la fin de chaque
+  réponse**, dans un petit bloc « Questions en attente » (une ligne par
+  question, avec son numéro) ; ne jamais la laisser au milieu d'un long
+  message. Une question urgente ou bloquante se pose avec des boutons
+  (AskUserQuestion).
+- Une remarque de l'appli au statut « question » suit la même règle.
+
 ## Spécification fonctionnelle (à lire en premier)
 
 `docs/SPECIFICATION.md` est **la référence de la logique de l'appli**,
@@ -364,7 +376,9 @@ structure de référence est l'export de la base réelle
   390 px de large puis agrandie/réduite pour remplir la largeur. Petite
   dette technique (la norme est une mise en page fluide), gardée tant
   qu'elle donne satisfaction.
-- Pages de contenu : colonne fluide de 560 px maximum (`.desk`).
+- Pages de contenu : colonne fluide de 560 px maximum (`.desk`), 760 px
+  sur PC (v339, Q26 : variable CSS `--desk-max`, élargie par une
+  `@media` souris + écran ≥ 900 px en fin de `style.css`).
 - Accueil (v264) : un seul dessin de référence (`#home-stage`, 390 × hauteur
   utile) mis à l'échelle par `fitHomeStage` pour tenir en largeur ET en
   hauteur ; sans défilement quand il tient (`body.home-fits`). Repères inchangés pour Darwin Admin : ronds en % de 354 × 640
