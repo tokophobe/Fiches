@@ -470,6 +470,15 @@ testables ainsi.
   propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
   pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
   propriétaire le demande.
+- Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
+  remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
+  la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
+  dans le complément ; pas de doublon si la boîte a déjà la formule.
+  Fait le 26 déc. pour 160 fiches de physique-chimie et de maths
+  (`Fiches-contenu/outils/corrections/formules/`, `pc.py`, `ma.py`,
+  `build.py`) ; laissés : calcul mental, fractions, équations, relatifs,
+  valeurs à connaître, boîtes d'exercices (`-exos`, `exercices`,
+  `automatismes`…), primaire.
 - Une seule bonne réponse (21 déc. 2026, spéc. §5.7 règle 12) : posée sans
   ses propositions, une question n'attend qu'une réponse (sinon la
   resserrer, demander la liste entière ou la retourner ; les autres

@@ -1277,6 +1277,18 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    réponses. Ce genre de question est à éviter : ne l'écrire que quand on
    ne peut pas faire autrement (le contrôle automatique signale une telle
    question qui aurait plus de 3 réponses fausses).
+15. **Pas d'application numérique, la formule ou la méthode** (remarque
+   du propriétaire sur la loi d'Ohm, 26 déc. 2026). Au collège et au
+   lycée, une fiche ne demande pas le résultat d'un calcul (« 100 Ω et
+   0,05 A : quelle tension ? ») mais la formule, la méthode, l'unité ou
+   l'effet d'un changement (« Si la résistance double, que devient la
+   tension ? »). L'exemple chiffré va dans le complément (« Exemple : … »).
+   Si la boîte a déjà la fiche de la formule, poser un autre angle
+   plutôt qu'un doublon. Restent permis : le calcul mental et les
+   exercices qui sont eux-mêmes la notion (fractions, équations, nombres
+   relatifs…), les valeurs à connaître (cos 60°, dérivées usuelles) et
+   les boîtes d'exercices. Au primaire, le calcul reste la notion
+   apprise.
 
 ---
 
