@@ -403,3 +403,18 @@ test("le QCM tire 3 réponses fausses différentes parmi celles de la fiche", ()
   assert.equal(vues.size, 6, "au fil des révisions, toutes les fausses réponses apparaissent");
   assert.deepEqual(F.pickQcmWrongs(["x", "y", "z"], rnd).sort(), ["x", "y", "z"]);
 });
+
+test("QCM : une fausse réponse choisie est écartée des 2 QCM suivants de la fiche", () => {
+  const wrongs = ["A", "B", "C", "D", "E", "F"];
+  let avoid = F.noteQcmWrong([], "A");
+  for (let k = 0; k < 2; k++) {
+    for (let t = 0; t < 20; t++) assert.ok(!F.pickQcmWrongs(wrongs, Math.random, F.qcmAvoidTexts(avoid)).includes("A"));
+    avoid = F.tickQcmAvoid(avoid);
+  }
+  assert.deepStrictEqual(F.qcmAvoidTexts(avoid), []);
+});
+test("QCM : avec seulement 3 fausses réponses, la réponse écartée revient quand même", () => {
+  const out = F.pickQcmWrongs(["A", "B", "C"], Math.random, ["A"]);
+  assert.strictEqual(out.length, 3);
+  assert.ok(out.includes("A"));
+});

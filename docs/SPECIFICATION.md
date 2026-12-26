@@ -238,8 +238,9 @@ Une séance continue tant qu'on répond. Ordre de passage :
 - **Au moins 10 autres fiches** entre deux passages d'une même fiche (ou
   toutes les autres, s'il y en a moins).
 - Quand les fiches dues sont vues et les fiches ratées revues deux fois,
-  le robot **propose la boîte suivante** des révisions conseillées (sauf
-  en « Révisions prioritaires »).
+  le robot **propose la boîte suivante** des révisions conseillées ; en
+  « Révisions prioritaires », il conseille de passer à une autre boîte
+  (v337 ; avant, seul le message sous la fiche le disait).
 - **Annuler** la dernière note est possible juste après.
 - **Évaluation** (v272) : tant que la réponse n'a pas été vue, le texte
   « Réponds dans ta tête, touche la fiche pour voir la réponse, puis
@@ -263,6 +264,10 @@ Une séance continue tant qu'on répond. Ordre de passage :
   cases : les réponses fausses en plus (boîtes toutes prêtes) sont gardées
   quand on modifie la fiche. Essai le 24 déc. 2026 sur deux boîtes de 1re
   (poésie, Première Guerre mondiale).
+  **Fausse réponse choisie** (v337, demande du propriétaire) : une fausse
+  réponse que l'élève a choisie n'est pas reproposée aux 2 QCM suivants de
+  la même fiche, tant qu'il reste assez d'autres fausses réponses (avec
+  seulement 3 fausses réponses, elle revient forcément).
   Une fiche QCM repassée en mode normal puis ratée repasse en QCM.
   Quand la fiche a un complément de réponse (suite de la réponse, « en
   savoir plus » ou lien), il s'affiche une fois la bonne réponse trouvée,
@@ -1890,6 +1895,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v337 | 26 déc. 2026 | Remarques du propriétaire : au QCM, une fausse réponse choisie par l'élève est écartée des 2 QCM suivants de la fiche (s'il reste assez d'autres fausses réponses), pour ne pas entretenir le doute ; en « Révisions prioritaires », le robot conseille aussi de passer à une autre boîte quand celle-ci est revue (avant, seul le message sous la fiche) ; export et import de fiches retirés des Réglages (une demande de copie des données se traite par courriel, voir la feuille de route d'exploitation). |
 | v336 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : les deux boutons « nombre de fiches / barre d'apprentissage » sont retirés ; la jauge de chaque échéance passe à droite, sous la date, et le nombre de fiches s'affiche à gauche, sous le titre. La bulle de remarque des pages donne maintenant le vrai titre de la page. |
 | v335 | 26 déc. 2026 | Nouveau (demande du propriétaire) : pour l'administrateur, une bulle ronde en bas à gauche de chaque page permet d'envoyer une remarque ou une demande sur la page affichée, pendant qu'il utilise l'appli. Claude la reçoit avec le nom de la page (et de la boîte ouverte, s'il y en a une). « #diag » fonctionne aussi depuis cette bulle. |
 | v334 | 26 déc. 2026 | Corrigé (trouvé grâce au diagnostic) : la liste des fiches à envoyer au serveur gardait la même fiche en plusieurs exemplaires, et grossissait à chaque ouverture ; leur envoi, fiche par fiche, bloquait le démarrage si longtemps que l'agenda n'était jamais relu sur le serveur. Les échéances de classe, intactes sur le serveur, n'apparaissaient donc plus. La liste n'a plus de doublons, l'envoi se fait par paquets et en tâche de fond, et l'agenda est relu avant. |

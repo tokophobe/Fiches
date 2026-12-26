@@ -1955,33 +1955,6 @@
         </label>
       </div>
 
-      <!-- Repoussée en bas de page (item 4) : moins consultée que le reste
-           des réglages, et son bug d'affichage (étiquette invisible) est
-           corrigé ci-dessous. -->
-      <div class="card-form">
-        <h3 class="settings-block-title">Exporter des fiches</h3>
-        <p class="field-hint settings-block-hint">Choisis la boîte à exporter :</p>
-        <!-- Round 26, item 4 : choix de la boîte par l'explorateur (page de
-             sélection), plus par une liste déroulante — le <select> masqué
-             garde seulement la valeur choisie. -->
-        <button type="button" class="calendar-date-btn picker-open-btn" id="export-subject-btn">Choisir la boîte…</button>
-        <select class="import-target-select" id="export-subject-select" aria-label="Boîte à exporter" hidden></select>
-        <button class="btn btn--small" id="export-btn" type="button">Exporter (<span id="settings-io-count">0</span> fiche(s))</button>
-      </div>
-
-      <div class="card-form">
-        <h3 class="settings-block-title">Importer des fiches</h3>
-        <label class="btn btn--small btn--file">
-          Choisir un fichier…
-          <input type="file" id="import-input" accept="application/json" hidden />
-        </label>
-        <div class="import-target-row">
-          <label class="import-target-label" for="import-target-select">Importer dans :</label>
-          <button type="button" class="calendar-date-btn picker-open-btn" id="import-target-btn">Choisir la boîte…</button>
-          <select class="import-target-select" id="import-target-select" aria-label="Boîte cible pour l'import" hidden></select>
-        </div>
-        <p class="import-note">Un import ajoute toujours de nouvelles fiches — il ne modifie ni ne supprime jamais celles déjà présentes.</p>
-      </div>
     
 </section>
 

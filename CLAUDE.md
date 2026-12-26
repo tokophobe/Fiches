@@ -621,7 +621,13 @@ testables ainsi.
   physique (couleurs, lentilles, mouvement et Newton, ondes ; 63 fiches) ;
   remarques du 25 déc. (nombre dérivé) : question (a) avec son contexte
   (que sont h, A, M ?), (a) qui demande f'(x) plutôt qu'une application
-  numérique, et (c)/(d) dans le prolongement de (b) ; reste 68 boîtes de 1re. Lot 6 (`lot6/`) : 8 boîtes
+  numérique, et (c)/(d) dans le prolongement de (b) ; reste 68 boîtes de 1re. Lot 41 (`lot41/`, 26 déc.) :
+  HGGSP (démocratie, puissances ; 34 fiches) ; **matières non scientifiques
+  d'abord** (le propriétaire doute du format pour maths et physique) ;
+  « S'informer » et « États et religions » en brouillon (`lot41/a-reprendre/`) :
+  réponses (b) déjà complètes, (d) à enrichir ; reste 66 boîtes de 1re.
+  Langues au collège (remarques du 26 déc.) : questions simples et
+  concrètes (« Que signifie whose ? »), pas de métalangage grammatical. Lot 6 (`lot6/`) : 8 boîtes
   `r35-brevet-fr-` (135 fiches) ; (c) = petit exercice autonome à 2 trous
   ou plus qui s'opposent, (d) = même exercice sans propositions ; vidéos
   de l'indicatif (Englishhello) et des homophones changées, à transcrire ;
