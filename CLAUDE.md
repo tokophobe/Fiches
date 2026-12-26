@@ -483,7 +483,15 @@ testables ainsi.
   cases et garde les réponses en plus. Une question qui cite ses
   propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
   pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
-  propriétaire le demande.
+  propriétaire le demande. 26 déc. 2026 (demande du propriétaire : « à terme
+  toutes les boîtes auront l'animation et les 6 fausses réponses ») : 12
+  boîtes de 1re faites (190 fiches : les 7 boîtes non scientifiques qui
+  avaient déjà les termes, puis HGGSP démocratie et puissance, IIIe
+  République, 1814-1848, 1848-1871), fichiers dans
+  `Fiches-contenu/outils/corrections/animation_w6/` (`build.py` : termes
+  + 3 fausses de plus par fiche). Ordre : 1re non scientifique (50 boîtes
+  restantes), puis le reste du lycée, puis le collège. Termes : 3 mots au
+  plus en comptant « de », « la » ; ne pas couvrir plus des deux tiers.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
