@@ -489,9 +489,11 @@ testables ainsi.
   avaient déjà les termes, puis HGGSP démocratie et puissance, IIIe
   République, 1814-1848, 1848-1871 ; lot 2 du même jour : société et
   colonies, sortir de la guerre, espaces ruraux, Chine, frontières, lien
-  social, risque et assurance, contrôle social, 128 fiches), fichiers dans
+  social, risque et assurance, contrôle social, 128 fiches ; lot 3 : SES
+  opinion, vote, liens, entreprise, EMC démocratie, notions de géographie,
+  HLP parole et représentations, 129 fiches), fichiers dans
   `Fiches-contenu/outils/corrections/animation_w6/` (`build.py` : termes
-  + 3 fausses de plus par fiche). Ordre : 1re non scientifique (42 boîtes
+  + 3 fausses de plus par fiche). Ordre : 1re non scientifique (34 boîtes
   restantes), puis le reste du lycée, puis le collège. Termes : 3 mots au
   plus en comptant « de », « la » ; ne pas couvrir plus des deux tiers.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
