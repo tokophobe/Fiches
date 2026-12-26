@@ -6946,7 +6946,6 @@ body:not(.v1-pages) #view-revision-program .revision-event-head-side .revision-e
 /* v336 : jauge de l'échéance à droite (sous la date), nombre de fiches à
    gauche sous le titre. */
 body:not(.v1-pages) #view-revision-program .revision-event-head-side .revision-event-gauge { margin: 4px 0 0; justify-content: flex-end; }
-.revision-event-count { display: block; margin-top: 4px; font-size: 13px; opacity: 0.75; }
 .revision-event-comment {
   margin: 8px 0 0;
   font-size: 13px;
