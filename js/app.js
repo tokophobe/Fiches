@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v337";
+  const APP_VERSION = "v338";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -11690,7 +11690,6 @@
       <div class="revision-event-head">
         <div class="revision-event-head-main">
           <span class="revision-event-title">${escapeHtml(ev.title || "Évènement")}</span>
-          <span class="revision-event-count"></span>
         </div>
         <div class="revision-event-head-side">
           <span class="revision-event-when${diff <= 3 ? " is-soon" : ""}">${calendarCountdownLabel(ev.date)}</span>
@@ -11708,7 +11707,6 @@
     `;
     const treeEl = li.querySelector(".revision-event-tree");
     const gaugeEl = li.querySelector(".revision-event-gauge");
-    const countEl = li.querySelector(".revision-event-count");
     const goBtn = li.querySelector(".revision-event-go");
     const toggleBtn = li.querySelector(".revision-event-toggle");
     const toggleLabel = li.querySelector(".revision-event-toggle-label");
@@ -11746,8 +11744,7 @@
       const ids = selectedIds();
       const pool = cards.filter((c) => !c.deleted && ids.includes(c.subject));
       gaugeEl.innerHTML = pool.length > 0 ? buildPersGaugeSvg(pool, { width: 70, barHeight: 8 }) : "";
-      // v336 : nombre de fiches à gauche, sous le titre (la jauge est à droite).
-      if (countEl) countEl.textContent = `${pool.length} fiche${pool.length > 1 ? "s" : ""}`;
+      // v338 : plus de nombre de fiches sous le titre (déjà dans le bouton « Réviser »).
       toggleLabel.textContent = `${ids.length} boîte${ids.length > 1 ? "s" : ""} à réviser`;
       goBtn.disabled = pool.length === 0;
       goBtn.textContent =
