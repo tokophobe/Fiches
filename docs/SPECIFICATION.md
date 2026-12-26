@@ -1809,6 +1809,19 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q26 — Largeur de l'appli sur PC** (posée le 26 déc. 2026, après une
+remarque sur la page de révision). Aujourd'hui, sur PC, l'appli garde une
+colonne de téléphone (560 px) et seule la page de révision s'élargit, d'où
+une fiche qui semble « sortir du cadre ». Proposition : élargir toutes les
+pages sur PC, avec une colonne d'environ 760 px.
+> Réponse :
+
+**Q27 — Ordre des échéances dans « Révisions prioritaires »** (posée le
+26 déc. 2026). L'échéance la plus proche est toujours en tête, même quand
+toutes ses fiches prévues sont déjà revues. Faut-il qu'une telle échéance
+passe après les autres ?
+> Réponse :
+
 **Q17 — Relecture du texte de licence par un juriste.** Une première
 analyse a été reçue le 11 nov. 2026 (résumé et propositions :
 `docs/brouillon-licence-publication.md`, §5). Reste à faire valider par

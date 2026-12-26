@@ -74,6 +74,18 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
   cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
+## Questions au propriétaire (26 déc. 2026)
+
+- Toute question qui attend une décision du propriétaire est notée tout
+  de suite dans « Questions ouvertes » (§8 de la spécification), avec un
+  numéro (Q26, Q27…).
+- Tant qu'elle n'a pas de réponse, elle est **rappelée à la fin de chaque
+  réponse**, dans un petit bloc « Questions en attente » (une ligne par
+  question, avec son numéro) ; ne jamais la laisser au milieu d'un long
+  message. Une question urgente ou bloquante se pose avec des boutons
+  (AskUserQuestion).
+- Une remarque de l'appli au statut « question » suit la même règle.
+
 ## Spécification fonctionnelle (à lire en premier)
 
 `docs/SPECIFICATION.md` est **la référence de la logique de l'appli**,
