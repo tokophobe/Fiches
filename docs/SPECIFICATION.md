@@ -1861,14 +1861,6 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
-**Q31 — Fusion de la boîte « Méthodes : commentaire, dissertation, oral »**
-(1re) : elle répète une dizaine de fiches de « Méthode et outils de la
-dissertation » et de « Réussir l'oral » (durée des épreuves, problématique,
-plan dialectique, conclusion…) et de « Procédés d'écriture » (registres,
-champ lexical). Proposition : la fondre dans ces trois boîtes, en gardant
-ses fiches qui n'existent nulle part ailleurs. (La forme des fiches-listes
-est décidée : voir la règle 17.)
-> Réponse :
 
 
 
@@ -1911,6 +1903,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q31 — Boîtes de méthode de français (1re) | Fiches-listes gardées, posées seulement en texte à trous et question poussée (règle 17). La boîte « Méthodes : commentaire, dissertation, oral » devient « Méthode du commentaire » : ses 12 doublons sont retirés, 6 fiches ajoutées (27 déc. 2026). | v341 ; §5.7 règle 17 |
 | Q30 — Six réponses fausses pour les trous d'un texte à trous | Oui (27 déc. 2026) : de 3 à 6 par trou, 3 tirées au hasard ; une fausse réponse choisie est écartée des 2 textes à trous suivants de la fiche. | v340 ; §5.7 règle 14 |
 | Q29 — Règles tirées des 18 remarques sur les boîtes de la Révolution et de l'Empire | Validées (27 déc. 2026) : QCM de même forme (dates écrites pareil), réponse sur une seule ligne, date de la question remise en trou, termes importants entiers (termes du chapitre, dates complètes, mot sur lequel porte la question). | §5.7 règles 9, 13 et 16 |
 | Q28 — Ce qu'une boîte fait apprendre | Les 8 points validés (27 déc. 2026) : l'essentiel exhaustif du chapitre (programme officiel + examens), découpage vers 15 fiches, une fiche = une connaissance, formes (c)/(d) seulement quand il y a plus à retenir, toujours un QCM, liste « à savoir » par chapitre, boîtes existantes revues d'abord, en commençant par la 1re. | §5.7 règle 16 |
