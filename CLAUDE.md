@@ -537,6 +537,12 @@ testables ainsi.
   « déjà dans la réponse »). Au 27 déc. : 3 779 réponses sur deux lignes,
   299 dates de question hors trous, 480 dates de forme différente dans la
   Librairie, à corriger pendant la relecture boîte par boîte.
+  Relecture suivante (27 déc. 2026) : `r38-a6-hist-restauration-1848` (16)
+  et `r38-a6-hist-1848-1871` (17) avec Q29 et 6 fausses réponses par trou
+  (`Fiches-contenu/outils/relecture/1re-histoire-1814-1871/mk.py`) ; doublon
+  « traité de Francfort » de la fiche « Empire allemand » retiré, liens
+  Wikipédia retirés. Sous-thème « L'industrialisation… (1848-1871) » sans
+  boîte : à créer.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
