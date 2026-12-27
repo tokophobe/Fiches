@@ -1289,6 +1289,42 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    relatifs…), les valeurs à connaître (cos 60°, dérivées usuelles) et
    les boîtes d'exercices. Au primaire, le calcul reste la notion
    apprise.
+16. **Ce qu'une boîte fait apprendre** (validée par le propriétaire le
+   27 déc. 2026, Q28). Le plus important est que chaque boîte
+   fasse apprendre les points importants du chapitre, peu importe le
+   nombre de boîtes.
+   1. **Une boîte = un chapitre du programme**, ou un thème d'un chapitre
+      trop gros. Le titre dit le thème.
+   2. **L'essentiel exhaustif, ni plus ni moins** : tout ce qu'il faut
+      savoir par cœur sur ce chapitre, d'après le programme officiel du
+      niveau et ce qui est exigé au brevet et au bac. Pas de fiche
+      « pour remplir », pas de fiche hors programme.
+   3. **Vers 15 fiches, on découpe** en boîtes thématiques. Une boîte plus
+      courte est acceptée si le chapitre est court : on n'ajoute jamais une
+      fiche pour atteindre un nombre.
+   4. **Une fiche = une connaissance à retenir** : définition, notion,
+      date, personnage, œuvre, mot de vocabulaire, règle, formule,
+      propriété, théorème, valeur à connaître.
+   5. **Maths et sciences** : les formules, définitions, propriétés et
+      théorèmes (avec leurs conditions), les valeurs à connaître ; un
+      raisonnement ou une méthode seulement quand c'est essentiel au
+      chapitre (démonstration exigible, méthode type d'examen). Pas
+      d'exercice d'application (règle 15).
+   6. **Les formes selon ce qu'il faut apprendre** : (a) QCM et (b)
+      question pour toutes les fiches (décision du 27 déc. 2026 : toujours
+      un QCM) ; (c) / (cbis) texte à trous seulement quand la connaissance
+      a plusieurs éléments à retenir ensemble (définition en plusieurs
+      parties, formule et unités, énoncé d'une propriété, suite de dates) ;
+      (d) question poussée seulement s'il y a vraiment plus à savoir
+      (conditions, causes, conséquences, exemple exigé). Une fiche simple
+      (une date, un mot) n'a ni (c) ni (d).
+   7. **Vérification de chaque boîte** : on écrit d'abord la liste « à
+      savoir » du chapitre (programme et sujets d'examen), puis on vérifie
+      que chaque point a sa fiche et que chaque fiche correspond à un
+      point de la liste ; sinon la fiche est retirée.
+   8. **Les boîtes existantes sont revues d'abord** (décision du 27 déc.
+      2026), chapitre par chapitre ; l'animation et les 6 fausses réponses
+      sont ajoutées pendant cette relecture.
 
 ---
 
@@ -1811,6 +1847,7 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 
 
 
+
 **Q17 — Relecture du texte de licence par un juriste.** Une première
 analyse a été reçue le 11 nov. 2026 (résumé et propositions :
 `docs/brouillon-licence-publication.md`, §5). Reste à faire valider par
@@ -1847,6 +1884,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q28 — Ce qu'une boîte fait apprendre | Les 8 points validés (27 déc. 2026) : l'essentiel exhaustif du chapitre (programme officiel + examens), découpage vers 15 fiches, une fiche = une connaissance, formes (c)/(d) seulement quand il y a plus à retenir, toujours un QCM, liste « à savoir » par chapitre, boîtes existantes revues d'abord, en commençant par la 1re. | §5.7 règle 16 |
 | Q26 — Largeur de l'appli sur PC | Oui (26 déc. 2026) : sur PC (grand écran avec souris), toutes les pages s'élargissent à une colonne de 760 px ; téléphones et tablettes gardent 560 px au plus. | Toutes les pages (v339) |
 | Q27 — Ordre des échéances dans « Révisions prioritaires » | Oui (26 déc. 2026) : une échéance dont toutes les fiches prévues sont déjà revues passe après les autres ; elle remonte dès que des fiches sont de nouveau prévues. | §2, écran « Révisions prioritaires » (v339) |
 | Q22 — Formes d'une fiche : passage d'une forme à l'autre | Tableau du §4.7 (17 nov. 2026) : (a) juste du 1er coup → (b) ; (b) « Parfaitement » ou « Je sais » 2 fois de suite → (c) ou (d) ; (c) tout juste à la 1re tentative 2 fois de suite → (d) ; « Je ne sais pas » redescend d'une forme ; texte à trous noté par tentatives. |

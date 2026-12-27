@@ -483,7 +483,34 @@ testables ainsi.
   cases et garde les réponses en plus. Une question qui cite ses
   propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
   pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
-  propriétaire le demande.
+  propriétaire le demande. 26 déc. 2026 (demande du propriétaire : « à terme
+  toutes les boîtes auront l'animation et les 6 fausses réponses ») : 12
+  boîtes de 1re faites (190 fiches : les 7 boîtes non scientifiques qui
+  avaient déjà les termes, puis HGGSP démocratie et puissance, IIIe
+  République, 1814-1848, 1848-1871 ; lot 2 du même jour : société et
+  colonies, sortir de la guerre, espaces ruraux, Chine, frontières, lien
+  social, risque et assurance, contrôle social, 128 fiches ; lot 3 : SES
+  opinion, vote, liens, entreprise, EMC démocratie, notions de géographie,
+  HLP parole et représentations, 129 fiches), fichiers dans
+  `Fiches-contenu/outils/corrections/animation_w6/` (`build.py` : termes
+  + 3 fausses de plus par fiche). Ordre : 1re non scientifique (34 boîtes
+  restantes), puis le reste du lycée, puis le collège. Termes : 3 mots au
+  plus en comptant « de », « la » ; ne pas couvrir plus des deux tiers.
+- Contenu d'une boîte (27 déc. 2026, spéc. §5.7 règle 16, **validée le
+  27 déc. 2026**, Q28) : l'essentiel exhaustif du chapitre, ni plus ni
+  moins (programme officiel + examens) ; découper vers 15 fiches ; une
+  fiche = une connaissance ; formes (c)/(d) seulement quand il y a plus à
+  retenir ; toujours un QCM. Décidé : revoir les boîtes existantes
+  **avant** de continuer le chantier « animation » (fondu dans la
+  relecture). Relecture en commençant par la 1re ; essai d'abord sur
+  « Révolution française et Empire » : fait le 27 déc. 2026 (7 fiches
+  ajoutées, congrès de Vienne retiré car traité dans la boîte suivante,
+  boîte coupée avec `decoupe` en « 1789-1792 » (10 fiches, clé gardée) et
+  `r44-1-hist-republique-empire` « 1792-1815 » (15) ; fichiers dans
+  `Fiches-contenu/outils/relecture/1re-histoire-revolution/`). Après un
+  découpage, remettre le nouveau sous-thème à sa place chronologique dans
+  `data/programme.json`, puis `build_site_pages.py` et `programme.py genere`.
+  En attente de l'avis du propriétaire avant de continuer.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
