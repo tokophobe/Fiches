@@ -811,6 +811,16 @@ def verifie(keys=None):
         if not b.get("link"):
             print(f"[{b['key']}] pas de lien de boîte")
             pb += 1
+        # 27 déc. 2026 : deux fiches identiques (même question, même réponse)
+        # dans une boîte empêchent Darwin Admin de les retrouver : l'une
+        # revient à chaque import comme « modifiée ou ajoutée ».
+        vues = {}
+        for i, c in enumerate(b["cards"]):
+            cle = (norm(c["question"]), norm(c["answer"]))
+            if cle in vues:
+                print(f"[{b['key']}#{i}] fiche en double (comme la n° {vues[cle]}) : {c['question'][:60]}")
+                pb += 1
+            vues.setdefault(cle, i)
         for i, c in enumerate(b["cards"]):
             w = c.get("wrongs")
             if keys:
