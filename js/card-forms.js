@@ -167,6 +167,12 @@
   /** Formes disponibles pour cette fiche. */
   function forms(card) {
     const c = card || {};
+    // v341 (décision du 27 déc. 2026) : une fiche-liste de méthode
+    // (`level2Only`) n'est posée qu'en texte à trous (c), où chaque trou est
+    // une étape, puis en question poussée (d) qui les demande toutes.
+    if (c.level2Only && (validCloze(c.cloze) || (clean(c.q2) && clean(c.a2)))) {
+      return { a: false, b: false, c: validCloze(c.cloze), cbis: false, d: !!(clean(c.q2) && clean(c.a2)) };
+    }
     return {
       a: hasQcmWrongs(c.wrongs),
       b: true,
@@ -174,6 +180,10 @@
       cbis: cbisEnabled && validCloze(c.cloze),
       d: !!(clean(c.q2) && clean(c.a2)),
     };
+  }
+  /** Forme la plus basse disponible (b, sauf pour une fiche-liste). */
+  function lowest(f) {
+    return ORDER.find((k) => f[k] && k !== "a") || "b";
   }
   /** La fiche a-t-elle une question poussée (niveau 2) ? */
   function hasLevel2(card) {
@@ -184,7 +194,7 @@
   /** Forme disponible la plus proche en dessous (ou égale). */
   function atOrBelow(f, form) {
     for (let i = ORDER.indexOf(form); i >= 0; i--) if (f[ORDER[i]]) return ORDER[i];
-    return "b";
+    return lowest(f);
   }
   function above(f, form) {
     for (let i = ORDER.indexOf(form) + 1; i < ORDER.length; i++) if (f[ORDER[i]]) return ORDER[i];
@@ -204,7 +214,7 @@
     const f = forms(c);
     if (opts && opts.sprint && ORDER.includes(c.formMax)) return atOrBelow(f, c.formMax);
     if (ORDER.includes(c.form)) return atOrBelow(f, c.form);
-    return f.a && c.qcmMode !== false ? "a" : "b";
+    return f.a && c.qcmMode !== false ? "a" : lowest(f);
   }
 
   /** Nouvelle forme après une note (0 = Je ne sais pas … 3 = Parfaitement)

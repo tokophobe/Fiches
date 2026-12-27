@@ -12872,7 +12872,7 @@
         {
          "cle": "r40-b7-fr-poesie",
          "titre": "1ère — Français : la poésie du XIXe au XXIe siècle",
-         "fiches": 17
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -12882,7 +12882,7 @@
           {
            "cle": "bac-francais-versification-poesie",
            "titre": "Français — Versification et poésie",
-           "fiches": 18
+           "fiches": 15
           }
          ]
         }
@@ -12904,7 +12904,7 @@
         {
          "cle": "r40-b7-fr-roman",
          "titre": "1ère — Français : le roman et le récit du Moyen Âge au XXIe siècle",
-         "fiches": 17
+         "fiches": 13
         }
        ]
       },
@@ -12914,7 +12914,7 @@
         {
          "cle": "r40-b7-fr-theatre",
          "titre": "1ère — Français : le théâtre du XVIIe au XXIe siècle",
-         "fiches": 17
+         "fiches": 12
         }
        ]
       },
@@ -12924,7 +12924,7 @@
         {
          "cle": "r40-b7-fr-reperes",
          "titre": "1ère — Français : repères d'histoire littéraire du Moyen Âge à nos jours",
-         "fiches": 16
+         "fiches": 11
         }
        ],
        "sousthemes": [
@@ -12934,7 +12934,7 @@
           {
            "cle": "bac-francais-mouvements-litteraires",
            "titre": "Français — Les mouvements littéraires",
-           "fiches": 16
+           "fiches": 15
           }
          ]
         }
@@ -12956,7 +12956,7 @@
           {
            "cle": "r40-b7-fr-procedes",
            "titre": "1ère — Français : procédés d'écriture et leurs effets pour le commentaire",
-           "fiches": 18
+           "fiches": 17
           }
          ]
         },

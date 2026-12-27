@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v340";
+  const APP_VERSION = "v341";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -14810,7 +14810,7 @@
      trous `cloze`, (d) question et réponse `q2` / `a2` — recopiés comme
      les autres champs dans les copies (classe, Librairie). */
   // v322 : + termes importants de la question (`keys`, effet de mémorisation).
-  const LEVEL2_FIELDS = ["q2", "a2", "cloze", "keys"];
+  const LEVEL2_FIELDS = ["q2", "a2", "cloze", "keys", "level2Only"]; // v341 : + fiche-liste de méthode
   function copyLevel2Fields(from, to) {
     LEVEL2_FIELDS.forEach((k) => {
       const v = from && from[k];

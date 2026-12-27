@@ -1333,8 +1333,16 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    9. **Les boîtes existantes sont revues d'abord** (décision du 27 déc.
       2026), chapitre par chapitre ; l'animation et les 6 fausses réponses
       sont ajoutées pendant cette relecture.
+17. **Les fiches-listes de méthode** (décision du 27 déc. 2026, v341).
+   Dans les boîtes de méthode, une fiche dont la réponse est une liste
+   (étapes de l'introduction, conseils pour l'entretien…) garde sa liste.
+   Elle n'est posée ni en QCM ni en question simple : seulement en texte à
+   trous, où chaque trou est une étape (avec ses 6 réponses fausses), puis
+   en question poussée, qui demande toutes les étapes. Pas de texte à trous
+   sans propositions pour ces fiches.
 
 ---
+
 
 ## 6. Classes
 
@@ -1853,6 +1861,15 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q31 — Fusion de la boîte « Méthodes : commentaire, dissertation, oral »**
+(1re) : elle répète une dizaine de fiches de « Méthode et outils de la
+dissertation » et de « Réussir l'oral » (durée des épreuves, problématique,
+plan dialectique, conclusion…) et de « Procédés d'écriture » (registres,
+champ lexical). Proposition : la fondre dans ces trois boîtes, en gardant
+ses fiches qui n'existent nulle part ailleurs. (La forme des fiches-listes
+est décidée : voir la règle 17.)
+> Réponse :
+
 
 
 
@@ -1961,6 +1978,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v341 | 27 déc. 2026 | Fiches-listes de méthode : posées seulement en texte à trous (un trou par étape) puis en question poussée (règle 17) ; 11 fiches converties dans « Méthode et outils de la dissertation » et « Réussir l'oral ». |
 | v340 | 27 déc. 2026 | Texte à trous : chaque trou peut avoir de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (comme le QCM) ; une fausse réponse choisie par l'élève est écartée des 2 textes à trous suivants de la fiche. L'éditeur d'une fiche garde les réponses fausses en plus de ses 3 cases. |
 | v339 | 26 déc. 2026 | Décisions Q26 et Q27 : sur PC, toutes les pages s'élargissent à 760 px (téléphones et tablettes inchangés) ; dans « Révisions prioritaires », une échéance dont toutes les fiches prévues sont déjà revues passe après les autres. |
 | v338 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : le nombre de fiches sous le titre de chaque échéance est retiré, il figure déjà dans le bouton « Réviser ». Contenu : règle 15 du §5.7 (plus d'application numérique au collège et au lycée : la fiche demande la formule ou la méthode, l'exemple chiffré passe dans le complément ; 160 fiches de physique-chimie et de maths reprises). |

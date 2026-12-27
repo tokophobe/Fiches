@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v340";
+  const ADMIN_VERSION = "v341";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -1994,7 +1994,7 @@
   /* v296 : formes poussées d'une fiche (spéc. §4.7) — (c) texte à trous
      `cloze`, (d) question et réponse `q2` / `a2`. */
   // v322 : + termes importants de la question (`keys`, effet de mémorisation).
-  const LEVEL2_FIELDS = ["q2", "a2", "cloze", "keys"];
+  const LEVEL2_FIELDS = ["q2", "a2", "cloze", "keys", "level2Only"]; // v341 : + fiche-liste de méthode
   function packLevel2(c) {
     const out = {};
     if (c.q2 && c.a2) {
@@ -2003,6 +2003,7 @@
     }
     if (c.cloze && typeof c.cloze === "object") out.cloze = JSON.parse(JSON.stringify(c.cloze));
     if (Array.isArray(c.keys) && c.keys.length) out.keys = c.keys.map(String);
+    if (c.level2Only) out.level2Only = true;
     return out;
   }
   function sameLevel2(c, p) {
