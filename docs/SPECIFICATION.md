@@ -1853,6 +1853,19 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q31 — Les boîtes de méthode de français (1re)** : « Méthodes :
+commentaire, dissertation, oral », « Méthode et outils de la dissertation »
+et « Réussir l'oral ». Beaucoup de réponses sont des listes sur plusieurs
+lignes (étapes de l'introduction, conseils…), contre la règle « réponse sur
+une seule ligne » (Q29) ; le QCM n'en montre que la 1re ligne. Et la
+1re boîte répète une dizaine de fiches des deux autres (durée des épreuves,
+problématique, plan dialectique, conclusion, registres, champ lexical).
+Proposition : une fiche par étape ou par conseil (« Quelle est la 3e étape
+de l'introduction ? » → « La problématique »), et la 1re boîte fondue dans
+les deux autres (ses fiches sur les registres et le champ lexical
+rejoignant « Procédés d'écriture »).
+> Réponse :
+
 
 
 
