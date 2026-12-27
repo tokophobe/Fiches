@@ -1289,8 +1289,8 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    relatifs…), les valeurs à connaître (cos 60°, dérivées usuelles) et
    les boîtes d'exercices. Au primaire, le calcul reste la notion
    apprise.
-16. **Ce qu'une boîte fait apprendre** (proposition du 27 déc. 2026,
-   **à valider : question Q28**). Le plus important est que chaque boîte
+16. **Ce qu'une boîte fait apprendre** (validée par le propriétaire le
+   27 déc. 2026, Q28). Le plus important est que chaque boîte
    fasse apprendre les points importants du chapitre, peu importe le
    nombre de boîtes.
    1. **Une boîte = un chapitre du programme**, ou un thème d'un chapitre
@@ -1845,12 +1845,6 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
-**Q28 — Règles de contenu d'une boîte** (proposées le 27 déc. 2026,
-§5.7 règle 16). Déjà décidé avec le propriétaire : découper vers 15
-fiches, toujours un QCM, référence = programme officiel + examens,
-boîtes existantes revues d'abord. Reste à valider l'ensemble des 8 points
-de la règle 16, et à dire par quel niveau commencer la relecture.
-> Réponse :
 
 
 
@@ -1890,6 +1884,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q28 — Ce qu'une boîte fait apprendre | Les 8 points validés (27 déc. 2026) : l'essentiel exhaustif du chapitre (programme officiel + examens), découpage vers 15 fiches, une fiche = une connaissance, formes (c)/(d) seulement quand il y a plus à retenir, toujours un QCM, liste « à savoir » par chapitre, boîtes existantes revues d'abord, en commençant par la 1re. | §5.7 règle 16 |
 | Q26 — Largeur de l'appli sur PC | Oui (26 déc. 2026) : sur PC (grand écran avec souris), toutes les pages s'élargissent à une colonne de 760 px ; téléphones et tablettes gardent 560 px au plus. | Toutes les pages (v339) |
 | Q27 — Ordre des échéances dans « Révisions prioritaires » | Oui (26 déc. 2026) : une échéance dont toutes les fiches prévues sont déjà revues passe après les autres ; elle remonte dès que des fiches sont de nouveau prévues. | §2, écran « Révisions prioritaires » (v339) |
 | Q22 — Formes d'une fiche : passage d'une forme à l'autre | Tableau du §4.7 (17 nov. 2026) : (a) juste du 1er coup → (b) ; (b) « Parfaitement » ou « Je sais » 2 fois de suite → (c) ou (d) ; (c) tout juste à la 1re tentative 2 fois de suite → (d) ; « Je ne sais pas » redescend d'une forme ; texte à trous noté par tentatives. |
