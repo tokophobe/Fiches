@@ -1276,6 +1276,12 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    réponses. Ce genre de question est à éviter : ne l'écrire que quand on
    ne peut pas faire autrement (le contrôle automatique signale une telle
    question qui aurait plus de 3 réponses fausses).
+   **Même chose pour chaque trou d'un texte à trous** (v340, 27 déc.
+   2026, Q30) : de 3 à 6 réponses fausses, 3 tirées au hasard à chaque
+   fois ; garder 3 réponses quand il n'y en a pas plus de crédibles (petit
+   mot de grammaire, choix entre deux notions) ; aucune ne doit être la
+   bonne réponse d'un autre trou de la fiche. Les réponses en plus
+   s'écrivent pendant la relecture, boîte par boîte.
 15. **Pas d'application numérique, la formule ou la méthode** (remarque
    du propriétaire sur la loi d'Ohm, 26 déc. 2026). Au collège et au
    lycée, une fiche ne demande pas le résultat d'un calcul (« 100 Ω et
@@ -1847,14 +1853,6 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
-**Q30 — Six réponses fausses pour les trous d'un texte à trous** (demande
-du 27 déc. 2026). Proposition : chaque trou peut avoir de 3 à 6 fausses
-réponses (3 tirées au hasard à chaque fois, comme le QCM) ; une fausse
-réponse choisie par l'élève est écartée des 2 textes à trous suivants de
-cette fiche. L'appli d'abord (les trous à 3 fausses réponses continuent de
-marcher), puis les fausses réponses en plus écrites pendant la relecture,
-boîte par boîte (13 040 trous dans la Librairie).
-> Réponse :
 
 
 
@@ -1896,6 +1894,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q30 — Six réponses fausses pour les trous d'un texte à trous | Oui (27 déc. 2026) : de 3 à 6 par trou, 3 tirées au hasard ; une fausse réponse choisie est écartée des 2 textes à trous suivants de la fiche. | v340 ; §5.7 règle 14 |
 | Q29 — Règles tirées des 18 remarques sur les boîtes de la Révolution et de l'Empire | Validées (27 déc. 2026) : QCM de même forme (dates écrites pareil), réponse sur une seule ligne, date de la question remise en trou, termes importants entiers (termes du chapitre, dates complètes, mot sur lequel porte la question). | §5.7 règles 9, 13 et 16 |
 | Q28 — Ce qu'une boîte fait apprendre | Les 8 points validés (27 déc. 2026) : l'essentiel exhaustif du chapitre (programme officiel + examens), découpage vers 15 fiches, une fiche = une connaissance, formes (c)/(d) seulement quand il y a plus à retenir, toujours un QCM, liste « à savoir » par chapitre, boîtes existantes revues d'abord, en commençant par la 1re. | §5.7 règle 16 |
 | Q26 — Largeur de l'appli sur PC | Oui (26 déc. 2026) : sur PC (grand écran avec souris), toutes les pages s'élargissent à une colonne de 760 px ; téléphones et tablettes gardent 560 px au plus. | Toutes les pages (v339) |
@@ -1962,6 +1961,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v340 | 27 déc. 2026 | Texte à trous : chaque trou peut avoir de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (comme le QCM) ; une fausse réponse choisie par l'élève est écartée des 2 textes à trous suivants de la fiche. L'éditeur d'une fiche garde les réponses fausses en plus de ses 3 cases. |
 | v339 | 26 déc. 2026 | Décisions Q26 et Q27 : sur PC, toutes les pages s'élargissent à 760 px (téléphones et tablettes inchangés) ; dans « Révisions prioritaires », une échéance dont toutes les fiches prévues sont déjà revues passe après les autres. |
 | v338 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : le nombre de fiches sous le titre de chaque échéance est retiré, il figure déjà dans le bouton « Réviser ». Contenu : règle 15 du §5.7 (plus d'application numérique au collège et au lycée : la fiche demande la formule ou la méthode, l'exemple chiffré passe dans le complément ; 160 fiches de physique-chimie et de maths reprises). |
 | v337 | 26 déc. 2026 | Remarques du propriétaire : au QCM, une fausse réponse choisie par l'élève est écartée des 2 QCM suivants de la fiche (s'il reste assez d'autres fausses réponses), pour ne pas entretenir le doute ; en « Révisions prioritaires », le robot conseille aussi de passer à une autre boîte quand celle-ci est revue (avant, seul le message sous la fiche) ; export et import de fiches retirés des Réglages (une demande de copie des données se traite par courriel, voir la feuille de route d'exploitation). |

@@ -297,9 +297,10 @@ def probleme_texte_a_trous(cloze):
         out.append("le texte renvoie à un exemple qu'on ne voit pas (« soit ici … ») : énoncer la règle, sans calcul")
     for k, t in enumerate(cloze["blanks"], 1):
         props = [str(t.get("answer", "")).strip()] + [str(w).strip() for w in t.get("wrongs") or []]
-        if len(props) != 4 or not all(props):
-            out.append(f"trou {k} : il faut 1 réponse et 3 mauvaises réponses")
-        elif len({norm(x).lower() for x in props}) != 4:
+        # v340 (Q30) : de 3 à 6 mauvaises réponses par trou, comme le QCM.
+        if not 4 <= len(props) <= 7 or not all(props):
+            out.append(f"trou {k} : il faut 1 réponse et de 3 à 6 mauvaises réponses")
+        elif len({norm(x).lower() for x in props}) != len(props):
             out.append(f"trou {k} : propositions en double")
     texte = str(cloze.get("text", ""))
     if re.search(r"_{3,}\s*_{3,}", texte):

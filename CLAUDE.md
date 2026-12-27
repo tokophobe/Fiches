@@ -483,7 +483,12 @@ testables ainsi.
   cases et garde les réponses en plus. Une question qui cite ses
   propositions garde ces 3 seules (à éviter ; `qualite` le signale). Fait
   pour la poésie et la Première Guerre mondiale (1re) ; étendre quand le
-  propriétaire le demande. 26 déc. 2026 (demande du propriétaire : « à terme
+  propriétaire le demande. v340 (27 déc. 2026, Q30) : même chose pour
+  chaque trou d'un texte à trous (`validCloze` / `clozeFromBrackets`
+  acceptent 3 à 6, `startCloze` tire avec `pickQcmWrongs`, mémoire
+  `clozeAvoid` sur la fiche, `clozeRowWrongs` garde les réponses en plus
+  dans l'éditeur) ; réponses en plus écrites pendant la relecture.
+  26 déc. 2026 (demande du propriétaire : « à terme
   toutes les boîtes auront l'animation et les 6 fausses réponses ») : 12
   boîtes de 1re faites (190 fiches : les 7 boîtes non scientifiques qui
   avaient déjà les termes, puis HGGSP démocratie et puissance, IIIe
