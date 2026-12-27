@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23625 fiches.
+Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23618 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -21,7 +21,7 @@ Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
-| [Première](#première) | 92 / 102 | 10 | 116 | 1933 |
+| [Première](#première) | 92 / 102 | 10 | 116 | 1926 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
@@ -1626,8 +1626,8 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ### Première — Français (7 / 7)
 
-- [x] La poésie du XIXe au XXIe siècle — l'essentiel — 1ère — Français : la poésie du XIXe au XXIe siècle (17 fiches)
-  - [x] Versification et poésie — Français — Versification et poésie (18 fiches)
+- [x] La poésie du XIXe au XXIe siècle — l'essentiel — 1ère — Français : la poésie du XIXe au XXIe siècle (13 fiches)
+  - [x] Versification et poésie — Français — Versification et poésie (15 fiches)
 - [x] La littérature d'idées du XVIe au XVIIIe siècle — 1ère — Français : la littérature d'idées du XVIe au XVIIIe siècle (18 fiches)
 - [x] Le roman et le récit du Moyen Âge au XXIe siècle — 1ère — Français : le roman et le récit du Moyen Âge au XXIe siècle (17 fiches)
 - [x] Le théâtre du XVIIe au XXIe siècle — 1ère — Français : le théâtre du XVIIe au XXIe siècle (17 fiches)
