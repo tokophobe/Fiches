@@ -12,6 +12,11 @@
             "type": "command",
             "command": "f=\"${CLAUDE_PROJECT_DIR:-.}/tools/chaines.py\"; [ -f \"$f\" ] || f=\"${CLAUDE_PROJECT_DIR:-.}/Fiches/tools/chaines.py\"; [ -f \"$f\" ] && python3 \"$f\" controle 2>/dev/null; true",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "f=\"${CLAUDE_PROJECT_DIR:-.}/tools/erreurs.py\"; [ -f \"$f\" ] || f=\"${CLAUDE_PROJECT_DIR:-.}/Fiches/tools/erreurs.py\"; [ -f \"$f\" ] && python3 \"$f\" nouvelles 2>/dev/null; true",
+            "timeout": 20
           }
         ]
       }

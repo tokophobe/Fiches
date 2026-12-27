@@ -74,6 +74,18 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
   cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
+## Messages d'erreur (27 déc. 2026)
+
+- Demande du propriétaire : vérifier soi-même les erreurs de l'appli et
+  de Darwin Admin (onglet « Erreurs »), sans qu'il ait à les signaler.
+  Au début de chaque demande, le hook lance `python3 tools/erreurs.py
+  nouvelles` (erreurs des 2 derniers jours ; `toutes [JOURS]` pour
+  l'historique) : les examiner, les corriger ou expliquer pourquoi elles
+  sont sans gravité. Lecture par `claude_client_errors`
+  (`supabase/claude_erreurs_migration.sql`, même code d'accès que les
+  remarques ; aucune adresse e-mail renvoyée). Hooks inactifs dans une
+  session reprise : lancer la commande à la main.
+
 ## Questions au propriétaire (26 déc. 2026)
 
 - Toute question qui attend une décision du propriétaire est notée tout
