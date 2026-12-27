@@ -503,8 +503,14 @@ testables ainsi.
   retenir ; toujours un QCM. Décidé : revoir les boîtes existantes
   **avant** de continuer le chantier « animation » (fondu dans la
   relecture). Relecture en commençant par la 1re ; essai d'abord sur
-  « Révolution française et Empire » (liste « à savoir » + proposition
-  soumise au propriétaire avant d'appliquer).
+  « Révolution française et Empire » : fait le 27 déc. 2026 (7 fiches
+  ajoutées, congrès de Vienne retiré car traité dans la boîte suivante,
+  boîte coupée avec `decoupe` en « 1789-1792 » (10 fiches, clé gardée) et
+  `r44-1-hist-republique-empire` « 1792-1815 » (15) ; fichiers dans
+  `Fiches-contenu/outils/relecture/1re-histoire-revolution/`). Après un
+  découpage, remettre le nouveau sous-thème à sa place chronologique dans
+  `data/programme.json`, puis `build_site_pages.py` et `programme.py genere`.
+  En attente de l'avis du propriétaire avant de continuer.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
