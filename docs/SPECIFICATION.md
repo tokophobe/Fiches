@@ -1847,6 +1847,15 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q30 — Six réponses fausses pour les trous d'un texte à trous** (demande
+du 27 déc. 2026). Proposition : chaque trou peut avoir de 3 à 6 fausses
+réponses (3 tirées au hasard à chaque fois, comme le QCM) ; une fausse
+réponse choisie par l'élève est écartée des 2 textes à trous suivants de
+cette fiche. L'appli d'abord (les trous à 3 fausses réponses continuent de
+marcher), puis les fausses réponses en plus écrites pendant la relecture,
+boîte par boîte (13 040 trous dans la Librairie).
+> Réponse :
+
 
 
 
