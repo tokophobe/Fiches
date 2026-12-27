@@ -975,13 +975,16 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      les Romains appellent-ils les Chinois, d'après la soie ? » → « Les
      Sères ») ;
    - **la bonne réponse n'est pas plus détaillée que les fausses** : les
-     4 propositions ont la même longueur et la même forme ; les
-     précisions vont sur une **2e ligne** de la réponse (elles
-     s'affichent une fois la bonne réponse trouvée) ou dans le
-     complément ; **au primaire** (CP à CM2), pas de 2e ligne : la
-     réponse reste courte et l'explication va dans le complément
-     (« Pour aller plus loin »), plus facile à lire pour un jeune
-     enfant ;
+     4 propositions ont la même longueur et la même forme ; **la réponse
+     tient sur une seule ligne** (27 déc. 2026, Q29 : plus de 2e ligne,
+     à tous les niveaux) ; ce qu'il y a de plus à savoir va dans le texte
+     à trous et la question poussée, ou dans le complément (« Pour aller
+     plus loin ») ; une bonne réponse un peu plus longue est permise de
+     temps en temps, jamais systématiquement ;
+   - **même forme pour une date** (27 déc. 2026, Q29) : si la bonne
+     réponse contient une date, toutes les fausses en contiennent une,
+     écrite de la même façon (« Waterloo, le 18 juin 1815 » contre
+     « Austerlitz, le 2 décembre 1805 », jamais « Austerlitz, 1805 ») ;
    - **des réponses fausses crédibles** pour le niveau : de la même
      époque, du même domaine, du même type que la bonne (pas « le mur
      des Lamentations » pour une muraille chinoise, ni « l'Amérique » pour
@@ -1243,33 +1246,29 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    Le 21 déc. 2026, toute la Librairie a été relue sous cet angle :
    1 146 questions repérées, 89 reformulées.
 13. **Termes importants de l'effet de mémorisation** (remarques du
-   propriétaire du 24 déc. 2026, voir §4.4). Ce sont les mots que le
-   cerveau doit relier à la réponse.
-   - **Des termes courts et séparés** : un ou deux mots chacun, trois au
-     plus pour un nom qui va ensemble (« traité de Versailles », « somme
-     des forces », « Société des Nations »). Quand on peut fractionner,
-     c'est mieux : « favorise » et « périurbanisation », pas « favorise la
-     périurbanisation » ; « individu intériorise », « normes » et
-     « valeurs ».
-   - **Jamais presque toute la question** : il doit rester des mots
-     estompés entre les termes, sinon l'effet ne sert plus à rien. Dans une
-     question courte, un ou deux termes suffisent.
-   - **Le sujet, l'action et les notions** : qui ou quoi (« Allemagne »,
-     « États-Unis »), ce qui se passe (« perd », « démantèle », « entrent
-     en guerre »), les notions, noms propres et dates qui situent la
-     réponse. Ne pas en oublier une (« pathogènes », « métropoles »,
-     « vitesse », « somme des forces »).
-   - **Pas les mots qui annoncent seulement le genre de réponse**
-     (« région », « recueil », « bataille ») **ni un mot qui est déjà dans
-     la réponse** (« traité » quand la réponse est « le traité de
-     Trianon »).
-   - **Pas de termes pour une question de calcul ou de conversion**
-     (« Un chariot de 2 kg subit 10 N… », « Combien font 72 km/h en
-     m/s ? ») : l'effet n'y apporte rien.
-   - Le contrôle automatique signale un terme trop long, un mot déjà dans
-     la réponse, des termes qui couvrent plus des deux tiers de la question
-     et une question de calcul avec des termes. Ces alertes ne s'acceptent
-     pas : on corrige les termes.
+   propriétaire du 24 déc. 2026, revues le 27 déc. 2026, Q29 ; voir
+   §4.4). Ce sont les mots que le cerveau doit relier à la réponse.
+   - **Un terme du chapitre reste entier** : « États généraux »,
+     « serment du Jeu de paume », « députés du tiers état », « traité de
+     Versailles ». S'il est très long, on peut le couper en deux, mais tout
+     est en surbrillance (« Déclaration des droits de l'homme » et « et du
+     citoyen »). Les autres mots se mettent séparément.
+   - **Une date entière**, avec ce qui l'évoque (« nuit du 4 août 1789 »).
+   - **Le mot sur lequel porte la question est toujours en surbrillance**
+     (« Constitution », « esclavage », « gouvernement »), ainsi que les
+     mots comme « régime », « événement », « fin », et les sujets, notions
+     et noms propres qui situent la réponse.
+   - **Les verbes, rarement** : ils apportent peu (« instaure »,
+     « adoptée »), sans que ce soit une règle absolue (« abolit »,
+     « exécuté » peuvent compter).
+   - **Il reste des mots estompés** : jamais presque toute la question.
+   - **Pas de mot déjà dans la réponse** (« traité » quand la réponse est
+     « le traité de Trianon »).
+   - **Pas de termes pour une question de calcul ou de conversion.**
+   - Le contrôle automatique signale un terme de plus de 6 mots, un mot
+     déjà dans la réponse, des termes qui couvrent presque toute la
+     question et une question de calcul avec des termes. Ces alertes ne
+     s'acceptent pas : on corrige les termes.
 14. **Six réponses fausses** (v324, 24 déc. 2026). Un QCM peut avoir
    jusqu'à 6 réponses fausses, toutes crédibles et de même forme que la
    bonne (règle 9). Une question qui cite elle-même ses propositions
@@ -1277,6 +1276,12 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    réponses. Ce genre de question est à éviter : ne l'écrire que quand on
    ne peut pas faire autrement (le contrôle automatique signale une telle
    question qui aurait plus de 3 réponses fausses).
+   **Même chose pour chaque trou d'un texte à trous** (v340, 27 déc.
+   2026, Q30) : de 3 à 6 réponses fausses, 3 tirées au hasard à chaque
+   fois ; garder 3 réponses quand il n'y en a pas plus de crédibles (petit
+   mot de grammaire, choix entre deux notions) ; aucune ne doit être la
+   bonne réponse d'un autre trou de la fiche. Les réponses en plus
+   s'écrivent pendant la relecture, boîte par boîte.
 15. **Pas d'application numérique, la formule ou la méthode** (remarque
    du propriétaire sur la loi d'Ohm, 26 déc. 2026). Au collège et au
    lycée, une fiche ne demande pas le résultat d'un calcul (« 100 Ω et
@@ -1322,7 +1327,10 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
       savoir » du chapitre (programme et sujets d'examen), puis on vérifie
       que chaque point a sa fiche et que chaque fiche correspond à un
       point de la liste ; sinon la fiche est retirée.
-   8. **Les boîtes existantes sont revues d'abord** (décision du 27 déc.
+   8. **Une date donnée dans la question devient un trou** du texte à
+      trous, et la question poussée la demande (27 déc. 2026, Q29 ;
+      « Qui rétablit l'esclavage en 1802 ? » : 1802 est un trou).
+   9. **Les boîtes existantes sont revues d'abord** (décision du 27 déc.
       2026), chapitre par chapitre ; l'animation et les 6 fausses réponses
       sont ajoutées pendant cette relecture.
 
@@ -1848,6 +1856,8 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 
 
 
+
+
 **Q17 — Relecture du texte de licence par un juriste.** Une première
 analyse a été reçue le 11 nov. 2026 (résumé et propositions :
 `docs/brouillon-licence-publication.md`, §5). Reste à faire valider par
@@ -1884,6 +1894,8 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q30 — Six réponses fausses pour les trous d'un texte à trous | Oui (27 déc. 2026) : de 3 à 6 par trou, 3 tirées au hasard ; une fausse réponse choisie est écartée des 2 textes à trous suivants de la fiche. | v340 ; §5.7 règle 14 |
+| Q29 — Règles tirées des 18 remarques sur les boîtes de la Révolution et de l'Empire | Validées (27 déc. 2026) : QCM de même forme (dates écrites pareil), réponse sur une seule ligne, date de la question remise en trou, termes importants entiers (termes du chapitre, dates complètes, mot sur lequel porte la question). | §5.7 règles 9, 13 et 16 |
 | Q28 — Ce qu'une boîte fait apprendre | Les 8 points validés (27 déc. 2026) : l'essentiel exhaustif du chapitre (programme officiel + examens), découpage vers 15 fiches, une fiche = une connaissance, formes (c)/(d) seulement quand il y a plus à retenir, toujours un QCM, liste « à savoir » par chapitre, boîtes existantes revues d'abord, en commençant par la 1re. | §5.7 règle 16 |
 | Q26 — Largeur de l'appli sur PC | Oui (26 déc. 2026) : sur PC (grand écran avec souris), toutes les pages s'élargissent à une colonne de 760 px ; téléphones et tablettes gardent 560 px au plus. | Toutes les pages (v339) |
 | Q27 — Ordre des échéances dans « Révisions prioritaires » | Oui (26 déc. 2026) : une échéance dont toutes les fiches prévues sont déjà revues passe après les autres ; elle remonte dès que des fiches sont de nouveau prévues. | §2, écran « Révisions prioritaires » (v339) |
@@ -1949,6 +1961,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v340 | 27 déc. 2026 | Texte à trous : chaque trou peut avoir de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (comme le QCM) ; une fausse réponse choisie par l'élève est écartée des 2 textes à trous suivants de la fiche. L'éditeur d'une fiche garde les réponses fausses en plus de ses 3 cases. |
 | v339 | 26 déc. 2026 | Décisions Q26 et Q27 : sur PC, toutes les pages s'élargissent à 760 px (téléphones et tablettes inchangés) ; dans « Révisions prioritaires », une échéance dont toutes les fiches prévues sont déjà revues passe après les autres. |
 | v338 | 26 déc. 2026 | Révisions prioritaires (remarque du propriétaire) : le nombre de fiches sous le titre de chaque échéance est retiré, il figure déjà dans le bouton « Réviser ». Contenu : règle 15 du §5.7 (plus d'application numérique au collège et au lycée : la fiche demande la formule ou la méthode, l'exemple chiffré passe dans le complément ; 160 fiches de physique-chimie et de maths reprises). |
 | v337 | 26 déc. 2026 | Remarques du propriétaire : au QCM, une fausse réponse choisie par l'élève est écartée des 2 QCM suivants de la fiche (s'il reste assez d'autres fausses réponses), pour ne pas entretenir le doute ; en « Révisions prioritaires », le robot conseille aussi de passer à une autre boîte quand celle-ci est revue (avant, seul le message sous la fiche) ; export et import de fiches retirés des Réglages (une demande de copie des données se traite par courriel, voir la feuille de route d'exploitation). |

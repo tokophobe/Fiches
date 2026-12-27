@@ -290,7 +290,7 @@ test("saisie : phrase vide = pas de texte à trous ; erreurs expliquées à l'au
   assert.match(F.clozeFromBrackets("Pas de crochet ici.", []).error, /entre crochets/);
   assert.match(F.clozeFromBrackets("Un [crochet mal fermé.", []).error, /mal placé/);
   assert.match(F.clozeFromBrackets("Un [] vide.", []).error, /vide/);
-  assert.match(F.clozeFromBrackets("La capitale est [Paris].", [["Lyon", "Nice"]]).error, /3 réponses fausses pour le trou 1/);
+  assert.match(F.clozeFromBrackets("La capitale est [Paris].", [["Lyon", "Nice"]]).error, /de 3 à 6 réponses fausses pour le trou 1/);
   assert.match(F.clozeFromBrackets("La capitale est [Paris].", [["Lyon", "paris", "Nice"]]).error, /différentes/);
 });
 
@@ -417,4 +417,24 @@ test("QCM : avec seulement 3 fausses réponses, la réponse écartée revient qu
   const out = F.pickQcmWrongs(["A", "B", "C"], Math.random, ["A"]);
   assert.strictEqual(out.length, 3);
   assert.ok(out.includes("A"));
+});
+
+test("Texte à trous : un trou peut avoir de 3 à 6 réponses fausses (v340, Q30)", () => {
+  const trou = (n) => ({ text: "Le ___.", blanks: [{ answer: "x", wrongs: ["a", "b", "c", "d", "e", "f", "g"].slice(0, n) }] });
+  assert.equal(F.validCloze(trou(3)), true);
+  assert.equal(F.validCloze(trou(6)), true);
+  assert.equal(F.validCloze(trou(2)), false);
+  assert.equal(F.validCloze(trou(7)), false);
+  assert.ok(F.clozeFromBrackets("Le [x].", [["a", "b", "c", "d", "e", "f"]]).cloze);
+  assert.match(F.clozeFromBrackets("Le [x].", [["a", "b"]]).error, /de 3 à 6/);
+  assert.match(F.clozeFromBrackets("Le [x].", [["a", "b", "c", "a"]]).error, /différentes/);
+});
+test("Texte à trous : une fausse réponse choisie est écartée des 2 textes à trous suivants", () => {
+  const wrongs = ["A", "B", "C", "D", "E", "F"];
+  let avoid = F.noteQcmWrong([], "A");
+  for (let k = 0; k < 2; k++) {
+    for (let t = 0; t < 20; t++) assert.ok(!F.pickQcmWrongs(wrongs, Math.random, F.qcmAvoidTexts(avoid)).includes("A"));
+    avoid = F.tickQcmAvoid(avoid);
+  }
+  assert.ok(F.pickQcmWrongs(["A", "B", "C"], Math.random, ["A"]).includes("A"), "avec 3 fausses réponses seulement, elle revient");
 });

@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v339";
+  const APP_VERSION = "v340";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5587,14 +5587,22 @@
      tout juste du premier coup = « Je sais », à la 2e = « Vague idée »,
      sinon « Je ne sais pas » (bonnes réponses montrées). */
   function startCloze(card, panel) {
+    // v340 (Q30) : comme le QCM, 3 fausses réponses tirées parmi les 3 à 6
+    // de chaque trou, sans celles que l'élève a choisies aux 2 derniers
+    // textes à trous de cette fiche (s'il en reste assez d'autres).
+    const avoid = CardForms.qcmAvoidTexts(card.clozeAvoid);
     const blanks = card.cloze.blanks.map((b) => ({
       answer: String(b.answer).trim(),
-      choices: shuffledCopy([String(b.answer).trim()].concat(b.wrongs.map((w) => String(w).trim()))),
+      choices: shuffledCopy([String(b.answer).trim()].concat(CardForms.pickQcmWrongs(b.wrongs, null, avoid))),
       value: null,
       locked: false,
       failed: false,
       tried: null, // v299 : réponse fausse du 1er essai (barrée au 2e)
     }));
+    if (Array.isArray(card.clozeAvoid) && card.clozeAvoid.length) {
+      card.clozeAvoid = CardForms.tickQcmAvoid(card.clozeAvoid);
+      persist(card);
+    }
     qcmState = { kind: "cloze", cardId: card.id, blanks, active: 0, attempt: 1, done: false, timer: null };
     const moreEl = el("qcm-more");
     if (moreEl) {
@@ -5710,8 +5718,14 @@
     st.blanks.forEach((x) => {
       if (x.locked) return;
       if (x.value === x.answer) x.locked = true;
-      else wrong += 1;
+      else {
+        wrong += 1;
+        // v340 : cette fausse réponse est écartée des 2 prochains textes à
+        // trous de la fiche.
+        currentCard.clozeAvoid = CardForms.noteQcmWrong(currentCard.clozeAvoid, x.value);
+      }
     });
+    if (wrong) persist(currentCard);
     if (wrong && st.attempt === 1) {
       st.attempt = 2;
       st.blanks.forEach((x) => {
@@ -6149,11 +6163,17 @@
   --------------------------------------------------------- */
   const clozeInputEl = el("input-cloze");
   const clozeWrongsEl = el("cloze-wrongs");
-  let clozeWrongsMemory = new Map(); // mot caché (minuscules) -> [3 réponses fausses]
+  let clozeWrongsMemory = new Map(); // mot caché (minuscules) -> [réponses fausses]
+  // v340 : l'éditeur n'a que 3 cases par trou ; les réponses fausses en plus
+  // (jusqu'à 6, boîtes toutes prêtes) sont gardées telles quelles.
+  function clozeRowWrongs(row) {
+    const extra = (clozeWrongsMemory.get(row.dataset.answer) || []).slice(3);
+    return Array.from(row.querySelectorAll("input"), (i) => i.value).concat(extra);
+  }
   function rememberClozeWrongs() {
     if (!clozeWrongsEl) return;
     clozeWrongsEl.querySelectorAll(".cloze-wrongs-row").forEach((row) => {
-      clozeWrongsMemory.set(row.dataset.answer, Array.from(row.querySelectorAll("input"), (i) => i.value));
+      clozeWrongsMemory.set(row.dataset.answer, clozeRowWrongs(row));
     });
   }
   function renderClozeWrongs() {
@@ -6185,7 +6205,7 @@
   /** Formes poussées saisies : { cloze, q2, a2 } ou { error }. */
   function readLevel2Fields() {
     const rows = clozeWrongsEl ? Array.from(clozeWrongsEl.querySelectorAll(".cloze-wrongs-row")) : [];
-    const res = CardForms.clozeFromBrackets(clozeInputEl ? clozeInputEl.value : "", rows.map((r) => Array.from(r.querySelectorAll("input"), (i) => i.value)));
+    const res = CardForms.clozeFromBrackets(clozeInputEl ? clozeInputEl.value : "", rows.map(clozeRowWrongs));
     if (res.error) return { error: res.error };
     const q2 = el("input-q2") ? el("input-q2").value.trim() : "";
     const a2 = el("input-a2") ? el("input-a2").value.trim() : "";

@@ -38,9 +38,6 @@
   function clean(v) {
     return String(v == null ? "" : v).trim();
   }
-  function hasWrongs(list) {
-    return Array.isArray(list) && list.map(clean).filter(Boolean).length === 3;
-  }
   /* v324 (demande du propriétaire, 24 déc. 2026) : un QCM peut avoir de 3 à
      6 réponses fausses ; à chaque fois, 3 sont tirées au hasard. Ainsi
      l'élève ne revoit pas toujours la même fausse réponse et ne finit pas
@@ -94,11 +91,12 @@
   }
 
   /** Texte à trous valable : autant de trous « ___ » dans le texte que de
-   *  réponses, chacune avec ses 3 mauvaises réponses. */
+   *  réponses, chacune avec ses mauvaises réponses (v340, Q30 : de 3 à 6,
+   *  3 tirées au hasard à chaque fois, comme le QCM). */
   function validCloze(cloze) {
     if (!cloze || typeof cloze !== "object" || !Array.isArray(cloze.blanks) || !cloze.blanks.length) return false;
     const holes = (clean(cloze.text).match(BLANK) || []).length;
-    return holes === cloze.blanks.length && cloze.blanks.every((b) => b && clean(b.answer) && hasWrongs(b.wrongs));
+    return holes === cloze.blanks.length && cloze.blanks.every((b) => b && clean(b.answer) && hasQcmWrongs(b.wrongs));
   }
 
   /** Morceaux de texte autour des trous (un de plus que de trous) :
@@ -159,8 +157,8 @@
     const blanks = [];
     for (let i = 0; i < answers.length; i++) {
       const wrongs = ((wrongsList || [])[i] || []).map(clean).filter(Boolean);
-      if (wrongs.length !== 3) return { error: `Texte à trous : il faut 3 réponses fausses pour le trou ${i + 1} (« ${answers[i]} »).` };
-      if (new Set([answers[i], ...wrongs].map(norm)).size !== 4) return { error: `Texte à trous : les 4 propositions du trou ${i + 1} (« ${answers[i]} ») doivent être différentes.` };
+      if (wrongs.length < QCM_WRONGS_MIN || wrongs.length > QCM_WRONGS_MAX) return { error: `Texte à trous : il faut de 3 à 6 réponses fausses pour le trou ${i + 1} (« ${answers[i]} »).` };
+      if (new Set([answers[i], ...wrongs].map(norm)).size !== wrongs.length + 1) return { error: `Texte à trous : les propositions du trou ${i + 1} (« ${answers[i]} ») doivent être différentes.` };
       blanks.push({ answer: answers[i], wrongs });
     }
     return { cloze: { text: src.replace(BRACKET, "___"), blanks } };

@@ -297,9 +297,10 @@ def probleme_texte_a_trous(cloze):
         out.append("le texte renvoie à un exemple qu'on ne voit pas (« soit ici … ») : énoncer la règle, sans calcul")
     for k, t in enumerate(cloze["blanks"], 1):
         props = [str(t.get("answer", "")).strip()] + [str(w).strip() for w in t.get("wrongs") or []]
-        if len(props) != 4 or not all(props):
-            out.append(f"trou {k} : il faut 1 réponse et 3 mauvaises réponses")
-        elif len({norm(x).lower() for x in props}) != 4:
+        # v340 (Q30) : de 3 à 6 mauvaises réponses par trou, comme le QCM.
+        if not 4 <= len(props) <= 7 or not all(props):
+            out.append(f"trou {k} : il faut 1 réponse et de 3 à 6 mauvaises réponses")
+        elif len({norm(x).lower() for x in props}) != len(props):
             out.append(f"trou {k} : propositions en double")
     texte = str(cloze.get("text", ""))
     if re.search(r"_{3,}\s*_{3,}", texte):
@@ -501,14 +502,50 @@ def termes_importants(c):
         if kf not in qf:
             out.append(f"terme absent de la question ({k})")
             continue
-        if len(re.findall(r"\w+", k)) > 3:
-            out.append(f"terme trop long, à couper ({k})")
-        commun = {m[:6] for m in mots(k)} & {m[:6] for m in mots(principale)}
+        # 27 déc. 2026 (Q29) : un terme du chapitre reste entier (« serment
+        # du Jeu de paume ») ; au-delà de 6 mots, le couper en deux, tout en
+        # surbrillance (« Déclaration des droits de l'homme » + « et du citoyen »).
+        if len(re.findall(r"\w+", k)) > 6:
+            out.append(f"terme trop long, à couper en deux ({k})")
+        # 27 déc. 2026 (Q29) : mots entiers (« Constitution » n'est pas
+        # « constitutionnelle ») : le mot sur lequel porte la question reste
+        # en surbrillance.
+        commun = set(mots(k)) & set(mots(principale))
         if commun:
             out.append(f"terme qui est déjà dans la réponse ({k})")
     lettres = lambda t: len(re.findall(r"\w", t))
-    if lettres(" ".join(keys)) > 0.7 * lettres(q):
+    if lettres(" ".join(keys)) > 0.85 * lettres(q):  # Q29 : 0,7 → 0,85
         out.append("presque toute la question est en termes importants")
+    return out
+
+
+MOIS = r"(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)"
+SCIENCES_Q29 = {"mathématiques", "physique", "chimie", "physique-chimie", "sciences", "technologie", "nsi", "snt"}
+
+
+def regles_q29(c, b):
+    """Règles du 27 déc. 2026 (Q29, spéc. §5.7 règles 9 et 11) : réponse sur
+    une ligne ; fausses réponses du QCM avec une date de même forme que la
+    bonne ; date de la question remise en trou dans le texte à trous."""
+    out = []
+    rep = re.sub(r"<[^>]+>", " ", c["answer"]).strip()
+    if "\n" in rep:
+        out.append("réponse sur deux lignes : la garder courte, le reste dans le texte à trous, la question poussée ou le complément")
+    principale = rep.split("\n")[0]
+    w = c.get("wrongs") or []
+    def forme(t):
+        return (bool(re.search(r"\b\d{3,4}\b", t)), bool(re.search(r"\b\d{1,2}(er)?\s+" + MOIS, t, re.I)))
+    if w and forme(principale)[0]:
+        mal = [x for x in w if forme(x) != forme(principale)]
+        if mal:
+            out.append(f"fausses réponses sans date de même forme que la bonne ({mal[0]})")
+    matiere = ((b.get("taxonomy") or {}).get("matiere") or "").lower()
+    cl = c.get("cloze")
+    if cl and matiere not in SCIENCES_Q29:
+        trous = " ".join(str(t.get("answer", "")) for t in cl.get("blanks", []))
+        for an in re.findall(r"\b(1\d{3}|20\d{2})\b", c["question"]):
+            if an not in trous:
+                out.append(f"date de la question ({an}) absente des trous du texte à trous")
     return out
 
 
@@ -572,6 +609,10 @@ def qualite(keys=None):
             if alt:
                 stats["indice"] += 1
                 print(f"[{b['key']}#{i}] la question propose une alternative ({' ou '.join(alt)}) : reformuler sans citer les propositions : {c['question'][:70]}")
+            # 27 déc. 2026 (Q29, remarques du propriétaire) — ne s'acceptent pas.
+            for msg in regles_q29(c, b):
+                stats["forme"] += 1
+                print(f"[{b['key']}#{i}] {msg} : {c['question'][:60]}")
             if c["question"] in acceptees:
                 continue  # alerte relue et acceptée (commande « accepte »)
             principale = re.sub(r"<[^>]+>", " ", c["answer"]).split("\n")[0].strip()

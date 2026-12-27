@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v339";
+  const ADMIN_VERSION = "v340";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -2428,7 +2428,7 @@
             area("Pour aller plus loin (facultatif)", c.more, 2, (v) => (cardsData[i].more = v)),
             h("label", { class: "form-field submission-card-field" }, h("span", null, "Lien de la fiche (facultatif)"), linkInp),
             CF ? area("Texte à trous (facultatif) : mots cachés entre [crochets], article compris", c._clozeText, 2, (v) => (cardsData[i]._clozeText = v)) : null,
-            CF ? area("Réponses fausses des trous : une ligne par trou, 3 réponses séparées par « ; »", c._clozeWrongs, 3, (v) => (cardsData[i]._clozeWrongs = v)) : null,
+            CF ? area("Réponses fausses des trous : une ligne par trou, de 3 à 6 réponses séparées par « ; »", c._clozeWrongs, 3, (v) => (cardsData[i]._clozeWrongs = v)) : null,
             area("Question poussée (facultatif)", c.q2, 2, (v) => (cardsData[i].q2 = v)),
             area("Réponse à la question poussée", c.a2, 2, (v) => (cardsData[i].a2 = v)),
             del
