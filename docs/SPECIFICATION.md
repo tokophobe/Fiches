@@ -1845,6 +1845,33 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q29 — Règles tirées des remarques du 27 déc. 2026** (18 remarques sur
+les deux boîtes de la Révolution et de l'Empire). Proposition, à valider :
+1. *QCM de même forme* : si la bonne réponse contient une date, toutes les
+   fausses en contiennent une, écrite de la même façon (« Waterloo, le
+   18 juin 1815 » contre « Austerlitz, le 2 décembre 1805 ») ; même
+   structure, même niveau de détail ; une bonne réponse un peu plus longue
+   est permise de temps en temps, jamais systématiquement.
+2. *Réponse sur une seule ligne* : la réponse de la fiche est courte ; ce
+   qu'il y a de plus à savoir va dans le texte à trous et la question
+   poussée (ou le complément), plus en 2e ligne. **Contredit la règle 9**
+   (« précisions en 2e ligne de la réponse »), qui serait modifiée.
+3. *Une date de la question devient un trou* du texte à trous, et la
+   question poussée la demande.
+4. *Termes importants (surbrillance)* : un terme du chapitre reste entier
+   (« États généraux », « serment du Jeu de paume », « députés du tiers
+   état ») ; s'il est très long, on peut le couper en deux, mais tout est
+   en surbrillance (« Déclaration des droits de l'homme » + « et du
+   citoyen ») ; une date entière, avec ce qui l'évoque (« nuit du 4 août
+   1789 ») ; le mot sur lequel porte la question est toujours en
+   surbrillance (« Constitution », « esclavage », « gouvernement »), et
+   aussi les mots comme « régime », « événement », « fin » ; les verbes,
+   rarement (sans en faire une règle absolue). **Contredit la règle 13**
+   (3 mots au plus par terme ; pas les mots qui annoncent seulement le
+   genre de réponse ; jamais presque toute la question), qui serait
+   modifiée, ainsi que le contrôle automatique.
+> Réponse :
+
 
 
 
