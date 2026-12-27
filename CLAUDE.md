@@ -510,7 +510,16 @@ testables ainsi.
   `Fiches-contenu/outils/relecture/1re-histoire-revolution/`). Après un
   découpage, remettre le nouveau sous-thème à sa place chronologique dans
   `data/programme.json`, puis `build_site_pages.py` et `programme.py genere`.
-  En attente de l'avis du propriétaire avant de continuer.
+  Remarques du propriétaire sur ces 2 boîtes (27 déc., 18 remarques) →
+  règles Q29 validées : QCM de même forme (dates écrites pareil), réponse
+  sur une seule ligne (fin de la « 2e ligne » de la règle 9), date de la
+  question remise en trou, termes importants entiers (termes du chapitre,
+  dates complètes, mot sur lequel porte la question, verbes rarement ;
+  règle 13 réécrite). Contrôles dans `maj_boites.py` (`regles_q29`, non
+  acceptables ; termes jusqu'à 6 mots, couverture 85 %, mot entier pour
+  « déjà dans la réponse »). Au 27 déc. : 3 779 réponses sur deux lignes,
+  299 dates de question hors trous, 480 dates de forme différente dans la
+  Librairie, à corriger pendant la relecture boîte par boîte.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
