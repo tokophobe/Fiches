@@ -543,6 +543,12 @@ testables ainsi.
   « traité de Francfort » de la fiche « Empire allemand » retiré, liens
   Wikipédia retirés. Sous-thème « L'industrialisation… (1848-1871) » sans
   boîte : à créer.
+  Puis (27 déc.) IIIe République (16), société et colonies (16), Première
+  Guerre mondiale (17 → 14 : traités de Versailles, Trianon et SDN laissés à
+  « Sortir de la guerre ») et sortir de la guerre (17 : 2e fiche Trianon
+  fusionnée, fiche Alsace-Moselle ajoutée) ; questions qui citaient leurs
+  propositions réécrites. Toute l'histoire de 1re est relue (dossiers
+  `Fiches-contenu/outils/relecture/1re-histoire-*`).
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va
