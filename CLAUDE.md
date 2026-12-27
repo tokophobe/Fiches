@@ -500,6 +500,11 @@ testables ainsi.
   acceptent 3 à 6, `startCloze` tire avec `pickQcmWrongs`, mémoire
   `clozeAvoid` sur la fiche, `clozeRowWrongs` garde les réponses en plus
   dans l'éditeur) ; réponses en plus écrites pendant la relecture.
+  v341 (27 déc. 2026, spéc. §5.7 règle 17) : fiche-liste de méthode, champ
+  `level2Only` (dans `LEVEL2_FIELDS`, `packLevel2`, `shareableCard`,
+  `maj_boites`) : `CardForms.forms` ne garde que (c) et (d), `lowest` donne
+  la forme de départ ; `qualite` ne compare pas q2/a2 à la question ni la
+  réponse sur plusieurs lignes pour ces fiches.
   26 déc. 2026 (demande du propriétaire : « à terme
   toutes les boîtes auront l'animation et les 6 fausses réponses ») : 12
   boîtes de 1re faites (190 fiches : les 7 boîtes non scientifiques qui

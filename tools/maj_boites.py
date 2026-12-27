@@ -180,7 +180,7 @@ def nouvelle_fiche(src, ch, garder_marques):
     # Formes poussées (spéc. §4.7, v296) : question poussée q2/a2 et texte à
     # trous cloze ; gardées si le lot ne les change pas.
     # v322 : termes importants de la question (effet de mémorisation).
-    for champ in ("q2", "a2", "cloze", "keys"):
+    for champ in ("q2", "a2", "cloze", "keys", "level2Only"):
         val = ch.get(champ, src.get(champ) if src else None)
         if val:
             out[champ] = val
@@ -529,7 +529,7 @@ def regles_q29(c, b):
     bonne ; date de la question remise en trou dans le texte à trous."""
     out = []
     rep = re.sub(r"<[^>]+>", " ", c["answer"]).strip()
-    if "\n" in rep:
+    if "\n" in rep and not c.get("level2Only"):  # v341 : fiche-liste de méthode
         out.append("réponse sur deux lignes : la garder courte, le reste dans le texte à trous, la question poussée ou le complément")
     principale = rep.split("\n")[0]
     w = c.get("wrongs") or []
@@ -785,11 +785,14 @@ def probleme_formes_poussees(c, contexte=""):
     if texte_a_trous_sans_sujet(c.get("cloze")):
         out.append("texte à trous qui ne dit pas de quoi il parle (il commence par un pronom ou « ce ») : nommer le sujet")
     q2, a2, cloze = c.get("q2") or "", c.get("a2") or "", c.get("cloze")
-    if q2:
+    # v341 : une fiche-liste de méthode n'a pas de forme (b) : sa question
+    # poussée peut reprendre la question et sa réponse, toute la liste.
+    liste = bool(c.get("level2Only"))
+    if q2 and not liste:
         mq, mq2 = mots(c["question"]), mots(q2)
         if mq and mq2 and len(mq & mq2) / len(mq | mq2) >= 0.6:
             out.append("question poussée trop proche de la question")
-    if a2:
+    if a2 and not liste:
         # 19 nov. 2026 (2e remarques) : la forme poussée doit demander plus
         # que la question (b), pas redire sa réponse.
         ia2 = infos(a2)

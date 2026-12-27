@@ -438,3 +438,18 @@ test("Texte à trous : une fausse réponse choisie est écartée des 2 textes à
   }
   assert.ok(F.pickQcmWrongs(["A", "B", "C"], Math.random, ["A"]).includes("A"), "avec 3 fausses réponses seulement, elle revient");
 });
+
+test("Fiche-liste de méthode : posée seulement en texte à trous puis en question poussée (v341)", () => {
+  const card = {
+    question: "Quelles sont les étapes de l'introduction ?", answer: "Amorce, sujet, problématique, plan", wrongs: ["a", "b", "c"], level2Only: true,
+    cloze: { text: "L'introduction commence par ___, puis ___.", blanks: [{ answer: "l'amorce", wrongs: ["x", "y", "z"] }, { answer: "le sujet", wrongs: ["u", "v", "w"] }] },
+    q2: "Quelles sont les étapes de l'introduction ?", a2: "Amorce, sujet, problématique, annonce du plan",
+  };
+  const f = F.forms(card);
+  assert.deepStrictEqual([f.a, f.b, f.c, f.cbis, f.d], [false, false, true, false, true]);
+  assert.equal(F.currentForm(card), "c");
+  assert.equal(F.currentForm({ ...card, form: "b" }), "c", "une forme absente retombe sur (c)");
+  assert.equal(F.afterRating({ ...card, form: "d" }, "d", 0).form, "c", "« Je ne sais pas » en (d) redescend en (c)");
+  assert.equal(F.afterRating({ ...card, form: "c" }, "c", 0).form, "c", "en (c), on ne descend pas plus bas");
+  assert.equal(F.currentForm({ ...card, cloze: null, q2: "", a2: "" }), "a", "sans formes poussées, la fiche reste normale");
+});
