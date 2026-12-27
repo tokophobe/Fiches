@@ -74,6 +74,18 @@ en ligne). Rester concret et proportionné : un conseil utile, pas un cours.
   demander **avant** de corriger (v325-v328 corrigés à l'aveugle ; la vraie
   cause, des doublons de boîte de classe, n'a été vue qu'avec lui, v330).
 
+## Messages d'erreur (27 déc. 2026)
+
+- Demande du propriétaire : vérifier soi-même les erreurs de l'appli et
+  de Darwin Admin (onglet « Erreurs »), sans qu'il ait à les signaler.
+  Au début de chaque demande, le hook lance `python3 tools/erreurs.py
+  nouvelles` (erreurs des 2 derniers jours ; `toutes [JOURS]` pour
+  l'historique) : les examiner, les corriger ou expliquer pourquoi elles
+  sont sans gravité. Lecture par `claude_client_errors`
+  (`supabase/claude_erreurs_migration.sql`, même code d'accès que les
+  remarques ; aucune adresse e-mail renvoyée). Hooks inactifs dans une
+  session reprise : lancer la commande à la main.
+
 ## Questions au propriétaire (26 déc. 2026)
 
 - Toute question qui attend une décision du propriétaire est notée tout
@@ -525,6 +537,18 @@ testables ainsi.
   « déjà dans la réponse »). Au 27 déc. : 3 779 réponses sur deux lignes,
   299 dates de question hors trous, 480 dates de forme différente dans la
   Librairie, à corriger pendant la relecture boîte par boîte.
+  Relecture suivante (27 déc. 2026) : `r38-a6-hist-restauration-1848` (16)
+  et `r38-a6-hist-1848-1871` (17) avec Q29 et 6 fausses réponses par trou
+  (`Fiches-contenu/outils/relecture/1re-histoire-1814-1871/mk.py`) ; doublon
+  « traité de Francfort » de la fiche « Empire allemand » retiré, liens
+  Wikipédia retirés. Sous-thème « L'industrialisation… (1848-1871) » sans
+  boîte : à créer.
+  Puis (27 déc.) IIIe République (16), société et colonies (16), Première
+  Guerre mondiale (17 → 14 : traités de Versailles, Trianon et SDN laissés à
+  « Sortir de la guerre ») et sortir de la guerre (17 : 2e fiche Trianon
+  fusionnée, fiche Alsace-Moselle ajoutée) ; questions qui citaient leurs
+  propositions réécrites. Toute l'histoire de 1re est relue (dossiers
+  `Fiches-contenu/outils/relecture/1re-histoire-*`).
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va

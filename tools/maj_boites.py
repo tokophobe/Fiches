@@ -534,7 +534,7 @@ def regles_q29(c, b):
     principale = rep.split("\n")[0]
     w = c.get("wrongs") or []
     def forme(t):
-        return (bool(re.search(r"\b\d{3,4}\b", t)), bool(re.search(r"\b\d{1,2}(er)?\s+" + MOIS, t, re.I)))
+        return (bool(re.search(r"\b(1\d{3}|20\d{2})\b", t)), bool(re.search(r"\b\d{1,2}(er)?\s+" + MOIS, t, re.I)))
     if w and forme(principale)[0]:
         mal = [x for x in w if forme(x) != forme(principale)]
         if mal:

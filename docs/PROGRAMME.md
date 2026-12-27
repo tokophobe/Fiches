@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23629 fiches.
+Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23625 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -14,14 +14,14 @@ Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [CP](#cp) | 107 / 111 | 4 | 107 | 1527 |
 | [CE1](#ce1) | 110 / 114 | 4 | 110 | 1621 |
 | [CE2](#ce2) | 110 / 112 | 2 | 110 | 1636 |
-| [CM1](#cm1) | 130 / 133 | 3 | 130 | 1905 |
+| [CM1](#cm1) | 130 / 133 | 3 | 130 | 1904 |
 | [CM2](#cm2) | 93 / 110 | 17 | 93 | 1409 |
 | [6e](#6e) | 62 / 62 | 0 | 106 | 1738 |
 | [5e](#5e) | 87 / 87 | 0 | 118 | 1945 |
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
-| [Première](#première) | 92 / 102 | 10 | 116 | 1936 |
+| [Première](#première) | 92 / 102 | 10 | 116 | 1933 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
@@ -575,7 +575,7 @@ Primaire — 130 chapitres couverts sur 133, 130 boîtes.
 - [x] Les valeurs et les symboles de la République — CM1 — EMC : les valeurs et les symboles de la République (14 fiches)
 - [x] La Convention internationale des droits de l'enfant — CM1 — EMC : la Convention internationale des droits de l'enfant (13 fiches)
 - [x] Égalité, discriminations et harcèlement — CM1 — EMC : égalité, discriminations et harcèlement (14 fiches)
-- [x] La commune, le conseil municipal et le maire — CM1 — EMC : la commune, le conseil municipal et le maire (14 fiches)
+- [x] La commune, le conseil municipal et le maire — CM1 — EMC : la commune, le conseil municipal et le maire (13 fiches)
 - [x] Sécurité routière et premiers secours (protéger, alerter) — CM1 — EMC : sécurité routière et premiers secours (protéger, alerter) (14 fiches)
 - [ ] Le débat réglé et l'esprit critique — *à créer*
 
@@ -1668,7 +1668,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
   - [ ] L'industrialisation et l'accélération des transformations — *à créer*
 - [x] La IIIe République avant 1914 — l'essentiel — 1ère — Histoire : la IIIe République, mise en œuvre du projet républicain (16 fiches)
   - [x] Société française et empire colonial (1870-1914) — 1ère — Histoire : société française et empire colonial (1870-1914) (16 fiches)
-- [x] La Première Guerre mondiale et la fin des empires — l'essentiel — 1ère — Histoire : la Première Guerre mondiale et la fin des empires (17 fiches)
+- [x] La Première Guerre mondiale et la fin des empires — l'essentiel — 1ère — Histoire : la Première Guerre mondiale et la fin des empires (14 fiches)
   - [x] Sortir de la guerre, les traités de paix (1918-1925) — 1ère — Histoire : sortir de la guerre, les traités de paix (1918-1925) (17 fiches)
 
 ### Première — Géographie (5 / 5)
