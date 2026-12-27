@@ -496,6 +496,14 @@ testables ainsi.
   + 3 fausses de plus par fiche). Ordre : 1re non scientifique (34 boîtes
   restantes), puis le reste du lycée, puis le collège. Termes : 3 mots au
   plus en comptant « de », « la » ; ne pas couvrir plus des deux tiers.
+- Contenu d'une boîte (27 déc. 2026, spéc. §5.7 règle 16, **en attente
+  de validation Q28**) : l'essentiel exhaustif du chapitre, ni plus ni
+  moins (programme officiel + examens) ; découper vers 15 fiches ; une
+  fiche = une connaissance ; formes (c)/(d) seulement quand il y a plus à
+  retenir ; toujours un QCM. Décidé : revoir les boîtes existantes
+  **avant** de continuer le chantier « animation » (fondu dans la
+  relecture). Ne pas reprendre ce chantier seul tant que Q28 n'est pas
+  tranchée.
 - Pas d'application numérique (26 déc. 2026, spéc. §5.7 règle 15,
   remarque « loi d'Ohm ») : au collège et au lycée, demander la formule,
   la méthode, l'unité ou l'effet d'un changement ; l'exemple chiffré va

@@ -1289,6 +1289,42 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    relatifs…), les valeurs à connaître (cos 60°, dérivées usuelles) et
    les boîtes d'exercices. Au primaire, le calcul reste la notion
    apprise.
+16. **Ce qu'une boîte fait apprendre** (proposition du 27 déc. 2026,
+   **à valider : question Q28**). Le plus important est que chaque boîte
+   fasse apprendre les points importants du chapitre, peu importe le
+   nombre de boîtes.
+   1. **Une boîte = un chapitre du programme**, ou un thème d'un chapitre
+      trop gros. Le titre dit le thème.
+   2. **L'essentiel exhaustif, ni plus ni moins** : tout ce qu'il faut
+      savoir par cœur sur ce chapitre, d'après le programme officiel du
+      niveau et ce qui est exigé au brevet et au bac. Pas de fiche
+      « pour remplir », pas de fiche hors programme.
+   3. **Vers 15 fiches, on découpe** en boîtes thématiques. Une boîte plus
+      courte est acceptée si le chapitre est court : on n'ajoute jamais une
+      fiche pour atteindre un nombre.
+   4. **Une fiche = une connaissance à retenir** : définition, notion,
+      date, personnage, œuvre, mot de vocabulaire, règle, formule,
+      propriété, théorème, valeur à connaître.
+   5. **Maths et sciences** : les formules, définitions, propriétés et
+      théorèmes (avec leurs conditions), les valeurs à connaître ; un
+      raisonnement ou une méthode seulement quand c'est essentiel au
+      chapitre (démonstration exigible, méthode type d'examen). Pas
+      d'exercice d'application (règle 15).
+   6. **Les formes selon ce qu'il faut apprendre** : (a) QCM et (b)
+      question pour toutes les fiches (décision du 27 déc. 2026 : toujours
+      un QCM) ; (c) / (cbis) texte à trous seulement quand la connaissance
+      a plusieurs éléments à retenir ensemble (définition en plusieurs
+      parties, formule et unités, énoncé d'une propriété, suite de dates) ;
+      (d) question poussée seulement s'il y a vraiment plus à savoir
+      (conditions, causes, conséquences, exemple exigé). Une fiche simple
+      (une date, un mot) n'a ni (c) ni (d).
+   7. **Vérification de chaque boîte** : on écrit d'abord la liste « à
+      savoir » du chapitre (programme et sujets d'examen), puis on vérifie
+      que chaque point a sa fiche et que chaque fiche correspond à un
+      point de la liste ; sinon la fiche est retirée.
+   8. **Les boîtes existantes sont revues d'abord** (décision du 27 déc.
+      2026), chapitre par chapitre ; l'animation et les 6 fausses réponses
+      sont ajoutées pendant cette relecture.
 
 ---
 
@@ -1808,6 +1844,13 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
+
+**Q28 — Règles de contenu d'une boîte** (proposées le 27 déc. 2026,
+§5.7 règle 16). Déjà décidé avec le propriétaire : découper vers 15
+fiches, toujours un QCM, référence = programme officiel + examens,
+boîtes existantes revues d'abord. Reste à valider l'ensemble des 8 points
+de la règle 16, et à dire par quel niveau commencer la relecture.
+> Réponse :
 
 
 
