@@ -1,5 +1,5 @@
 {
- "maj": "21/11/2026",
+ "maj": "27/12/2026",
  "niveaux": [
   {
    "id": "cp",
@@ -10257,7 +10257,7 @@
           {
            "cle": "r3e-maths-trigonometrie",
            "titre": "3ème — Maths : trigonométrie dans le triangle rectangle",
-           "fiches": 16
+           "fiches": 15
           }
          ]
         }
@@ -12569,7 +12569,7 @@
           {
            "cle": "r38-a5-chim-entites-mole",
            "titre": "Seconde — Chimie : ions, molécules, schémas de Lewis et la mole",
-           "fiches": 19
+           "fiches": 18
           }
          ]
         }
@@ -13189,11 +13189,21 @@
        "boites": [
         {
          "cle": "r35-1-histoire-revolution-empire",
-         "titre": "1ère — Histoire : Révolution française et Empire (1789-1815)",
-         "fiches": 19
+         "titre": "1ère — Histoire : la fin de la monarchie absolue (1789-1792)",
+         "fiches": 10
         }
        ],
        "sousthemes": [
+        {
+         "titre": "De la République à l'Empire (1792-1815)",
+         "boites": [
+          {
+           "cle": "r44-1-hist-republique-empire",
+           "titre": "1ère — Histoire : de la République à l'Empire (1792-1815)",
+           "fiches": 15
+          }
+         ]
+        },
         {
          "titre": "L'Europe entre restauration et révolution (1814-1848)",
          "boites": [
@@ -13850,7 +13860,7 @@
         {
          "cle": "r38-a6-hlp-representations",
          "titre": "1ère spé HLP — Les représentations du monde",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       }

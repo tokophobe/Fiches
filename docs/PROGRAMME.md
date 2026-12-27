@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 21/11/2026. **1179 chapitres couverts sur 1228** (96 %), 1483 boîtes, 23626 fiches.
+Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23629 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -19,9 +19,9 @@ Mise à jour : 21/11/2026. **1179 chapitres couverts sur 1228** (96 %), 1483 bo�
 | [6e](#6e) | 62 / 62 | 0 | 106 | 1738 |
 | [5e](#5e) | 87 / 87 | 0 | 118 | 1945 |
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
-| [3e](#3e) | 108 / 108 | 0 | 211 | 3493 |
-| [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1243 |
-| [Première](#première) | 92 / 102 | 10 | 115 | 1931 |
+| [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
+| [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
+| [Première](#première) | 92 / 102 | 10 | 116 | 1936 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
@@ -1284,7 +1284,7 @@ Collège — 108 chapitres couverts sur 108, 211 boîtes.
 - [x] Pythagore, Thalès et trigonométrie — l'essentiel — Brevet — Maths : Pythagore, Thalès et trigonométrie (18 fiches)
   - [x] Théorème de Pythagore et sa réciproque — 3ème — Maths : théorème de Pythagore et sa réciproque (16 fiches)
   - [x] Théorème de Thalès et triangles semblables — Brevet — Maths : triangles semblables et homothétie (15 fiches)
-  - [x] Trigonométrie dans le triangle rectangle — 3ème — Maths : trigonométrie dans le triangle rectangle (16 fiches)
+  - [x] Trigonométrie dans le triangle rectangle — 3ème — Maths : trigonométrie dans le triangle rectangle (15 fiches)
 - [x] Angles, droites parallèles et polygones réguliers — Brevet — Maths : angles, droites parallèles et polygones réguliers (16 fiches)
 - [x] Transformations du plan — l'essentiel — Brevet — Maths : transformations et algorithmique Scratch (20 fiches)
   - [x] Translations, rotations et homothéties — 3ème — Maths : translations, rotations et homothéties (16 fiches)
@@ -1572,7 +1572,7 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 - [x] Corps purs, mélanges et solutions — l'essentiel — Seconde — Chimie : corps purs, mélanges et solutions (19 fiches)
   - [ ] Quantité de matière, concentration et dosage par étalonnage — *à créer*
 - [x] Atome, configuration électronique et tableau périodique — l'essentiel — Seconde — Chimie : atome, configuration électronique et tableau périodique (18 fiches)
-  - [x] Ions, molécules, schémas de Lewis et la mole — Seconde — Chimie : ions, molécules, schémas de Lewis et la mole (19 fiches)
+  - [x] Ions, molécules, schémas de Lewis et la mole — Seconde — Chimie : ions, molécules, schémas de Lewis et la mole (18 fiches)
 - [x] Transformations physiques, chimiques et nucléaires — l'essentiel — Seconde — Chimie : transformations physiques, chimiques et nucléaires (18 fiches)
   - [x] Synthèse, extraction et identification d'espèces chimiques — Seconde — Chimie : synthèse, extraction et identification d'espèces chimiques (17 fiches)
 
@@ -1622,7 +1622,7 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 
 ## Première
 
-Lycée — 92 chapitres couverts sur 102, 115 boîtes.
+Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ### Première — Français (7 / 7)
 
@@ -1661,7 +1661,8 @@ Lycée — 92 chapitres couverts sur 102, 115 boîtes.
 
 ### Première — Histoire (4 / 4)
 
-- [x] L'Europe face aux révolutions (1789-1848) — l'essentiel — 1ère — Histoire : Révolution française et Empire (1789-1815) (19 fiches)
+- [x] L'Europe face aux révolutions (1789-1848) — l'essentiel — 1ère — Histoire : la fin de la monarchie absolue (1789-1792) (10 fiches)
+  - [x] De la République à l'Empire (1792-1815) — 1ère — Histoire : de la République à l'Empire (1792-1815) (15 fiches)
   - [x] L'Europe entre restauration et révolution (1814-1848) — 1ère — Histoire : l'Europe entre restauration et révolution (1814-1848) (16 fiches)
 - [x] La France dans l'Europe des nationalités (1848-1871) — l'essentiel — 1ère — Histoire : la France dans l'Europe des nationalités (1848-1871) (17 fiches)
   - [ ] L'industrialisation et l'accélération des transformations — *à créer*
@@ -1752,7 +1753,7 @@ Lycée — 92 chapitres couverts sur 102, 115 boîtes.
 ### Première — HLP (2 / 2)
 
 - [x] Les pouvoirs de la parole — 1ère spé HLP — Les pouvoirs de la parole (17 fiches)
-- [x] Les représentations du monde — 1ère spé HLP — Les représentations du monde (17 fiches)
+- [x] Les représentations du monde — 1ère spé HLP — Les représentations du monde (16 fiches)
 
 ### Première — Enseignement scientifique (5 / 5)
 
