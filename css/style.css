@@ -9357,6 +9357,10 @@ body:not(.profile-teacher) #library-mine-toggle { display: none !important; }
 /* v343 : à la fin de l'effet, les éléments estompés laissent leur place :
    le complément vient se placer juste sous la réponse. */
 .memo-gone { display: none !important; }
+/* v348 : réponse en liste — chaque élément redevient net à son tour. */
+.memo-apart { transition: opacity 0.8s ease, filter 0.8s ease; }
+.memo-arun .memo-apart { opacity: 0.35; filter: blur(1.2px); }
+.memo-arun .memo-apart.is-on { opacity: 1; filter: none; }
 /* v324 : écran large et peu haut (PC) — fiche plus large (voir
    applyReviewLayout), boutons d'évaluation à la même largeur. */
 body.review-wide .card-stack { max-width: 680px; }

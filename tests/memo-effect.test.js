@@ -50,3 +50,26 @@ test("un terme précédé de « ! » est nié : repéré sans le « ! » et marq
   const segs = M.segments(card.question, keys).filter((s) => s.key >= 0);
   assert.deepStrictEqual(segs.map((s) => [s.text, s.neg]), [["type de texte", undefined], ["registre", true]]);
 });
+
+test("une réponse en liste est découpée en éléments, une réponse simple ne l'est pas (v348)", () => {
+  const parts = M.answerParts("France, Royaume-Uni, Russie");
+  assert.deepStrictEqual(parts.filter((p) => p.part >= 0).map((p) => p.text), ["France", "Royaume-Uni", "Russie"]);
+  assert.strictEqual(parts.map((p) => p.text).join(""), "France, Royaume-Uni, Russie");
+  assert.strictEqual(M.partCount("L'Assemblée nationale et le Sénat"), 2);
+  assert.strictEqual(M.partCount("Celui de l'archiduc François-Ferdinand"), 1);
+  assert.strictEqual(M.partCount("Une monarchie constitutionnelle (1791)"), 1);
+  assert.strictEqual(M.partCount("Louis XVIII et Charles X"), 2);
+  assert.strictEqual(M.partCount("Waterloo, le 18 juin 1815"), 1);
+  assert.strictEqual(M.partCount("Vers le haut, avec un minimum"), 1);
+  assert.strictEqual(M.partCount("L'égal accès des femmes et des hommes aux mandats"), 1);
+  assert.strictEqual(M.partCount("Un accord entre syndicats et employeurs"), 1);
+  assert.strictEqual(M.partCount("Femmes, esclaves et métèques"), 3);
+});
+
+test("chaque élément d'une réponse en liste a son temps dans l'effet (v348)", () => {
+  const t = M.timeline(1, 3);
+  assert.deepStrictEqual(t.filter((s) => s.step === "part").map((s) => s.index), [0, 1, 2]);
+  const a = t.find((s) => s.step === "answer").at;
+  assert.ok(t.find((s) => s.step === "part").at >= a + M.TIMING.answer);
+  assert.strictEqual(M.timeline(1, 1).filter((s) => s.step === "part").length, 0);
+});
