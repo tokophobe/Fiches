@@ -580,7 +580,8 @@ testables ainsi.
   `Fiches-contenu/outils/relecture/1re-hggsp-*`) : « S'informer » et
   « États et religions » (brouillons du lot 41) réécrites au format Q29,
   textes à trous écrits pour « frontières » ; éviter « seul(ement) » dans
-  les fausses réponses (alerte la plus fréquente). Reste l'EMC de 1re.
+  les fausses réponses (alerte la plus fréquente). EMC de 1re relue aussi
+  (lien social, démocratie et engagement ; `1re-emc/`).
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
