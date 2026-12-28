@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v342";
+  const APP_VERSION = "v343";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -848,10 +848,7 @@
   let _devSettingsCache;
   let previewDevSettings = null;
   function loadDevSettings() {
-    const s = loadDevSettingsInner();
-    // v303 : la forme (cbis) suit l'interrupteur de Darwin Admin.
-    if (window.CardForms && s.cardForms) CardForms.setCbisEnabled(s.cardForms.cbis);
-    return s;
+    return loadDevSettingsInner();
   }
   function loadDevSettingsInner() {
     if (previewDevSettings) return previewDevSettings;
@@ -2064,9 +2061,7 @@
     // question elle-même passe par toDisplayHtml (item 13 : contenu riche).
     // Round 46 : le nom de la boîte n'est plus dans la fiche mais au-dessus
     // (à la place du sélecteur de boîtes), avec sa jauge.
-    // v303 : en (cbis), le texte à trous et ses trous à révéler.
-    const cbis = isClozeRevealCard(card);
-    questionTextEl.innerHTML = cbis ? clozeRevealHtml(card) : toDisplayHtml(reviewQuestion(card));
+    questionTextEl.innerHTML = toDisplayHtml(reviewQuestion(card));
     // v296 : question poussée (forme d, §4.7) signalée sur la fiche.
     const levelBadge = el("card-level-badge");
     if (levelBadge) {
@@ -4955,8 +4950,6 @@
 
   flipCardEl.addEventListener("click", () => {
     if (!currentCard) return;
-    // v303 : en (cbis), chaque toucher révèle d'abord un trou.
-    if (!isFlipped && revealNextBlank(currentCard)) return;
     // Round 59 : en QCM, la fiche ne se retourne qu'une fois la question
     // résolue (sinon on verrait la réponse).
     if (qcmState && qcmState.cardId === currentCard.id && !qcmState.done) {
@@ -5058,7 +5051,6 @@
   }
 
   /* ---- Round 59 : mode QCM pendant la révision ---- */
-  let revealState = null; // v303 : forme (cbis), { cardId, shown: nombre de trous révélés }
   let qcmState = null; // { cardId, items: [{ html, ok }], wrong: [indices], done, timer }
   // v298 : texte à trous dans la même fiche : { kind: "cloze", cardId,
   // blanks: [{ answer, choices, value, locked, failed }], active, attempt, done, timer }.
@@ -5304,15 +5296,6 @@
       startCloze(card, panel);
       return;
     }
-    // v303 : forme (cbis) — trous révélés un par un sur la fiche normale.
-    const cbis = !!card && isClozeRevealCard(card);
-    revealState = cbis ? { cardId: card.id, shown: 0 } : null;
-    setRatingInviteText(cbis);
-    if (cbis) {
-      questionTextEl.innerHTML = clozeRevealHtml(card);
-      questionTextEl.scrollTop = 0;
-      if (hint) hint.textContent = "Touche la fiche pour voir le mot surligné";
-    }
     if (!qcm) {
       qcmState = null;
       if (panel) panel.hidden = true;
@@ -5463,6 +5446,29 @@
       });
     }
   }
+  /** v343 : la fiche a-t-elle un complément de réponse à lire ? */
+  function qcmHasComplement(card) {
+    if (!card) return false;
+    const rest = !(qcmState && qcmState.kind === "cloze") ? qcmAnswerParts(card).rest : "";
+    return !!rest || !!(card.more && stripHtml(card.more).trim());
+  }
+  /** « Continuer » sous la fiche. v343 (décision du 28 déc. 2026) : avec un
+   *  complément à lire, le bouton n'apparaît qu'après 2 secondes. */
+  const QCM_CONTINUE_DELAY_MS = 2000;
+  function showQcmContinue(cardId, onClick, delayed) {
+    const cont = el("qcm-continue");
+    if (!cont) return;
+    const st = qcmState;
+    cont.onclick = onClick;
+    if (!delayed) {
+      cont.hidden = false;
+      return;
+    }
+    cont.hidden = true;
+    setTimeout(() => {
+      if (qcmState === st && currentCard && currentCard.id === cardId) cont.hidden = false;
+    }, QCM_CONTINUE_DELAY_MS);
+  }
   async function finishQcm(cardId, rating) {
     if (!currentCard || currentCard.id !== cardId) return;
     qcmState = null;
@@ -5512,6 +5518,9 @@
             // Le reste de la question réapparaît progressivement, avec le
             // complément de réponse.
             questionEl.classList.remove("memo-run");
+            // v343 : avec un complément à lire, les fausses réponses et les
+            // consignes estompées laissent leur place : il rejoint la réponse.
+            if (keepAtEnd) (fadeEls || []).filter(Boolean).forEach((n) => n.classList.add("memo-gone"));
             later.forEach((n) => n.classList.remove("memo-fade"));
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
@@ -5534,7 +5543,7 @@
   /** Remet la fiche dans son état normal (fiche suivante, annulation). */
   function resetMemoEffect() {
     memoEffectToken++;
-    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft"));
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone"));
     const ma = el("memo-answer-text");
     if (ma) {
       ma.hidden = true;
@@ -5546,7 +5555,7 @@
   // la question (la fiche ne se retourne pas) ; l'effet suit l'évaluation.
   let memoRevealCardId = null;
   function isMemoNormalCard(card) {
-    return !!card && reviewForm(card) === "b" && !isClozeRevealCard(card) && memoKeysFor(card).length > 0;
+    return !!card && reviewForm(card) === "b" && memoKeysFor(card).length > 0;
   }
   /** Forme (a) : effet après la réponse, puis la fiche suivante (ou
    *  « Continuer » s'il y a un complément à lire). */
@@ -5570,11 +5579,7 @@
     if (!ok || !currentCard || currentCard.id !== cardId) return;
     if (hasMore) {
       // Le complément est revenu à la fin de l'effet : « Continuer ».
-      const cont = el("qcm-continue");
-      if (cont) {
-        cont.hidden = false;
-        cont.onclick = () => finishQcm(cardId, rating);
-      }
+      showQcmContinue(cardId, () => finishQcm(cardId, rating), qcmHasComplement(currentCard));
       return;
     }
     finishQcm(cardId, rating);
@@ -5593,9 +5598,18 @@
     // de chaque trou, sans celles que l'élève a choisies aux 2 derniers
     // textes à trous de cette fiche (s'il en reste assez d'autres).
     const avoid = CardForms.qcmAvoidTexts(card.clozeAvoid);
-    const blanks = card.cloze.blanks.map((b) => ({
+    // v343 (décision du 28 déc. 2026) : texte à trous progressif — un trou
+    // trouvé du premier coup la fois d'avant est posé sans propositions
+    // (`free`) : l'élève cherche le mot, le fait apparaître, puis dit s'il
+    // le savait.
+    const free = CardForms.clozeFreeFlags(card);
+    const blanks = card.cloze.blanks.map((b, i) => ({
       answer: String(b.answer).trim(),
-      choices: shuffledCopy([String(b.answer).trim()].concat(CardForms.pickQcmWrongs(b.wrongs, null, avoid))),
+      free: free[i],
+      choices: free[i] ? null : shuffledCopy([String(b.answer).trim()].concat(CardForms.pickQcmWrongs(b.wrongs, null, avoid))),
+      revealed: false,
+      known: null,
+      firstOk: null,
       value: null,
       locked: false,
       failed: false,
@@ -5619,7 +5633,7 @@
       sheet.classList.add("is-arriving");
     }
     if (panel) panel.hidden = false;
-    drawCloze("Touche un trou, puis choisis sa réponse.");
+    drawCloze(free.some(Boolean) ? "Pour un trou sans propositions, cherche le mot, puis touche « Voir le mot »." : "Touche un trou, puis choisis sa réponse.");
   }
   function drawCloze(message, tone) {
     const st = qcmState;
@@ -5638,7 +5652,15 @@
         if (!b) return html;
         let cls = "cloze-blank";
         let inner = b.value ? escapeHtml(b.value) : b.tried ? `<s>${escapeHtml(b.tried)}</s>` : `&nbsp;${i + 1}&nbsp;`;
-        if (b.locked) cls += " is-right";
+        if (b.free) {
+          // v343 : trou sans propositions.
+          cls += " is-free";
+          if (b.locked) cls += b.known ? " is-right" : " is-fixed";
+          else if (b.revealed) {
+            cls += " is-filled";
+            inner = escapeHtml(b.answer);
+          } else inner = "&nbsp;?&nbsp;";
+        } else if (b.locked) cls += " is-right";
         else if (b.failed) {
           cls += " is-fixed";
           inner = `${b.value ? `<s>${escapeHtml(b.value)}</s> ` : ""}${escapeHtml(b.answer)}`;
@@ -5652,6 +5674,10 @@
     box.innerHTML =
       st.done || !b || b.locked
         ? ""
+        : b.free
+        ? b.revealed
+          ? `<button type="button" class="qcm-choice cloze-free-btn cloze-free-btn--yes" data-free="yes"><span class="qcm-text">Je le savais</span></button><button type="button" class="qcm-choice cloze-free-btn cloze-free-btn--no" data-free="no"><span class="qcm-text">Je ne le savais pas</span></button>`
+          : `<button type="button" class="qcm-choice cloze-free-btn" data-free="show"><span class="qcm-text">Voir le mot</span></button>`
         : b.choices
             .map((c, i) => {
               const tried = b.tried === c;
@@ -5672,9 +5698,30 @@
   function chooseClozeAnswer(i) {
     const st = qcmState;
     const b = st && st.blanks[st.active];
-    if (!b || b.locked || st.checking || b.choices[i] === b.tried) return;
+    if (!b || b.locked || b.free || st.checking || b.choices[i] === b.tried) return;
     b.value = b.choices[i];
     playSound("select");
+    advanceCloze(st);
+  }
+  /** v343 : trou sans propositions — « Voir le mot », puis « Je le
+   *  savais » / « Je ne le savais pas ». */
+  function freeClozeAction(act) {
+    const st = qcmState;
+    const b = st && st.blanks[st.active];
+    if (!b || !b.free || b.locked || st.checking) return;
+    playSound("select");
+    if (act === "show") {
+      b.revealed = true;
+      drawCloze("");
+      return;
+    }
+    if (!b.revealed) return;
+    b.known = act === "yes";
+    b.locked = true;
+    b.value = b.answer;
+    advanceCloze(st);
+  }
+  function advanceCloze(st) {
     // Au trou suivant encore vide (dans l'ordre, en revenant au début).
     const n = st.blanks.length;
     for (let k = 1; k <= n; k++) {
@@ -5719,6 +5766,7 @@
     let wrong = 0;
     st.blanks.forEach((x) => {
       if (x.locked) return;
+      if (st.attempt === 1) x.firstOk = x.value === x.answer;
       if (x.value === x.answer) x.locked = true;
       else {
         wrong += 1;
@@ -5745,18 +5793,23 @@
     st.blanks.forEach((x) => {
       if (!x.locked) x.failed = true;
     });
-    const idx = CardForms.clozeRating(st.attempt === 1 && !wrong, !wrong);
+    // v343 : note et mémoire des trous (sans propositions la fois suivante
+    // s'ils ont été trouvés du premier coup ou sus).
+    const results = st.blanks.map((x) => (x.free ? { free: true, ok: !!x.known, right: !!x.known } : { free: false, ok: x.firstOk === true, right: !!x.locked }));
+    const idx = CardForms.progressiveClozeRating(results);
+    currentCard.clozeFree = CardForms.nextClozeFree(results);
+    persist(currentCard);
     const rating = REVISION_ALGO_RATING_ORDER[idx];
-    drawCloze(idx === 2 ? "Tout est juste !" : idx === 1 ? "Tout est juste, au deuxième essai." : "Raté… Les bonnes réponses sont en vert.", idx ? "ok" : "fail");
+    const missed = results.some((r) => r.free && !r.ok);
+    drawCloze(
+      idx === 3 ? "Tout est retrouvé, sans aucune aide !" : idx === 2 ? "Tout est juste !" : idx === 1 ? (missed ? "Presque : un mot t'a échappé." : "Tout est juste, au deuxième essai.") : "Raté… Les bonnes réponses sont en vert.",
+      idx ? "ok" : "fail"
+    );
     playSound(idx ? "good" : "fail");
     revealQcmAnswer();
     const hasMore = !!(currentCard.more && stripHtml(currentCard.more).trim()) || !!learnLinkInfo(currentCard.link);
-    const cont = el("qcm-continue");
-    if (idx === 2 && !hasMore) st.timer = setTimeout(() => finishQcm(cardId, rating), 1300);
-    else if (cont) {
-      cont.hidden = false;
-      cont.onclick = () => finishQcm(cardId, rating);
-    }
+    if (idx >= 2 && !hasMore) st.timer = setTimeout(() => finishQcm(cardId, rating), 1300);
+    else showQcmContinue(cardId, () => finishQcm(cardId, rating), qcmHasComplement(currentCard));
   }
   const qcmChoicesEl = el("qcm-choices");
   if (qcmChoicesEl) {
@@ -5765,12 +5818,12 @@
       const st = qcmState;
       if (!btn || !st || st.done || !currentCard || st.cardId !== currentCard.id) return;
       if (st.kind === "cloze") {
-        chooseClozeAnswer(Number(btn.dataset.i));
+        if (btn.dataset.free) freeClozeAction(btn.dataset.free);
+        else chooseClozeAnswer(Number(btn.dataset.i));
         return;
       }
       const i = Number(btn.dataset.i);
       if (st.wrong.includes(i)) return;
-      const cont = el("qcm-continue");
       const cardId = st.cardId;
       if (st.items[i].ok) {
         st.done = true;
@@ -5796,13 +5849,7 @@
         if (firstTry && !hasMore) {
           // « Je sais » : la fiche repassera en mode normal.
           st.timer = setTimeout(() => finishQcm(cardId, "good"), 1300);
-        } else if (firstTry && cont) {
-          cont.hidden = false;
-          cont.onclick = () => finishQcm(cardId, "good");
-        } else if (cont) {
-          cont.hidden = false;
-          cont.onclick = () => finishQcm(cardId, "hard");
-        }
+        } else showQcmContinue(cardId, () => finishQcm(cardId, firstTry ? "good" : "hard"), qcmHasComplement(currentCard));
         return;
       }
       st.wrong.push(i);
@@ -5823,10 +5870,7 @@
           runQcmMemo(cardId, "again", hasMoreFail);
           return;
         }
-        if (cont) {
-          cont.hidden = false;
-          cont.onclick = () => finishQcm(cardId, "again");
-        }
+        showQcmContinue(cardId, () => finishQcm(cardId, "again"), qcmHasComplement(currentCard));
         return;
       }
       drawQcm("Ce n'est pas ça. Encore un essai !", "wrong");
@@ -6261,79 +6305,10 @@
   function isClozeCard(card) {
     return reviewForm(card) === "c";
   }
-  /* v303 : forme (cbis), en essai (§4.7) — le texte à trous posé sur la
-     fiche normale, trou après trou, sans propositions : chaque toucher de
-     la fiche révèle le mot du trou surligné ; une fois tout révélé,
-     l'élève s'évalue avec les 4 boutons, comme en (b). */
-  function isClozeRevealCard(card) {
-    return reviewForm(card) === "cbis";
-  }
-  function clozeRevealHtml(card) {
-    const shown = revealState && revealState.cardId === card.id ? revealState.shown : 0;
-    const blanks = card.cloze.blanks;
-    let html = CardForms.clozeSegments(card.cloze.text)
-      .map((txt, i) => {
-        const before = escapeHtml(txt).replace(/\n/g, "<br>");
-        const b = blanks[i];
-        if (!b) return before;
-        if (i < shown) return `${before}<span class="cloze-blank cloze-blank--reveal is-right${i === shown - 1 ? " is-new" : ""}">${escapeHtml(b.answer)}</span>`;
-        return `${before}<span class="cloze-blank cloze-blank--reveal${i === shown ? " is-active" : ""}">&nbsp;${i + 1}&nbsp;</span>`;
-      })
-      .join("");
-    if (shown >= blanks.length && card.more && stripHtml(card.more).trim()) html += `<span class="card-more">${toDisplayHtml(card.more)}</span>`;
-    return html;
-  }
-  /** Le texte d'une fiche défile dans la fiche quand il est long : on garde
-   *  en vue le trou surligné, ou le dernier mot révélé (remarque du
-   *  propriétaire, 22 nov. 2026 : le dernier trou restait caché en bas). */
-  function scrollRevealIntoView() {
-    const box = questionTextEl;
-    const target = box.querySelector(".cloze-blank.is-active") || box.querySelector(".cloze-blank.is-new");
-    if (!target) return;
-    const top = target.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-    const bottom = top + target.offsetHeight;
-    if (bottom > box.scrollTop + box.clientHeight - 8) box.scrollTop = bottom - box.clientHeight + 24;
-    else if (top < box.scrollTop) box.scrollTop = Math.max(0, top - 8);
-  }
-  /** Touche de la fiche en (cbis) : révèle le trou suivant. Renvoie true
-   *  si le toucher a servi (la fiche ne se retourne pas). */
-  function revealNextBlank(card) {
-    if (!revealState || revealState.cardId !== card.id || !isClozeRevealCard(card)) return false;
-    const total = card.cloze.blanks.length;
-    if (revealState.shown >= total) return false;
-    revealState.shown += 1;
-    playSound("select");
-    questionTextEl.innerHTML = clozeRevealHtml(card);
-    scrollRevealIntoView();
-    if (revealState.shown >= total) {
-      const hint = document.querySelector("#flip-card .tap-hint");
-      if (hint) hint.textContent = "Touche la fiche pour la retourner";
-      answerSeenCardId = card.id;
-      setRatingInvite(false);
-    }
-    return true;
-  }
-  const RATING_INVITE_HTML = (() => {
-    const t = document.querySelector("#rating-invite .rating-invite-text");
-    return t ? t.innerHTML : "";
-  })();
-  function setRatingInviteText(cbis) {
-    const t = document.querySelector("#rating-invite .rating-invite-text");
-    if (t) t.innerHTML = cbis ? 'Retrouve le mot surligné, touche la fiche pour le voir, puis <span style="white-space:nowrap">évalue-toi</span>.' : RATING_INVITE_HTML;
-  }
   function reviewQuestion(card) {
     return reviewForm(card) === "d" ? card.q2 : card.question;
   }
   function reviewAnswerHtml(card) {
-    // v303 : en (cbis), le dos de la fiche montre le texte complété.
-    if (isClozeRevealCard(card)) {
-      const blanks = card.cloze.blanks;
-      const text = CardForms.clozeSegments(card.cloze.text)
-        .map((t, i) => escapeHtml(t).replace(/\n/g, "<br>") + (blanks[i] ? `<span class="cloze-blank cloze-blank--reveal is-right">${escapeHtml(blanks[i].answer)}</span>` : ""))
-        .join("");
-      const more = card.more && stripHtml(card.more).trim() ? `<span class="card-more">${toDisplayHtml(card.more)}</span>` : "";
-      return text + more;
-    }
     if (reviewForm(card) !== "d") return answerWithMoreHtml(card);
     return toDisplayHtml(card.a2 || "");
   }

@@ -16,21 +16,16 @@
              jauge — { a: 0-3, b: 0-3, c: 0-3, cbis: 0-3, d: 0-3 }.
    Étape 1 : règles seules ; branchées dans l'appli en v296 (étape 2) ;
    jauge (§4.6) en v297.
-   v303 (essai du 21 nov. 2026) : forme (cbis) entre (c) et (d) — le même
-   texte à trous, posé trou après trou SANS propositions : l'élève touche
-   la fiche pour voir chaque mot, puis s'évalue (4 boutons, comme (b)).
-   Pas de champ à rédiger : toute fiche qui a un texte à trous l'a, quand
-   l'interrupteur de Darwin Admin est allumé (`setCbisEnabled`).
+   v343 (28 déc. 2026) : la forme (cbis) essayée en v303 est remplacée par
+   le texte à trous progressif (trous sans propositions un par un).
    ============================================================ */
 (function (root) {
   "use strict";
 
   const ORDER = ["a", "b", "c", "cbis", "d"];
-  /** v303 : forme (cbis) allumée ou non (réglage de Darwin Admin). */
-  let cbisEnabled = false;
-  function setCbisEnabled(on) {
-    cbisEnabled = !!on;
-  }
+  /* v343 (décision du 28 déc. 2026) : la forme (cbis) séparée est remplacée
+     par le texte à trous progressif (voir `clozeFreeFlags`). « cbis » reste
+     dans ORDER pour les fiches qui y étaient : elles retombent en (c). */
   /** Délai avant la première interrogation sous une forme supérieure. */
   const FORM_UP_DELAY_MIN = 60;
   const BLANK = /_{3,}/g;
@@ -177,7 +172,7 @@
       a: hasQcmWrongs(c.wrongs),
       b: true,
       c: validCloze(c.cloze),
-      cbis: cbisEnabled && validCloze(c.cloze),
+      cbis: false,
       d: !!(clean(c.q2) && clean(c.a2)),
     };
   }
@@ -239,8 +234,9 @@
         if (nextStreak >= 2 && above(f, form)) next = above(f, form);
       }
     } else if (form === "c") {
-      // Tout juste à la 1re tentative (« Je sais »), 2 fois de suite → (d).
-      if (rating >= 2) {
+      // v343 : texte à trous progressif. « Parfaitement » = tous les trous
+      // sans propositions et retrouvés ; 2 fois de suite → (d).
+      if (rating === 3) {
         nextStreak = streak + 1;
         if (nextStreak >= 2 && above(f, "c")) next = above(f, "c");
       }
@@ -274,6 +270,35 @@
   function clozeRating(firstAllRight, secondAllRight) {
     if (firstAllRight) return 2;
     return secondAllRight ? 1 : 0;
+  }
+
+  /* v343 (décision du 28 déc. 2026) : texte à trous progressif. Un trou
+     trouvé du premier coup avec propositions est posé la fois suivante sans
+     propositions (l'élève cherche le mot, le fait apparaître, puis dit s'il
+     le savait) ; un trou oublié sans propositions retrouve ses propositions.
+     Mémoire par fiche : `clozeFree`, un booléen par trou. */
+  /** Trous posés sans propositions (faux partout si rien n'est noté ou si
+   *  le nombre de trous a changé). */
+  function clozeFreeFlags(card) {
+    const c = card || {};
+    const n = c.cloze && Array.isArray(c.cloze.blanks) ? c.cloze.blanks.length : 0;
+    const f = c.clozeFree;
+    return Array.isArray(f) && f.length === n ? f.map((x) => x === true) : new Array(n).fill(false);
+  }
+  /** Mémoire après le texte à trous : `ok` = trouvé du premier coup (trou
+   *  avec propositions) ou « Je savais » (trou sans propositions). */
+  function nextClozeFree(results) {
+    return (results || []).map((r) => !!(r && r.ok));
+  }
+  /** Note du texte à trous progressif : 3 = tous les trous sans
+   *  propositions et retrouvés (« Parfaitement ») ; 2 = tout juste du
+   *  premier coup ; 1 = juste à la 2e tentative ou un mot oublié sans
+   *  propositions ; 0 = encore faux à la 2e tentative. */
+  function progressiveClozeRating(results) {
+    const list = results || [];
+    if (list.some((r) => !r.free && !r.right)) return 0;
+    if (list.some((r) => !r.ok)) return 1;
+    return list.length && list.every((r) => r.free) ? 3 : 2;
   }
 
   /* ---------- Jauge de progression (§4.6, décidé le 18 nov. 2026) ----------
@@ -351,7 +376,7 @@
   }
 
   const api = {
-    ORDER, FORM_UP_DELAY_MIN, setCbisEnabled, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
+    ORDER, FORM_UP_DELAY_MIN, clozeFreeFlags, nextClozeFree, progressiveClozeRating, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
     legacyFormRatings, withFormRating, gaugeNotes, gaugeCounts,
     QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
     QCM_AVOID_ROUNDS, qcmAvoidTexts, tickQcmAvoid, noteQcmWrong,

@@ -377,12 +377,6 @@ par **forme** de chaque fiche (§4.7) :
 - une fiche en question seule = 1 case ; QCM + question = 2 cases ;
   fiche complète (QCM, question, texte à trous, question poussée) =
   4 cases ;
-- avec la forme (cbis) allumée (v303, §4.7), une fiche qui a un texte à
-  trous a une case de plus (fiche complète = 5 cases). Ses notes sont
-  données par l'élève, comme en (b) : « Je sais » n'y compte pas
-  « Parfaitement ». À l'allumage, la case (cbis) d'une fiche déjà en (d)
-  compte comme sue ; celle d'une fiche en (a), (b) ou (c) part en gris
-  (la jauge de ces boîtes baisse un peu) ;
 - chaque case garde la **dernière note obtenue à sa forme** ; une forme
   jamais posée compte « Je ne sais pas » ;
 - en QCM (a) et en texte à trous (c), qui n'ont pas de « Parfaitement »
@@ -463,24 +457,20 @@ Une fiche peut être posée sous quatre formes, en deux niveaux :
 |---|---|---|---|---|
 | **(a)** QCM | 2 erreurs → reste en (a) | 1 erreur → reste en (a) | juste du premier coup → **passe en (b)** | — |
 | **(b)** question / réponse | **retour en (a)** | reste en (b) | 2 fois de suite → **passe en (c) ou (d)** ; sinon reste en (b) | **passe en (c) ou (d)** |
-| **(c)** texte à trous | 2 tentatives ratées → reste en (c) | juste à la 2e tentative → reste en (c) | tout juste à la 1re tentative, 2 fois de suite → **passe en (d)** ; sinon reste en (c) | — |
-| **(cbis)** texte à trous sans propositions (essai, v303) | **retour en (c)** | reste en (cbis) | 2 fois de suite → **passe en (d)** ; sinon reste en (cbis) | **passe en (d)** |
-| **(d)** question / réponse | **retour en (c)** (en (cbis) si elle est allumée) | reste en (d) | reste en (d) | reste en (d) |
+| **(c)** texte à trous progressif (v343) | encore faux à la 2e tentative → reste en (c) | juste à la 2e tentative, ou un mot oublié sans propositions → reste en (c) | tout juste du premier coup, mais avec des propositions → reste en (c) | tous les trous sans propositions et retrouvés, **2 fois de suite → passe en (d)** |
+| **(d)** question / réponse | **retour en (c)** | reste en (d) | reste en (d) | reste en (d) |
 
-- **Forme (cbis), en essai** (demande du propriétaire, 21 nov. 2026,
-  v303) : entre (c) et (d), le **même texte à trous**, mais posé **trou
-  après trou, sans propositions**. Le trou à trouver est surligné (il
-  clignote doucement) ; l'élève cherche le mot, puis **touche la fiche**
-  pour le voir (il s'affiche en vert) ; le trou suivant est alors
-  surligné. Quand tous les mots sont visibles (avec le complément
-  « Pour aller plus loin »), l'élève **s'évalue avec les 4 boutons**,
-  comme en (b), dont elle suit les règles de passage (tableau
-  ci-dessus). Rien à rédiger : toute fiche qui a un texte à trous a
-  aussi la forme (cbis). Un **interrupteur dans Darwin Admin** (Réglages
-  → Révision → « Formes des fiches ») l'allume ou l'éteint ; éteinte
-  (réglage d'origine), les fiches passent de (c) à (d) comme avant, et
-  une fiche restée en (cbis) est posée en (c). Le nom « (cbis) » est
-  provisoire.
+- **Texte à trous progressif** (décision du propriétaire, 28 déc. 2026,
+  v343 ; il remplace la forme (cbis) essayée depuis la v303, et son
+  interrupteur dans Darwin Admin) : on passe peu à peu du texte à trous
+  avec propositions au texte à trous sans propositions, **trou par trou**.
+  Un trou trouvé du premier coup avec ses propositions est posé **la fois
+  suivante sans propositions** : l'élève cherche le mot, touche « Voir le
+  mot », puis dit « Je le savais » ou « Je ne le savais pas ». Un mot
+  oublié sans propositions retrouve ses propositions la fois suivante.
+  Quand **tous les trous** sont sans propositions et retrouvés, la note
+  est « Parfaitement » ; **2 fois de suite**, la fiche passe en question
+  poussée (d). Une fiche qui était en (cbis) est posée en (c).
 
 - **Texte à trous (c), « tentatives »** : peu importe le nombre de trous,
   ce qui compte est d'avoir tout juste. L'élève remplit tous les trous
@@ -1919,6 +1909,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Texte à trous progressif et complément (28 déc. 2026) | Trou sans propositions : toucher pour voir, puis s'évaluer ; passage après 1 bonne réponse, retour après 1 oubli ; (cbis) remplacée ; complément en encadré avec « Continuer » retardé de 2 s. | v343 ; §4.7 |
 | Q31 — Boîtes de méthode de français (1re) | Fiches-listes gardées, posées seulement en texte à trous et question poussée (règle 17). La boîte « Méthodes : commentaire, dissertation, oral » devient « Méthode du commentaire » : ses 12 doublons sont retirés, 6 fiches ajoutées (27 déc. 2026). | v341 ; §5.7 règle 17 |
 | Q30 — Six réponses fausses pour les trous d'un texte à trous | Oui (27 déc. 2026) : de 3 à 6 par trou, 3 tirées au hasard ; une fausse réponse choisie est écartée des 2 textes à trous suivants de la fiche. | v340 ; §5.7 règle 14 |
 | Q29 — Règles tirées des 18 remarques sur les boîtes de la Révolution et de l'Empire | Validées (27 déc. 2026) : QCM de même forme (dates écrites pareil), réponse sur une seule ligne, date de la question remise en trou, termes importants entiers (termes du chapitre, dates complètes, mot sur lequel porte la question). | §5.7 règles 9, 13 et 16 |
@@ -1987,6 +1978,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v343 | 28 déc. 2026 | Texte à trous progressif (§4.7) : un trou trouvé du premier coup est posé ensuite sans propositions (« Voir le mot », puis « Je le savais / Je ne le savais pas ») ; tous les trous retrouvés sans aide 2 fois de suite → question poussée. La forme (cbis) et son interrupteur disparaissent. Complément de réponse plus visible : encadré « À retenir aussi » sous la réponse (il la rejoint à la fin de l'animation) ; avec un complément, « Continuer » n'apparaît qu'après 2 secondes. |
 | v342 | 28 déc. 2026 | Page d'une boîte : une fiche-liste de méthode ne montre que son texte à trous et sa question poussée. Contenu (règles 18 et 19) : fiches sans utilité pour l'exercice retirées des boîtes de méthode de français, définitions des figures de style ajoutées en texte à trous et question poussée. |
 | v341 | 27 déc. 2026 | Fiches-listes de méthode : posées seulement en texte à trous (un trou par étape) puis en question poussée (règle 17) ; 11 fiches converties dans « Méthode et outils de la dissertation » et « Réussir l'oral ». |
 | v340 | 27 déc. 2026 | Texte à trous : chaque trou peut avoir de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (comme le QCM) ; une fausse réponse choisie par l'élève est écartée des 2 textes à trous suivants de la fiche. L'éditeur d'une fiche garde les réponses fausses en plus de ses 3 cases. |
