@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23586 fiches.
+Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1485 boîtes, 23594 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
+| [Terminale](#terminale) | 143 / 145 | 2 | 186 | 3178 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 143 chapitres couverts sur 145, 185 boîtes.
+Lycée — 143 chapitres couverts sur 145, 186 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1901,7 +1901,8 @@ Lycée — 143 chapitres couverts sur 145, 185 boîtes.
 - [x] Sujets classiques de dissertation et problématiques — Terminale — Philosophie : sujets classiques de dissertation et problématiques (16 fiches)
 - [x] La raison en détail — Terminale — Philosophie : la raison en détail (17 fiches)
 - [x] La religion en détail — Terminale — Philosophie : la religion en détail (17 fiches)
-- [x] L'art en détail — Terminale — Philosophie : l'art en détail (16 fiches)
+- [x] L'art en détail — l'essentiel — Terminale — Philosophie : l'art, définitions et grands auteurs (13 fiches)
+  - [x] L'art : débats modernes — Terminale — Philosophie : l'art, débats modernes (11 fiches)
 - [x] La technique en détail — Terminale — Philosophie : la technique en détail (16 fiches)
 - [x] Le travail en détail — Terminale — Philosophie : le travail en détail (16 fiches)
 - [x] L'État en détail — Terminale — Philosophie : l'État en détail (17 fiches)

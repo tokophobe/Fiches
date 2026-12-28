@@ -14800,8 +14800,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-art",
-         "titre": "Terminale — Philosophie : l'art en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : l'art, définitions et grands auteurs",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "L'art : débats modernes",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-art-debats",
+           "titre": "Terminale — Philosophie : l'art, débats modernes",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
