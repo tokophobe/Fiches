@@ -1255,7 +1255,13 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    - **Pas de mot déjà dans la réponse** (« traité » quand la réponse est
      « le traité de Trianon »).
    - **Pas de termes pour une question de calcul ou de conversion.**
-   - Le contrôle automatique signale un terme de plus de 6 mots, un mot
+   - **Terme nié** (remarque du propriétaire, 28 déc. 2026, v343) : un
+     terme sous une négation (« à ne pas confondre avec un **registre** »,
+     « n'a pas de **patrimoine distinct** ») s'écrit avec un « ! » devant
+     dans les termes importants : il apparaît **barré pendant sa mise en
+     avant**, et seulement à ce moment. On ne met pas « ne pas confondre
+     avec » en avant (trop d'éléments).
+   - Le contrôle automatique signale un terme nié sans « ! », un terme de plus de 6 mots, un mot
      déjà dans la réponse, des termes qui couvrent presque toute la
      question et une question de calcul avec des termes. Ces alertes ne
      s'acceptent pas : on corrige les termes.
@@ -1978,7 +1984,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
-| v343 | 28 déc. 2026 | Texte à trous progressif (§4.7) : un trou trouvé du premier coup est posé ensuite sans propositions (« Voir le mot », puis « Je le savais / Je ne le savais pas ») ; tous les trous retrouvés sans aide 2 fois de suite → question poussée. La forme (cbis) et son interrupteur disparaissent. Complément de réponse plus visible : encadré « À retenir aussi » sous la réponse (il la rejoint à la fin de l'animation) ; avec un complément, « Continuer » n'apparaît qu'après 2 secondes. |
+| v343 | 28 déc. 2026 | Texte à trous progressif (§4.7) : un trou trouvé du premier coup est posé ensuite sans propositions (« Voir le mot », puis « Je le savais / Je ne le savais pas ») ; tous les trous retrouvés sans aide 2 fois de suite → question poussée. La forme (cbis) et son interrupteur disparaissent. Complément de réponse plus visible : encadré « À retenir aussi » sous la réponse (il la rejoint à la fin de l'animation) ; avec un complément, « Continuer » n'apparaît qu'après 2 secondes. Effet de mémorisation : un terme nié dans la question (« à ne pas confondre avec un registre ») est barré pendant sa mise en avant (§5.7 règle 13) ; 5 fiches marquées. |
 | v342 | 28 déc. 2026 | Page d'une boîte : une fiche-liste de méthode ne montre que son texte à trous et sa question poussée. Contenu (règles 18 et 19) : fiches sans utilité pour l'exercice retirées des boîtes de méthode de français, définitions des figures de style ajoutées en texte à trous et question poussée. |
 | v341 | 27 déc. 2026 | Fiches-listes de méthode : posées seulement en texte à trous (un trou par étape) puis en question poussée (règle 17) ; 11 fiches converties dans « Méthode et outils de la dissertation » et « Réussir l'oral ». |
 | v340 | 27 déc. 2026 | Texte à trous : chaque trou peut avoir de 3 à 6 réponses fausses, 3 tirées au hasard à chaque fois (comme le QCM) ; une fausse réponse choisie par l'élève est écartée des 2 textes à trous suivants de la fiche. L'éditeur d'une fiche garde les réponses fausses en plus de ses 3 cases. |

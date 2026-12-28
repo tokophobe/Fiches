@@ -5492,7 +5492,7 @@
       if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
       const plain = stripHtml(text || "");
       questionEl.innerHTML = MemoEffect.segments(plain, keys)
-        .map((sg) => (sg.key >= 0 ? `<span class="memo-key" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
+        .map((sg) => (sg.key >= 0 ? `<span class="memo-key${sg.neg ? " memo-neg" : ""}" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
         .join("");
       const later = (laterEls || []).filter(Boolean);
       const others = (fadeEls || []).filter(Boolean).concat(later);

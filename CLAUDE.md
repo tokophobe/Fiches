@@ -164,7 +164,9 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `startCloze`, `freeClozeAction`, `advanceCloze`) ; « cbis » reste dans
   `ORDER` pour les anciennes fiches (posées en (c)). Complément de réponse
   en encadré « À retenir aussi » (`.card-more`), `memo-gone` à la fin de
-  l'effet, `showQcmContinue` (2 s de délai). Pour ajouter un test sur une
+  l'effet, `showQcmContinue` (2 s de délai). Terme nié : « !terme » dans
+  `keys` (`MemoEffect.keyInfo`, classe `memo-neg`, barré pendant sa mise
+  en avant ; `maj_boites qualite` signale un terme nié sans « ! »). Pour ajouter un test sur une
   autre règle, extraire de la même façon la logique concernée.
 - **Lancer les tests avant chaque livraison.** Quand une règle de la
   spécification change, mettre à jour son test dans la même branche ;

@@ -41,3 +41,12 @@ test("le minutage met chaque terme en avant, puis la réponse, fait revenir la q
   for (let i = 1; i < t.length; i++) assert.ok(t[i].at > t[i - 1].at);
   assert.ok(t[t.length - 1].at <= 8000, "l'effet reste court");
 });
+
+test("un terme précédé de « ! » est nié : repéré sans le « ! » et marqué barré (v343)", () => {
+  const card = { question: "Quel type de texte raconte une histoire, à ne pas confondre avec un registre ?", keys: ["!registre", "type de texte"] };
+  const keys = M.keysFor(card);
+  assert.deepStrictEqual(keys, ["type de texte", "!registre"]);
+  assert.deepStrictEqual(M.keyInfo("!registre"), { text: "registre", neg: true });
+  const segs = M.segments(card.question, keys).filter((s) => s.key >= 0);
+  assert.deepStrictEqual(segs.map((s) => [s.text, s.neg]), [["type de texte", undefined], ["registre", true]]);
+});
