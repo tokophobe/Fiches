@@ -347,7 +347,7 @@ function subscribeRealtime(onRemoteChange) {
       "postgres_changes",
       { event: "*", schema: "public", table: "cards", filter: `owner_id=eq.${uid}` },
       (payload) => {
-        if (payload.new) onRemoteChange(rowToCard(payload.new));
+        if (payload.new && payload.new.id) onRemoteChange(rowToCard(payload.new));
       }
     )
     .subscribe();
@@ -656,7 +656,7 @@ function subscribeSubjectsRealtime(onRemoteChange) {
       "postgres_changes",
       { event: "*", schema: "public", table: "subjects", filter: `owner_id=eq.${uid}` },
       (payload) => {
-        if (payload.new) onRemoteChange(rowToSubject(payload.new));
+        if (payload.new && payload.new.id) onRemoteChange(rowToSubject(payload.new));
       }
     )
     .subscribe();
@@ -673,7 +673,7 @@ function subscribeFoldersRealtime(onRemoteChange) {
       "postgres_changes",
       { event: "*", schema: "public", table: "folders", filter: `owner_id=eq.${uid}` },
       (payload) => {
-        if (payload.new) onRemoteChange(rowToFolder(payload.new));
+        if (payload.new && payload.new.id) onRemoteChange(rowToFolder(payload.new));
       }
     )
     .subscribe();
@@ -723,7 +723,7 @@ function subscribeCalendarRealtime(onRemoteChange) {
       "postgres_changes",
       { event: "*", schema: "public", table: "calendar_events", filter: `owner_id=eq.${uid}` },
       (payload) => {
-        if (payload.new) onRemoteChange(rowToCalendarEvent(payload.new));
+        if (payload.new && payload.new.id) onRemoteChange(rowToCalendarEvent(payload.new));
       }
     )
     .subscribe();
