@@ -14686,16 +14686,6 @@
        ]
       },
       {
-       "titre": "La science, la vérité et la religion",
-       "boites": [
-        {
-         "cle": "r37-tle-philo-science-verite-religion",
-         "titre": "Terminale — Philosophie : la science, la vérité et la religion",
-         "fiches": 17
-        }
-       ]
-      },
-      {
        "titre": "Le bonheur et le désir en détail",
        "boites": [
         {
@@ -14770,8 +14760,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-religion",
-         "titre": "Terminale — Philosophie : la religion en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la religion, définitions, foi et raison",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La religion : critiques, société et politique",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-religion-critiques",
+           "titre": "Terminale — Philosophie : la religion, critiques, société et politique",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14912,8 +14914,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-science",
-         "titre": "Terminale — Philosophie : la science en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la science, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La science : débats et limites",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-science-debats",
+           "titre": "Terminale — Philosophie : la science, débats et limites",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14922,8 +14936,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-verite",
-         "titre": "Terminale — Philosophie : la vérité en détail",
-         "fiches": 15
+         "titre": "Terminale — Philosophie : la vérité, définitions et grands auteurs",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La vérité : le doute et les débats",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-verite-doute-debats",
+           "titre": "Terminale — Philosophie : la vérité, le doute et les débats",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
