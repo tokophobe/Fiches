@@ -581,7 +581,9 @@ testables ainsi.
   « États et religions » (brouillons du lot 41) réécrites au format Q29,
   textes à trous écrits pour « frontières » ; éviter « seul(ement) » dans
   les fausses réponses (alerte la plus fréquente). EMC de 1re relue aussi
-  (lien social, démocratie et engagement ; `1re-emc/`).
+  (lien social, démocratie et engagement ; `1re-emc/`) et les 8 boîtes de
+  SES (`1re-ses/`, 28 déc. 2026 ; `ajout.py` : 3 fausses réponses de plus
+  par trou). Reste en 1re non scientifique : langues, droit, économie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
