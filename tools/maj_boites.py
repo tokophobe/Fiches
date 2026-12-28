@@ -574,7 +574,7 @@ def qualite(keys=None):
             # en (a)/(b) revient en trou dans (c). Acceptation à part
             # (« accepte-rappel », champ rappel_ok) : les acceptations
             # d'autres alertes ne la cachent pas.
-            if reponse_hors_trous(c, exercice_de_langue(b)) and c["question"] not in set(as_list(b.get("rappel_ok"))):
+            if not c.get("level2Only") and reponse_hors_trous(c, exercice_de_langue(b)) and c["question"] not in set(as_list(b.get("rappel_ok"))):
                 stats["réponse hors trous"] += 1
                 print(f"[{b['key']}#{i}] texte à trous : la réponse de la fiche n'est pas un trou (la redemander en (c)) : {c['question'][:60]}")
             # 28 nov. 2026 : fausse réponse finie par « seul » (« la Milice
@@ -869,10 +869,10 @@ def verifie(keys=None):
             w = c.get("wrongs")
             if keys:
                 # v324 : de 3 à 6 réponses fausses (3 tirées au hasard).
-                if not w or not 3 <= len(w) <= 6:
+                if not c.get("level2Only") and (not w or not 3 <= len(w) <= 6):  # v341 : fiche-liste sans QCM
                     print(f"[{b['key']}#{i}] QCM incomplet : {c['question'][:60]}")
                     pb += 1
-                elif len({norm(x) for x in w} | {norm(c["answer"])}) != len(w) + 1:
+                elif w and len({norm(x) for x in w} | {norm(c["answer"])}) != len(w) + 1:
                     print(f"[{b['key']}#{i}] réponses en double : {c['question'][:60]}")
                     pb += 1
             if hors_sujet(c["question"], b.get("name", "")) or (c.get("q2") and hors_sujet(c["q2"], b.get("name", ""))):

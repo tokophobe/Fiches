@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23602 fiches.
+Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23592 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -21,7 +21,7 @@ Mise à jour : 27/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
-| [Première](#première) | 92 / 102 | 10 | 116 | 1910 |
+| [Première](#première) | 92 / 102 | 10 | 116 | 1900 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
@@ -1633,11 +1633,11 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Le théâtre du XVIIe au XXIe siècle — 1ère — Français : le théâtre du XVIIe au XXIe siècle (12 fiches)
 - [x] Repères d'histoire littéraire du Moyen Âge à nos jours — l'essentiel — 1ère — Français : repères d'histoire littéraire du Moyen Âge à nos jours (11 fiches)
   - [x] Les mouvements littéraires — Français — Les mouvements littéraires (15 fiches)
-- [x] Méthodes de l'écrit : commentaire et dissertation — l'essentiel — Français — Méthodes : commentaire, dissertation, oral (17 fiches)
+- [x] Méthodes de l'écrit : commentaire et dissertation — l'essentiel — 1ère — Français : méthode du commentaire (10 fiches)
   - [x] Procédés d'écriture et leurs effets — 1ère — Français : procédés d'écriture et leurs effets pour le commentaire (17 fiches)
   - [x] Vocabulaire d'analyse du théâtre et du roman — Français — Théâtre et roman : vocabulaire d'analyse (21 fiches)
-  - [x] Méthode et outils de la dissertation — 1ère — Français : méthode et outils de la dissertation (17 fiches)
-- [x] L'oral de l'épreuve anticipée — l'essentiel — 1ère — Français : réussir l'oral de l'épreuve anticipée (16 fiches)
+  - [x] Méthode et outils de la dissertation — 1ère — Français : méthode et outils de la dissertation (16 fiches)
+- [x] L'oral de l'épreuve anticipée — l'essentiel — 1ère — Français : réussir l'oral de l'épreuve anticipée (14 fiches)
   - [x] La question de grammaire — Français — Grammaire pour l'oral du bac (18 fiches)
 
 ### Première — Mathématiques (9 / 9)

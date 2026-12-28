@@ -1,5 +1,5 @@
 {
- "maj": "27/12/2026",
+ "maj": "28/12/2026",
  "niveaux": [
   {
    "id": "cp",
@@ -12945,8 +12945,8 @@
        "boites": [
         {
          "cle": "bac-francais-methodologie",
-         "titre": "Français — Méthodes : commentaire, dissertation, oral",
-         "fiches": 17
+         "titre": "1ère — Français : méthode du commentaire",
+         "fiches": 10
         }
        ],
        "sousthemes": [
@@ -12976,7 +12976,7 @@
           {
            "cle": "r40-b7-fr-dissertation",
            "titre": "1ère — Français : méthode et outils de la dissertation",
-           "fiches": 17
+           "fiches": 16
           }
          ]
         }
@@ -12988,7 +12988,7 @@
         {
          "cle": "r40-b7-fr-oral",
          "titre": "1ère — Français : réussir l'oral de l'épreuve anticipée",
-         "fiches": 16
+         "fiches": 14
         }
        ],
        "sousthemes": [
