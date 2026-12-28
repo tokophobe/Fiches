@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v348";
+  const APP_VERSION = "v349";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5521,6 +5521,9 @@
           if (st.step === "fade") {
             questionEl.classList.add("memo-run");
             if (answerEl) answerEl.classList.add("memo-soft");
+            // v349 (remarque du propriétaire) : les éléments d'une réponse en
+            // liste restent flous jusqu'à leur tour, et nets à la fin.
+            if (answerTextEl && answerTextEl.querySelector(".memo-apart")) answerTextEl.classList.add("memo-arun");
             others.forEach((n) => n.classList.add("memo-fade"));
             later.forEach((n) => n.classList.add("memo-soft"));
           } else if (st.step === "key") {
@@ -5530,7 +5533,6 @@
           } else if (st.step === "answer") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             if (answerEl) answerEl.classList.remove("memo-soft");
-            if (answerTextEl && answerTextEl.querySelector(".memo-apart")) answerTextEl.classList.add("memo-arun");
           } else if (st.step === "part") {
             answerTextEl.querySelectorAll(".memo-apart.is-on").forEach((n) => n.classList.remove("is-on"));
             const pEl = answerTextEl.querySelector(`.memo-apart[data-p="${st.index}"]`);
@@ -5545,9 +5547,17 @@
             // v347 : seulement pour le QCM (fausses réponses) ; en forme (b),
             // l'étiquette « Question » estompée revient à sa place (sinon la
             // fiche remontait sous le trait bleu, remarque du 28 déc. 2026).
-            if (keepAtEnd && collapseFaded) (fadeEls || []).filter(Boolean).forEach((n) => n.classList.add("memo-gone"));
+            // v349 (remarques du propriétaire) : repli en douceur (plus de saut)
+            // et la feuille garde sa taille (comme les fiches derrière).
+            if (keepAtEnd && collapseFaded) {
+              if (outEl) outEl.style.minHeight = `${outEl.offsetHeight}px`;
+              (fadeEls || []).filter(Boolean).forEach((n) => collapseSmoothly(n));
+            }
             else if (keepAtEnd) others.forEach((n) => n.classList.remove("memo-fade"));
             later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
+            // v349 (remarque du propriétaire) : avec un complément, la suite
+            // (« Continuer ») vient dès que le complément est redevenu net.
+            if (keepAtEnd) at(st.at + MEMO_SHARPEN_MS, () => resolve(true));
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
           } else if (st.step === "end") {
@@ -5566,17 +5576,30 @@
       at(steps[steps.length - 1].at + 50, () => clearInterval(guard));
     });
   }
-  /** v346 : forme (b) avec complément — « Continuer » sous la fiche (après
-   *  2 secondes, comme pour le QCM) ; résout quand l'élève l'a touché. */
+  /** Durée pour que le complément redevienne net (transition CSS 1,1 s). */
+  const MEMO_SHARPEN_MS = 1100;
+  /** v349 : repli en douceur d'un élément estompé (hauteur, marges et
+   *  espace du parent ramenés à 0), puis il disparaît du flux. */
+  function collapseSmoothly(n) {
+    const parent = n.parentElement;
+    const gap = parent ? parseFloat(getComputedStyle(parent).rowGap) || 0 : 0;
+    n.style.maxHeight = `${n.offsetHeight}px`;
+    void n.offsetHeight;
+    n.classList.add("memo-collapse");
+    n.style.maxHeight = "0px";
+    n.style.marginTop = `${-gap}px`;
+    setTimeout(() => {
+      if (n.classList.contains("memo-collapse")) n.classList.add("memo-gone");
+    }, 650);
+  }
+  /** v346 : forme (b) avec complément — « Continuer » sous la fiche ;
+   *  v349 : dès la fin de l'effet. Résout quand l'élève l'a touché. */
   function waitMemoContinue(cardId) {
     const btn = el("memo-continue");
     if (!btn) return Promise.resolve();
     return new Promise((resolve) => {
-      const t = setTimeout(() => {
-        if (currentCard && currentCard.id === cardId) btn.hidden = false;
-      }, QCM_CONTINUE_DELAY_MS);
+      if (currentCard && currentCard.id === cardId) btn.hidden = false;
       btn.onclick = () => {
-        clearTimeout(t);
         btn.hidden = true;
         btn.onclick = null;
         resolve();
@@ -5588,7 +5611,13 @@
     const mc = el("memo-continue");
     if (mc) mc.hidden = true;
     memoEffectToken++;
-    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone, .memo-arun").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone", "memo-arun"));
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone, .memo-arun, .memo-collapse").forEach((n) => {
+      n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone", "memo-arun", "memo-collapse");
+      n.style.removeProperty("max-height");
+      n.style.removeProperty("margin-top");
+    });
+    const sheet = el("qcm-sheet");
+    if (sheet) sheet.style.removeProperty("min-height");
     const ma = el("memo-answer-text");
     if (ma) {
       ma.hidden = true;
@@ -5624,8 +5653,9 @@
     });
     if (!ok || !currentCard || currentCard.id !== cardId) return;
     if (hasMore) {
-      // Le complément est revenu à la fin de l'effet : « Continuer ».
-      showQcmContinue(cardId, () => finishQcm(cardId, rating), qcmHasComplement(currentCard));
+      // Le complément est revenu à la fin de l'effet : « Continuer », tout
+      // de suite (v349, remarque du propriétaire).
+      showQcmContinue(cardId, () => finishQcm(cardId, rating), false);
       return;
     }
     finishQcm(cardId, rating);
@@ -5651,6 +5681,9 @@
     const free = CardForms.clozeFreeFlags(card);
     const blanks = card.cloze.blanks.map((b, i) => ({
       answer: String(b.answer).trim(),
+      // v349 : indication du type de réponse (« quand ? », « qui ? ») pour un
+      // trou sans propositions, quand on ne peut pas le deviner.
+      hint: b.hint ? String(b.hint).trim() : "",
       free: free[i],
       choices: free[i] ? null : shuffledCopy([String(b.answer).trim()].concat(CardForms.pickQcmWrongs(b.wrongs, null, avoid))),
       revealed: false,
@@ -5705,7 +5738,7 @@
           else if (b.revealed) {
             cls += " is-filled";
             inner = escapeHtml(b.answer);
-          } else inner = "&nbsp;?&nbsp;";
+          } else inner = b.hint ? `&nbsp;${escapeHtml(b.hint)}&nbsp;` : "&nbsp;?&nbsp;";
         } else if (b.locked) cls += " is-right";
         else if (b.failed) {
           cls += " is-fixed";

@@ -166,7 +166,10 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   en encadré « À retenir aussi » (`.card-more`), `memo-gone` à la fin de
   l'effet, `showQcmContinue` (2 s de délai). Terme nié : « !terme » dans
   `keys` (`MemoEffect.keyInfo`, classe `memo-neg`, barré pendant sa mise
-  en avant ; `maj_boites qualite` signale un terme nié sans « ! »). Pour ajouter un test sur une
+  en avant ; `maj_boites qualite` signale un terme nié sans « ! »). v349 : indication d'un trou
+  sans propositions, champ `hint` d'un trou du texte à trous (« quand ? »),
+  affichée par `drawCloze` à la place du « ? » ; perdue par l'éditeur
+  (`clozeFromBrackets`) si la fiche est modifiée dans l'appli. Pour ajouter un test sur une
   autre règle, extraire de la même façon la logique concernée.
 - v346 (après l'incident de la v343 : variable retirée encore utilisée,
   appli bloquée au démarrage) : GitHub Actions vérifie aussi les noms

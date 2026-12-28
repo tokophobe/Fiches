@@ -9357,6 +9357,8 @@ body:not(.profile-teacher) #library-mine-toggle { display: none !important; }
 /* v343 : à la fin de l'effet, les éléments estompés laissent leur place :
    le complément vient se placer juste sous la réponse. */
 .memo-gone { display: none !important; }
+/* v349 : repli en douceur des fausses réponses (plus de saut). */
+.memo-collapse { overflow: hidden; transition: max-height 0.6s ease, margin 0.6s ease, padding 0.6s ease, opacity 0.6s ease !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; }
 /* v348 : réponse en liste — chaque élément redevient net à son tour. */
 .memo-apart { transition: opacity 0.8s ease, filter 0.8s ease; }
 .memo-arun .memo-apart { opacity: 0.35; filter: blur(1.2px); }
