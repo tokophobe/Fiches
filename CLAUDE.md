@@ -601,9 +601,11 @@ testables ainsi.
   (`2nde-francais/` ; grammaire : 3 fausses réponses gardées quand il n'y a
   pas d'autre forme crédible) ; langues (`2nde-langues/`) : anglais
   générations, vocabulaire des axes et grammaire (textes à trous remis en
-  contexte), espagnol ville faits ; restent anglais travail, allemand
-  générations, espagnol trabajo et vocabulaire des axes (sans textes à trous,
-  à réécrire), espagnol passé, allemand grammaire, italien ; puis la terminale. Alertes mineures restantes (STMG, 2nde) à faire
+  contexte), espagnol ville, espagnol passé, allemand grammaire, italien,
+  anglais travail et allemand générations faits ; restent espagnol trabajo et
+  vocabulaire des axes (sans textes à trous, à écrire) ; puis la terminale.
+  Conjugaisons : 3 fausses réponses gardées dans les trous quand les autres
+  formes ne seraient pas crédibles. Alertes mineures restantes (STMG, 2nde) à faire
   relire par le propriétaire avant `accepte`.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
