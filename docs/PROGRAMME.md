@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1493 boîtes, 23586 fiches.
+Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1494 boîtes, 23586 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1493 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 142 | 2 | 194 | 3170 |
+| [Terminale](#terminale) | 140 / 142 | 2 | 195 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 140 chapitres couverts sur 142, 194 boîtes.
+Lycée — 140 chapitres couverts sur 142, 195 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1887,8 +1887,9 @@ Lycée — 140 chapitres couverts sur 142, 194 boîtes.
   - [x] Auteurs des XIXe et XXe siècles — Philosophie — Auteurs : XIXe et XXe siècles (16 fiches)
 - [x] Définir les 17 notions — Philosophie — Définir les 17 notions (17 fiches)
 - [x] Méthode de la dissertation et de l'explication — Philosophie — Méthode de la dissertation et de l'explication (13 fiches)
-- [x] Citations clés classées par notion — Terminale — Philosophie : citations clés classées par notion (18 fiches)
-- [x] Les repères conceptuels expliqués — Terminale — Philosophie : les repères conceptuels expliqués (18 fiches)
+- [x] Citations clés classées par notion — Terminale — Philosophie : citations clés à connaître (11 fiches)
+- [x] Les repères conceptuels expliqués — l'essentiel — Terminale — Philosophie : les repères (1) connaître et raisonner (15 fiches)
+  - [x] Les repères (2) : agir, juger, distinguer — Terminale — Philosophie : les repères (2) agir, juger, distinguer (15 fiches)
 - [x] La conscience et l'inconscient en détail — l'essentiel — Terminale — Philosophie : la conscience (9 fiches)
   - [x] L'inconscient — Terminale — Philosophie : l'inconscient (9 fiches)
 - [x] Le bonheur et le désir en détail — l'essentiel — Terminale — Philosophie : le bonheur (10 fiches)
@@ -1918,9 +1919,9 @@ Lycée — 140 chapitres couverts sur 142, 194 boîtes.
   - [x] La science : débats et limites — Terminale — Philosophie : la science, débats et limites (10 fiches)
 - [x] La vérité en détail — l'essentiel — Terminale — Philosophie : la vérité, définitions et grands auteurs (10 fiches)
   - [x] La vérité : le doute et les débats — Terminale — Philosophie : la vérité, le doute et les débats (10 fiches)
-- [x] Grands auteurs de l'Antiquité à la Renaissance — Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance (17 fiches)
-- [x] Grands auteurs des XVIIe et XVIIIe siècles — Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles (16 fiches)
-- [x] Grands auteurs des XIXe et XXe siècles — Terminale — Philosophie : grands auteurs des XIXe et XXe siècles (16 fiches)
+- [x] Grands auteurs de l'Antiquité à la Renaissance — Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance (16 fiches)
+- [x] Grands auteurs des XVIIe et XVIIIe siècles — Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles (15 fiches)
+- [x] Grands auteurs des XIXe et XXe siècles — Terminale — Philosophie : grands auteurs des XIXe et XXe siècles (13 fiches)
 
 ### Terminale — Histoire (8 / 8)
 

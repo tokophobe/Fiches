@@ -14660,8 +14660,8 @@
        "boites": [
         {
          "cle": "r35-tle-philo-citations-notions",
-         "titre": "Terminale — Philosophie : citations clés classées par notion",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : citations clés à connaître",
+         "fiches": 11
         }
        ]
       },
@@ -14670,8 +14670,20 @@
        "boites": [
         {
          "cle": "r35-tle-philo-reperes-conceptuels",
-         "titre": "Terminale — Philosophie : les repères conceptuels expliqués",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : les repères (1) connaître et raisonner",
+         "fiches": 15
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Les repères (2) : agir, juger, distinguer",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-reperes-2",
+           "titre": "Terminale — Philosophie : les repères (2) agir, juger, distinguer",
+           "fiches": 15
+          }
+         ]
         }
        ]
       },
@@ -14995,7 +15007,7 @@
         {
          "cle": "r40-b9-philo-auteurs-antiquite",
          "titre": "Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       },
@@ -15005,7 +15017,7 @@
         {
          "cle": "r40-b9-philo-auteurs-classiques",
          "titre": "Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       },
@@ -15015,7 +15027,7 @@
         {
          "cle": "r40-b9-philo-auteurs-contemporains",
          "titre": "Terminale — Philosophie : grands auteurs des XIXe et XXe siècles",
-         "fiches": 16
+         "fiches": 13
         }
        ]
       }

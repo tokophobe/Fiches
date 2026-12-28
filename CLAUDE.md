@@ -617,6 +617,9 @@ testables ainsi.
   bonheur + désir, raison coupée en deux ; temps, langage, nature réécrits
   (p11 à p16) : toutes les notions sont faites. Reste : citations, repères,
   sujets et les 3 boîtes d'auteurs (à relire contre les doublons).
+  Puis (28 déc., p17 à p21) citations (doublons retirés, 4 ajoutées),
+  repères (12 du programme ajoutés, coupés en deux : `r49-tle-philo-reperes-2`),
+  3 boîtes d'auteurs (5 doublons retirés). Reste `r38-a9-philo-sujets` (Q34).
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
