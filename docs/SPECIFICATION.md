@@ -471,6 +471,12 @@ Une fiche peut être posée sous quatre formes, en deux niveaux :
   Quand **tous les trous** sont sans propositions et retrouvés, la note
   est « Parfaitement » ; **2 fois de suite**, la fiche passe en question
   poussée (d). Une fiche qui était en (cbis) est posée en (c).
+  Un trou peut porter une **indication** du type de réponse attendu
+  (« quand ? », « qui ? », « où ? », « combien ? »), affichée à la place du
+  « ? » quand il est posé sans propositions (remarques du 28 déc. 2026,
+  v349). Seulement quand on ne peut pas deviner ce qui est attendu, pas
+  systématiquement. L'éditeur de fiches de l'appli ne la montre pas encore
+  (elle se perd si on y modifie le texte à trous).
 
 - **Texte à trous (c), « tentatives »** : peu importe le nombre de trous,
   ce qui compte est d'avoir tout juste. L'élève remplit tous les trous
@@ -1987,6 +1993,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v349 | 28 déc. 2026 | Remarques du propriétaire. Effet de mémorisation en QCM : « Continuer » arrive dès que le complément est redevenu net ; les éléments d'une réponse en liste restent flous jusqu'à leur tour ; les fausses réponses se replient en douceur au lieu de disparaître d'un coup ; la feuille garde sa taille (comme les fiches derrière). Texte à trous sans propositions : un trou peut porter une indication du type de réponse attendu (« quand ? », « qui ? »), affichée à la place du « ? » ; ajoutée à la boîte « la Première Guerre mondiale » (1re). |
 | v348 | 28 déc. 2026 | Effet de mémorisation (remarque du propriétaire) : quand la réponse est une liste courte (« France, Royaume-Uni, Russie », « L'Assemblée nationale et le Sénat », une conjugaison), chaque élément est mis en avant à son tour après la réponse. Contenu : plus aucune question ne cite la classe (« Terminale : », « En terminale ») ; dans les deux boîtes de dérivation de 1re, les fiches de terminale déjà couvertes par les boîtes de terminale (ln, ln(u), sin, cos, e^u) sont retirées. |
 | v347 | 28 déc. 2026 | Correction (remarque du propriétaire) : en forme (b) avec complément, l'étiquette « Question » disparaissait à la fin de l'animation et toute la fiche remontait sous le trait bleu ; elle reste maintenant à sa place. |
 | v346 | 28 déc. 2026 | Remarques du propriétaire sur l'effet de mémorisation (forme (b)) : la réponse apparaît juste sous la question, sans grand blanc ; le complément « À retenir aussi » reste visible mais flou pendant l'animation et devient net à la fin, après la réponse ; avec un complément, plus de passage automatique à la fiche suivante : bouton « Continuer » (après 2 secondes). Tests automatiques : contrôle des noms inconnus dans le code (après la panne de la v343). |
