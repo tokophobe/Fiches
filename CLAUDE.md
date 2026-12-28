@@ -613,8 +613,10 @@ testables ainsi.
   `r49-tle-philo-…`) ; scripts `Fiches-contenu/outils/relecture/tle-philo/`
   (p1 à p10, `*_decoupe.json`). Pour un lot qui ajoute des fiches (liste à
   un indice), ne l'appliquer qu'une fois, puis repasser à des clés par indice.
-  Reste : conscience, bonheur-désir, temps, langage, nature, raison,
-  citations, repères, sujets et les 3 boîtes d'auteurs.
+  Puis (28 déc.) conscience → conscience + inconscient, bonheur-désir →
+  bonheur + désir, raison coupée en deux ; temps, langage, nature réécrits
+  (p11 à p16) : toutes les notions sont faites. Reste : citations, repères,
+  sujets et les 3 boîtes d'auteurs (à relire contre les doublons).
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

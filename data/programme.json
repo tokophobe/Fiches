@@ -14680,8 +14680,20 @@
        "boites": [
         {
          "cle": "r35-tle-philo-conscience-inconscient",
-         "titre": "Terminale — Philosophie : la conscience et l'inconscient en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la conscience",
+         "fiches": 9
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "L'inconscient",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-inconscient",
+           "titre": "Terminale — Philosophie : l'inconscient",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -14690,8 +14702,20 @@
        "boites": [
         {
          "cle": "r38-a9-philo-bonheur-desir",
-         "titre": "Terminale — Philosophie : le bonheur et le désir en détail",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : le bonheur",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le désir",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-desir",
+           "titre": "Terminale — Philosophie : le désir",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -14700,7 +14724,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-temps",
-         "titre": "Terminale — Philosophie : le temps en détail",
+         "titre": "Terminale — Philosophie : le temps",
          "fiches": 16
         }
        ]
@@ -14710,7 +14734,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-langage",
-         "titre": "Terminale — Philosophie : le langage en détail",
+         "titre": "Terminale — Philosophie : le langage",
          "fiches": 16
         }
        ]
@@ -14730,7 +14754,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-nature",
-         "titre": "Terminale — Philosophie : la nature en détail",
+         "titre": "Terminale — Philosophie : la nature",
          "fiches": 16
         }
        ]
@@ -14750,8 +14774,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-raison",
-         "titre": "Terminale — Philosophie : la raison en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la raison, définitions et raisonnements",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La raison : débats et limites",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-raison-debats",
+           "titre": "Terminale — Philosophie : la raison, débats et limites",
+           "fiches": 7
+          }
+         ]
         }
        ]
       },

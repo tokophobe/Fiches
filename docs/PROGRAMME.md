@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1490 boîtes, 23584 fiches.
+Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1493 boîtes, 23586 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1490 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 142 | 2 | 191 | 3168 |
+| [Terminale](#terminale) | 140 / 142 | 2 | 194 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 140 chapitres couverts sur 142, 191 boîtes.
+Lycée — 140 chapitres couverts sur 142, 194 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1889,14 +1889,17 @@ Lycée — 140 chapitres couverts sur 142, 191 boîtes.
 - [x] Méthode de la dissertation et de l'explication — Philosophie — Méthode de la dissertation et de l'explication (13 fiches)
 - [x] Citations clés classées par notion — Terminale — Philosophie : citations clés classées par notion (18 fiches)
 - [x] Les repères conceptuels expliqués — Terminale — Philosophie : les repères conceptuels expliqués (18 fiches)
-- [x] La conscience et l'inconscient en détail — Terminale — Philosophie : la conscience et l'inconscient en détail (17 fiches)
-- [x] Le bonheur et le désir en détail — Terminale — Philosophie : le bonheur et le désir en détail (18 fiches)
-- [x] Le temps en détail — Terminale — Philosophie : le temps en détail (16 fiches)
-- [x] Le langage en détail — Terminale — Philosophie : le langage en détail (16 fiches)
+- [x] La conscience et l'inconscient en détail — l'essentiel — Terminale — Philosophie : la conscience (9 fiches)
+  - [x] L'inconscient — Terminale — Philosophie : l'inconscient (9 fiches)
+- [x] Le bonheur et le désir en détail — l'essentiel — Terminale — Philosophie : le bonheur (10 fiches)
+  - [x] Le désir — Terminale — Philosophie : le désir (9 fiches)
+- [x] Le temps en détail — Terminale — Philosophie : le temps (16 fiches)
+- [x] Le langage en détail — Terminale — Philosophie : le langage (16 fiches)
 - [x] La liberté en détail — Terminale — Philosophie : la liberté en détail (16 fiches)
-- [x] La nature en détail — Terminale — Philosophie : la nature en détail (16 fiches)
+- [x] La nature en détail — Terminale — Philosophie : la nature (16 fiches)
 - [x] Sujets classiques de dissertation et problématiques — Terminale — Philosophie : sujets classiques de dissertation et problématiques (16 fiches)
-- [x] La raison en détail — Terminale — Philosophie : la raison en détail (17 fiches)
+- [x] La raison en détail — l'essentiel — Terminale — Philosophie : la raison, définitions et raisonnements (10 fiches)
+  - [x] La raison : débats et limites — Terminale — Philosophie : la raison, débats et limites (7 fiches)
 - [x] La religion en détail — l'essentiel — Terminale — Philosophie : la religion, définitions, foi et raison (12 fiches)
   - [x] La religion : critiques, société et politique — Terminale — Philosophie : la religion, critiques, société et politique (11 fiches)
 - [x] L'art en détail — l'essentiel — Terminale — Philosophie : l'art, définitions et grands auteurs (13 fiches)
