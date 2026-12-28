@@ -14686,16 +14686,6 @@
        ]
       },
       {
-       "titre": "L'art, la technique et le travail",
-       "boites": [
-        {
-         "cle": "r37-tle-philo-art-technique-travail",
-         "titre": "Terminale — Philosophie : l'art, la technique et le travail",
-         "fiches": 18
-        }
-       ]
-      },
-      {
        "titre": "La justice, l'État et le devoir",
        "boites": [
         {
@@ -14822,8 +14812,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-technique",
-         "titre": "Terminale — Philosophie : la technique en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la technique, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La technique : débats modernes",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-technique-debats",
+           "titre": "Terminale — Philosophie : la technique, débats modernes",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14832,8 +14834,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-travail",
-         "titre": "Terminale — Philosophie : le travail en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : le travail, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le travail : organisation, critiques et éloges",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-travail-critiques",
+           "titre": "Terminale — Philosophie : le travail, organisation, critiques et éloges",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
