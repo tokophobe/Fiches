@@ -619,7 +619,9 @@ testables ainsi.
   sujets et les 3 boîtes d'auteurs (à relire contre les doublons).
   Puis (28 déc., p17 à p21) citations (doublons retirés, 4 ajoutées),
   repères (12 du programme ajoutés, coupés en deux : `r49-tle-philo-reperes-2`),
-  3 boîtes d'auteurs (5 doublons retirés). Reste `r38-a9-philo-sujets` (Q34).
+  3 boîtes d'auteurs (5 doublons retirés). Q34 (p22) : `r38-a9-philo-sujets` retirée,
+  `bac-philo-methode` = méthode de la dissertation (12) + nouvelle
+  `r49-tle-philo-methode-explication` (6) : toute la philosophie de terminale est relue.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

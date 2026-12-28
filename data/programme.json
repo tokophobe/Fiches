@@ -14650,8 +14650,20 @@
        "boites": [
         {
          "cle": "bac-philo-methode",
-         "titre": "Philosophie — Méthode de la dissertation et de l'explication",
-         "fiches": 13
+         "titre": "Terminale — Philosophie : méthode de la dissertation",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Méthode de l'explication de texte",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-methode-explication",
+           "titre": "Terminale — Philosophie : méthode de l'explication de texte",
+           "fiches": 6
+          }
+         ]
         }
        ]
       },
@@ -14767,16 +14779,6 @@
         {
          "cle": "r38-a9-philo-nature",
          "titre": "Terminale — Philosophie : la nature",
-         "fiches": 16
-        }
-       ]
-      },
-      {
-       "titre": "Sujets classiques de dissertation et problématiques",
-       "boites": [
-        {
-         "cle": "r38-a9-philo-sujets",
-         "titre": "Terminale — Philosophie : sujets classiques de dissertation et problématiques",
          "fiches": 16
         }
        ]

@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1494 boîtes, 23586 fiches.
+Mise à jour : 28/12/2026. **1175 chapitres couverts sur 1224** (96 %), 1494 boîtes, 23575 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1176 chapitres couverts sur 1225** (96 %), 1494 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 142 | 2 | 195 | 3170 |
+| [Terminale](#terminale) | 139 / 141 | 2 | 195 | 3159 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 140 chapitres couverts sur 142, 195 boîtes.
+Lycée — 139 chapitres couverts sur 141, 195 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1878,7 +1878,7 @@ Lycée — 140 chapitres couverts sur 142, 195 boîtes.
 - [x] Chiffrement et nombres premiers — Terminale spé — Maths expertes : chiffrement et nombres premiers (16 fiches)
 - [x] Divisibilité, congruences et PGCD — Terminale — Maths expertes : divisibilité, congruences et PGCD (16 fiches)
 
-### Terminale — Philosophie (26 / 26)
+### Terminale — Philosophie (25 / 25)
 
 - [x] Notions, repères et citations du bac — l'essentiel — Philosophie — Bac : les repères conceptuels essentiels (19 fiches)
   - [x] Citations célèbres et leurs auteurs — Philosophie — Bac : citations célèbres et leurs auteurs (19 fiches)
@@ -1886,7 +1886,8 @@ Lycée — 140 chapitres couverts sur 142, 195 boîtes.
   - [x] Auteurs des XVIIe et XVIIIe siècles — Philosophie — Auteurs : XVIIe et XVIIIe siècles (14 fiches)
   - [x] Auteurs des XIXe et XXe siècles — Philosophie — Auteurs : XIXe et XXe siècles (16 fiches)
 - [x] Définir les 17 notions — Philosophie — Définir les 17 notions (17 fiches)
-- [x] Méthode de la dissertation et de l'explication — Philosophie — Méthode de la dissertation et de l'explication (13 fiches)
+- [x] Méthode de la dissertation et de l'explication — l'essentiel — Terminale — Philosophie : méthode de la dissertation (12 fiches)
+  - [x] Méthode de l'explication de texte — Terminale — Philosophie : méthode de l'explication de texte (6 fiches)
 - [x] Citations clés classées par notion — Terminale — Philosophie : citations clés à connaître (11 fiches)
 - [x] Les repères conceptuels expliqués — l'essentiel — Terminale — Philosophie : les repères (1) connaître et raisonner (15 fiches)
   - [x] Les repères (2) : agir, juger, distinguer — Terminale — Philosophie : les repères (2) agir, juger, distinguer (15 fiches)
@@ -1898,7 +1899,6 @@ Lycée — 140 chapitres couverts sur 142, 195 boîtes.
 - [x] Le langage en détail — Terminale — Philosophie : le langage (16 fiches)
 - [x] La liberté en détail — Terminale — Philosophie : la liberté en détail (16 fiches)
 - [x] La nature en détail — Terminale — Philosophie : la nature (16 fiches)
-- [x] Sujets classiques de dissertation et problématiques — Terminale — Philosophie : sujets classiques de dissertation et problématiques (16 fiches)
 - [x] La raison en détail — l'essentiel — Terminale — Philosophie : la raison, définitions et raisonnements (10 fiches)
   - [x] La raison : débats et limites — Terminale — Philosophie : la raison, débats et limites (7 fiches)
 - [x] La religion en détail — l'essentiel — Terminale — Philosophie : la religion, définitions, foi et raison (12 fiches)
