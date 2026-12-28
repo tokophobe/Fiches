@@ -2028,7 +2028,92 @@ async function schoolRpc(name, args) {
   }
 }
 
+/* ---------------------------------------------------------
+   v344 (Q32) : copie de test — « Copier mes boîtes de la vraie base ».
+   Lit (sans rien y changer) les dossiers, boîtes, fiches et l'agenda du
+   compte dans la base RÉELLE, puis REMPLACE ceux du compte connecté dans
+   la base de TEST. Réservé à la copie de test (FICHES_CONFIG.realBase) ;
+   l'appli vide ensuite son stockage local et se recharge.
+--------------------------------------------------------- */
+const COPY_TABLES = ["folders", "subjects", "cards", "calendar_events"];
+/** Colonne inconnue de la base de test (structures un peu différentes) :
+ *  on la retire de la copie plutôt que d'échouer. */
+function unknownColumnOf(error) {
+  const m = /Could not find the '([^']+)' column/.exec((error && error.message) || "");
+  return m ? m[1] : null;
+}
+async function insertRowsTolerant(c, table, rows, onProgress) {
+  const dropped = new Set();
+  for (let i = 0; i < rows.length; i += 500) {
+    let chunk = rows.slice(i, i + 500).map((r) => {
+      const o = { ...r };
+      dropped.forEach((col) => delete o[col]);
+      return o;
+    });
+    for (let guard = 0; ; guard++) {
+      const { error } = await c.from(table).upsert(chunk, { onConflict: "owner_id,id" });
+      if (!error) break;
+      const col = unknownColumnOf(error);
+      if (!col || guard >= 30) throw new Error(`${table} : ${error.message}`);
+      dropped.add(col);
+      chunk = chunk.map((r) => {
+        const o = { ...r };
+        delete o[col];
+        return o;
+      });
+    }
+    if (onProgress) onProgress(`Copie de ${table} : ${Math.min(i + 500, rows.length)} / ${rows.length}`);
+  }
+  return [...dropped];
+}
+async function copyFromRealBase(password, onProgress) {
+  const cfg = window.FICHES_CONFIG || {};
+  if (cfg.environment !== "test" || !cfg.realBase) throw new Error("Réservé à la copie de test.");
+  const c = getClient();
+  const testUid = currentUid();
+  const user = await authGetUser();
+  if (!c || !testUid || !user || !user.email) throw new Error("Connecte-toi d'abord à ton compte de test.");
+  // Client à part pour la base réelle, sans session enregistrée (pour ne
+  // pas toucher à la connexion de la copie de test).
+  const real = window.supabase.createClient(cfg.realBase.url, cfg.realBase.key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const { data: signed, error: signErr } = await real.auth.signInWithPassword({ email: user.email, password });
+  if (signErr || !signed || !signed.user) throw new Error("Connexion à la vraie base refusée : vérifie le mot de passe de ton compte réel.");
+  const realUid = signed.user.id;
+  try {
+    const source = {};
+    for (const t of COPY_TABLES) {
+      if (onProgress) onProgress(`Lecture de la vraie base : ${t}…`);
+      const { data, error } = await fetchAllPages(
+        (from, to) => real.from(t).select("*").eq("owner_id", realUid).order("id", { ascending: true }).range(from, to),
+        `copie ${t}`
+      );
+      if (error) throw new Error(`Lecture de ${t} impossible : ${error.message}`);
+      source[t] = data;
+    }
+    for (const t of COPY_TABLES.slice().reverse()) {
+      if (onProgress) onProgress(`Effacement du compte de test : ${t}…`);
+      const { error } = await c.from(t).delete().eq("owner_id", testUid);
+      if (error) throw new Error(`Effacement de ${t} impossible : ${error.message}`);
+    }
+    const counts = {};
+    const dropped = {};
+    for (const t of COPY_TABLES) {
+      const rows = source[t].map((r) => ({ ...r, owner_id: testUid }));
+      const d = await insertRowsTolerant(c, t, rows, onProgress);
+      counts[t] = rows.length;
+      if (d.length) dropped[t] = d;
+    }
+    setPending([]);
+    return { counts, dropped };
+  } finally {
+    real.auth.signOut({ scope: "local" }).catch(() => {});
+  }
+}
+
 window.Sync = {
+  copyFromRealBase,
   isAdmin,
   remarks: { list: remarksList, add: remarkAdd, remove: remarkDelete },
   fetchMySubscription,

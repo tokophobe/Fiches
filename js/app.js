@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v343";
+  const APP_VERSION = "v344";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -21635,7 +21635,40 @@
     const row = el("settings-admin-row");
     if (!row || adminLinkChecked || !accountCurrentUser || IS_ADMIN_PREVIEW) return;
     adminLinkChecked = true;
-    row.hidden = !(await Sync.isAdmin());
+    const admin = await Sync.isAdmin();
+    row.hidden = !admin;
+    const copyRow = el("settings-copy-real");
+    if (copyRow) copyRow.hidden = !(admin && window.FICHES_CONFIG && window.FICHES_CONFIG.environment === "test");
+  }
+  /* v344 (Q32) : copie de test — recopier les boîtes de la vraie base dans
+     ce compte de test (voir Sync.copyFromRealBase), puis repartir d'un
+     stockage local vide : l'appli se recharge et relit tout du serveur. */
+  const copyRealBtn = el("copy-real-btn");
+  if (copyRealBtn) {
+    copyRealBtn.addEventListener("click", async () => {
+      const pwd = el("copy-real-password");
+      const status = el("copy-real-status");
+      const say = (t) => {
+        if (status) status.textContent = t;
+      };
+      if (!pwd || !pwd.value) return say("Tape d'abord le mot de passe de ton compte réel.");
+      if (!confirm("Remplacer toutes les boîtes de ce compte de test par celles de la vraie appli ?")) return;
+      copyRealBtn.disabled = true;
+      try {
+        const res = await Sync.copyFromRealBase(pwd.value, say);
+        pwd.value = "";
+        await DB.clear();
+        await DB.clearSubjects();
+        await DB.clearFolders();
+        [CALENDAR_EVENTS_KEY, CALENDAR_PENDING_KEY, CURRENT_SUBJECT_KEY].forEach((k) => localStorage.removeItem(k));
+        const n = res.counts;
+        say(`Copié : ${n.subjects} boîtes, ${n.cards} fiches, ${n.folders} dossiers, ${n.calendar_events} évènements. Rechargement…`);
+        setTimeout(() => location.reload(), 1500);
+      } catch (e) {
+        say(String((e && e.message) || e));
+        copyRealBtn.disabled = false;
+      }
+    });
   }
   const checkUpdateBtn = el("check-update-btn");
   const checkUpdateResultEl = el("check-update-result");

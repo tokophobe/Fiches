@@ -166,3 +166,19 @@ verte (en ligne en 1 à 20 minutes selon la charge de GitHub).
   copie de test → on est sur l'appli réelle : ne rien y essayer.
 - Le projet Supabase gratuit se met en pause après une semaine sans
   activité : Supabase → darwin-test → **Restore project** (ou « Resume »).
+
+## Retrouver ses vraies boîtes sur la copie de test (v344)
+
+Sur la copie de test, ouvrir **Réglages** : un administrateur y trouve le
+bloc « Copie de test : mes vraies boîtes ». Taper le mot de passe de son
+compte **réel** (même adresse e-mail que le compte de test), puis
+« Copier mes boîtes de la vraie base ».
+
+- La vraie base est **seulement lue** : rien n'y change.
+- Dans le compte de test, dossiers, boîtes, fiches (avec la progression)
+  et agenda sont **remplacés** par ceux du compte réel, puis l'appli se
+  recharge.
+- Les classes ne sont pas copiées.
+- À refaire quand on veut, par exemple avant d'essayer une nouvelle
+  version.
+
