@@ -589,8 +589,9 @@ testables ainsi.
   par trou) et les 8 boîtes de langues (`1re-langues/`, 28 déc. : (c) = phrase
   à compléter, (d) = sa traduction, autre phrase que (a) si la fiche demande
   déjà une traduction ; « que » mis dans le trou en espagnol, le contrôle
-  d'élision étant fait pour le français). Reste en 1re non scientifique :
-  droit, économie.
+  d'élision étant fait pour le français). 1re STMG relue aussi (28 déc.
+  2026 : 2 boîtes de droit et 2 d'économie plus « régler un litige » ;
+  `1re-stmg/`) : toute la 1re non scientifique est relue.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
