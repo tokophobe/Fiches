@@ -1873,6 +1873,16 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
+**Q32 — Retrouver son environnement réel sur la copie de test.**
+(28 déc. 2026) Le propriétaire hésite à tester sur la copie de test, qui
+n'a ni ses boîtes ni ses classes. Proposition : sur la copie de test
+seulement, un bouton « Copier mes boîtes de la vraie base » (réservé à
+l'administrateur) qui lit, sans rien y changer, ses boîtes, fiches,
+progression et dossiers dans la base réelle et les recopie dans son
+compte de test ; à relancer quand il veut. Les classes (qui touchent
+d'autres comptes) resteraient à part, plus tard si besoin.
+> Réponse :
+
 
 
 
