@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23587 fiches.
+Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23586 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -20,7 +20,7 @@ Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [5e](#5e) | 87 / 87 | 0 | 118 | 1945 |
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
-| [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
+| [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
@@ -1525,7 +1525,7 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
   - [ ] Grandes découvertes et premiers empires coloniaux — *à créer*
   - [ ] Renaissance, humanisme et réformes religieuses — *à créer*
 - [x] L'affirmation de l'État dans le royaume de France — Seconde — Histoire : l'affirmation de l'État dans le royaume de France (17 fiches)
-- [x] Le modèle britannique et son influence — Seconde — Histoire : le modèle britannique et son influence (17 fiches)
+- [x] Le modèle britannique et son influence — Seconde — Histoire : le modèle britannique et son influence (16 fiches)
 - [x] Les Lumières, les sciences et la société d'ordres — l'essentiel — Seconde — Histoire : les Lumières, les sciences et la société d'ordres (17 fiches)
   - [ ] Traites et économie atlantique au XVIIIe siècle — *à créer*
   - [ ] Tensions et crises de l'Ancien Régime — *à créer*

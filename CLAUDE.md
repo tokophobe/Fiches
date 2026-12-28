@@ -592,6 +592,10 @@ testables ainsi.
   d'élision étant fait pour le français). 1re STMG relue aussi (28 déc.
   2026 : 2 boîtes de droit et 2 d'économie plus « régler un litige » ;
   `1re-stmg/`) : toute la 1re non scientifique est relue.
+  2nde : toute l'histoire faite (28 déc. 2026, `2nde-histoire/`, `ajout.py` :
+  termes + 3 fausses réponses de plus par QCM et par trou ; fiche Jefferson
+  en double retirée du modèle britannique) ; suite : géographie, EMC, SES,
+  français, langues de 2nde, puis la terminale.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
