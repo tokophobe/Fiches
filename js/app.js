@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v344";
+  const APP_VERSION = "v345";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2065,8 +2065,8 @@
     // v296 : question poussée (forme d, §4.7) signalée sur la fiche.
     const levelBadge = el("card-level-badge");
     if (levelBadge) {
-      levelBadge.hidden = reviewForm(card) !== "d" && !cbis;
-      levelBadge.textContent = cbis ? "Texte à trous" : "Approfondie";
+      levelBadge.hidden = reviewForm(card) !== "d";
+      levelBadge.textContent = "Approfondie";
     }
     renderReviewCurrentBox(card);
     renderSubjectBarCount();
