@@ -157,13 +157,16 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `.card-forms-filter-btn`, classe `card-forms-all` sur `<body>`, choix
   gardé dans `fiches_card_forms_all`) ; `dmCardFields` (appli) et
   `cardFieldsText` (Darwin Admin, qui charge aussi `card-forms.js`)
-  comparent ces champs (`CardForms.clozeSummary`). Forme (cbis) (v303,
-  essai) : texte à trous sans propositions, entre (c) et (d), règles de
-  (b) ; `ORDER` = a, b, c, cbis, d ; allumée par `CardForms.setCbisEnabled`
-  depuis `loadDevSettings` (réglage `cardForms.cbis`, Darwin Admin →
-  Révision) ; dans `app.js`, sur la fiche normale : `revealState`,
-  `clozeRevealHtml`, `revealNextBlank` (appelé par le toucher de la
-  fiche). Pour ajouter un test sur une
+  comparent ces champs (`CardForms.clozeSummary`). v343 (28 déc. 2026) :
+  la forme (cbis) est remplacée par le texte à trous progressif
+  (`CardForms.clozeFreeFlags` / `nextClozeFree` / `progressiveClozeRating`,
+  mémoire `clozeFree` sur la fiche ; dans `app.js` : blancs `free` de
+  `startCloze`, `freeClozeAction`, `advanceCloze`) ; « cbis » reste dans
+  `ORDER` pour les anciennes fiches (posées en (c)). Complément de réponse
+  en encadré « À retenir aussi » (`.card-more`), `memo-gone` à la fin de
+  l'effet, `showQcmContinue` (2 s de délai). Terme nié : « !terme » dans
+  `keys` (`MemoEffect.keyInfo`, classe `memo-neg`, barré pendant sa mise
+  en avant ; `maj_boites qualite` signale un terme nié sans « ! »). Pour ajouter un test sur une
   autre règle, extraire de la même façon la logique concernée.
 - **Lancer les tests avant chaque livraison.** Quand une règle de la
   spécification change, mettre à jour son test dans la même branche ;

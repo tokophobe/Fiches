@@ -29,19 +29,32 @@
       .toLowerCase();
   }
 
+  /** v343 (remarque du propriétaire, 28 déc. 2026) : un terme précédé de
+   *  « ! » dans le champ `keys` est nié dans la question (« à ne pas
+   *  confondre avec un registre ») : il apparaît barré pendant sa mise en
+   *  avant. Renvoie { text, neg }. */
+  function keyInfo(k) {
+    const raw = String(k || "").trim();
+    const neg = raw.startsWith("!");
+    return { text: neg ? raw.slice(1).trim() : raw, neg };
+  }
+
   /** Termes importants d'une fiche, présents dans sa question (dans
-   *  l'ordre où ils apparaissent dans la question). */
+   *  l'ordre où ils apparaissent dans la question). Chaque terme garde son
+   *  « ! » éventuel (voir keyInfo). */
   function keysFor(card) {
     if (!card || !Array.isArray(card.keys)) return [];
     const q = fold(card.question);
+    const at = (k) => q.indexOf(fold(keyInfo(k).text));
     return card.keys
       .map((k) => String(k || "").trim())
-      .filter((k) => k && q.includes(fold(k)))
-      .sort((a, b) => q.indexOf(fold(a)) - q.indexOf(fold(b)));
+      .filter((k) => keyInfo(k).text && at(k) >= 0)
+      .sort((a, b) => at(a) - at(b));
   }
 
-  /** Découpe `text` en morceaux : { text, key } où key est le rang du
-   *  terme important (0, 1…) ou -1 pour le reste de la question. Les
+  /** Découpe `text` en morceaux : { text, key, neg } où key est le rang du
+   *  terme important (0, 1…) ou -1 pour le reste de la question, et neg
+   *  vrai pour un terme nié (« ! », v343). Les
    *  accents et majuscules ne comptent pas pour trouver un terme ; le
    *  texte rendu est celui de la question. Un terme n'est repéré qu'une
    *  fois (sa première apparition). */
@@ -53,19 +66,22 @@
     if (folded.length !== src.length) return [{ text: src, key: -1 }];
     const marks = [];
     (keys || []).forEach((k, i) => {
-      const f = fold(k);
+      const info = keyInfo(k);
+      const f = fold(info.text);
       if (!f) return;
       const at = folded.indexOf(f);
       if (at < 0) return;
       if (marks.some((m) => at < m.end && at + f.length > m.start)) return;
-      marks.push({ start: at, end: at + f.length, key: i });
+      marks.push({ start: at, end: at + f.length, key: i, neg: info.neg });
     });
     marks.sort((a, b) => a.start - b.start);
     const out = [];
     let pos = 0;
     marks.forEach((m) => {
       if (m.start > pos) out.push({ text: src.slice(pos, m.start), key: -1 });
-      out.push({ text: src.slice(m.start, m.end), key: m.key });
+      const piece = { text: src.slice(m.start, m.end), key: m.key };
+      if (m.neg) piece.neg = true;
+      out.push(piece);
       pos = m.end;
     });
     if (pos < src.length) out.push({ text: src.slice(pos), key: -1 });
@@ -95,7 +111,7 @@
     return t;
   }
 
-  const api = { keysFor, segments, timeline, TIMING, fold };
+  const api = { keysFor, keyInfo, segments, timeline, TIMING, fold };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MemoEffect = api;
 })(typeof window !== "undefined" ? window : globalThis);

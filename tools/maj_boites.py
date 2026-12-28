@@ -498,7 +498,13 @@ def termes_importants(c):
     if re.search(r"\d", q) and re.match(r"\s*[-−]?\d", principale):
         out.append("question de calcul : pas de termes importants")
     for k in keys:
+        # v343 : « !terme » = terme nié dans la question, barré pendant
+        # l'effet ; le « ! » ne compte pas pour les contrôles.
+        nie = k.strip().startswith("!")
+        k = k.strip().lstrip("!").strip()
         kf = sans_accents(k)
+        if not nie and re.search(r"(\bpas|\bsans|\bjamais)\s+(\w+\s+){0,3}$", qf[: qf.find(kf)] if kf in qf else ""):
+            out.append(f"terme nié dans la question : l'écrire « !{k} » pour qu'il soit barré ({k})")
         if kf not in qf:
             out.append(f"terme absent de la question ({k})")
             continue
@@ -514,7 +520,7 @@ def termes_importants(c):
         if commun:
             out.append(f"terme qui est déjà dans la réponse ({k})")
     lettres = lambda t: len(re.findall(r"\w", t))
-    if lettres(" ".join(keys)) > 0.85 * lettres(q):  # Q29 : 0,7 → 0,85
+    if lettres(" ".join(k.lstrip("!") for k in keys)) > 0.85 * lettres(q):  # Q29 : 0,7 → 0,85
         out.append("presque toute la question est en termes importants")
     return out
 

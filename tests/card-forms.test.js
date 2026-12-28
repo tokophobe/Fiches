@@ -98,11 +98,13 @@ test("(c) texte à trous — Vague idée (juste à la 2e tentative) : reste en (
   assert.equal(r.form, "c");
   assert.equal(r.formStreak, 0);
 });
-test("(c) texte à trous — tout juste à la 1re tentative une fois : reste en (c)", () => {
+test("(c) texte à trous — tout juste avec des propositions : reste en (c), même 2 fois (v343)", () => {
   assert.equal(after(CONFUCIUS, "c", GOOD, { formStreak: 0 }).form, "c");
+  assert.equal(after(CONFUCIUS, "c", GOOD, { formStreak: 1 }).form, "c");
 });
-test("(c) texte à trous — tout juste à la 1re tentative 2 fois de suite : passe en (d)", () => {
-  assert.equal(after(CONFUCIUS, "c", GOOD, { formStreak: 1 }).form, "d");
+test("(c) texte à trous — tous les trous sans propositions et retrouvés, 2 fois de suite : passe en (d) (v343)", () => {
+  assert.equal(after(CONFUCIUS, "c", EASY, { formStreak: 0 }).form, "c");
+  assert.equal(after(CONFUCIUS, "c", EASY, { formStreak: 1 }).form, "d");
 });
 
 test("(d) question poussée — Je ne sais pas : retour en (c)", () => {
@@ -138,7 +140,7 @@ test("Sans (c) : de (b), on passe directement en (d), et un échec en (d) ramèn
 });
 test("Sans (d) : (c) est la forme la plus haute, ses réussites la laissent en (c)", () => {
   const noD = Object.assign({}, CONFUCIUS, { q2: "", a2: "" });
-  assert.equal(after(noD, "c", GOOD, { formStreak: 1 }).form, "c");
+  assert.equal(after(noD, "c", EASY, { formStreak: 1 }).form, "c");
 });
 test("(b) seul : comme aujourd'hui, la fiche reste en (b) quelle que soit la note", () => {
   const simple = { question: "Q", answer: "R" };
@@ -321,64 +323,27 @@ test("réponses fausses des trous : une ligne par trou, séparées par « ; » (
   assert.deepEqual(F.parseBlankWrongs("a ; b ; c\n\n d;e;f "), [["a", "b", "c"], ["d", "e", "f"]]);
 });
 
-/* ---------- v303 : forme (cbis), essai du 21 nov. 2026 ----------
-   Le texte à trous sans propositions, entre (c) et (d), réglé dans Darwin
-   Admin. Règles de passage : celles de (b). */
-function withCbis(fn) {
-  F.setCbisEnabled(true);
-  try {
-    fn();
-  } finally {
-    F.setCbisEnabled(false);
-  }
-}
-test("(cbis) : éteinte par défaut, la fiche de Confucius passe de (c) à (d) comme avant", () => {
+/* ---------- v343 : texte à trous progressif (décision du 28 déc. 2026) ---------- */
+test("(cbis) séparée supprimée : aucune fiche ne l'a, une fiche qui y était retombe en (c)", () => {
   assert.equal(F.forms(CONFUCIUS).cbis, false);
-  assert.equal(after(CONFUCIUS, "c", GOOD, { formStreak: 1 }).form, "d");
-});
-test("(cbis) : allumée, toute fiche avec un texte à trous l'a ; sans texte à trous, non", () => {
-  withCbis(() => {
-    assert.equal(F.forms(CONFUCIUS).cbis, true);
-    assert.equal(F.forms(HOUSE).cbis, false);
-  });
-});
-test("(cbis) : (c) réussie 2 fois de suite passe en (cbis)", () => {
-  withCbis(() => assert.equal(after(CONFUCIUS, "c", GOOD, { formStreak: 1 }).form, "cbis"));
-});
-test("(cbis) : Parfaitement passe en (d) ; Je sais 2 fois de suite aussi, une seule fois non", () => {
-  withCbis(() => {
-    assert.equal(after(CONFUCIUS, "cbis", EASY).form, "d");
-    assert.equal(after(CONFUCIUS, "cbis", GOOD).form, "cbis");
-    assert.equal(after(CONFUCIUS, "cbis", GOOD, { formStreak: 1 }).form, "d");
-  });
-});
-test("(cbis) : Je ne sais pas ramène en (c) ; Vague idée reste en (cbis)", () => {
-  withCbis(() => {
-    assert.equal(after(CONFUCIUS, "cbis", AGAIN).form, "c");
-    assert.equal(after(CONFUCIUS, "cbis", HARD).form, "cbis");
-  });
-});
-test("(cbis) : Je ne sais pas en (d) ramène en (cbis)", () => {
-  withCbis(() => assert.equal(after(CONFUCIUS, "d", AGAIN).form, "cbis"));
-});
-test("(cbis) : sans (d), c'est la forme la plus haute", () => {
-  const sansD = Object.assign({}, CONFUCIUS, { q2: "", a2: "" });
-  withCbis(() => assert.equal(after(sansD, "cbis", EASY).form, "cbis"));
-});
-test("(cbis) : une fiche restée en (cbis) retombe en (c) si l'essai est éteint", () => {
   assert.equal(F.currentForm(at(CONFUCIUS, "cbis")), "c");
+  assert.equal(after(CONFUCIUS, "d", AGAIN).form, "c");
 });
-test("jauge (cbis) : fiche complète = 5 cases ; Je sais n'y compte pas Parfaitement", () => {
-  withCbis(() => {
-    const card = at(CONFUCIUS, "cbis", { formRatings: { a: 2, b: 3, c: 2, cbis: 2 } });
-    assert.deepEqual(F.gaugeNotes(card), [3, 3, 3, 2, 0]);
-  });
+test("Texte à trous progressif : au départ, tous les trous ont leurs propositions", () => {
+  assert.deepStrictEqual(F.clozeFreeFlags(CONFUCIUS), CONFUCIUS.cloze.blanks.map(() => false));
+  const n = CONFUCIUS.cloze.blanks.length;
+  assert.deepStrictEqual(F.clozeFreeFlags({ ...CONFUCIUS, clozeFree: [true] }), new Array(n).fill(false), "nombre de trous changé : on repart de zéro");
 });
-test("jauge (cbis) : une fiche déjà en (d) compte sa case (cbis) comme sue", () => {
-  withCbis(() => {
-    const card = at(CONFUCIUS, "d", { formRatings: { a: 2, b: 3, c: 2, d: 3 } });
-    assert.deepEqual(F.gaugeNotes(card), [3, 3, 3, 3, 3]);
-  });
+test("Texte à trous progressif : trouvé du premier coup → sans propositions ; oublié sans propositions → avec", () => {
+  assert.deepStrictEqual(F.nextClozeFree([{ free: false, ok: true }, { free: false, ok: false }, { free: true, ok: true }, { free: true, ok: false }]), [true, false, true, false]);
+});
+test("Texte à trous progressif : la note", () => {
+  const R = (free, ok, right = ok) => ({ free, ok, right });
+  assert.equal(F.progressiveClozeRating([R(true, true), R(true, true)]), 3, "tout sans propositions et retrouvé : Parfaitement");
+  assert.equal(F.progressiveClozeRating([R(false, true), R(true, true)]), 2, "tout juste du premier coup : Je sais");
+  assert.equal(F.progressiveClozeRating([R(false, false, true), R(true, true)]), 1, "juste à la 2e tentative : Vague idée");
+  assert.equal(F.progressiveClozeRating([R(false, true), R(true, false)]), 1, "un mot oublié sans propositions : Vague idée");
+  assert.equal(F.progressiveClozeRating([R(false, false, false), R(true, true)]), 0, "encore faux à la 2e tentative : Je ne sais pas");
 });
 
 // v324 : QCM à 3 à 6 réponses fausses, 3 tirées au hasard (demande du 24 déc. 2026).
