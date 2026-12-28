@@ -597,8 +597,9 @@ testables ainsi.
   en double retirée du modèle britannique), toute la géographie et l'EMC
   (28 déc. ; `2nde-geo/`, `2nde-emc/` ; « France : mobilités » et EMC
   « libertés » réécrites entièrement), les 5 boîtes de SES (`2nde-ses/` ; prix,
-  raisonnement, diplôme-emploi réécrites) ; suite : français, langues de
-  2nde, puis la terminale. Alertes mineures restantes (STMG, 2nde) à faire
+  raisonnement, diplôme-emploi réécrites) et les 5 boîtes de français
+  (`2nde-francais/` ; grammaire : 3 fausses réponses gardées quand il n'y a
+  pas d'autre forme crédible) ; suite : langues de 2nde, puis la terminale. Alertes mineures restantes (STMG, 2nde) à faire
   relire par le propriétaire avant `accepte`.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
