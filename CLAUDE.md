@@ -168,6 +168,12 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `keys` (`MemoEffect.keyInfo`, classe `memo-neg`, barré pendant sa mise
   en avant ; `maj_boites qualite` signale un terme nié sans « ! »). Pour ajouter un test sur une
   autre règle, extraire de la même façon la logique concernée.
+- v346 (après l'incident de la v343 : variable retirée encore utilisée,
+  appli bloquée au démarrage) : GitHub Actions vérifie aussi les noms
+  inconnus (ESLint, règle `no-undef` seulement, `tools/eslint-noms.json`).
+  À lancer avant chaque livraison : `npx --yes eslint@8 --no-eslintrc -c
+  tools/eslint-noms.json js/*.js admin/*.js sw.js` ; ajouter à
+  `globals` tout nouveau module chargé par `<script>`.
 - **Lancer les tests avant chaque livraison.** Quand une règle de la
   spécification change, mettre à jour son test dans la même branche ;
   nommer chaque test en français d'après la règle qu'il vérifie.
@@ -570,6 +576,18 @@ testables ainsi.
   fusionnée, fiche Alsace-Moselle ajoutée) ; questions qui citaient leurs
   propositions réécrites. Toute l'histoire de 1re est relue (dossiers
   `Fiches-contenu/outils/relecture/1re-histoire-*`).
+  Toute la HGGSP de 1re relue (28 déc. 2026, dossiers
+  `Fiches-contenu/outils/relecture/1re-hggsp-*`) : « S'informer » et
+  « États et religions » (brouillons du lot 41) réécrites au format Q29,
+  textes à trous écrits pour « frontières » ; éviter « seul(ement) » dans
+  les fausses réponses (alerte la plus fréquente). EMC de 1re relue aussi
+  (lien social, démocratie et engagement ; `1re-emc/`) et les 8 boîtes de
+  SES (`1re-ses/`, 28 déc. 2026 ; `ajout.py` : 3 fausses réponses de plus
+  par trou) et les 8 boîtes de langues (`1re-langues/`, 28 déc. : (c) = phrase
+  à compléter, (d) = sa traduction, autre phrase que (a) si la fiche demande
+  déjà une traduction ; « que » mis dans le trou en espagnol, le contrôle
+  d'élision étant fait pour le français). Reste en 1re non scientifique :
+  droit, économie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

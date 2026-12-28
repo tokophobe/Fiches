@@ -1,0 +1,15 @@
+{
+  "root": true,
+  "env": { "browser": true, "es2022": true },
+  "parserOptions": { "ecmaVersion": 2022, "sourceType": "script" },
+  "rules": { "no-undef": "error" },
+  "globals": {
+    "module": "readonly", "globalThis": "readonly",
+    "DB": "readonly", "Sync": "readonly", "CardForms": "readonly", "MemoEffect": "readonly",
+    "UserScope": "readonly", "RevisionAlgo": "readonly", "ProfileRules": "readonly",
+    "LibraryRules": "readonly", "PublicationRules": "readonly", "Taxonomy": "readonly",
+    "SettingsModel": "readonly", "Defi": "readonly", "DefiQuestions": "readonly",
+    "LearnLinks": "readonly", "Sounds": "readonly", "VectorArrows": "readonly",
+    "OrgTree": "readonly", "SM2": "readonly", "supabase": "readonly", "XLSX": "readonly"
+  }
+}

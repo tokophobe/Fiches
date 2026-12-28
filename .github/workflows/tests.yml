@@ -17,3 +17,8 @@ jobs:
           node-version: 22
       - name: Tests de l'appli (algorithme, règles)
         run: node --test tests/*.test.js
+      # v346 : un nom utilisé mais défini nulle part (ex. reste de code retiré)
+      # fait planter l'appli au démarrage sans que les tests le voient
+      # (incident de la v343, 28 déc. 2026). ESLint ne vérifie que ce point.
+      - name: Noms inconnus dans le code (appli et Darwin Admin)
+        run: npx --yes eslint@8 --no-eslintrc -c tools/eslint-noms.json js/*.js admin/*.js sw.js
