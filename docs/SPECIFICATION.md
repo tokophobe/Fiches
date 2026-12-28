@@ -1897,6 +1897,20 @@ une classe conditionné à la publication (Code de la consommation
 L212-1), enseignants agents publics (droit de préférence de l'État).
 > Réponse :
 
+**Q33 — Philosophie de terminale : 25 boîtes qui se recoupent.** La
+Librairie a, pour la même notion, une boîte « en détail » (la liberté, l'art,
+la technique, le travail, l'État, la justice, le devoir, la science, la
+vérité, la religion…) et des boîtes plus anciennes qui regroupent trois
+notions (« l'art, la technique et le travail », « la justice, l'État et le
+devoir », « la science, la vérité et la religion »), plus des boîtes
+transversales (citations, repères, auteurs, sujets). 22 réponses se
+retrouvent dans plusieurs boîtes. Proposition (règle 16 : une boîte = un
+chapitre, ni plus ni moins) : garder une boîte par notion, fondre dans
+celle-ci ce que les boîtes regroupées ont en plus, puis retirer les boîtes
+regroupées ; garder les boîtes transversales sans doublons. À décider
+avant de réécrire les 24 boîtes qui restent (415 fiches au total).
+> Réponse :
+
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
 > Réponse (8 nov. 2026) : il y aura certainement des sous-niveaux sous
