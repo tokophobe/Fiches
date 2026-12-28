@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1178 chapitres couverts sur 1227** (96 %), 1487 boîtes, 23594 fiches.
+Mise à jour : 28/12/2026. **1177 chapitres couverts sur 1226** (96 %), 1488 boîtes, 23585 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1178 chapitres couverts sur 1227** (96 %), 1487 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 142 / 144 | 2 | 188 | 3178 |
+| [Terminale](#terminale) | 141 / 143 | 2 | 189 | 3169 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 142 chapitres couverts sur 144, 188 boîtes.
+Lycée — 141 chapitres couverts sur 143, 189 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1878,7 +1878,7 @@ Lycée — 142 chapitres couverts sur 144, 188 boîtes.
 - [x] Chiffrement et nombres premiers — Terminale spé — Maths expertes : chiffrement et nombres premiers (16 fiches)
 - [x] Divisibilité, congruences et PGCD — Terminale — Maths expertes : divisibilité, congruences et PGCD (16 fiches)
 
-### Terminale — Philosophie (28 / 28)
+### Terminale — Philosophie (27 / 27)
 
 - [x] Notions, repères et citations du bac — l'essentiel — Philosophie — Bac : les repères conceptuels essentiels (19 fiches)
   - [x] Citations célèbres et leurs auteurs — Philosophie — Bac : citations célèbres et leurs auteurs (19 fiches)
@@ -1890,7 +1890,6 @@ Lycée — 142 chapitres couverts sur 144, 188 boîtes.
 - [x] Citations clés classées par notion — Terminale — Philosophie : citations clés classées par notion (18 fiches)
 - [x] Les repères conceptuels expliqués — Terminale — Philosophie : les repères conceptuels expliqués (18 fiches)
 - [x] La conscience et l'inconscient en détail — Terminale — Philosophie : la conscience et l'inconscient en détail (17 fiches)
-- [x] La justice, l'État et le devoir — Terminale — Philosophie : la justice, l'État et le devoir (18 fiches)
 - [x] La science, la vérité et la religion — Terminale — Philosophie : la science, la vérité et la religion (17 fiches)
 - [x] Le bonheur et le désir en détail — Terminale — Philosophie : le bonheur et le désir en détail (18 fiches)
 - [x] Le temps en détail — Terminale — Philosophie : le temps en détail (16 fiches)
@@ -1906,10 +1905,12 @@ Lycée — 142 chapitres couverts sur 144, 188 boîtes.
   - [x] La technique : débats modernes — Terminale — Philosophie : la technique, débats modernes (10 fiches)
 - [x] Le travail en détail — l'essentiel — Terminale — Philosophie : le travail, définitions et grands auteurs (11 fiches)
   - [x] Le travail : organisation, critiques et éloges — Terminale — Philosophie : le travail, organisation, critiques et éloges (10 fiches)
-- [x] L'État en détail — Terminale — Philosophie : l'État en détail (17 fiches)
+- [x] L'État en détail — l'essentiel — Terminale — Philosophie : l'État, définitions et grands auteurs (12 fiches)
+  - [x] L'État : critiques et débats — Terminale — Philosophie : l'État, critiques et débats (10 fiches)
 - [x] La justice en détail — l'essentiel — Terminale — Philosophie : la justice, définitions et grands auteurs (13 fiches)
   - [x] La justice : punir et partager — Terminale — Philosophie : la justice, punir et partager (11 fiches)
-- [x] Le devoir en détail — Terminale — Philosophie : le devoir en détail (16 fiches)
+- [x] Le devoir en détail — l'essentiel — Terminale — Philosophie : le devoir, définitions et grands auteurs (11 fiches)
+  - [x] Le devoir : débats et critiques — Terminale — Philosophie : le devoir, débats et critiques (9 fiches)
 - [x] La science en détail — Terminale — Philosophie : la science en détail (16 fiches)
 - [x] La vérité en détail — Terminale — Philosophie : la vérité en détail (15 fiches)
 - [x] Grands auteurs de l'Antiquité à la Renaissance — Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance (17 fiches)

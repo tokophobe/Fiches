@@ -14686,16 +14686,6 @@
        ]
       },
       {
-       "titre": "La justice, l'État et le devoir",
-       "boites": [
-        {
-         "cle": "r37-tle-philo-justice-etat-devoir",
-         "titre": "Terminale — Philosophie : la justice, l'État et le devoir",
-         "fiches": 18
-        }
-       ]
-      },
-      {
        "titre": "La science, la vérité et la religion",
        "boites": [
         {
@@ -14856,8 +14846,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-etat",
-         "titre": "Terminale — Philosophie : l'État en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : l'État, définitions et grands auteurs",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "L'État : critiques et débats",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-etat-critiques",
+           "titre": "Terminale — Philosophie : l'État, critiques et débats",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14888,8 +14890,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-devoir",
-         "titre": "Terminale — Philosophie : le devoir en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : le devoir, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le devoir : débats et critiques",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-devoir-debats",
+           "titre": "Terminale — Philosophie : le devoir, débats et critiques",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
