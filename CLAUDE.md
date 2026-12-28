@@ -583,7 +583,11 @@ testables ainsi.
   les fausses réponses (alerte la plus fréquente). EMC de 1re relue aussi
   (lien social, démocratie et engagement ; `1re-emc/`) et les 8 boîtes de
   SES (`1re-ses/`, 28 déc. 2026 ; `ajout.py` : 3 fausses réponses de plus
-  par trou). Reste en 1re non scientifique : langues, droit, économie.
+  par trou) et les 8 boîtes de langues (`1re-langues/`, 28 déc. : (c) = phrase
+  à compléter, (d) = sa traduction, autre phrase que (a) si la fiche demande
+  déjà une traduction ; « que » mis dans le trou en espagnol, le contrôle
+  d'élision étant fait pour le français). Reste en 1re non scientifique :
+  droit, économie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions
