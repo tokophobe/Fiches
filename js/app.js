@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v341";
+  const APP_VERSION = "v342";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5179,17 +5179,18 @@
   }
   function cardSectionsHtml(card, full) {
     const f = CardForms.forms(card || {});
-    const top = f.d ? "d" : "b";
+    const top = f.d ? "d" : f.b ? "b" : "c";
     const sec = (form, label, body) =>
       `<div class="card-sec card-sec--${form}${form === top ? "" : " card-sec--extra"}"><span class="card-sec-label">${label}</span>${body}</div>`;
     // La question d'abord, puis ses réponses fausses (QCM) : le QCM pose
-    // la même question.
-    let html = sec(
+    // la même question. v342 : une fiche-liste de méthode (règle 17) n'a ni
+    // question simple ni QCM ; on ne montre que ses formes (c) et (d).
+    let html = !f.b ? "" : sec(
       "b",
       "Question",
       `<p class="card-row-q">${cardRowQuestionHtml(card)}</p><p class="card-row-a${full ? "" : " library-card-answer--cut"}">${full ? answerWithMoreHtml(card) : escapeHtml(card.answer || "")}</p>`
     );
-    if (full && CardForms.hasQcmWrongs(card.wrongs)) html += sec("a", "QCM — réponses fausses", qcmWrongsListHtml(cardWrongs(card)));
+    if (full && f.a) html += sec("a", "QCM — réponses fausses", qcmWrongsListHtml(cardWrongs(card)));
     if (full && f.c) {
       const blanks = card.cloze.blanks;
       const sentence = CardForms.clozeSegments(card.cloze.text)
@@ -5201,12 +5202,13 @@
       html += sec("c", "Texte à trous", `<p class="card-row-cloze">${sentence}</p><ul class="card-row-wrongs-list">${wrongs}</ul>`);
     }
     if (full && f.d) html += sec("d", "Question poussée", `<p class="card-row-q">${escapeHtml(card.q2)}</p><p class="card-row-a">${escapeHtml(card.a2)}</p>`);
+    else if (!f.b && f.d) html += sec("d", "Question poussée", `<p class="card-row-q">${escapeHtml(card.q2)}</p><p class="card-row-a library-card-answer--cut">${escapeHtml(card.a2)}</p>`);
     return `<div class="card-secs"><div class="card-secs-in">${html}</div></div>`;
   }
   /** La fiche a-t-elle d'autres formes que celle affichée par défaut ? */
   function cardHasExtraForms(card) {
     const f = CardForms.forms(card || {});
-    return f.a || f.c || f.d;
+    return f.b ? f.a || f.c || f.d : f.c && f.d;
   }
   /* v302 : bouton filtre « toutes les formes », commun aux listes de
      fiches ; le choix est retenu sur cet appareil. */

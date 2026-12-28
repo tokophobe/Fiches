@@ -508,6 +508,11 @@ testables ainsi.
   Q31 (27 déc. 2026) : `bac-francais-methodologie` devient « 1ère — Français :
   méthode du commentaire » (12 doublons retirés, 11 fiches) ; tout le
   français de 1re est relu (`Fiches-contenu/outils/relecture/1re-francais-*`).
+  Remarques du 28 déc. 2026 → règles 18 (boîtes de méthode : seulement ce
+  qui sert à faire l'exercice) et 19 (figures de style : exemple en (a)/(b),
+  définition en (c)/(d), alertes « réponse hors trous » acceptées par
+  `accepte-rappel`) ; v342 : `cardSectionsHtml` ne montre pas de forme (b)
+  pour une fiche-liste.
   26 déc. 2026 (demande du propriétaire : « à terme
   toutes les boîtes auront l'animation et les 6 fausses réponses ») : 12
   boîtes de 1re faites (190 fiches : les 7 boîtes non scientifiques qui
