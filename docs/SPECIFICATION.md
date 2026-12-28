@@ -1909,7 +1909,7 @@ chapitre, ni plus ni moins) : garder une boîte par notion, fondre dans
 celle-ci ce que les boîtes regroupées ont en plus, puis retirer les boîtes
 regroupées ; garder les boîtes transversales sans doublons. À décider
 avant de réécrire les 24 boîtes qui restent (415 fiches au total).
-> Réponse : fondre puis retirer (28 déc. 2026) — une boîte par notion ; ce que les 3 boîtes regroupées ont en plus passe dans les boîtes « en détail », puis elles sont retirées ; boîtes transversales gardées sans doublons.
+> Réponse : fondre puis retirer (28 déc. 2026) — une boîte par notion ; ce que les 3 boîtes regroupées ont en plus passe dans les boîtes « en détail », puis elles sont retirées ; boîtes transversales gardées sans doublons. Une notion qui dépasse alors 15 à 16 fiches est découpée en deux boîtes (par exemple « définitions et grands auteurs » / « débats modernes »), sans rien perdre (choix du propriétaire, 28 déc. 2026).
 
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
