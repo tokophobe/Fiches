@@ -602,8 +602,9 @@ testables ainsi.
   pas d'autre forme crédible) ; langues (`2nde-langues/`) : anglais
   générations, vocabulaire des axes et grammaire (textes à trous remis en
   contexte), espagnol ville, espagnol passé, allemand grammaire, italien,
-  anglais travail et allemand générations faits ; restent espagnol trabajo et
-  vocabulaire des axes (sans textes à trous, à écrire) ; puis la terminale.
+  anglais travail, allemand générations, espagnol trabajo et vocabulaire
+  des axes (textes à trous écrits) faits : toute la 2nde non scientifique est
+  relue ; suite : maths et sciences de 2nde, ou la terminale.
   Conjugaisons : 3 fausses réponses gardées dans les trous quand les autres
   formes ne seraient pas crédibles. Alertes mineures restantes (STMG, 2nde) à faire
   relire par le propriétaire avant `accepte`.
