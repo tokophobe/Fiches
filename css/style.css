@@ -9385,6 +9385,12 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
   border-radius: 8px;
 }
 #flip-card.memo-revealed .tap-hint { visibility: hidden; }
+/* v346 (remarque du propriétaire) : la réponse juste sous la question,
+   sans grand blanc entre les deux. */
+#flip-card.memo-revealed #question-text { flex: 0 1 auto; }
+#flip-card.memo-revealed .memo-answer { margin-top: 2px; }
+.memo-continue { position: absolute; right: 14px; bottom: 14px; z-index: 6; }
+.memo-continue[hidden] { display: none; }
 .rating-row.is-memo-busy { pointer-events: none; opacity: 0.6; }
 
 /* v331 : flèche des vecteurs dessinée par l'appli (js/vector-arrows.js) —

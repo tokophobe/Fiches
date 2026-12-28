@@ -1261,6 +1261,10 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      dans les termes importants : il apparaît **barré pendant sa mise en
      avant**, et seulement à ce moment. On ne met pas « ne pas confondre
      avec » en avant (trop d'éléments).
+   - **Groupe nominal entier** (remarques du 28 déc. 2026, suites) : le
+     terme sur lequel porte la question reste entier (« suite arithmétique »,
+     pas « arithmétique » seul) ; si la réponse répète ce mot, reformuler la
+     réponse plutôt que couper le terme.
    - Le contrôle automatique signale un terme nié sans « ! », un terme de plus de 6 mots, un mot
      déjà dans la réponse, des termes qui couvrent presque toute la
      question et une question de calcul avec des termes. Ces alertes ne
@@ -1979,6 +1983,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v346 | 28 déc. 2026 | Remarques du propriétaire sur l'effet de mémorisation (forme (b)) : la réponse apparaît juste sous la question, sans grand blanc ; le complément « À retenir aussi » reste visible mais flou pendant l'animation et devient net à la fin, après la réponse ; avec un complément, plus de passage automatique à la fiche suivante : bouton « Continuer » (après 2 secondes). Tests automatiques : contrôle des noms inconnus dans le code (après la panne de la v343). |
 | v345 | 28 déc. 2026 | Correction urgente : depuis la v343, l'appli ne démarrait plus quand une révision reprenait à l'ouverture (reste de l'ancienne forme (cbis) dans l'affichage de la question). Autre correction : pendant la copie des vraies boîtes sur la copie de test, les avis de suppression envoyés en direct par le serveur faisaient une erreur dans l'appli (sans conséquence) ; ils sont maintenant ignorés. |
 | v344 | 28 déc. 2026 | Copie de test (Q32) : dans les Réglages de la copie de test, un administrateur peut « Copier ses boîtes de la vraie base » — dossiers, boîtes, fiches avec leur progression et agenda sont lus dans la vraie base (sans rien y changer) et remplacent ceux de son compte de test ; les classes ne sont pas copiées. |
 | v343 | 28 déc. 2026 | Texte à trous progressif (§4.7) : un trou trouvé du premier coup est posé ensuite sans propositions (« Voir le mot », puis « Je le savais / Je ne le savais pas ») ; tous les trous retrouvés sans aide 2 fois de suite → question poussée. La forme (cbis) et son interrupteur disparaissent. Complément de réponse plus visible : encadré « À retenir aussi » sous la réponse (il la rejoint à la fin de l'animation) ; avec un complément, « Continuer » n'apparaît qu'après 2 secondes. Effet de mémorisation : un terme nié dans la question (« à ne pas confondre avec un registre ») est barré pendant sa mise en avant (§5.7 règle 13) ; 5 fiches marquées. |

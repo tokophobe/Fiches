@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v345";
+  const APP_VERSION = "v346";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5003,7 +5003,11 @@
     // l'évaluation, puis la fiche suivante.
     if (isMemoNormalCard(currentCard) && memoRevealCardId === currentCard.id) {
       ratingRowEl.classList.add("is-memo-busy");
-      await playMemoEffect({
+      // v346 (remarque du propriétaire) : avec un complément, pas de fiche
+      // suivante automatique — « Continuer » une fois le complément lu.
+      const hasMore = !!document.querySelector("#memo-answer-text .memo-answer-more");
+      const cardId = currentCard.id;
+      const ok = await playMemoEffect({
         questionEl: questionTextEl,
         text: reviewQuestion(currentCard),
         keys: memoKeysFor(currentCard),
@@ -5011,7 +5015,9 @@
         fadeEls: [document.querySelector("#flip-card .card-face--question > .card-label")],
         laterEls: [document.querySelector("#memo-answer-text .memo-answer-more")],
         outEl: flipCardEl,
+        keepAtEnd: hasMore,
       });
+      if (ok && hasMore && currentCard && currentCard.id === cardId) await waitMemoContinue(cardId);
       ratingRowEl.classList.remove("is-memo-busy");
     }
     await rateCurrentCard(rating);
@@ -5495,7 +5501,9 @@
         .map((sg) => (sg.key >= 0 ? `<span class="memo-key${sg.neg ? " memo-neg" : ""}" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
         .join("");
       const later = (laterEls || []).filter(Boolean);
-      const others = (fadeEls || []).filter(Boolean).concat(later);
+      // v346 (remarque du propriétaire, 28 déc. 2026) : le complément reste
+      // visible mais flou pendant l'effet, et redevient net à la fin.
+      const others = (fadeEls || []).filter(Boolean);
       const steps = MemoEffect.timeline(keys.length);
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
@@ -5507,6 +5515,7 @@
             questionEl.classList.add("memo-run");
             if (answerEl) answerEl.classList.add("memo-soft");
             others.forEach((n) => n.classList.add("memo-fade"));
+            later.forEach((n) => n.classList.add("memo-soft"));
           } else if (st.step === "key") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             const k = questionEl.querySelector(`.memo-key[data-k="${st.index}"]`);
@@ -5521,7 +5530,7 @@
             // v343 : avec un complément à lire, les fausses réponses et les
             // consignes estompées laissent leur place : il rejoint la réponse.
             if (keepAtEnd) (fadeEls || []).filter(Boolean).forEach((n) => n.classList.add("memo-gone"));
-            later.forEach((n) => n.classList.remove("memo-fade"));
+            later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
           } else if (st.step === "end") {
@@ -5540,8 +5549,27 @@
       at(steps[steps.length - 1].at + 50, () => clearInterval(guard));
     });
   }
+  /** v346 : forme (b) avec complément — « Continuer » sous la fiche (après
+   *  2 secondes, comme pour le QCM) ; résout quand l'élève l'a touché. */
+  function waitMemoContinue(cardId) {
+    const btn = el("memo-continue");
+    if (!btn) return Promise.resolve();
+    return new Promise((resolve) => {
+      const t = setTimeout(() => {
+        if (currentCard && currentCard.id === cardId) btn.hidden = false;
+      }, QCM_CONTINUE_DELAY_MS);
+      btn.onclick = () => {
+        clearTimeout(t);
+        btn.hidden = true;
+        btn.onclick = null;
+        resolve();
+      };
+    });
+  }
   /** Remet la fiche dans son état normal (fiche suivante, annulation). */
   function resetMemoEffect() {
+    const mc = el("memo-continue");
+    if (mc) mc.hidden = true;
     memoEffectToken++;
     document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone"));
     const ma = el("memo-answer-text");
