@@ -14866,8 +14866,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-justice",
-         "titre": "Terminale — Philosophie : la justice en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la justice, définitions et grands auteurs",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La justice : punir et partager",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-justice-punir-partager",
+           "titre": "Terminale — Philosophie : la justice, punir et partager",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },

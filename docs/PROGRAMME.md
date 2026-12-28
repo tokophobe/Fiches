@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1178 chapitres couverts sur 1227** (96 %), 1486 boîtes, 23586 fiches.
+Mise à jour : 28/12/2026. **1178 chapitres couverts sur 1227** (96 %), 1487 boîtes, 23594 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1178 chapitres couverts sur 1227** (96 %), 1486 bo�
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1241 |
 | [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 142 / 144 | 2 | 187 | 3170 |
+| [Terminale](#terminale) | 142 / 144 | 2 | 188 | 3178 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1842,7 +1842,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 142 chapitres couverts sur 144, 187 boîtes.
+Lycée — 142 chapitres couverts sur 144, 188 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1907,7 +1907,8 @@ Lycée — 142 chapitres couverts sur 144, 187 boîtes.
 - [x] Le travail en détail — l'essentiel — Terminale — Philosophie : le travail, définitions et grands auteurs (11 fiches)
   - [x] Le travail : organisation, critiques et éloges — Terminale — Philosophie : le travail, organisation, critiques et éloges (10 fiches)
 - [x] L'État en détail — Terminale — Philosophie : l'État en détail (17 fiches)
-- [x] La justice en détail — Terminale — Philosophie : la justice en détail (16 fiches)
+- [x] La justice en détail — l'essentiel — Terminale — Philosophie : la justice, définitions et grands auteurs (13 fiches)
+  - [x] La justice : punir et partager — Terminale — Philosophie : la justice, punir et partager (11 fiches)
 - [x] Le devoir en détail — Terminale — Philosophie : le devoir en détail (16 fiches)
 - [x] La science en détail — Terminale — Philosophie : la science en détail (16 fiches)
 - [x] La vérité en détail — Terminale — Philosophie : la vérité en détail (15 fiches)
