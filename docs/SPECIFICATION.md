@@ -1873,22 +1873,6 @@ la Terminale** et les boîtes toutes prêtes qui le couvrent.
 > Décisions à prendre ou incohérences repérées. Répondez directement
 > sous chaque question ; Claude reportera la réponse dans les règles.
 
-**Q32 — Retrouver son environnement réel sur la copie de test.**
-(28 déc. 2026) Le propriétaire hésite à tester sur la copie de test, qui
-n'a ni ses boîtes ni ses classes. Proposition : sur la copie de test
-seulement, un bouton « Copier mes boîtes de la vraie base » (réservé à
-l'administrateur) qui lit, sans rien y changer, ses boîtes, fiches,
-progression et dossiers dans la base réelle et les recopie dans son
-compte de test ; à relancer quand il veut. Les classes (qui touchent
-d'autres comptes) resteraient à part, plus tard si besoin.
-> Réponse :
-
-
-
-
-
-
-
 **Q17 — Relecture du texte de licence par un juriste.** Une première
 analyse a été reçue le 11 nov. 2026 (résumé et propositions :
 `docs/brouillon-licence-publication.md`, §5). Reste à faire valider par
@@ -1925,6 +1909,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q32 — Retrouver son environnement réel sur la copie de test | Oui (28 déc. 2026) : sur la copie de test, bouton « Copier mes boîtes de la vraie base » (administrateur) ; la vraie base est seulement lue, le compte de test est remplacé ; classes non copiées. | v344 ; Réglages (copie de test) |
 | Texte à trous progressif et complément (28 déc. 2026) | Trou sans propositions : toucher pour voir, puis s'évaluer ; passage après 1 bonne réponse, retour après 1 oubli ; (cbis) remplacée ; complément en encadré avec « Continuer » retardé de 2 s. | v343 ; §4.7 |
 | Q31 — Boîtes de méthode de français (1re) | Fiches-listes gardées, posées seulement en texte à trous et question poussée (règle 17). La boîte « Méthodes : commentaire, dissertation, oral » devient « Méthode du commentaire » : ses 12 doublons sont retirés, 6 fiches ajoutées (27 déc. 2026). | v341 ; §5.7 règle 17 |
 | Q30 — Six réponses fausses pour les trous d'un texte à trous | Oui (27 déc. 2026) : de 3 à 6 par trou, 3 tirées au hasard ; une fausse réponse choisie est écartée des 2 textes à trous suivants de la fiche. | v340 ; §5.7 règle 14 |
@@ -1994,6 +1979,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v344 | 28 déc. 2026 | Copie de test (Q32) : dans les Réglages de la copie de test, un administrateur peut « Copier ses boîtes de la vraie base » — dossiers, boîtes, fiches avec leur progression et agenda sont lus dans la vraie base (sans rien y changer) et remplacent ceux de son compte de test ; les classes ne sont pas copiées. |
 | v343 | 28 déc. 2026 | Texte à trous progressif (§4.7) : un trou trouvé du premier coup est posé ensuite sans propositions (« Voir le mot », puis « Je le savais / Je ne le savais pas ») ; tous les trous retrouvés sans aide 2 fois de suite → question poussée. La forme (cbis) et son interrupteur disparaissent. Complément de réponse plus visible : encadré « À retenir aussi » sous la réponse (il la rejoint à la fin de l'animation) ; avec un complément, « Continuer » n'apparaît qu'après 2 secondes. Effet de mémorisation : un terme nié dans la question (« à ne pas confondre avec un registre ») est barré pendant sa mise en avant (§5.7 règle 13) ; 5 fiches marquées. |
 | v342 | 28 déc. 2026 | Page d'une boîte : une fiche-liste de méthode ne montre que son texte à trous et sa question poussée. Contenu (règles 18 et 19) : fiches sans utilité pour l'exercice retirées des boîtes de méthode de français, définitions des figures de style ajoutées en texte à trous et question poussée. |
 | v341 | 27 déc. 2026 | Fiches-listes de méthode : posées seulement en texte à trous (un trou par étape) puis en question poussée (règle 17) ; 11 fiches converties dans « Méthode et outils de la dissertation » et « Réussir l'oral ». |

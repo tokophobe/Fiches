@@ -378,7 +378,12 @@ Netlify (`netlify.toml`) publie chaque demande de fusion à une adresse
 (`tcyvrkiccmlozwkvhpul`), avec un bandeau « VERSION DE TEST ». La base
 RÉELLE (`pyqffmweflicfpbniroz`) sert partout ailleurs. Une migration SQL
 s'exécute d'abord dans la base de test, puis dans la réelle, et doit
-**toujours** être enregistrée dans `supabase/`.
+**toujours** être enregistrée dans `supabase/`. v344 (Q32) : sur la
+copie de test, Réglages → « Copier mes boîtes de la vraie base »
+(administrateur ; `Sync.copyFromRealBase`, `FICHES_CONFIG.realBase`) lit
+le compte réel (folders, subjects, cards, calendar_events) et remplace le
+compte de test ; à ajouter à `COPY_TABLES` (`js/sync.js`) toute nouvelle
+table de données personnelles.
 ⚠ Constat du 4 nov. 2026 : des scripts exécutés sur la base réelle
 (`round69`, `71`, `76`, `77`, `79`, `80`, `82`…) manquent au dépôt. La
 structure de référence est l'export de la base réelle

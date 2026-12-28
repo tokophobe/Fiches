@@ -129,6 +129,15 @@ const DB = {
     return subject;
   },
 
+  /** v344 (Q32) : vide les boîtes (copie de test, avant rechargement). */
+  async clearSubjects() {
+    await withStoreIn(SUBJECT_STORE, "readwrite", (store) => store.clear());
+  },
+
+  async clearFolders() {
+    await withStoreIn(FOLDER_STORE, "readwrite", (store) => store.clear());
+  },
+
   async removeSubject(id) {
     await withStoreIn(SUBJECT_STORE, "readwrite", (store) => store.delete(id));
   },

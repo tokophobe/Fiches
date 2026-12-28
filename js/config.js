@@ -38,6 +38,9 @@
     supabaseAnonKey: cfg.supabaseAnonKey,
     environment: isReal ? "real" : "test",
   };
+  // v344 (Q32) : sur la copie de test seulement, adresse de la base réelle,
+  // pour « Copier mes boîtes de la vraie base » (lecture seule là-bas).
+  if (!isReal) window.FICHES_CONFIG.realBase = { url: REAL.supabaseUrl, key: REAL.supabaseAnonKey };
   if (!isReal) {
     // Bandeau « VERSION DE TEST », pour ne jamais confondre les deux.
     try {
