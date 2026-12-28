@@ -13048,7 +13048,7 @@
         {
          "cle": "maths-derivees",
          "titre": "Maths — Dérivation : nombre dérivé et dérivées usuelles",
-         "fiches": 14
+         "fiches": 11
         }
        ],
        "sousthemes": [
@@ -13088,7 +13088,7 @@
           {
            "cle": "maths-derivees-operations-variations",
            "titre": "Maths — Dérivation : opérations et variations",
-           "fiches": 20
+           "fiches": 18
           }
          ]
         }

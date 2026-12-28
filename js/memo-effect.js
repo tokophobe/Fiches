@@ -91,8 +91,46 @@
   /** Minutage (millisecondes) pour n termes importants : effacement du
    *  reste, puis chaque terme, puis la réponse, puis retour du reste de la
    *  question, puis disparition. */
-  const TIMING = { fade: 1200, perKey: 1100, answer: 1200, restore: 1300, hold: 500, out: 450 };
-  function timeline(nKeys) {
+  const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, out: 450 };
+
+  /** v348 (remarque du propriétaire, 28 déc. 2026) : réponse faite de
+   *  plusieurs éléments (« France, Royaume-Uni, Russie », « … et … ») :
+   *  morceaux { text, part } où part est le rang de l'élément (0, 1…) ou
+   *  -1 pour les séparateurs. Une réponse simple donne un seul élément.
+   *  On ne découpe que de vraies listes : 2 à 6 éléments courts (5 mots au
+   *  plus), sans parenthèse ni deux-points. */
+  function answerParts(text) {
+    const src = String(text || "").trim();
+    const whole = [{ text: src, part: 0 }];
+    if (!src || /[():;]/.test(src)) return whole;
+    const pieces = src.split(/(,\s+|\s+et\s+)/);
+    const items = pieces.filter((_, i) => i % 2 === 0);
+    if (items.length < 2 || items.length > 6) return whole;
+    if (items.some((x) => !x.trim() || x.trim().split(/\s+/).length > 5)) return whole;
+    // Pas de liste quand un élément est une précision (« Waterloo, le 18
+    // juin 1815 », « Vers le haut, avec un minimum ») : chiffres ou mot de
+    // liaison en tête d'élément.
+    if (/\d/.test(src) || /[«»…+]|[.!?]$/.test(src)) return whole;
+    // Éléments courts (3 mots au plus) et sans complément du nom au milieu
+    // (« dépendant d'un centre », « l'influence de l'hérédité »).
+    if (items.some((x) => x.trim().split(/\s+/).length > 3 || /\s(?:de|des|du|d['’])/.test(x.trim()))) return whole;
+    const liaison = /^(?:avec|sans|comme|après|avant|aussi|mais|donc|puis|surtout|même|non|oui|pour|par|dans|en|vers|sur|sous|selon|car|si)\b/i;
+    if (items.some((x) => liaison.test(x.trim()))) return whole;
+    // Sans virgule, « et » ne sépare que deux noms courts (3 mots au plus,
+    // majuscule ou article en tête) : « L'Assemblée nationale et le Sénat »,
+    // pas « Un accord entre syndicats et employeurs ».
+    const debutNom = /^(?:[A-ZÀ-ÖØ-Þ]|(?:le|la|les|l['’]|un|une|des|du)\b)/;
+    if (!/,/.test(src) && !items.every((x) => debutNom.test(x.trim()) && x.trim().split(/\s+/).length <= 3)) return whole;
+    let k = 0;
+    return pieces.map((x, i) => (i % 2 === 0 ? { text: x, part: k++ } : { text: x, part: -1 }));
+  }
+
+  /** Nombre d'éléments de la réponse (1 si ce n'est pas une liste). */
+  function partCount(text) {
+    return answerParts(text).filter((p) => p.part >= 0).length;
+  }
+
+  function timeline(nKeys, nParts) {
     const t = [];
     let at = 0;
     t.push({ step: "fade", at });
@@ -103,6 +141,13 @@
     }
     t.push({ step: "answer", at });
     at += TIMING.answer;
+    // v348 : puis chaque élément d'une réponse en liste, l'un après l'autre.
+    if (nParts > 1) {
+      for (let i = 0; i < nParts; i++) {
+        t.push({ step: "part", index: i, at });
+        at += TIMING.perPart;
+      }
+    }
     t.push({ step: "restore", at });
     at += TIMING.restore + TIMING.hold;
     t.push({ step: "out", at });
@@ -111,7 +156,7 @@
     return t;
   }
 
-  const api = { keysFor, keyInfo, segments, timeline, TIMING, fold };
+  const api = { keysFor, keyInfo, segments, answerParts, partCount, timeline, TIMING, fold };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MemoEffect = api;
 })(typeof window !== "undefined" ? window : globalThis);

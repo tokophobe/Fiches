@@ -1261,6 +1261,10 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      dans les termes importants : il apparaît **barré pendant sa mise en
      avant**, et seulement à ce moment. On ne met pas « ne pas confondre
      avec » en avant (trop d'éléments).
+   - **Pas de classe dans les questions** (remarque du 28 déc. 2026) : jamais
+     « Terminale : » ni « en terminale » dans une question : la réponse ne
+     dépend pas de la classe, et une notion d'une autre classe va dans la
+     boîte de cette classe.
    - **Groupe nominal entier** (remarques du 28 déc. 2026, suites) : le
      terme sur lequel porte la question reste entier (« suite arithmétique »,
      pas « arithmétique » seul) ; si la réponse répète ce mot, reformuler la
@@ -1983,6 +1987,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 | — | 22 déc. 2026 | Contenu seulement : plus d'applications numériques dans les formes (c) et (d) ; 41 textes à trous réécrits (maths, chimie, physique, SES, SNT) : la règle seule, et une question (d) qui demande plus que la question (b). |
 | — | 25 déc. 2026 | Contenu : règle « le cas général plutôt qu'une valeur, et des formes liées » (§5.7 règle 11), tirée des remarques du propriétaire sur la boîte « Nombre dérivé et tangente » ; 4 fiches de cette boîte reprises (sécante avec son contexte, f'(x) de la fonction carré et de la fonction inverse, tangente à la parabole en a) ; lots 39 et 40 (maths et physique de 1re, 127 fiches). |
 | — | 24 déc. 2026 | Contenu : règles d'écriture des termes importants (§5.7 règle 13), tirées des remarques du propriétaire ; termes des 7 boîtes d'essai réécrits (113 fiches, plus de termes sur les 2 questions de calcul) ; contrôle automatique ajouté. |
+| v348 | 28 déc. 2026 | Effet de mémorisation (remarque du propriétaire) : quand la réponse est une liste courte (« France, Royaume-Uni, Russie », « L'Assemblée nationale et le Sénat », une conjugaison), chaque élément est mis en avant à son tour après la réponse. Contenu : plus aucune question ne cite la classe (« Terminale : », « En terminale ») ; dans les deux boîtes de dérivation de 1re, les fiches de terminale déjà couvertes par les boîtes de terminale (ln, ln(u), sin, cos, e^u) sont retirées. |
 | v347 | 28 déc. 2026 | Correction (remarque du propriétaire) : en forme (b) avec complément, l'étiquette « Question » disparaissait à la fin de l'animation et toute la fiche remontait sous le trait bleu ; elle reste maintenant à sa place. |
 | v346 | 28 déc. 2026 | Remarques du propriétaire sur l'effet de mémorisation (forme (b)) : la réponse apparaît juste sous la question, sans grand blanc ; le complément « À retenir aussi » reste visible mais flou pendant l'animation et devient net à la fin, après la réponse ; avec un complément, plus de passage automatique à la fiche suivante : bouton « Continuer » (après 2 secondes). Tests automatiques : contrôle des noms inconnus dans le code (après la panne de la v343). |
 | v345 | 28 déc. 2026 | Correction urgente : depuis la v343, l'appli ne démarrait plus quand une révision reprenait à l'ouverture (reste de l'ancienne forme (cbis) dans l'affichage de la question). Autre correction : pendant la copie des vraies boîtes sur la copie de test, les avis de suppression envoyés en direct par le serveur faisaient une erreur dans l'appli (sans conséquence) ; ils sont maintenant ignorés. |

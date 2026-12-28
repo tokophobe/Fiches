@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23592 fiches.
+Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23587 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -21,7 +21,7 @@ Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 bo�
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
-| [Première](#première) | 92 / 102 | 10 | 116 | 1900 |
+| [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
 | [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
@@ -1645,11 +1645,11 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Le second degré — 1ère spé Maths — Le second degré (17 fiches)
 - [x] Suites arithmétiques et géométriques — l'essentiel — 1ère spé Maths — Suites arithmétiques et géométriques (18 fiches)
   - [x] Modes de génération, sens de variation et algorithmes — 1ère spé Maths — Suites : modes de génération, sens de variation et algorithmes (16 fiches)
-- [x] Dérivation — l'essentiel — Maths — Dérivation : nombre dérivé et dérivées usuelles (14 fiches)
+- [x] Dérivation — l'essentiel — Maths — Dérivation : nombre dérivé et dérivées usuelles (11 fiches)
   - [x] Nombre dérivé et tangente — 1ère spé Maths — Nombre dérivé et tangente (16 fiches)
   - [x] Opérations sur les dérivées — 1ère spé Maths — Opérations sur les dérivées et dérivée de x ↦ g(ax + b) (17 fiches)
   - [x] Variations et extremums — 1ère spé Maths — Dérivation : variations et extremums (15 fiches)
-  - [x] Opérations sur les dérivées et variations — Maths — Dérivation : opérations et variations (20 fiches)
+  - [x] Opérations sur les dérivées et variations — Maths — Dérivation : opérations et variations (18 fiches)
 - [x] La fonction exponentielle — 1ère spé Maths — La fonction exponentielle (16 fiches)
 - [x] Cercle trigonométrique, radian, cosinus et sinus — 1ère spé Maths — Cercle trigonométrique, radian, cosinus et sinus (18 fiches)
 - [x] Le produit scalaire — l'essentiel — 1ère spé Maths — Le produit scalaire (15 fiches)

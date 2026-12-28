@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v347";
+  const APP_VERSION = "v348";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5504,7 +5504,14 @@
       // v346 (remarque du propriétaire, 28 déc. 2026) : le complément reste
       // visible mais flou pendant l'effet, et redevient net à la fin.
       const others = (fadeEls || []).filter(Boolean);
-      const steps = MemoEffect.timeline(keys.length);
+      // v348 : réponse en liste — chaque élément mis en avant à son tour.
+      const answerTextEl = answerEl ? answerEl.querySelector(".qcm-text") || answerEl : null;
+      const parts = answerTextEl ? MemoEffect.answerParts(answerTextEl.textContent) : [];
+      const nParts = parts.filter((p) => p.part >= 0).length;
+      if (nParts > 1 && answerTextEl.children.length === 0) {
+        answerTextEl.innerHTML = parts.map((p) => (p.part >= 0 ? `<span class="memo-apart" data-p="${p.part}">${escapeHtml(p.text)}</span>` : escapeHtml(p.text))).join("");
+      }
+      const steps = MemoEffect.timeline(keys.length, nParts > 1 && answerTextEl.querySelector(".memo-apart") ? nParts : 1);
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
       steps.forEach((st) => {
@@ -5523,7 +5530,13 @@
           } else if (st.step === "answer") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             if (answerEl) answerEl.classList.remove("memo-soft");
+            if (answerTextEl && answerTextEl.querySelector(".memo-apart")) answerTextEl.classList.add("memo-arun");
+          } else if (st.step === "part") {
+            answerTextEl.querySelectorAll(".memo-apart.is-on").forEach((n) => n.classList.remove("is-on"));
+            const pEl = answerTextEl.querySelector(`.memo-apart[data-p="${st.index}"]`);
+            if (pEl) pEl.classList.add("is-on");
           } else if (st.step === "restore") {
+            if (answerTextEl) answerTextEl.classList.remove("memo-arun");
             // Le reste de la question réapparaît progressivement, avec le
             // complément de réponse.
             questionEl.classList.remove("memo-run");
@@ -5575,7 +5588,7 @@
     const mc = el("memo-continue");
     if (mc) mc.hidden = true;
     memoEffectToken++;
-    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone"));
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone, .memo-arun").forEach((n) => n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone", "memo-arun"));
     const ma = el("memo-answer-text");
     if (ma) {
       ma.hidden = true;
