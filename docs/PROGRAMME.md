@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1490 boîtes, 23498 fiches.
+Mise à jour : 28/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1490 boîtes, 23474 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1490 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 191 | 3082 |
+| [Terminale](#terminale) | 137 / 138 | 1 | 191 | 3058 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1888,7 +1888,7 @@ Lycée — 137 chapitres couverts sur 138, 191 boîtes.
   - [x] Union européenne et France depuis 1990 — Histoire — Depuis 1990 : Union européenne et France (10 fiches)
 - [x] La Ve République — l'essentiel — Histoire — Ve République : les institutions (16 fiches)
   - [x] Présidents et grands moments de la Ve République — Histoire — Ve République : présidents et grands moments (12 fiches)
-- [x] Révisions du bac — Terminale — Histoire : acteurs et personnages clés (1929-années 2010) (18 fiches) ; Terminale — Histoire : grandes lois et réformes de la France (1945-années 2010) (17 fiches) ; Terminale — Histoire : grandes conférences et traités (1938-années 2000) (21 fiches) ; Terminale — Histoire : méthode de l'analyse de document et de la question problématisée (16 fiches)
+- [x] Révisions du bac — Terminale — Histoire : acteurs et personnages clés (1929-années 2010) (7 fiches) ; Terminale — Histoire : grandes lois et réformes de la France (1945-années 2010) (13 fiches) ; Terminale — Histoire : grandes conférences et traités (1938-années 2000) (13 fiches) ; Terminale — Histoire : méthode de l'analyse de document et de la question problématisée (15 fiches)
 
 ### Terminale — Géographie (4 / 4)
 
