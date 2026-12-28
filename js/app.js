@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v346";
+  const APP_VERSION = "v347";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5492,7 +5492,7 @@
   let memoEffectToken = 0;
   // v322 : `laterEls` (complément de réponse) s'efface au début et ne
   // revient qu'à la fin, avec le reste de la question.
-  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, laterEls, outEl, keepAtEnd }) {
+  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, laterEls, outEl, keepAtEnd, collapseFaded }) {
     const token = ++memoEffectToken;
     return new Promise((resolve) => {
       if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
@@ -5529,7 +5529,11 @@
             questionEl.classList.remove("memo-run");
             // v343 : avec un complément à lire, les fausses réponses et les
             // consignes estompées laissent leur place : il rejoint la réponse.
-            if (keepAtEnd) (fadeEls || []).filter(Boolean).forEach((n) => n.classList.add("memo-gone"));
+            // v347 : seulement pour le QCM (fausses réponses) ; en forme (b),
+            // l'étiquette « Question » estompée revient à sa place (sinon la
+            // fiche remontait sous le trait bleu, remarque du 28 déc. 2026).
+            if (keepAtEnd && collapseFaded) (fadeEls || []).filter(Boolean).forEach((n) => n.classList.add("memo-gone"));
+            else if (keepAtEnd) others.forEach((n) => n.classList.remove("memo-fade"));
             later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
           } else if (st.step === "out") {
             if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
@@ -5603,6 +5607,7 @@
       laterEls: [el("qcm-more"), el("qcm-learn-link")],
       outEl: el("qcm-sheet"),
       keepAtEnd: hasMore,
+      collapseFaded: true,
     });
     if (!ok || !currentCard || currentCard.id !== cardId) return;
     if (hasMore) {
