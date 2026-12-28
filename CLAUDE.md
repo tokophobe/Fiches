@@ -621,7 +621,11 @@ testables ainsi.
   repères (12 du programme ajoutés, coupés en deux : `r49-tle-philo-reperes-2`),
   3 boîtes d'auteurs (5 doublons retirés). Q34 (p22) : `r38-a9-philo-sujets` retirée,
   `bac-philo-methode` = méthode de la dissertation (12) + nouvelle
-  `r49-tle-philo-methode-explication` (6) : toute la philosophie de terminale est relue.
+  `r49-tle-philo-methode-explication` (6). p23 : anciennes boîtes « Philosophie — … »
+  (`philosophie-bac`, `-citations`, `bac-philo-auteurs-modernes`, `bac-philo-definir-notions`)
+  retirées ; `bac-philo-auteurs-oeuvres` et `bac-philo-auteurs-contemporains` = grandes
+  œuvres et leurs auteurs. Recenser une matière par `data/programme.json`, pas par le nom des
+  boîtes (beaucoup s'appellent « Histoire — … », « Philosophie — … »).
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

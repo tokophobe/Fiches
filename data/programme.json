@@ -439,18 +439,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le son « u » et le son « i »",
-       "boites": []
-      },
-      {
-       "titre": "Comprendre une consigne écrite",
-       "boites": []
-      },
-      {
-       "titre": "Lire à voix haute avec fluidité",
-       "boites": []
       }
      ]
     },
@@ -923,10 +911,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Les matériaux et les objets de la maison",
-       "boites": []
       }
      ]
     },
@@ -2208,18 +2192,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Se présenter et dire son âge",
-       "boites": []
-      },
-      {
-       "titre": "Les animaux",
-       "boites": []
-      },
-      {
-       "titre": "Le corps et le visage",
-       "boites": []
       }
      ]
     },
@@ -2292,10 +2264,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "Nager et se déplacer dans l'eau",
-       "boites": []
       }
      ]
     }
@@ -3373,14 +3341,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "La famille et les animaux familiers",
-       "boites": []
-      },
-      {
-       "titre": "Les vêtements et les couleurs",
-       "boites": []
       }
      ]
     },
@@ -4656,10 +4616,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "Le débat réglé et l'esprit critique",
-       "boites": []
       }
      ]
     },
@@ -4812,14 +4768,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "La maison et les pièces",
-       "boites": []
-      },
-      {
-       "titre": "Les sports et les loisirs avec can",
-       "boites": []
       }
      ]
     }
@@ -5053,30 +5001,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Le passé simple de tous les verbes",
-       "boites": []
-      },
-      {
-       "titre": "Le plus-que-parfait et le passé antérieur",
-       "boites": []
-      },
-      {
-       "titre": "Le discours direct et indirect",
-       "boites": []
-      },
-      {
-       "titre": "Les homophones leur / leurs et peu / peut / peux",
-       "boites": []
-      },
-      {
-       "titre": "Les préfixes, les suffixes et les familles de mots",
-       "boites": []
-      },
-      {
-       "titre": "Lire et écrire un texte argumentatif simple",
-       "boites": []
       }
      ]
     },
@@ -5293,26 +5217,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le cercle, rayon, diamètre et compas",
-       "boites": []
-      },
-      {
-       "titre": "Mesurer et tracer des angles",
-       "boites": []
-      },
-      {
-       "titre": "Le volume et la contenance du pavé droit",
-       "boites": []
-      },
-      {
-       "titre": "Se repérer sur un plan et dans un quadrillage",
-       "boites": []
-      },
-      {
-       "titre": "Programmer des déplacements (Scratch)",
-       "boites": []
       }
      ]
     },
@@ -5419,18 +5323,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Classer les êtres vivants",
-       "boites": []
-      },
-      {
-       "titre": "La digestion et l'alimentation équilibrée",
-       "boites": []
-      },
-      {
-       "titre": "Les objets en mouvement et la vitesse",
-       "boites": []
       }
      ]
     },
@@ -5861,18 +5753,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le prétérit des verbes courants",
-       "boites": []
-      },
-      {
-       "titre": "Les animaux et décrire un animal",
-       "boites": []
-      },
-      {
-       "titre": "Faire des achats et la monnaie",
-       "boites": []
       }
      ]
     }
@@ -12018,10 +11898,6 @@
          ]
         }
        ]
-      },
-      {
-       "titre": "Méthode du commentaire de texte",
-       "boites": []
       }
      ]
     },
@@ -12506,10 +12382,6 @@
        ]
       },
       {
-       "titre": "Mesure et incertitudes",
-       "boites": []
-      },
-      {
        "titre": "Révisions de l'année",
        "boites": [
         {
@@ -12642,14 +12514,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Programmer en Python",
-       "boites": []
-      },
-      {
-       "titre": "Le Web et les données structurées",
-       "boites": []
       }
      ]
     },
@@ -12706,14 +12570,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Comment devenons-nous des acteurs sociaux ?",
-       "boites": []
-      },
-      {
-       "titre": "Comment crée-t-on des richesses et comment les mesure-t-on ?",
-       "boites": []
       }
      ]
     },
@@ -12848,10 +12704,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Se présenter et la vie quotidienne",
-       "boites": []
       }
      ]
     }
@@ -13531,10 +13383,6 @@
        ]
       },
       {
-       "titre": "Mesure et incertitudes",
-       "boites": []
-      },
-      {
        "titre": "Énergie et puissance (STI2D)",
        "boites": [
         {
@@ -13679,14 +13527,6 @@
          "fiches": 17
         }
        ]
-      },
-      {
-       "titre": "Représentation des données (entiers, réels, textes)",
-       "boites": []
-      },
-      {
-       "titre": "Langages et programmation (fonctions, tests)",
-       "boites": []
       }
      ]
     },
@@ -13773,14 +13613,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Comment les agents économiques se financent-ils ?",
-       "boites": []
-      },
-      {
-       "titre": "Quelles sont les principales défaillances du marché ?",
-       "boites": []
       }
      ]
     },
@@ -13971,14 +13803,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Imaginaires",
-       "boites": []
-      },
-      {
-       "titre": "Rencontres",
-       "boites": []
       }
      ]
     },
@@ -14005,10 +13829,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14025,10 +13845,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14045,10 +13861,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14583,23 +14395,11 @@
      "chapitres": [
       {
        "titre": "Notions, repères et citations du bac",
-       "boites": [
-        {
-         "cle": "philosophie-bac",
-         "titre": "Philosophie — Bac : les repères conceptuels essentiels",
-         "fiches": 19
-        }
-       ],
+       "boites": [],
        "sousthemes": [
         {
          "titre": "Citations célèbres et leurs auteurs",
-         "boites": [
-          {
-           "cle": "philosophie-bac-citations",
-           "titre": "Philosophie — Bac : citations célèbres et leurs auteurs",
-           "fiches": 19
-          }
-         ]
+         "boites": []
         }
        ]
       },
@@ -14608,40 +14408,24 @@
        "boites": [
         {
          "cle": "bac-philo-auteurs-oeuvres",
-         "titre": "Philosophie — Auteurs : de l'Antiquité à la Renaissance",
-         "fiches": 14
+         "titre": "Terminale — Philosophie : grandes œuvres et leurs auteurs (Antiquité-XVIIIe siècle)",
+         "fiches": 13
         }
        ],
        "sousthemes": [
         {
          "titre": "Auteurs des XVIIe et XVIIIe siècles",
-         "boites": [
-          {
-           "cle": "bac-philo-auteurs-modernes",
-           "titre": "Philosophie — Auteurs : XVIIe et XVIIIe siècles",
-           "fiches": 14
-          }
-         ]
+         "boites": []
         },
         {
          "titre": "Auteurs des XIXe et XXe siècles",
          "boites": [
           {
            "cle": "bac-philo-auteurs-contemporains",
-           "titre": "Philosophie — Auteurs : XIXe et XXe siècles",
-           "fiches": 16
+           "titre": "Terminale — Philosophie : grandes œuvres et leurs auteurs (XIXe-XXe siècles)",
+           "fiches": 9
           }
          ]
-        }
-       ]
-      },
-      {
-       "titre": "Définir les 17 notions",
-       "boites": [
-        {
-         "cle": "bac-philo-definir-notions",
-         "titre": "Philosophie — Définir les 17 notions",
-         "fiches": 17
         }
        ]
       },
@@ -15922,10 +15706,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "La recherche de soi",
-       "boites": []
       }
      ]
     },
@@ -16308,10 +16088,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le droit et les grands enjeux du monde contemporain",
-       "boites": []
       }
      ]
     },
