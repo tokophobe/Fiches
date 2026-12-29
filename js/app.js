@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v350";
+  const APP_VERSION = "v351";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -21971,6 +21971,8 @@
           if (v && !accountIsAdminFlag) {
             accountIsAdminFlag = true;
             applyAdminPageRemarkBtn();
+            // v351 : la fiche déjà affichée en révision reçoit aussi sa bulle.
+            if (currentCard) updateReviewRemarkBtn(currentCard);
             renderAll();
             renderSubjectManageList();
           }
@@ -22031,6 +22033,7 @@
       Promise.all([refreshMySubscription(), refreshCoveredClasses(), refreshLibraryRights(), Sync.isAdmin().then((v) => {
         accountIsAdminFlag = !!v;
         applyAdminPageRemarkBtn();
+        if (currentCard) updateReviewRemarkBtn(currentCard); // v351
       })])
         .catch(() => {})
         .then(() => {
