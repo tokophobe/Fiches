@@ -15475,8 +15475,8 @@
        "boites": [
         {
          "cle": "bac-chimie-acide-base",
-         "titre": "Chimie — Acides, bases et pH",
-         "fiches": 22
+         "titre": "Terminale — Chimie : acides, bases et pH",
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15485,8 +15485,8 @@
          "boites": [
           {
            "cle": "r38-a8-chim-titrages",
-           "titre": "Terminale spé — Chimie : titrages pH-métrique et conductimétrique",
-           "fiches": 16
+           "titre": "Terminale — Chimie : titrages pH-métrique et conductimétrique",
+           "fiches": 15
           }
          ]
         },
@@ -15495,8 +15495,8 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-acides-exos",
-           "titre": "Terminale spé — Chimie : force des acides et des bases en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : force des acides et des bases en exercices",
+           "fiches": 10
           }
          ]
         }
@@ -15507,8 +15507,8 @@
        "boites": [
         {
          "cle": "bac-chimie-cinetique-redox",
-         "titre": "Chimie — Cinétique, oxydoréduction et piles",
-         "fiches": 22
+         "titre": "Terminale — Chimie : cinétique chimique",
+         "fiches": 8
         }
        ],
        "sousthemes": [
@@ -15517,8 +15517,18 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-cinetique-exos",
-           "titre": "Terminale spé — Chimie : suivi temporel et cinétique en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : suivi temporel et cinétique en exercices",
+           "fiches": 10
+          }
+         ]
+        },
+        {
+         "titre": "Oxydoréduction, piles et électrolyse",
+         "boites": [
+          {
+           "cle": "r49-tle-chim-redox-piles",
+           "titre": "Terminale — Chimie : oxydoréduction, piles et électrolyse",
+           "fiches": 12
           }
          ]
         }
@@ -15530,7 +15540,7 @@
         {
          "cle": "r37-tle-chimie-evolution-synthese",
          "titre": "Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse",
-         "fiches": 16
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15539,8 +15549,8 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-sens-evolution-exos",
-           "titre": "Terminale spé — Chimie : prévoir le sens d'évolution en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : prévoir le sens d'évolution en exercices",
+           "fiches": 14
           }
          ]
         }
@@ -15551,8 +15561,8 @@
        "boites": [
         {
          "cle": "bac-chimie-organique",
-         "titre": "Chimie — Chimie organique",
-         "fiches": 21
+         "titre": "Terminale — Chimie : chimie organique",
+         "fiches": 17
         }
        ],
        "sousthemes": [
@@ -15561,8 +15571,8 @@
          "boites": [
           {
            "cle": "r38-a8-chim-methodes-physiques",
-           "titre": "Terminale spé — Chimie : méthodes physiques d'analyse",
-           "fiches": 16
+           "titre": "Terminale — Chimie : méthodes physiques d'analyse",
+           "fiches": 13
           }
          ]
         }

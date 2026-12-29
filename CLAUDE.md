@@ -675,6 +675,12 @@ testables ainsi.
   (hors programme) retirés de « ondes » ; thermodynamique coupée en deux (`r49-tle-phys-circuit-rc`, p9_decoupe.json).
   Écrire chaque question (d) sous un autre angle (situation concrète) : la reprise de la question (b) + « et … ? » est
   presque toujours signalée « trop proche ».
+  Chimie de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-chimie/` k1-k12) : 11 boîtes,
+  144 fiches. Doublons entre cours et exercices retirés (titrage, Ke, pKa, indicateur, rendement, bandes IR, Kohlrausch,
+  PV = nRT) ; radioactivité retirée de la chimie (déjà en physique) ; « cinétique, oxydoréduction et piles » coupée en
+  deux (`r49-tle-chim-redox-piles`, k4_decoupe.json). Concentrations écrites (X) entre parenthèses dans les textes à
+  trous (les crochets y marquent les trous). Outil de session `q2fix.q2(s, i, texte)` (dossier de travail) pour
+  réécrire une question (d) dans un script de lot.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

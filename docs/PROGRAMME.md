@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1503 boîtes, 23313 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1504 boîtes, 23279 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1503 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 141 / 142 | 1 | 204 | 2897 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 205 | 2863 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 141 chapitres couverts sur 142, 204 boîtes.
+Lycée — 141 chapitres couverts sur 142, 205 boîtes.
 
 ### Terminale — Mathématiques (12 / 12)
 
@@ -1948,15 +1948,16 @@ Lycée — 141 chapitres couverts sur 142, 204 boîtes.
 
 ### Terminale — Chimie (5 / 5)
 
-- [x] Acides, bases et pH — l'essentiel — Chimie — Acides, bases et pH (22 fiches)
-  - [x] Titrages pH-métrique et conductimétrique — Terminale spé — Chimie : titrages pH-métrique et conductimétrique (16 fiches)
-  - [x] Force des acides et des bases en exercices — Terminale spé — Chimie : force des acides et des bases en exercices (16 fiches)
-- [x] Cinétique, oxydoréduction et piles — l'essentiel — Chimie — Cinétique, oxydoréduction et piles (22 fiches)
-  - [x] Suivi temporel et cinétique en exercices — Terminale spé — Chimie : suivi temporel et cinétique en exercices (16 fiches)
-- [x] Sens d'évolution, électrolyse et stratégie de synthèse — l'essentiel — Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse (16 fiches)
-  - [x] Prévoir le sens d'évolution en exercices — Terminale spé — Chimie : prévoir le sens d'évolution en exercices (16 fiches)
-- [x] Chimie organique — l'essentiel — Chimie — Chimie organique (21 fiches)
-  - [x] Méthodes physiques d'analyse — Terminale spé — Chimie : méthodes physiques d'analyse (16 fiches)
+- [x] Acides, bases et pH — l'essentiel — Terminale — Chimie : acides, bases et pH (14 fiches)
+  - [x] Titrages pH-métrique et conductimétrique — Terminale — Chimie : titrages pH-métrique et conductimétrique (15 fiches)
+  - [x] Force des acides et des bases en exercices — Terminale — Chimie : force des acides et des bases en exercices (10 fiches)
+- [x] Cinétique, oxydoréduction et piles — l'essentiel — Terminale — Chimie : cinétique chimique (8 fiches)
+  - [x] Suivi temporel et cinétique en exercices — Terminale — Chimie : suivi temporel et cinétique en exercices (10 fiches)
+  - [x] Oxydoréduction, piles et électrolyse — Terminale — Chimie : oxydoréduction, piles et électrolyse (12 fiches)
+- [x] Sens d'évolution, électrolyse et stratégie de synthèse — l'essentiel — Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse (14 fiches)
+  - [x] Prévoir le sens d'évolution en exercices — Terminale — Chimie : prévoir le sens d'évolution en exercices (14 fiches)
+- [x] Chimie organique — l'essentiel — Terminale — Chimie : chimie organique (17 fiches)
+  - [x] Méthodes physiques d'analyse — Terminale — Chimie : méthodes physiques d'analyse (13 fiches)
 - [x] Acides aminés, protéines et lipides (ST2S) — Terminale ST2S — Chimie : acides aminés, protéines et lipides (17 fiches)
 
 ### Terminale — NSI (6 / 6)
