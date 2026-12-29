@@ -41,6 +41,10 @@ def affiche(r):
     print(f"- [{r['_base']}] {r.get('app')} · {r.get('kind')} · {r.get('occurrences')} fois, {r.get('accounts')} compte(s) · dernière : {str(r.get('last_seen'))[:16]}")
     print(f"  Message : {(r.get('message') or '')[:300]}")
     print(f"  Versions : {', '.join(v for v in (r.get('versions') or []) if v)} · Pages : {', '.join(p for p in (r.get('pages') or []) if p)[:200]}")
+    # v355 : un rapport de diagnostic (« (diag) ») garde toute sa pile.
+    if "(diag)" in (r.get("message") or ""):
+        print("  Détails : " + (r.get("stack") or ""))
+        return
     pile = [l.strip() for l in (r.get("stack") or "").splitlines() if l.strip()][:4]
     if pile:
         print("  Pile : " + " | ".join(pile)[:400])
