@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v356";
+  const APP_VERSION = "v357";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17056,8 +17056,14 @@
         select.addEventListener("change", () => {
           if (select.value) sel[f.key] = select.value;
           else delete sel[f.key];
-          draw();
-          if (opts && opts.onChange) opts.onChange({ ...sel });
+          // v357 (plantage de Safari et Firefox sur Mac, Librairie) : la liste
+          // n'est plus effacée pendant que le menu de macOS se referme ; on
+          // redessine juste après.
+          select.blur();
+          setTimeout(() => {
+            draw();
+            if (opts && opts.onChange) opts.onChange({ ...sel });
+          }, 60);
         });
         select.className = "library-taxonomy-select";
         select.setAttribute("aria-label", f.label);
