@@ -17625,9 +17625,11 @@
       const fresh = accountIsAdminFlag ? libraryFreshnessOf(col) : null;
       if (fresh && fresh.upToDate) li.classList.add("library-row--up-to-date");
       if (fresh && fresh.recent) li.classList.add("library-row--recent");
-      const freshLabel = !fresh || (!fresh.upToDate && !fresh.recent)
+      if (fresh && fresh.lastImport) li.classList.add("library-row--last-import");
+      const freshDate = fresh && fresh.at ? new Date(fresh.at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
+      const freshLabel = !fresh || (!fresh.upToDate && !fresh.recent && !fresh.lastImport)
         ? ""
-        : [fresh.recent ? `Mise à jour le ${new Date(fresh.at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : "", fresh.upToDate ? "À jour" : "Pas encore au format actuel"].filter(Boolean).join(" · ");
+        : [fresh.lastImport ? `Dernière importation (${freshDate})` : fresh.recent ? `Mise à jour le ${freshDate}` : "", fresh.upToDate ? "À jour" : "Pas encore au format actuel"].filter(Boolean).join(" · ");
       // Round 56 : liseré à la couleur du cycle de la boîte.
       const cycleKey = collectionCycleKey(col);
       li.dataset.cycle = cycleKey;
@@ -17739,8 +17741,17 @@
      (LibraryRules.boxFreshness). Filtre gardé pendant la visite. */
   let libraryUpToDateKeys = new Set();
   let libraryFreshFilter = "";
+  let libraryLastImportIds = new Set();
+  let libraryLastImportFor = null;
   function libraryFreshnessOf(col) {
-    return LibraryRules.boxFreshness(col, libraryUpToDateKeys, Date.now());
+    // Dernière importation recalculée quand la liste des boîtes change.
+    if (libraryLastImportFor !== libraryCollectionsCache) {
+      libraryLastImportFor = libraryCollectionsCache;
+      libraryLastImportIds = LibraryRules.lastImportIds(libraryCollectionsCache);
+    }
+    const f = LibraryRules.boxFreshness(col, libraryUpToDateKeys, Date.now());
+    f.lastImport = libraryLastImportIds.has(col.id);
+    return f;
   }
   function renderLibraryAdminFilter() {
     const box = el("library-admin-filter");
@@ -17752,12 +17763,14 @@
     }
     let nUp = 0;
     let nRecent = 0;
+    let nLast = 0;
     libraryCollectionsCache.forEach((col) => {
       const f = libraryFreshnessOf(col);
       if (f.upToDate) nUp += 1;
       if (f.recent) nRecent += 1;
+      if (f.lastImport) nLast += 1;
     });
-    const counts = { "": libraryCollectionsCache.length, ajour: nUp, recent: nRecent };
+    const counts = { "": libraryCollectionsCache.length, ajour: nUp, recent: nRecent, last: nLast };
     box.querySelectorAll("[data-fresh]").forEach((btn) => {
       const v = btn.dataset.fresh;
       btn.classList.toggle("is-active", v === libraryFreshFilter);

@@ -131,10 +131,31 @@
   function matchesFreshnessFilter(freshness, filter) {
     if (filter === "ajour") return freshness.upToDate;
     if (filter === "recent") return freshness.recent;
+    if (filter === "last") return !!freshness.lastImport;
     return true;
   }
+  /* v352 : boîtes de la dernière importation (Darwin Admin, « Importer la
+     dernière version ») : les boîtes toutes prêtes modifiées ou publiées
+     ensemble, à la date la plus récente. Une importation se fait en
+     quelques minutes : on remonte tant que deux boîtes se suivent à moins
+     de gapMs (15 min par défaut). Renvoie un ensemble d'ids. */
+  const IMPORT_GAP_MS = 15 * 60 * 1000;
+  function lastImportIds(cols, gapMs) {
+    const gap = gapMs == null ? IMPORT_GAP_MS : gapMs;
+    const dated = (cols || [])
+      .filter((c) => packKeyOf(c))
+      .map((c) => ({ id: c.id, t: Date.parse(c.updated_at || c.shared_at || "") }))
+      .filter((x) => Number.isFinite(x.t))
+      .sort((a, b) => b.t - a.t);
+    const ids = new Set();
+    for (let i = 0; i < dated.length; i += 1) {
+      if (i > 0 && dated[i - 1].t - dated[i].t > gap) break;
+      ids.add(dated[i].id);
+    }
+    return ids;
+  }
 
-  const api = { boxFreshness, matchesFreshnessFilter, packKeyOf, RECENT_DAYS, recencyWeight, shuffleKey, videoPrefOnVisit, VIDEO_PREF_MAX_VISITS, VIDEO_PREF_MAX_MS, groupByChapters, chapterRefKey, OTHER_CHAPTERS };
+  const api = { boxFreshness, matchesFreshnessFilter, lastImportIds, IMPORT_GAP_MS, packKeyOf, RECENT_DAYS, recencyWeight, shuffleKey, videoPrefOnVisit, VIDEO_PREF_MAX_VISITS, VIDEO_PREF_MAX_MS, groupByChapters, chapterRefKey, OTHER_CHAPTERS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LibraryRules = api;
 })(typeof window !== "undefined" ? window : globalThis);

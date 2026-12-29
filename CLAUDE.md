@@ -889,7 +889,8 @@ testables ainsi.
   puis lycée et autres niveaux.
 - Repère « à jour » de la Librairie (v352, administrateur) : `programme.py genere` écrit dans
   `data/chapitres.json` la liste `aJour` (clés des boîtes dont toutes les fiches ont `keys` et 6
-  fausses réponses) ; règle `LibraryRules.boxFreshness` (récente = moins de 3 jours) ; dans
+  fausses réponses) ; règle `LibraryRules.boxFreshness` (récente = moins de 3 jours), dernière importation = `LibraryRules.lastImportIds`
+  (boîtes « pack- » modifiées à moins de 15 min d'écart de la plus récente) ; dans
   `app.js` : `renderLibraryAdminFilter`, classes `library-row--up-to-date` / `--recent`.
 - Avis du propriétaire sur les chaînes YouTube (v310) : Darwin Admin →
   Librairie → « Chaînes YouTube » (`libraryChannelsTab`, logique testée

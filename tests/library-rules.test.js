@@ -130,3 +130,15 @@ test("filtre de l'administrateur : toutes, à jour ou mises à jour récemment",
   assert.equal(L.matchesFreshnessFilter(f, "ajour"), true);
   assert.equal(L.matchesFreshnessFilter(f, "recent"), false);
 });
+test("dernière importation : boîtes toutes prêtes modifiées ensemble à la date la plus récente", () => {
+  const cols = [
+    { id: 1, source_subject_id: "pack-a", updated_at: "2026-12-29T10:00:00Z" },
+    { id: 2, source_subject_id: "pack-b", updated_at: "2026-12-29T09:52:00Z" },
+    { id: 3, source_subject_id: "pack-c", updated_at: "2026-12-29T09:45:00Z" },
+    { id: 4, source_subject_id: "pack-d", updated_at: "2026-12-28T18:00:00Z" },
+    { id: 5, source_subject_id: "s-prof", updated_at: "2026-12-29T11:00:00Z" },
+  ];
+  assert.deepEqual([...L.lastImportIds(cols)].sort(), [1, 2, 3]);
+  assert.equal(L.matchesFreshnessFilter({ lastImport: true }, "last"), true);
+  assert.equal(L.matchesFreshnessFilter({ lastImport: false, recent: true }, "last"), false);
+});

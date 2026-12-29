@@ -9466,6 +9466,9 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 .library-admin-dot--recent { background: #fde047; border: 1px solid #ca8a04; }
 #view-library .library-row.library-row--up-to-date { background: #dcfce7; }
 #view-library .library-row.library-row--recent { background: #fef9c3; }
+#view-library .library-row.library-row--last-import { background: #ffedd5; }
+.library-admin-dot--last { background: #fdba74; border: 1px solid #ea580c; }
+.library-row--last-import .library-row-fresh { color: #c2410c; }
 .library-row-fresh {
   display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
   font-size: 11.5px; font-weight: 600; background: rgba(255, 255, 255, 0.75); color: #475569;
@@ -9474,5 +9477,6 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 .library-row--recent .library-row-fresh { color: #a16207; }
 :root.is-night-mode #view-library .library-row.library-row--up-to-date { background: #14432a; }
 :root.is-night-mode #view-library .library-row.library-row--recent { background: #4a3f0b; }
+:root.is-night-mode #view-library .library-row.library-row--last-import { background: #5a2d0c; }
 :root.is-night-mode .library-row-fresh { background: rgba(0, 0, 0, 0.3); color: #e2e8f0; }
 :root.is-night-mode .library-admin-filter button { background: transparent; color: inherit; }
