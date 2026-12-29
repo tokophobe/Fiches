@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v353";
+  const APP_VERSION = "v354";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17744,6 +17744,8 @@
       ajoutees: 0,
     });
     const buildItem = (it) => {
+      // v354 : boîte en cours de construction (diagnostic du plantage de Safari).
+      if (it.col) libTrace({ etape: "construction", boite: `${String(it.col.source_subject_id || it.col.id).slice(0, 60)} ${String(it.col.name || "").slice(0, 60)}` });
       if (it.col) return buildRow(it.col);
       const h = document.createElement("li");
       h.className = it.cls;
@@ -17758,9 +17760,14 @@
     const firstCount = Math.max(30, untilId ? items.findIndex((it) => it.col && String(it.col.id) === String(untilId)) + 15 : 0);
     const appendUpTo = (end) => {
       const frag = document.createDocumentFragment();
+      const from = i;
       for (; i < items.length && i < end; i += 1) frag.appendChild(buildItem(items[i]));
+      libTrace({ etape: "insertion", de: from, a: i });
       list.appendChild(frag);
       libTrace({ etape: i >= items.length ? "liste finie" : "liste en cours", ajoutees: i, noeuds: document.getElementsByTagName("*").length });
+      // v354 : étape du dessin à l'écran (le plantage peut venir de là).
+      const done = i;
+      requestAnimationFrame(() => libTrace({ dessin: `${done} boîtes à l'écran` }));
     };
     appendUpTo(firstCount);
     const next = () => {
