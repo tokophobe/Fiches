@@ -637,6 +637,10 @@ testables ainsi.
   fiches coupées en deux le 29 déc. 2026 (Q35, `tle-histoire/q35_decoupe.json`, clés `r49-tle-hist-…`).
   EMC de terminale relue entière (29 déc. 2026, `tle-emc/` e1 à e4) : « Démocratie, citoyenneté et valeurs »
   coupée en deux (`r49-tle-emc-citoyennete`), doublons retirés (convention citoyenne, parité, loi de 2018).
+  HGGSP de terminale relue entière (29 déc. 2026, `tle-hggsp/` h1 à h6) : 5 thèmes réécrits, « l'enjeu de la
+  connaissance » coupée en deux (`r49-tle-hggsp-renseignement-cyber`), boîtes transversales fondues dans
+  `bac-hggsp-terminale` (« Notions et repères », 11 fiches) et `bac-hggsp-reperes` retirée (doublons des thèmes).
+  Thème 4 « patrimoine » : aucune boîte (à créer).
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

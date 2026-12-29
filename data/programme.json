@@ -15692,22 +15692,12 @@
      "nom": "HGGSP",
      "chapitres": [
       {
-       "titre": "Concepts et thèmes de Terminale",
+       "titre": "Notions et repères de terminale",
        "boites": [
         {
          "cle": "bac-hggsp-terminale",
-         "titre": "HGGSP — Concepts et thèmes de Terminale",
-         "fiches": 22
-        }
-       ]
-      },
-      {
-       "titre": "Repères chronologiques de Terminale",
-       "boites": [
-        {
-         "cle": "bac-hggsp-reperes",
-         "titre": "HGGSP — Repères chronologiques de Terminale",
-         "fiches": 15
+         "titre": "HGGSP — Notions et repères de terminale",
+         "fiches": 11
         }
        ]
       },
@@ -15756,8 +15746,20 @@
        "boites": [
         {
          "cle": "r40-b8-hggsp-connaissance",
-         "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance",
-         "fiches": 18
+         "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance, savoirs et puissance",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Renseignement et cyberespace",
+         "boites": [
+          {
+           "cle": "r49-tle-hggsp-renseignement-cyber",
+           "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance, renseignement et cyberespace",
+           "fiches": 7
+          }
+         ]
         }
        ]
       }

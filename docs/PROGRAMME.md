@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1497 boîtes, 23468 fiches.
+Mise à jour : 29/12/2026. **1172 chapitres couverts sur 1173** (100 %), 1497 boîtes, 23442 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1497 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 198 | 3052 |
+| [Terminale](#terminale) | 136 / 137 | 1 | 198 | 3026 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 137 chapitres couverts sur 138, 198 boîtes.
+Lycée — 136 chapitres couverts sur 137, 198 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1973,15 +1973,15 @@ Lycée — 137 chapitres couverts sur 138, 198 boîtes.
 - [x] Engagement, justice sociale, environnement — SES — Engagement, justice sociale, environnement (19 fiches)
 - [x] Révisions du bac — Terminale — SES : auteurs et notions clés à citer (18 fiches) ; Terminale spé — SES : calculs et lecture de données statistiques (16 fiches) ; Terminale spé — SES : méthode de l'épreuve composée (16 fiches) ; Terminale spé — SES : méthode de la dissertation (16 fiches)
 
-### Terminale — HGGSP (7 / 7)
+### Terminale — HGGSP (6 / 6)
 
-- [x] Concepts et thèmes de Terminale — HGGSP — Concepts et thèmes de Terminale (22 fiches)
-- [x] Repères chronologiques de Terminale — HGGSP — Repères chronologiques de Terminale (15 fiches)
+- [x] Notions et repères de terminale — HGGSP — Notions et repères de terminale (11 fiches)
 - [x] Faire la guerre, faire la paix — Terminale spé — HGGSP : faire la guerre, faire la paix (16 fiches)
 - [x] Histoire et mémoires — Terminale spé — HGGSP : histoire et mémoires (16 fiches)
 - [x] L'environnement, entre exploitation et protection — Terminale spé — HGGSP : l'environnement, entre exploitation et protection (16 fiches)
 - [x] De nouveaux espaces de conquête — Terminale spé — HGGSP : de nouveaux espaces de conquête (16 fiches)
-- [x] L'enjeu de la connaissance — Terminale spé — HGGSP : l'enjeu de la connaissance (18 fiches)
+- [x] L'enjeu de la connaissance — l'essentiel — Terminale spé — HGGSP : l'enjeu de la connaissance, savoirs et puissance (11 fiches)
+  - [x] Renseignement et cyberespace — Terminale spé — HGGSP : l'enjeu de la connaissance, renseignement et cyberespace (7 fiches)
 
 ### Terminale — HLP (2 / 2)
 
