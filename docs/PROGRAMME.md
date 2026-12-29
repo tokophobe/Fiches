@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1174 chapitres couverts sur 1175** (100 %), 1499 boîtes, 23378 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1505 boîtes, 23237 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1174 chapitres couverts sur 1175** (100 %), 1499 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 138 / 139 | 1 | 200 | 2962 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 206 | 2821 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,41 +1795,44 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 138 chapitres couverts sur 139, 200 boîtes.
+Lycée — 141 chapitres couverts sur 142, 206 boîtes.
 
-### Terminale — Mathématiques (9 / 9)
+### Terminale — Mathématiques (12 / 12)
 
 - [x] Suites et récurrence — l'essentiel — Maths — Suites et récurrence (21 fiches)
-  - [x] Suites, méthodes classiques du bac — Terminale spé — Maths : suites, méthodes classiques du bac (17 fiches)
+  - [x] Suites, méthodes classiques du bac — Terminale spé — Maths : suites, méthodes classiques du bac (12 fiches)
 - [x] Limites de fonctions et continuité — Maths — Limites de fonctions et continuité (18 fiches)
-- [x] Fonctions composées, dérivation et convexité — l'essentiel — Terminale spé — Maths : fonctions composées et dérivation (16 fiches)
-  - [x] Convexité et fonctions trigonométriques — Maths — Convexité et fonctions trigonométriques (24 fiches)
-  - [x] Étude de fonction, le plan type du bac — Terminale spé — Maths : étude de fonction, le plan type du bac (16 fiches)
-- [x] Exponentielle et logarithme népérien — l'essentiel — Maths — Terminale : la fonction exponentielle (12 fiches)
-  - [x] Logarithme népérien en exercices — Terminale spé — Maths : logarithme népérien en exercices (16 fiches)
-  - [x] La fonction logarithme népérien — Maths — Terminale : la fonction logarithme népérien (20 fiches)
-- [x] Primitives, intégrales et équations différentielles — Maths — Primitives, intégrales et équations différentielles (23 fiches)
-- [x] Dénombrement et probabilités — l'essentiel — Maths — Dénombrement et probabilités (22 fiches)
+- [x] Fonctions composées, dérivation et convexité — l'essentiel — Terminale spé — Maths : fonctions composées et dérivation (15 fiches)
+  - [x] Convexité et fonctions trigonométriques — Maths — Convexité (9 fiches)
+  - [x] Étude de fonction, le plan type du bac — Terminale spé — Maths : étude de fonction, le plan type du bac (11 fiches)
+- [x] Fonctions sinus et cosinus — Maths — Fonctions sinus et cosinus (17 fiches)
+- [x] Exponentielle et logarithme népérien — l'essentiel — Maths — Terminale : la fonction exponentielle (10 fiches)
+  - [x] Logarithme népérien en exercices — Terminale spé — Maths : logarithme népérien en exercices (12 fiches)
+  - [x] La fonction logarithme népérien — Maths — Terminale : la fonction logarithme népérien (17 fiches)
+- [x] Primitives et équations différentielles — Maths — Primitives et équations différentielles (14 fiches)
+- [x] Calcul intégral — Maths — Calcul intégral (9 fiches)
+- [x] Dénombrement et probabilités conditionnelles — Maths — Dénombrement et probabilités conditionnelles (9 fiches)
+- [x] Variables aléatoires, loi binomiale et loi des grands nombres — l'essentiel — Maths — Variables aléatoires, loi binomiale et loi des grands nombres (13 fiches)
   - [x] Loi binomiale en exercices — Terminale spé — Maths : loi binomiale en exercices (18 fiches)
 - [x] Géométrie dans l'espace — l'essentiel — Maths — Géométrie dans l'espace (16 fiches)
-  - [x] Droites et plans de l'espace en exercices — Terminale spé — Maths : droites et plans de l'espace en exercices (17 fiches)
-- [x] Algorithmique et Python — Terminale spé — Maths : algorithmique et Python (18 fiches)
+  - [x] Droites et plans de l'espace en exercices — Terminale spé — Maths : droites et plans de l'espace en exercices (14 fiches)
+- [x] Algorithmique et Python — Terminale spé — Maths : algorithmique et Python (17 fiches)
 - [x] Nombres complexes et forme exponentielle (STI2D) — Terminale STI2D — Maths : nombres complexes et forme exponentielle (16 fiches)
 
 ### Terminale — Mathématiques complémentaires (4 / 4)
 
 - [x] Lois discrètes et lois à densité — Terminale — Maths complémentaires : lois discrètes et lois à densité (19 fiches)
 - [x] Statistique à deux variables et inégalités — Terminale — Maths complémentaires : statistique à deux variables et inégalités (16 fiches)
-- [x] Modèles d'évolution discrets et continus — Terminale — Maths complémentaires : modèles d'évolution discrets et continus (16 fiches)
-- [x] Suites, modèles d'évolution et logarithme — Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme (17 fiches)
+- [x] Modèles d'évolution discrets et continus — Terminale — Maths complémentaires : modèles d'évolution discrets et continus (14 fiches)
+- [x] Suites, modèles d'évolution et logarithme — Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme (14 fiches)
 
 ### Terminale — Mathématiques expertes (5 / 5)
 
-- [x] Nombres complexes — Maths expertes — Nombres complexes (17 fiches)
-- [x] Divisibilité, congruences, PGCD — Maths expertes — Arithmétique : divisibilité, congruences, PGCD (17 fiches)
+- [x] Nombres complexes — Maths expertes — Nombres complexes (16 fiches)
+- [x] Divisibilité et congruences — Terminale — Maths expertes : divisibilité et congruences (11 fiches)
+- [x] PGCD, Bézout, Gauss et nombres premiers — Terminale — Maths expertes : PGCD, Bézout, Gauss et nombres premiers (13 fiches)
+- [x] Chiffrement et nombres premiers — Terminale — Maths expertes : chiffrement et nombres premiers (13 fiches)
 - [x] Matrices et graphes — Maths expertes — Matrices et graphes (18 fiches)
-- [x] Chiffrement et nombres premiers — Terminale spé — Maths expertes : chiffrement et nombres premiers (16 fiches)
-- [x] Divisibilité, congruences et PGCD — Terminale — Maths expertes : divisibilité, congruences et PGCD (16 fiches)
 
 ### Terminale — Philosophie (23 / 24)
 
@@ -1913,46 +1916,49 @@ Lycée — 138 chapitres couverts sur 139, 200 boîtes.
 
 ### Terminale — SVT (5 / 5)
 
-- [x] Génétique et évolution — l'essentiel — SVT — Génétique et évolution (23 fiches)
-  - [x] L'origine du génotype, analyser des croisements — Terminale spé — SVT : l'origine du génotype, analyser des croisements (18 fiches)
-  - [x] Complexification des génomes — Terminale spé — SVT : complexification des génomes (16 fiches)
-- [x] Temps, roches et tectonique — SVT — Géologie : temps, roches et tectonique (21 fiches)
-- [x] De la plante sauvage à la plante domestiquée — l'essentiel — Terminale — SVT : de la plante sauvage à la plante domestiquée (18 fiches)
-  - [x] La vie fixée des plantes — Terminale spé — SVT : la vie fixée des plantes (16 fiches)
-- [x] Plantes et climats du passé — SVT — Plantes et climats du passé (21 fiches)
-- [x] Corps humain et santé : immunité, nerfs, muscles, glycémie — l'essentiel — SVT — Corps humain : immunité, nerfs, muscles, glycémie (18 fiches)
-  - [x] Cerveau et mouvement volontaire — Terminale spé — SVT : cerveau et mouvement volontaire (16 fiches)
-  - [x] Produire le mouvement, contraction musculaire et énergie — Terminale spé — SVT : produire le mouvement, contraction musculaire et énergie (16 fiches)
-  - [x] Comportement, stress et cerveau — Terminale — SVT : comportement, stress et cerveau (16 fiches)
+- [x] Génétique et évolution — l'essentiel — Terminale — SVT : évolution des génomes dans les populations et évolution humaine (11 fiches)
+  - [x] L'origine du génotype, analyser des croisements — Terminale — SVT : l'origine du génotype des individus (18 fiches)
+  - [x] Complexification des génomes — Terminale — SVT : complexification des génomes (16 fiches)
+- [x] Temps, roches et tectonique — l'essentiel — Terminale — SVT : le temps et les roches, la datation (12 fiches)
+  - [x] Subduction, collision et croûtes — Terminale — SVT : subduction, collision et croûtes terrestres (9 fiches)
+- [x] De la plante sauvage à la plante domestiquée — l'essentiel — Terminale — SVT : de la plante sauvage à la plante domestiquée (13 fiches)
+  - [x] La vie fixée des plantes — Terminale — SVT : la vie fixée des plantes (13 fiches)
+- [x] Climats du passé et changement climatique — Terminale — SVT : climats du passé et changement climatique (11 fiches)
+- [x] Corps humain et santé : mouvement, énergie, glycémie et stress — l'essentiel — Terminale — SVT : glycémie et diabète (7 fiches)
+  - [x] Cerveau et mouvement volontaire — Terminale — SVT : réflexe, cerveau et mouvement volontaire (17 fiches)
+  - [x] Produire le mouvement, contraction musculaire et énergie — Terminale — SVT : produire le mouvement, contraction musculaire et énergie (15 fiches)
+  - [x] Comportement, stress et cerveau — Terminale — SVT : comportement, stress et cerveau (15 fiches)
 
 ### Terminale — Physique (9 / 9)
 
-- [x] Mouvements et lois de Newton — l'essentiel — Physique — Mécanique : mouvements, lois de Newton et chute libre (12 fiches)
-  - [x] Mouvement dans un champ et lois de Kepler — Terminale — Physique : mouvement dans un champ et lois de Kepler (16 fiches)
-  - [x] Satellites et planètes, exercices types — Terminale spé — Physique : satellites et planètes, exercices types (16 fiches)
-  - [x] Gravitation, énergie et champs — Physique — Mécanique : gravitation, énergie et champs (14 fiches)
-- [x] Ondes, son et lumière — l'essentiel — Physique — Ondes, son et lumière (24 fiches)
-  - [x] Diffraction, interférences et effet Doppler en exercices — Terminale spé — Physique : diffraction, interférences et effet Doppler en exercices (16 fiches)
+- [x] Mouvements et lois de Newton — l'essentiel — Terminale — Physique : décrire un mouvement et lois de Newton (12 fiches)
+  - [x] Mouvement dans un champ et lois de Kepler — Terminale — Physique : gravitation, satellites et lois de Kepler (12 fiches)
+  - [x] Satellites et planètes, exercices types — Terminale — Physique : satellites et planètes, exercices types (13 fiches)
+  - [x] Gravitation, énergie et champs — Terminale — Physique : mouvement dans un champ uniforme et énergie (15 fiches)
+- [x] Ondes, son et lumière — l'essentiel — Terminale — Physique : ondes, son, diffraction et interférences (13 fiches)
+  - [x] Diffraction, interférences et effet Doppler en exercices — Terminale — Physique : diffraction, interférences et effet Doppler en exercices (12 fiches)
   - [x] Le photon, l'effet photoélectrique et le photovoltaïque — Terminale — Physique : le photon, l'effet photoélectrique et le photovoltaïque (17 fiches)
 - [x] Lunette astronomique et mécanique des fluides — Terminale — Physique : lunette astronomique et mécanique des fluides (16 fiches)
-- [x] Thermodynamique et circuits RC — Physique — Thermodynamique et circuits RC (22 fiches)
-- [x] Décroissance radioactive et datation — Terminale spé — Physique : décroissance radioactive et datation (16 fiches)
-- [x] Mesure et incertitudes — Terminale spé — Physique : mesure et incertitudes (16 fiches)
-- [x] Ondes sonores et ondes électromagnétiques (STI2D) — Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques (18 fiches)
-- [x] Énergie électrique en régime sinusoïdal (STI2D) — Terminale STI2D — Physique : énergie électrique en régime sinusoïdal (16 fiches)
-- [x] Énergie mécanique, rotation et statique des fluides (STI2D) — Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides (16 fiches)
+- [x] Thermodynamique et circuits RC — l'essentiel — Terminale — Physique : thermodynamique et transferts thermiques (13 fiches)
+  - [x] Condensateur et circuit RC — Terminale — Physique : condensateur et circuit RC (9 fiches)
+- [x] Décroissance radioactive et datation — Terminale — Physique : décroissance radioactive et datation (16 fiches)
+- [x] Mesure et incertitudes — Terminale — Physique : mesure et incertitudes (15 fiches)
+- [x] Ondes sonores et ondes électromagnétiques (STI2D) — Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques (17 fiches)
+- [x] Énergie électrique en régime sinusoïdal (STI2D) — Terminale STI2D — Physique : énergie électrique en régime sinusoïdal (15 fiches)
+- [x] Énergie mécanique, rotation et statique des fluides (STI2D) — Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides (15 fiches)
 
 ### Terminale — Chimie (5 / 5)
 
-- [x] Acides, bases et pH — l'essentiel — Chimie — Acides, bases et pH (22 fiches)
-  - [x] Titrages pH-métrique et conductimétrique — Terminale spé — Chimie : titrages pH-métrique et conductimétrique (16 fiches)
-  - [x] Force des acides et des bases en exercices — Terminale spé — Chimie : force des acides et des bases en exercices (16 fiches)
-- [x] Cinétique, oxydoréduction et piles — l'essentiel — Chimie — Cinétique, oxydoréduction et piles (22 fiches)
-  - [x] Suivi temporel et cinétique en exercices — Terminale spé — Chimie : suivi temporel et cinétique en exercices (16 fiches)
-- [x] Sens d'évolution, électrolyse et stratégie de synthèse — l'essentiel — Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse (16 fiches)
-  - [x] Prévoir le sens d'évolution en exercices — Terminale spé — Chimie : prévoir le sens d'évolution en exercices (16 fiches)
-- [x] Chimie organique — l'essentiel — Chimie — Chimie organique (21 fiches)
-  - [x] Méthodes physiques d'analyse — Terminale spé — Chimie : méthodes physiques d'analyse (16 fiches)
+- [x] Acides, bases et pH — l'essentiel — Terminale — Chimie : acides, bases et pH (14 fiches)
+  - [x] Titrages pH-métrique et conductimétrique — Terminale — Chimie : titrages pH-métrique et conductimétrique (15 fiches)
+  - [x] Force des acides et des bases en exercices — Terminale — Chimie : force des acides et des bases en exercices (10 fiches)
+- [x] Cinétique, oxydoréduction et piles — l'essentiel — Terminale — Chimie : cinétique chimique (8 fiches)
+  - [x] Suivi temporel et cinétique en exercices — Terminale — Chimie : suivi temporel et cinétique en exercices (10 fiches)
+  - [x] Oxydoréduction, piles et électrolyse — Terminale — Chimie : oxydoréduction, piles et électrolyse (12 fiches)
+- [x] Sens d'évolution, électrolyse et stratégie de synthèse — l'essentiel — Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse (14 fiches)
+  - [x] Prévoir le sens d'évolution en exercices — Terminale — Chimie : prévoir le sens d'évolution en exercices (14 fiches)
+- [x] Chimie organique — l'essentiel — Terminale — Chimie : chimie organique (17 fiches)
+  - [x] Méthodes physiques d'analyse — Terminale — Chimie : méthodes physiques d'analyse (13 fiches)
 - [x] Acides aminés, protéines et lipides (ST2S) — Terminale ST2S — Chimie : acides aminés, protéines et lipides (17 fiches)
 
 ### Terminale — NSI (6 / 6)

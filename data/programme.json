@@ -14131,7 +14131,7 @@
           {
            "cle": "r40-b8-maths-suites-methodes",
            "titre": "Terminale spé — Maths : suites, méthodes classiques du bac",
-           "fiches": 17
+           "fiches": 12
           }
          ]
         }
@@ -14153,7 +14153,7 @@
         {
          "cle": "r38-a8-maths-composees-derivation",
          "titre": "Terminale spé — Maths : fonctions composées et dérivation",
-         "fiches": 16
+         "fiches": 15
         }
        ],
        "sousthemes": [
@@ -14162,8 +14162,8 @@
          "boites": [
           {
            "cle": "bac-maths-convexite-trigo",
-           "titre": "Maths — Convexité et fonctions trigonométriques",
-           "fiches": 24
+           "titre": "Maths — Convexité",
+           "fiches": 9
           }
          ]
         },
@@ -14173,9 +14173,19 @@
           {
            "cle": "r40-b8-maths-etude-fonction",
            "titre": "Terminale spé — Maths : étude de fonction, le plan type du bac",
-           "fiches": 16
+           "fiches": 11
           }
          ]
+        }
+       ]
+      },
+      {
+       "titre": "Fonctions sinus et cosinus",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-trigonometrie",
+         "titre": "Maths — Fonctions sinus et cosinus",
+         "fiches": 17
         }
        ]
       },
@@ -14185,7 +14195,7 @@
         {
          "cle": "bac-maths-exp-ln",
          "titre": "Maths — Terminale : la fonction exponentielle",
-         "fiches": 12
+         "fiches": 10
         }
        ],
        "sousthemes": [
@@ -14195,7 +14205,7 @@
           {
            "cle": "r40-b8-maths-ln-exos",
            "titre": "Terminale spé — Maths : logarithme népérien en exercices",
-           "fiches": 16
+           "fiches": 12
           }
          ]
         },
@@ -14205,29 +14215,49 @@
           {
            "cle": "bac-maths-logarithme",
            "titre": "Maths — Terminale : la fonction logarithme népérien",
-           "fiches": 20
+           "fiches": 17
           }
          ]
         }
        ]
       },
       {
-       "titre": "Primitives, intégrales et équations différentielles",
+       "titre": "Primitives et équations différentielles",
        "boites": [
         {
          "cle": "bac-maths-integrales",
-         "titre": "Maths — Primitives, intégrales et équations différentielles",
-         "fiches": 23
+         "titre": "Maths — Primitives et équations différentielles",
+         "fiches": 14
         }
        ]
       },
       {
-       "titre": "Dénombrement et probabilités",
+       "titre": "Calcul intégral",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-calcul-integral",
+         "titre": "Maths — Calcul intégral",
+         "fiches": 9
+        }
+       ]
+      },
+      {
+       "titre": "Dénombrement et probabilités conditionnelles",
        "boites": [
         {
          "cle": "bac-maths-probabilites",
-         "titre": "Maths — Dénombrement et probabilités",
-         "fiches": 22
+         "titre": "Maths — Dénombrement et probabilités conditionnelles",
+         "fiches": 9
+        }
+       ]
+      },
+      {
+       "titre": "Variables aléatoires, loi binomiale et loi des grands nombres",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-variables-aleatoires",
+         "titre": "Maths — Variables aléatoires, loi binomiale et loi des grands nombres",
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -14259,7 +14289,7 @@
           {
            "cle": "r40-b8-maths-espace-exos",
            "titre": "Terminale spé — Maths : droites et plans de l'espace en exercices",
-           "fiches": 17
+           "fiches": 14
           }
          ]
         }
@@ -14271,7 +14301,7 @@
         {
          "cle": "r38-a8-maths-algo-python",
          "titre": "Terminale spé — Maths : algorithmique et Python",
-         "fiches": 18
+         "fiches": 17
         }
        ]
       },
@@ -14317,7 +14347,7 @@
         {
          "cle": "r40-b8-mathscomp-modeles-evolution",
          "titre": "Terminale — Maths complémentaires : modèles d'évolution discrets et continus",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       },
@@ -14327,7 +14357,7 @@
         {
          "cle": "r57-tle-maths-comp-suites-modeles",
          "titre": "Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme",
-         "fiches": 17
+         "fiches": 14
         }
        ]
       }
@@ -14343,17 +14373,37 @@
         {
          "cle": "r35-tle-mexp-complexes",
          "titre": "Maths expertes — Nombres complexes",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       },
       {
-       "titre": "Divisibilité, congruences, PGCD",
+       "titre": "Divisibilité et congruences",
        "boites": [
         {
          "cle": "r35-tle-mexp-arithmetique",
-         "titre": "Maths expertes — Arithmétique : divisibilité, congruences, PGCD",
-         "fiches": 17
+         "titre": "Terminale — Maths expertes : divisibilité et congruences",
+         "fiches": 11
+        }
+       ]
+      },
+      {
+       "titre": "PGCD, Bézout, Gauss et nombres premiers",
+       "boites": [
+        {
+         "cle": "r57-tle-maths-expertes-arithmetique",
+         "titre": "Terminale — Maths expertes : PGCD, Bézout, Gauss et nombres premiers",
+         "fiches": 13
+        }
+       ]
+      },
+      {
+       "titre": "Chiffrement et nombres premiers",
+       "boites": [
+        {
+         "cle": "r38-a8-mexp-chiffrement-premiers",
+         "titre": "Terminale — Maths expertes : chiffrement et nombres premiers",
+         "fiches": 13
         }
        ]
       },
@@ -14364,26 +14414,6 @@
          "cle": "r35-tle-mexp-matrices-graphes",
          "titre": "Maths expertes — Matrices et graphes",
          "fiches": 18
-        }
-       ]
-      },
-      {
-       "titre": "Chiffrement et nombres premiers",
-       "boites": [
-        {
-         "cle": "r38-a8-mexp-chiffrement-premiers",
-         "titre": "Terminale spé — Maths expertes : chiffrement et nombres premiers",
-         "fiches": 16
-        }
-       ]
-      },
-      {
-       "titre": "Divisibilité, congruences et PGCD",
-       "boites": [
-        {
-         "cle": "r57-tle-maths-expertes-arithmetique",
-         "titre": "Terminale — Maths expertes : divisibilité, congruences et PGCD",
-         "fiches": 16
         }
        ]
       }
@@ -15161,8 +15191,8 @@
        "boites": [
         {
          "cle": "bac-svt-genetique-evolution",
-         "titre": "SVT — Génétique et évolution",
-         "fiches": 23
+         "titre": "Terminale — SVT : évolution des génomes dans les populations et évolution humaine",
+         "fiches": 11
         }
        ],
        "sousthemes": [
@@ -15171,7 +15201,7 @@
          "boites": [
           {
            "cle": "r40-b8-svt-origine-genotype",
-           "titre": "Terminale spé — SVT : l'origine du génotype, analyser des croisements",
+           "titre": "Terminale — SVT : l'origine du génotype des individus",
            "fiches": 18
           }
          ]
@@ -15181,7 +15211,7 @@
          "boites": [
           {
            "cle": "r38-a8-svt-complexification-genomes",
-           "titre": "Terminale spé — SVT : complexification des génomes",
+           "titre": "Terminale — SVT : complexification des génomes",
            "fiches": 16
           }
          ]
@@ -15193,8 +15223,20 @@
        "boites": [
         {
          "cle": "bac-svt-geologie",
-         "titre": "SVT — Géologie : temps, roches et tectonique",
-         "fiches": 21
+         "titre": "Terminale — SVT : le temps et les roches, la datation",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Subduction, collision et croûtes",
+         "boites": [
+          {
+           "cle": "r49-tle-svt-tectonique",
+           "titre": "Terminale — SVT : subduction, collision et croûtes terrestres",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -15204,7 +15246,7 @@
         {
          "cle": "r37-tle-svt-plante-domestiquee",
          "titre": "Terminale — SVT : de la plante sauvage à la plante domestiquée",
-         "fiches": 18
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -15213,30 +15255,30 @@
          "boites": [
           {
            "cle": "r38-a8-svt-vie-fixee-plantes",
-           "titre": "Terminale spé — SVT : la vie fixée des plantes",
-           "fiches": 16
+           "titre": "Terminale — SVT : la vie fixée des plantes",
+           "fiches": 13
           }
          ]
         }
        ]
       },
       {
-       "titre": "Plantes et climats du passé",
+       "titre": "Climats du passé et changement climatique",
        "boites": [
         {
          "cle": "bac-svt-plantes-climat",
-         "titre": "SVT — Plantes et climats du passé",
-         "fiches": 21
+         "titre": "Terminale — SVT : climats du passé et changement climatique",
+         "fiches": 11
         }
        ]
       },
       {
-       "titre": "Corps humain et santé : immunité, nerfs, muscles, glycémie",
+       "titre": "Corps humain et santé : mouvement, énergie, glycémie et stress",
        "boites": [
         {
          "cle": "bac-svt-corps-humain",
-         "titre": "SVT — Corps humain : immunité, nerfs, muscles, glycémie",
-         "fiches": 18
+         "titre": "Terminale — SVT : glycémie et diabète",
+         "fiches": 7
         }
        ],
        "sousthemes": [
@@ -15245,8 +15287,8 @@
          "boites": [
           {
            "cle": "r40-b8-svt-mouvement-volontaire",
-           "titre": "Terminale spé — SVT : cerveau et mouvement volontaire",
-           "fiches": 16
+           "titre": "Terminale — SVT : réflexe, cerveau et mouvement volontaire",
+           "fiches": 17
           }
          ]
         },
@@ -15255,8 +15297,8 @@
          "boites": [
           {
            "cle": "r40-b8-svt-contraction-energie",
-           "titre": "Terminale spé — SVT : produire le mouvement, contraction musculaire et énergie",
-           "fiches": 16
+           "titre": "Terminale — SVT : produire le mouvement, contraction musculaire et énergie",
+           "fiches": 15
           }
          ]
         },
@@ -15266,7 +15308,7 @@
           {
            "cle": "r35-tle-svt-comportement-stress",
            "titre": "Terminale — SVT : comportement, stress et cerveau",
-           "fiches": 16
+           "fiches": 15
           }
          ]
         }
@@ -15283,7 +15325,7 @@
        "boites": [
         {
          "cle": "bac-pc-mecanique",
-         "titre": "Physique — Mécanique : mouvements, lois de Newton et chute libre",
+         "titre": "Terminale — Physique : décrire un mouvement et lois de Newton",
          "fiches": 12
         }
        ],
@@ -15293,8 +15335,8 @@
          "boites": [
           {
            "cle": "r35-tle-physique-champ-kepler",
-           "titre": "Terminale — Physique : mouvement dans un champ et lois de Kepler",
-           "fiches": 16
+           "titre": "Terminale — Physique : gravitation, satellites et lois de Kepler",
+           "fiches": 12
           }
          ]
         },
@@ -15303,8 +15345,8 @@
          "boites": [
           {
            "cle": "r40-b8-physique-satellites-exos",
-           "titre": "Terminale spé — Physique : satellites et planètes, exercices types",
-           "fiches": 16
+           "titre": "Terminale — Physique : satellites et planètes, exercices types",
+           "fiches": 13
           }
          ]
         },
@@ -15313,8 +15355,8 @@
          "boites": [
           {
            "cle": "bac-pc-gravitation-energie",
-           "titre": "Physique — Mécanique : gravitation, énergie et champs",
-           "fiches": 14
+           "titre": "Terminale — Physique : mouvement dans un champ uniforme et énergie",
+           "fiches": 15
           }
          ]
         }
@@ -15325,8 +15367,8 @@
        "boites": [
         {
          "cle": "bac-pc-ondes-lumiere",
-         "titre": "Physique — Ondes, son et lumière",
-         "fiches": 24
+         "titre": "Terminale — Physique : ondes, son, diffraction et interférences",
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -15335,8 +15377,8 @@
          "boites": [
           {
            "cle": "r40-b8-physique-ondes-exos",
-           "titre": "Terminale spé — Physique : diffraction, interférences et effet Doppler en exercices",
-           "fiches": 16
+           "titre": "Terminale — Physique : diffraction, interférences et effet Doppler en exercices",
+           "fiches": 12
           }
          ]
         },
@@ -15367,8 +15409,20 @@
        "boites": [
         {
          "cle": "bac-pc-thermo-electricite",
-         "titre": "Physique — Thermodynamique et circuits RC",
-         "fiches": 22
+         "titre": "Terminale — Physique : thermodynamique et transferts thermiques",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Condensateur et circuit RC",
+         "boites": [
+          {
+           "cle": "r49-tle-phys-circuit-rc",
+           "titre": "Terminale — Physique : condensateur et circuit RC",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -15377,7 +15431,7 @@
        "boites": [
         {
          "cle": "r38-a8-phys-radioactivite",
-         "titre": "Terminale spé — Physique : décroissance radioactive et datation",
+         "titre": "Terminale — Physique : décroissance radioactive et datation",
          "fiches": 16
         }
        ]
@@ -15387,8 +15441,8 @@
        "boites": [
         {
          "cle": "r38-a8-phys-mesure-incertitudes",
-         "titre": "Terminale spé — Physique : mesure et incertitudes",
-         "fiches": 16
+         "titre": "Terminale — Physique : mesure et incertitudes",
+         "fiches": 15
         }
        ]
       },
@@ -15398,7 +15452,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-ondes",
          "titre": "Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques",
-         "fiches": 18
+         "fiches": 17
         }
        ]
       },
@@ -15408,7 +15462,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-sinusoidal",
          "titre": "Terminale STI2D — Physique : énergie électrique en régime sinusoïdal",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       },
@@ -15418,7 +15472,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-mecanique",
          "titre": "Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       }
@@ -15433,8 +15487,8 @@
        "boites": [
         {
          "cle": "bac-chimie-acide-base",
-         "titre": "Chimie — Acides, bases et pH",
-         "fiches": 22
+         "titre": "Terminale — Chimie : acides, bases et pH",
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15443,8 +15497,8 @@
          "boites": [
           {
            "cle": "r38-a8-chim-titrages",
-           "titre": "Terminale spé — Chimie : titrages pH-métrique et conductimétrique",
-           "fiches": 16
+           "titre": "Terminale — Chimie : titrages pH-métrique et conductimétrique",
+           "fiches": 15
           }
          ]
         },
@@ -15453,8 +15507,8 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-acides-exos",
-           "titre": "Terminale spé — Chimie : force des acides et des bases en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : force des acides et des bases en exercices",
+           "fiches": 10
           }
          ]
         }
@@ -15465,8 +15519,8 @@
        "boites": [
         {
          "cle": "bac-chimie-cinetique-redox",
-         "titre": "Chimie — Cinétique, oxydoréduction et piles",
-         "fiches": 22
+         "titre": "Terminale — Chimie : cinétique chimique",
+         "fiches": 8
         }
        ],
        "sousthemes": [
@@ -15475,8 +15529,18 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-cinetique-exos",
-           "titre": "Terminale spé — Chimie : suivi temporel et cinétique en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : suivi temporel et cinétique en exercices",
+           "fiches": 10
+          }
+         ]
+        },
+        {
+         "titre": "Oxydoréduction, piles et électrolyse",
+         "boites": [
+          {
+           "cle": "r49-tle-chim-redox-piles",
+           "titre": "Terminale — Chimie : oxydoréduction, piles et électrolyse",
+           "fiches": 12
           }
          ]
         }
@@ -15488,7 +15552,7 @@
         {
          "cle": "r37-tle-chimie-evolution-synthese",
          "titre": "Terminale — Chimie : sens d'évolution, électrolyse et stratégie de synthèse",
-         "fiches": 16
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15497,8 +15561,8 @@
          "boites": [
           {
            "cle": "r40-b8-chimie-sens-evolution-exos",
-           "titre": "Terminale spé — Chimie : prévoir le sens d'évolution en exercices",
-           "fiches": 16
+           "titre": "Terminale — Chimie : prévoir le sens d'évolution en exercices",
+           "fiches": 14
           }
          ]
         }
@@ -15509,8 +15573,8 @@
        "boites": [
         {
          "cle": "bac-chimie-organique",
-         "titre": "Chimie — Chimie organique",
-         "fiches": 21
+         "titre": "Terminale — Chimie : chimie organique",
+         "fiches": 17
         }
        ],
        "sousthemes": [
@@ -15519,8 +15583,8 @@
          "boites": [
           {
            "cle": "r38-a8-chim-methodes-physiques",
-           "titre": "Terminale spé — Chimie : méthodes physiques d'analyse",
-           "fiches": 16
+           "titre": "Terminale — Chimie : méthodes physiques d'analyse",
+           "fiches": 13
           }
          ]
         }

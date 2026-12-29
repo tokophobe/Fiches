@@ -656,6 +656,37 @@ testables ainsi.
   retirées. Pièges de `applique` vus ce jour-là (alertes ajoutées) : un indice au-delà de la fin de la boîte est ignoré
   (donner une liste au dernier indice) ; une fiche réécrite garde l'ancien `more` / `link` s'ils ne sont pas redonnés
   (après un retrait au milieu d'une liste, ils glissent sur la fiche voisine : toujours donner `more`, même vide).
+  Maths de terminale (spécialité) relues entières (29 déc. 2026, format validé par le propriétaire sur la boîte d'essai
+  « Limites et continuité » ; `Fiches-contenu/outils/relecture/tle-maths/` t1-t22) : 19 boîtes, 268 fiches ; découpées :
+  convexité / « Fonctions sinus et cosinus » (`r49-tle-maths-trigonometrie`), primitives et équations différentielles /
+  « Calcul intégral » (`r49-tle-maths-calcul-integral`), dénombrement et probabilités conditionnelles / « Variables
+  aléatoires… » (`r49-tle-maths-variables-aleatoires`) ; doublons entre boîtes de cours et d'exercices retirés (les exercices
+  gardent leurs exemples chiffrés, règle 15). Dans un texte à trous : intervalles écrits ⟦ ⟧ (un ] ou [ en clair casse les
+  trous), pas de crochets Python ni de barre de module |z| (décrire avec des mots). `hdr.py` du dossier a `sans_croises(A)`,
+  qui retire d'un trou les fausses réponses égales à la bonne réponse d'un autre trou.
+  Maths complémentaires et maths expertes de terminale relues entières (29 déc. 2026, `tle-mathscomp/` c1-c4,
+  `tle-mexp/` x1-x5) : 9 boîtes, 134 fiches. Doublons entre « modèles d'évolution » et « suites, modèles et logarithme »
+  retirés ; les 2 boîtes d'arithmétique, presque identiques, réparties en « divisibilité et congruences »
+  (`r35-tle-mexp-arithmetique`) et « PGCD, Bézout, Gauss et nombres premiers » (`r57-tle-maths-expertes-arithmetique`).
+  Congruences écrites « (mod n) » dans les textes à trous : la notation « [n] » casse les trous.
+  Physique de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-physique/` p1-p16) : 15 boîtes,
+  210 fiches. Les 4 boîtes de mécanique, qui se recoupaient, rangées par chapitre (décrire un mouvement et Newton /
+  champ uniforme et énergie / gravitation et Kepler / satellites en exercices) ; photon, lunette, dualité onde-particule
+  (hors programme) retirés de « ondes » ; thermodynamique coupée en deux (`r49-tle-phys-circuit-rc`, p9_decoupe.json).
+  Écrire chaque question (d) sous un autre angle (situation concrète) : la reprise de la question (b) + « et … ? » est
+  presque toujours signalée « trop proche ».
+  Chimie de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-chimie/` k1-k12) : 11 boîtes,
+  144 fiches. Doublons entre cours et exercices retirés (titrage, Ke, pKa, indicateur, rendement, bandes IR, Kohlrausch,
+  PV = nRT) ; radioactivité retirée de la chimie (déjà en physique) ; « cinétique, oxydoréduction et piles » coupée en
+  deux (`r49-tle-chim-redox-piles`, k4_decoupe.json). Concentrations écrites (X) entre parenthèses dans les textes à
+  trous (les crochets y marquent les trous). `Fiches-contenu/outils/relecture/q2fix.py` : `q2(s, i, texte)` pour
+  réécrire une question (d) dans un script de lot.
+  SVT de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-svt/` v1-v13) : 12 boîtes, 157 fiches.
+  Les grandes boîtes « bac-svt-… » répétaient les boîtes de chapitre : chaque notion rangée une fois (génétique en origine du
+  génotype / complexification / évolution dans les populations ; plantes en vie fixée / plante domestiquée) ; géologie coupée
+  en deux (`r49-tle-svt-tectonique`, v4_decoupe.json) ; « plantes et climats » devient « climats du passé » ; « corps
+  humain » devient « glycémie et diabète » (immunité retirée : programme de 1re). Question (d) en situation concrète dès
+  l'écriture (ex. « Pourquoi la jambe se lève-t-elle quand le médecin tape sous le genou ? ») : moins d'alertes à corriger.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
