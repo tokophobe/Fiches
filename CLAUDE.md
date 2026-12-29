@@ -635,6 +635,8 @@ testables ainsi.
   (`r49-tle-geo-ue-institutions`), mondialisation, France dans le monde, repères (17 → 13, doublons
   retirés), croquis, glossaire ; questions oui / non réécrites. Les boîtes d'histoire de 19 à 21
   fiches coupées en deux le 29 déc. 2026 (Q35, `tle-histoire/q35_decoupe.json`, clés `r49-tle-hist-…`).
+  EMC de terminale relue entière (29 déc. 2026, `tle-emc/` e1 à e4) : « Démocratie, citoyenneté et valeurs »
+  coupée en deux (`r49-tle-emc-citoyennete`), doublons retirés (convention citoyenne, parité, loi de 2018).
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1496 boîtes, 23470 fiches.
+Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1497 boîtes, 23468 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1496 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 197 | 3054 |
+| [Terminale](#terminale) | 137 / 138 | 1 | 198 | 3052 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 137 chapitres couverts sur 138, 197 boîtes.
+Lycée — 137 chapitres couverts sur 138, 198 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1906,9 +1906,10 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 
 ### Terminale — EMC (3 / 3)
 
-- [x] Démocratie, citoyenneté et valeurs — EMC — Démocratie, citoyenneté et valeurs (23 fiches)
+- [x] Les valeurs et les principes de la République — l'essentiel — EMC — Les valeurs et les principes de la République (13 fiches)
+  - [x] Citoyenneté : droits, devoirs et engagement — EMC — Citoyenneté : droits, devoirs et engagement (10 fiches)
 - [x] La vie démocratique — Terminale — EMC : la vie démocratique (16 fiches)
-- [x] Débat démocratique, information et engagement — Terminale — EMC : débat démocratique, information et engagement (16 fiches)
+- [x] Débat démocratique, information et engagement — Terminale — EMC : débat démocratique, information et engagement (14 fiches)
 
 ### Terminale — SVT (5 / 5)
 

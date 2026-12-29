@@ -15109,12 +15109,24 @@
      "nom": "EMC",
      "chapitres": [
       {
-       "titre": "Démocratie, citoyenneté et valeurs",
+       "titre": "Les valeurs et les principes de la République",
        "boites": [
         {
          "cle": "bac-emc-terminale",
-         "titre": "EMC — Démocratie, citoyenneté et valeurs",
-         "fiches": 23
+         "titre": "EMC — Les valeurs et les principes de la République",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Citoyenneté : droits, devoirs et engagement",
+         "boites": [
+          {
+           "cle": "r49-tle-emc-citoyennete",
+           "titre": "EMC — Citoyenneté : droits, devoirs et engagement",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -15134,7 +15146,7 @@
         {
          "cle": "r38-a9-emc-fragilites",
          "titre": "Terminale — EMC : débat démocratique, information et engagement",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       }
