@@ -7134,6 +7134,23 @@
       cloze: card.cloze || null,
       q2: card.q2 || "",
       a2: card.a2 || "",
+      // v350 (remarque #diag du 29 déc. 2026 : pas d'animation en QCM) :
+      // termes importants de la copie, termes retenus pour l'effet, forme
+      // posée et origine de la fiche, pour voir pourquoi l'effet manque.
+      keys: Array.isArray(card.keys) ? card.keys.slice() : null,
+      memoKeys: memoKeysFor(card),
+      forme: reviewForm(card),
+      origine: remarkCardOrigin(card),
+    };
+  }
+  function remarkCardOrigin(card) {
+    const s = subjects.find((x) => x.id === card.subject);
+    return {
+      miroir: card.mirrorSrcId || null,
+      corrigee: !!card.corr,
+      boiteLibrairie: !!(s && s.libraryOriginId),
+      boiteToutePrete: !!(s && String(s.id || "").startsWith("pack-")),
+      boiteDeClasse: !!(s && s.sharedBoxId),
     };
   }
   /** Bouton 💬 ; target : { scope: "fiche" | "boite", card, subjectId,
