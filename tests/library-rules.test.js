@@ -108,3 +108,25 @@ test("Chapitres : plusieurs classes affichées → la classe précède le titre 
   const items = [{ id: "r", packKey: "recit" }, { id: "p", packKey: "poesie" }];
   assert.deepEqual(titres(L.groupByChapters(items, deux)), ["[chapter] 3e · Visions poétiques", "p", "[chapter] 4e · Le récit", "r"]);
 });
+
+// v352 : repère de l'administrateur dans la Librairie.
+test("boîte à jour : boîte toute prête dont la clé est dans la liste des boîtes au format actuel", () => {
+  const now = Date.parse("2026-12-29T12:00:00Z");
+  const col = { source_subject_id: "pack-r49-x", updated_at: "2026-11-01T00:00:00Z" };
+  assert.deepEqual(L.boxFreshness(col, new Set(["r49-x"]), now).upToDate, true);
+  assert.equal(L.boxFreshness(col, ["autre"], now).upToDate, false);
+  assert.equal(L.boxFreshness({ source_subject_id: "s-prof" }, ["s-prof"], now).upToDate, false);
+});
+test("boîte mise à jour récemment : publiée ou modifiée depuis moins de 3 jours", () => {
+  const now = Date.parse("2026-12-29T12:00:00Z");
+  assert.equal(L.boxFreshness({ updated_at: "2026-12-27T13:00:00Z" }, [], now).recent, true);
+  assert.equal(L.boxFreshness({ updated_at: "2026-12-26T11:00:00Z" }, [], now).recent, false);
+  assert.equal(L.boxFreshness({ shared_at: "2026-12-29T08:00:00Z" }, [], now).recent, true);
+  assert.equal(L.boxFreshness({}, [], now).recent, false);
+});
+test("filtre de l'administrateur : toutes, à jour ou mises à jour récemment", () => {
+  const f = { upToDate: true, recent: false };
+  assert.equal(L.matchesFreshnessFilter(f, ""), true);
+  assert.equal(L.matchesFreshnessFilter(f, "ajour"), true);
+  assert.equal(L.matchesFreshnessFilter(f, "recent"), false);
+});

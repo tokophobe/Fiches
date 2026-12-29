@@ -1844,6 +1844,13 @@
           </button>
         </div>
       </div>
+      <!-- v352 : administrateur seulement : boîtes à jour (format actuel) ou
+           mises à jour récemment, en couleur dans la liste, et filtre. -->
+      <div class="library-admin-filter" id="library-admin-filter" hidden>
+        <button type="button" data-fresh="" class="is-active" aria-pressed="true">Toutes <span class="library-admin-filter-n"></span></button>
+        <button type="button" data-fresh="ajour" aria-pressed="false"><span class="library-admin-dot library-admin-dot--up"></span>À jour <span class="library-admin-filter-n"></span></button>
+        <button type="button" data-fresh="recent" aria-pressed="false"><span class="library-admin-dot library-admin-dot--recent"></span>Mises à jour récemment <span class="library-admin-filter-n"></span></button>
+      </div>
       <ul class="subject-list" id="library-list"></ul>
       <p class="field-hint" id="library-empty" hidden>Aucune collection partagée pour l'instant.</p>
     </section>

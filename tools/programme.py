@@ -598,7 +598,29 @@ def ecrire_index(prog):
                     x["s"] = st
                 chap.append(x)
             out["matieres"][f"{n['id']}|{m['id']}"] = {"niveau": n["label"], "matiere": m["nom"], "chapitres": chap}
+    out["aJour"] = boites_a_jour()
     INDEX_CHAPITRES.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def fiche_a_jour(c):
+    """v352 : fiche au format actuel (termes importants, 6 fausses réponses ;
+    fiche-liste de méthode : texte à trous)."""
+    if c.get("level2Only"):
+        return bool(c.get("cloze"))
+    return "keys" in c and len(c.get("wrongs") or []) >= 6
+
+
+def boites_a_jour():
+    """v352 : clés des boîtes toutes prêtes dont toutes les fiches sont au
+    format actuel (repère « à jour » de la Librairie pour l'administrateur).
+    Sans bibliotheque.json, la liste précédente est gardée."""
+    if not BIBLIO.exists():
+        try:
+            return json.loads(INDEX_CHAPITRES.read_text(encoding="utf-8")).get("aJour", [])
+        except (OSError, ValueError):
+            return []
+    boites = json.loads(BIBLIO.read_text(encoding="utf-8"))["boxes"]
+    return sorted(b["key"] for b in boites if b.get("cards") and all(fiche_a_jour(c) for c in b["cards"]))
 
 
 def main():

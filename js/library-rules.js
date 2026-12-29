@@ -109,7 +109,32 @@
     return out;
   }
 
-  const api = { recencyWeight, shuffleKey, videoPrefOnVisit, VIDEO_PREF_MAX_VISITS, VIDEO_PREF_MAX_MS, groupByChapters, chapterRefKey, OTHER_CHAPTERS };
+  /* v352 (demande du propriétaire, 29 déc. 2026) : pour l'administrateur,
+     état d'une boîte de la Librairie. « À jour » : boîte toute prête dont
+     toutes les fiches ont le format actuel (clé dans la liste upToDateKeys,
+     écrite par tools/programme.py). « Récente » : publiée ou mise à jour
+     depuis moins de recentDays jours. */
+  const RECENT_DAYS = 3;
+  function packKeyOf(col) {
+    const sid = String((col && col.source_subject_id) || "");
+    return sid.startsWith("pack-") ? sid.slice(5) : null;
+  }
+  function boxFreshness(col, upToDateKeys, nowMs, recentDays) {
+    const key = packKeyOf(col);
+    const keys = upToDateKeys || [];
+    const upToDate = !!(key && (typeof keys.has === "function" ? keys.has(key) : keys.includes(key)));
+    const t = Date.parse((col && (col.updated_at || col.shared_at)) || "");
+    const days = recentDays == null ? RECENT_DAYS : recentDays;
+    const recent = Number.isFinite(t) && nowMs - t >= 0 && nowMs - t < days * 86400000;
+    return { upToDate, recent, at: Number.isFinite(t) ? t : null };
+  }
+  function matchesFreshnessFilter(freshness, filter) {
+    if (filter === "ajour") return freshness.upToDate;
+    if (filter === "recent") return freshness.recent;
+    return true;
+  }
+
+  const api = { boxFreshness, matchesFreshnessFilter, packKeyOf, RECENT_DAYS, recencyWeight, shuffleKey, videoPrefOnVisit, VIDEO_PREF_MAX_VISITS, VIDEO_PREF_MAX_MS, groupByChapters, chapterRefKey, OTHER_CHAPTERS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LibraryRules = api;
 })(typeof window !== "undefined" ? window : globalThis);
