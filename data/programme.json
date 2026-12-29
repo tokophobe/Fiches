@@ -14131,7 +14131,7 @@
           {
            "cle": "r40-b8-maths-suites-methodes",
            "titre": "Terminale spé — Maths : suites, méthodes classiques du bac",
-           "fiches": 17
+           "fiches": 12
           }
          ]
         }
@@ -14153,7 +14153,7 @@
         {
          "cle": "r38-a8-maths-composees-derivation",
          "titre": "Terminale spé — Maths : fonctions composées et dérivation",
-         "fiches": 16
+         "fiches": 15
         }
        ],
        "sousthemes": [
@@ -14162,8 +14162,8 @@
          "boites": [
           {
            "cle": "bac-maths-convexite-trigo",
-           "titre": "Maths — Convexité et fonctions trigonométriques",
-           "fiches": 24
+           "titre": "Maths — Convexité",
+           "fiches": 9
           }
          ]
         },
@@ -14173,9 +14173,19 @@
           {
            "cle": "r40-b8-maths-etude-fonction",
            "titre": "Terminale spé — Maths : étude de fonction, le plan type du bac",
-           "fiches": 16
+           "fiches": 11
           }
          ]
+        }
+       ]
+      },
+      {
+       "titre": "Fonctions sinus et cosinus",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-trigonometrie",
+         "titre": "Maths — Fonctions sinus et cosinus",
+         "fiches": 17
         }
        ]
       },
