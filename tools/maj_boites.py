@@ -168,6 +168,13 @@ def nouvelle_fiche(src, ch, garder_marques):
             out["w"] = ws if len(ws) > 1 else ws[0]
         if wqs:
             out["wq"] = wqs if len(wqs) > 1 else wqs[0]
+    # 29 déc. 2026 : quand la question change, le complément et le lien de
+    # l'ancienne fiche sont gardés s'ils ne sont pas redonnés : le signaler
+    # (après un retrait de fiche, ils peuvent appartenir à la fiche voisine).
+    if src and "q" in ch and ch["q"] != src.get("question"):
+        for champ in ("more", "link"):
+            if champ not in ch and src.get(champ):
+                print(f"ATTENTION : {champ} gardé de l'ancienne fiche « {src.get('question', '')[:50]} » pour « {ch['q'][:50]} »")
     more = ch.get("more", src.get("more") if src else None)
     if more:
         out["more"] = more
