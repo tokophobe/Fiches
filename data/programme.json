@@ -15109,12 +15109,24 @@
      "nom": "EMC",
      "chapitres": [
       {
-       "titre": "Démocratie, citoyenneté et valeurs",
+       "titre": "Les valeurs et les principes de la République",
        "boites": [
         {
          "cle": "bac-emc-terminale",
-         "titre": "EMC — Démocratie, citoyenneté et valeurs",
-         "fiches": 23
+         "titre": "EMC — Les valeurs et les principes de la République",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Citoyenneté : droits, devoirs et engagement",
+         "boites": [
+          {
+           "cle": "r49-tle-emc-citoyennete",
+           "titre": "EMC — Citoyenneté : droits, devoirs et engagement",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -15134,7 +15146,7 @@
         {
          "cle": "r38-a9-emc-fragilites",
          "titre": "Terminale — EMC : débat démocratique, information et engagement",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       }
@@ -15609,42 +15621,72 @@
      "nom": "SES",
      "chapitres": [
       {
-       "titre": "Croissance, commerce international, environnement",
+       "titre": "Croissance et commerce international",
        "boites": [
         {
          "cle": "bac-ses-croissance-commerce",
-         "titre": "SES — Croissance, commerce international, environnement",
-         "fiches": 17
+         "titre": "SES — Croissance et commerce international",
+         "fiches": 13
         }
        ]
       },
       {
-       "titre": "Chômage, crises financières, politiques européennes",
+       "titre": "Comment lutter contre le chômage ?",
        "boites": [
         {
          "cle": "bac-ses-chomage-finance-europe",
-         "titre": "SES — Chômage, crises financières, politiques européennes",
-         "fiches": 24
+         "titre": "SES — Comment lutter contre le chômage ?",
+         "fiches": 9
         }
        ]
       },
       {
-       "titre": "Structure sociale, mobilité, école",
+       "titre": "Crises financières et politiques européennes",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-crises-europe",
+         "titre": "SES — Crises financières et politiques européennes",
+         "fiches": 15
+        }
+       ]
+      },
+      {
+       "titre": "Structure sociale et mutations du travail",
        "boites": [
         {
          "cle": "bac-ses-sociologie",
-         "titre": "SES — Structure sociale, mobilité, école",
-         "fiches": 20
+         "titre": "SES — Structure sociale et mutations du travail",
+         "fiches": 9
         }
        ]
       },
       {
-       "titre": "Engagement, justice sociale, environnement",
+       "titre": "Mobilité sociale et réussite scolaire",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-mobilite-ecole",
+         "titre": "SES — Mobilité sociale et réussite scolaire",
+         "fiches": 11
+        }
+       ]
+      },
+      {
+       "titre": "Engagement politique et justice sociale",
        "boites": [
         {
          "cle": "bac-ses-politique-justice",
-         "titre": "SES — Engagement, justice sociale, environnement",
-         "fiches": 19
+         "titre": "SES — Engagement politique et justice sociale",
+         "fiches": 16
+        }
+       ]
+      },
+      {
+       "titre": "L'action publique pour l'environnement",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-environnement",
+         "titre": "SES — L'action publique pour l'environnement",
+         "fiches": 7
         }
        ]
       },
@@ -15654,22 +15696,22 @@
         {
          "cle": "r35-tle-ses-auteurs-notions",
          "titre": "Terminale — SES : auteurs et notions clés à citer",
-         "fiches": 18
+         "fiches": 11
         },
         {
          "cle": "r40-b8-ses-calculs",
          "titre": "Terminale spé — SES : calculs et lecture de données statistiques",
-         "fiches": 16
+         "fiches": 15
         },
         {
          "cle": "r40-b8-ses-methode-ec",
          "titre": "Terminale spé — SES : méthode de l'épreuve composée",
-         "fiches": 16
+         "fiches": 11
         },
         {
          "cle": "r40-b8-ses-methode-dissertation",
          "titre": "Terminale spé — SES : méthode de la dissertation",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       }
@@ -15680,22 +15722,12 @@
      "nom": "HGGSP",
      "chapitres": [
       {
-       "titre": "Concepts et thèmes de Terminale",
+       "titre": "Notions et repères de terminale",
        "boites": [
         {
          "cle": "bac-hggsp-terminale",
-         "titre": "HGGSP — Concepts et thèmes de Terminale",
-         "fiches": 22
-        }
-       ]
-      },
-      {
-       "titre": "Repères chronologiques de Terminale",
-       "boites": [
-        {
-         "cle": "bac-hggsp-reperes",
-         "titre": "HGGSP — Repères chronologiques de Terminale",
-         "fiches": 15
+         "titre": "HGGSP — Notions et repères de terminale",
+         "fiches": 11
         }
        ]
       },
@@ -15744,8 +15776,20 @@
        "boites": [
         {
          "cle": "r40-b8-hggsp-connaissance",
-         "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance",
-         "fiches": 18
+         "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance, savoirs et puissance",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Renseignement et cyberespace",
+         "boites": [
+          {
+           "cle": "r49-tle-hggsp-renseignement-cyber",
+           "titre": "Terminale spé — HGGSP : l'enjeu de la connaissance, renseignement et cyberespace",
+           "fiches": 7
+          }
+         ]
         }
        ]
       }
@@ -15756,12 +15800,12 @@
      "nom": "HLP",
      "chapitres": [
       {
-       "titre": "Humanités, littérature et philosophie",
+       "titre": "La recherche de soi",
        "boites": [
         {
          "cle": "bac-hlp-terminale",
-         "titre": "HLP — Humanités, littérature et philosophie",
-         "fiches": 16
+         "titre": "Terminale spé — HLP : la recherche de soi",
+         "fiches": 13
         }
        ]
       },
@@ -15771,7 +15815,7 @@
         {
          "cle": "r38-a8-hlp-humanite-question",
          "titre": "Terminale spé — HLP : l'humanité en question",
-         "fiches": 16
+         "fiches": 17
         }
        ]
       }
@@ -15840,12 +15884,22 @@
      "nom": "Anglais",
      "chapitres": [
       {
-       "titre": "Connecteurs et expressions pour argumenter",
+       "titre": "Connecteurs logiques pour argumenter",
        "boites": [
         {
          "cle": "bac-anglais-argumenter",
-         "titre": "Anglais — Connecteurs et expressions pour argumenter",
-         "fiches": 23
+         "titre": "Anglais — Connecteurs logiques pour argumenter",
+         "fiches": 15
+        }
+       ]
+      },
+      {
+       "titre": "Donner son avis et commenter un document",
+       "boites": [
+        {
+         "cle": "r49-tle-anglais-opinion",
+         "titre": "Anglais — Donner son avis et commenter un document",
+         "fiches": 8
         }
        ]
       },
@@ -15865,7 +15919,7 @@
         {
          "cle": "r38-a9-ang-methode",
          "titre": "Terminale — Anglais : méthode de l'écrit et de l'oral, exprimer et nuancer son opinion",
-         "fiches": 17
+         "fiches": 13
         }
        ]
       },
@@ -15885,7 +15939,7 @@
         {
          "cle": "r57-tle-anglais-axes-oral",
          "titre": "Terminale — Anglais : expressions pour nuancer et argumenter (B2)",
-         "fiches": 16
+         "fiches": 13
         }
        ]
       }
@@ -15927,7 +15981,7 @@
         {
          "cle": "bac-espagnol-bac",
          "titre": "Espagnol — Expressions et grammaire utiles au bac",
-         "fiches": 21
+         "fiches": 18
         }
        ]
       },
@@ -15985,7 +16039,7 @@
         {
          "cle": "bac-allemand-bac",
          "titre": "Allemand — Expressions et grammaire utiles au bac",
-         "fiches": 22
+         "fiches": 21
         }
        ]
       },
@@ -15995,7 +16049,7 @@
         {
          "cle": "r38-a9-all-axes",
          "titre": "Terminale — Allemand : vocabulaire et repères des axes du cycle terminal",
-         "fiches": 16
+         "fiches": 12
         }
        ]
       },

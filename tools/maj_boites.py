@@ -182,7 +182,9 @@ def nouvelle_fiche(src, ch, garder_marques):
     # v322 : termes importants de la question (effet de mémorisation).
     for champ in ("q2", "a2", "cloze", "keys", "level2Only"):
         val = ch.get(champ, src.get(champ) if src else None)
-        if val:
+        # 29 déc. 2026 : une liste de termes vide (calcul, « combien… ? ») est
+        # gardée, pour que la fiche compte comme traitée (repère « à jour »).
+        if val or (champ == "keys" and val == []):
             out[champ] = val
     return out
 

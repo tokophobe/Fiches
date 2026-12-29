@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1496 boîtes, 23470 fiches.
+Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 boîtes, 23410 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1496 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 197 | 3054 |
+| [Terminale](#terminale) | 140 / 141 | 1 | 202 | 2994 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 137 chapitres couverts sur 138, 197 boîtes.
+Lycée — 140 chapitres couverts sur 141, 202 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1906,9 +1906,10 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 
 ### Terminale — EMC (3 / 3)
 
-- [x] Démocratie, citoyenneté et valeurs — EMC — Démocratie, citoyenneté et valeurs (23 fiches)
+- [x] Les valeurs et les principes de la République — l'essentiel — EMC — Les valeurs et les principes de la République (13 fiches)
+  - [x] Citoyenneté : droits, devoirs et engagement — EMC — Citoyenneté : droits, devoirs et engagement (10 fiches)
 - [x] La vie démocratique — Terminale — EMC : la vie démocratique (16 fiches)
-- [x] Débat démocratique, information et engagement — Terminale — EMC : débat démocratique, information et engagement (16 fiches)
+- [x] Débat démocratique, information et engagement — Terminale — EMC : débat démocratique, information et engagement (14 fiches)
 
 ### Terminale — SVT (5 / 5)
 
@@ -1964,28 +1965,31 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 - [x] Bases de données relationnelles et SQL — Terminale spé NSI — Bases de données relationnelles et SQL (16 fiches)
 - [x] Récursivité, programmation objet et diviser pour régner — Terminale spé NSI — Récursivité, programmation objet et diviser pour régner (16 fiches)
 
-### Terminale — SES (5 / 5)
+### Terminale — SES (8 / 8)
 
-- [x] Croissance, commerce international, environnement — SES — Croissance, commerce international, environnement (17 fiches)
-- [x] Chômage, crises financières, politiques européennes — SES — Chômage, crises financières, politiques européennes (24 fiches)
-- [x] Structure sociale, mobilité, école — SES — Structure sociale, mobilité, école (20 fiches)
-- [x] Engagement, justice sociale, environnement — SES — Engagement, justice sociale, environnement (19 fiches)
-- [x] Révisions du bac — Terminale — SES : auteurs et notions clés à citer (18 fiches) ; Terminale spé — SES : calculs et lecture de données statistiques (16 fiches) ; Terminale spé — SES : méthode de l'épreuve composée (16 fiches) ; Terminale spé — SES : méthode de la dissertation (16 fiches)
+- [x] Croissance et commerce international — SES — Croissance et commerce international (13 fiches)
+- [x] Comment lutter contre le chômage ? — SES — Comment lutter contre le chômage ? (9 fiches)
+- [x] Crises financières et politiques européennes — SES — Crises financières et politiques européennes (15 fiches)
+- [x] Structure sociale et mutations du travail — SES — Structure sociale et mutations du travail (9 fiches)
+- [x] Mobilité sociale et réussite scolaire — SES — Mobilité sociale et réussite scolaire (11 fiches)
+- [x] Engagement politique et justice sociale — SES — Engagement politique et justice sociale (16 fiches)
+- [x] L'action publique pour l'environnement — SES — L'action publique pour l'environnement (7 fiches)
+- [x] Révisions du bac — Terminale — SES : auteurs et notions clés à citer (11 fiches) ; Terminale spé — SES : calculs et lecture de données statistiques (15 fiches) ; Terminale spé — SES : méthode de l'épreuve composée (11 fiches) ; Terminale spé — SES : méthode de la dissertation (14 fiches)
 
-### Terminale — HGGSP (7 / 7)
+### Terminale — HGGSP (6 / 6)
 
-- [x] Concepts et thèmes de Terminale — HGGSP — Concepts et thèmes de Terminale (22 fiches)
-- [x] Repères chronologiques de Terminale — HGGSP — Repères chronologiques de Terminale (15 fiches)
+- [x] Notions et repères de terminale — HGGSP — Notions et repères de terminale (11 fiches)
 - [x] Faire la guerre, faire la paix — Terminale spé — HGGSP : faire la guerre, faire la paix (16 fiches)
 - [x] Histoire et mémoires — Terminale spé — HGGSP : histoire et mémoires (16 fiches)
 - [x] L'environnement, entre exploitation et protection — Terminale spé — HGGSP : l'environnement, entre exploitation et protection (16 fiches)
 - [x] De nouveaux espaces de conquête — Terminale spé — HGGSP : de nouveaux espaces de conquête (16 fiches)
-- [x] L'enjeu de la connaissance — Terminale spé — HGGSP : l'enjeu de la connaissance (18 fiches)
+- [x] L'enjeu de la connaissance — l'essentiel — Terminale spé — HGGSP : l'enjeu de la connaissance, savoirs et puissance (11 fiches)
+  - [x] Renseignement et cyberespace — Terminale spé — HGGSP : l'enjeu de la connaissance, renseignement et cyberespace (7 fiches)
 
 ### Terminale — HLP (2 / 2)
 
-- [x] Humanités, littérature et philosophie — HLP — Humanités, littérature et philosophie (16 fiches)
-- [x] L'humanité en question — Terminale spé — HLP : l'humanité en question (16 fiches)
+- [x] La recherche de soi — Terminale spé — HLP : la recherche de soi (13 fiches)
+- [x] L'humanité en question — Terminale spé — HLP : l'humanité en question (17 fiches)
 
 ### Terminale — Enseignement scientifique (4 / 4)
 
@@ -1995,13 +1999,14 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 - [x] Le futur des énergies en détail — Terminale — Enseignement scientifique : le futur des énergies en détail (16 fiches)
 - [x] Science, climat et société en détail — Terminale — Enseignement scientifique : science, climat et société en détail (17 fiches)
 
-### Terminale — Anglais (5 / 5)
+### Terminale — Anglais (6 / 6)
 
-- [x] Connecteurs et expressions pour argumenter — Anglais — Connecteurs et expressions pour argumenter (23 fiches)
+- [x] Connecteurs logiques pour argumenter — Anglais — Connecteurs logiques pour argumenter (15 fiches)
+- [x] Donner son avis et commenter un document — Anglais — Donner son avis et commenter un document (8 fiches)
 - [x] Vocabulaire des axes du programme — Terminale — Anglais : vocabulaire des axes du programme (17 fiches)
-- [x] Méthode de l'écrit et de l'oral, exprimer et nuancer son opinion — Terminale — Anglais : méthode de l'écrit et de l'oral, exprimer et nuancer son opinion (17 fiches)
+- [x] Méthode de l'écrit et de l'oral, exprimer et nuancer son opinion — Terminale — Anglais : méthode de l'écrit et de l'oral, exprimer et nuancer son opinion (13 fiches)
 - [x] Vocabulaire approfondi (art, fiction, territoire et mémoire) — Terminale — Anglais : vocabulaire approfondi (art, fiction, territoire et mémoire) (16 fiches)
-- [x] Expressions pour nuancer et argumenter (B2) — Terminale — Anglais : expressions pour nuancer et argumenter (B2) (16 fiches)
+- [x] Expressions pour nuancer et argumenter (B2) — Terminale — Anglais : expressions pour nuancer et argumenter (B2) (13 fiches)
 
 ### Terminale — LLCER anglais (2 / 2)
 
@@ -2010,7 +2015,7 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 
 ### Terminale — Espagnol (4 / 4)
 
-- [x] Expressions et grammaire utiles au bac — Espagnol — Expressions et grammaire utiles au bac (21 fiches)
+- [x] Expressions et grammaire utiles au bac — Espagnol — Expressions et grammaire utiles au bac (18 fiches)
 - [x] Vocabulaire des axes du programme — l'essentiel — Terminale — Espagnol : vocabulaire des axes (identités, espace public, art et pouvoir, citoyenneté) (16 fiches)
   - [x] Vocabulaire des axes : fiction, innovations, diversité, mémoire — Terminale — Espagnol : vocabulaire des axes (fiction, innovations, diversité, mémoire) (17 fiches)
 - [x] Repères culturels des axes du cycle terminal — Terminale — Espagnol : repères culturels des axes du cycle terminal (17 fiches)
@@ -2018,8 +2023,8 @@ Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 
 ### Terminale — Allemand (3 / 3)
 
-- [x] Expressions et grammaire utiles au bac — Allemand — Expressions et grammaire utiles au bac (22 fiches)
-- [x] Vocabulaire et repères des axes du cycle terminal — Terminale — Allemand : vocabulaire et repères des axes du cycle terminal (16 fiches)
+- [x] Expressions et grammaire utiles au bac — Allemand — Expressions et grammaire utiles au bac (21 fiches)
+- [x] Vocabulaire et repères des axes du cycle terminal — Terminale — Allemand : vocabulaire et repères des axes du cycle terminal (12 fiches)
 - [x] Repères de civilisation (Allemagne depuis 1945) — Terminale — Allemand : repères de civilisation (Allemagne depuis 1945) (17 fiches)
 
 ### Terminale — Italien (2 / 2)
