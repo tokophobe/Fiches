@@ -645,6 +645,11 @@ testables ainsi.
   (`r49-tle-ses-crises-europe`, `-mobilite-ecole`, `-environnement`, qui réunit les fiches d'environnement des deux
   anciennes boîtes), doublons retirés des auteurs (18 → 11) et des calculs (16 → 15), méthodes (règle 18 : 11 et 14).
   Avec une liste dont on retire des fiches, donner `q` et `a` à chaque fiche (sinon la question d'avant reste à l'indice).
+  HLP et langues de terminale relues entières (29 déc. 2026, `tle-hlp-langues/` l1-l2, `tle-langues/` a1-a7, e1-e5,
+  g1-g3, i1-i2) : « la recherche de soi » recentrée (fiches sur le programme retirées), 17 boîtes de langues au format
+  (c) phrase à compléter / (d) traduction, fiches-listes coupées (une notion par fiche), doublons entre boîtes retirés,
+  connecteurs anglais coupés en deux (`r49-tle-anglais-opinion`). Une fiche sans termes voulus (calcul, « combien… ? »)
+  garde `keys: []` (`maj_boites.py` ne l'efface plus), sinon le repère « à jour » ne compte pas sa boîte.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

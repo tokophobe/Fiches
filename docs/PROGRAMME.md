@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 boîtes, 23425 fiches.
+Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 boîtes, 23410 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 139 / 140 | 1 | 201 | 3009 |
+| [Terminale](#terminale) | 140 / 141 | 1 | 202 | 2994 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 139 chapitres couverts sur 140, 201 boîtes.
+Lycée — 140 chapitres couverts sur 141, 202 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1999,13 +1999,14 @@ Lycée — 139 chapitres couverts sur 140, 201 boîtes.
 - [x] Le futur des énergies en détail — Terminale — Enseignement scientifique : le futur des énergies en détail (16 fiches)
 - [x] Science, climat et société en détail — Terminale — Enseignement scientifique : science, climat et société en détail (17 fiches)
 
-### Terminale — Anglais (5 / 5)
+### Terminale — Anglais (6 / 6)
 
-- [x] Connecteurs et expressions pour argumenter — Anglais — Connecteurs et expressions pour argumenter (23 fiches)
+- [x] Connecteurs logiques pour argumenter — Anglais — Connecteurs logiques pour argumenter (15 fiches)
+- [x] Donner son avis et commenter un document — Anglais — Donner son avis et commenter un document (8 fiches)
 - [x] Vocabulaire des axes du programme — Terminale — Anglais : vocabulaire des axes du programme (17 fiches)
-- [x] Méthode de l'écrit et de l'oral, exprimer et nuancer son opinion — Terminale — Anglais : méthode de l'écrit et de l'oral, exprimer et nuancer son opinion (17 fiches)
+- [x] Méthode de l'écrit et de l'oral, exprimer et nuancer son opinion — Terminale — Anglais : méthode de l'écrit et de l'oral, exprimer et nuancer son opinion (13 fiches)
 - [x] Vocabulaire approfondi (art, fiction, territoire et mémoire) — Terminale — Anglais : vocabulaire approfondi (art, fiction, territoire et mémoire) (16 fiches)
-- [x] Expressions pour nuancer et argumenter (B2) — Terminale — Anglais : expressions pour nuancer et argumenter (B2) (16 fiches)
+- [x] Expressions pour nuancer et argumenter (B2) — Terminale — Anglais : expressions pour nuancer et argumenter (B2) (13 fiches)
 
 ### Terminale — LLCER anglais (2 / 2)
 
@@ -2014,7 +2015,7 @@ Lycée — 139 chapitres couverts sur 140, 201 boîtes.
 
 ### Terminale — Espagnol (4 / 4)
 
-- [x] Expressions et grammaire utiles au bac — Espagnol — Expressions et grammaire utiles au bac (21 fiches)
+- [x] Expressions et grammaire utiles au bac — Espagnol — Expressions et grammaire utiles au bac (18 fiches)
 - [x] Vocabulaire des axes du programme — l'essentiel — Terminale — Espagnol : vocabulaire des axes (identités, espace public, art et pouvoir, citoyenneté) (16 fiches)
   - [x] Vocabulaire des axes : fiction, innovations, diversité, mémoire — Terminale — Espagnol : vocabulaire des axes (fiction, innovations, diversité, mémoire) (17 fiches)
 - [x] Repères culturels des axes du cycle terminal — Terminale — Espagnol : repères culturels des axes du cycle terminal (17 fiches)
@@ -2022,8 +2023,8 @@ Lycée — 139 chapitres couverts sur 140, 201 boîtes.
 
 ### Terminale — Allemand (3 / 3)
 
-- [x] Expressions et grammaire utiles au bac — Allemand — Expressions et grammaire utiles au bac (22 fiches)
-- [x] Vocabulaire et repères des axes du cycle terminal — Terminale — Allemand : vocabulaire et repères des axes du cycle terminal (16 fiches)
+- [x] Expressions et grammaire utiles au bac — Allemand — Expressions et grammaire utiles au bac (21 fiches)
+- [x] Vocabulaire et repères des axes du cycle terminal — Terminale — Allemand : vocabulaire et repères des axes du cycle terminal (12 fiches)
 - [x] Repères de civilisation (Allemagne depuis 1945) — Terminale — Allemand : repères de civilisation (Allemagne depuis 1945) (17 fiches)
 
 ### Terminale — Italien (2 / 2)
