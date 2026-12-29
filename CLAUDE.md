@@ -681,6 +681,12 @@ testables ainsi.
   deux (`r49-tle-chim-redox-piles`, k4_decoupe.json). Concentrations écrites (X) entre parenthèses dans les textes à
   trous (les crochets y marquent les trous). `Fiches-contenu/outils/relecture/q2fix.py` : `q2(s, i, texte)` pour
   réécrire une question (d) dans un script de lot.
+  SVT de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-svt/` v1-v13) : 12 boîtes, 157 fiches.
+  Les grandes boîtes « bac-svt-… » répétaient les boîtes de chapitre : chaque notion rangée une fois (génétique en origine du
+  génotype / complexification / évolution dans les populations ; plantes en vie fixée / plante domestiquée) ; géologie coupée
+  en deux (`r49-tle-svt-tectonique`, v4_decoupe.json) ; « plantes et climats » devient « climats du passé » ; « corps
+  humain » devient « glycémie et diabète » (immunité retirée : programme de 1re). Question (d) en situation concrète dès
+  l'écriture (ex. « Pourquoi la jambe se lève-t-elle quand le médecin tape sous le genou ? ») : moins d'alertes à corriger.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

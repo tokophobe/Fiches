@@ -15191,8 +15191,8 @@
        "boites": [
         {
          "cle": "bac-svt-genetique-evolution",
-         "titre": "SVT — Génétique et évolution",
-         "fiches": 23
+         "titre": "Terminale — SVT : évolution des génomes dans les populations et évolution humaine",
+         "fiches": 11
         }
        ],
        "sousthemes": [
@@ -15201,7 +15201,7 @@
          "boites": [
           {
            "cle": "r40-b8-svt-origine-genotype",
-           "titre": "Terminale spé — SVT : l'origine du génotype, analyser des croisements",
+           "titre": "Terminale — SVT : l'origine du génotype des individus",
            "fiches": 18
           }
          ]
@@ -15211,7 +15211,7 @@
          "boites": [
           {
            "cle": "r38-a8-svt-complexification-genomes",
-           "titre": "Terminale spé — SVT : complexification des génomes",
+           "titre": "Terminale — SVT : complexification des génomes",
            "fiches": 16
           }
          ]
@@ -15223,8 +15223,20 @@
        "boites": [
         {
          "cle": "bac-svt-geologie",
-         "titre": "SVT — Géologie : temps, roches et tectonique",
-         "fiches": 21
+         "titre": "Terminale — SVT : le temps et les roches, la datation",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Subduction, collision et croûtes",
+         "boites": [
+          {
+           "cle": "r49-tle-svt-tectonique",
+           "titre": "Terminale — SVT : subduction, collision et croûtes terrestres",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -15234,7 +15246,7 @@
         {
          "cle": "r37-tle-svt-plante-domestiquee",
          "titre": "Terminale — SVT : de la plante sauvage à la plante domestiquée",
-         "fiches": 18
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -15243,30 +15255,30 @@
          "boites": [
           {
            "cle": "r38-a8-svt-vie-fixee-plantes",
-           "titre": "Terminale spé — SVT : la vie fixée des plantes",
-           "fiches": 16
+           "titre": "Terminale — SVT : la vie fixée des plantes",
+           "fiches": 13
           }
          ]
         }
        ]
       },
       {
-       "titre": "Plantes et climats du passé",
+       "titre": "Climats du passé et changement climatique",
        "boites": [
         {
          "cle": "bac-svt-plantes-climat",
-         "titre": "SVT — Plantes et climats du passé",
-         "fiches": 21
+         "titre": "Terminale — SVT : climats du passé et changement climatique",
+         "fiches": 11
         }
        ]
       },
       {
-       "titre": "Corps humain et santé : immunité, nerfs, muscles, glycémie",
+       "titre": "Corps humain et santé : mouvement, énergie, glycémie et stress",
        "boites": [
         {
          "cle": "bac-svt-corps-humain",
-         "titre": "SVT — Corps humain : immunité, nerfs, muscles, glycémie",
-         "fiches": 18
+         "titre": "Terminale — SVT : glycémie et diabète",
+         "fiches": 7
         }
        ],
        "sousthemes": [
@@ -15275,8 +15287,8 @@
          "boites": [
           {
            "cle": "r40-b8-svt-mouvement-volontaire",
-           "titre": "Terminale spé — SVT : cerveau et mouvement volontaire",
-           "fiches": 16
+           "titre": "Terminale — SVT : réflexe, cerveau et mouvement volontaire",
+           "fiches": 17
           }
          ]
         },
@@ -15285,8 +15297,8 @@
          "boites": [
           {
            "cle": "r40-b8-svt-contraction-energie",
-           "titre": "Terminale spé — SVT : produire le mouvement, contraction musculaire et énergie",
-           "fiches": 16
+           "titre": "Terminale — SVT : produire le mouvement, contraction musculaire et énergie",
+           "fiches": 15
           }
          ]
         },
@@ -15296,7 +15308,7 @@
           {
            "cle": "r35-tle-svt-comportement-stress",
            "titre": "Terminale — SVT : comportement, stress et cerveau",
-           "fiches": 16
+           "fiches": 15
           }
          ]
         }

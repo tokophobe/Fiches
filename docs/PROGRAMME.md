@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1504 boîtes, 23279 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1505 boîtes, 23237 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1504 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 141 / 142 | 1 | 205 | 2863 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 206 | 2821 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 141 chapitres couverts sur 142, 205 boîtes.
+Lycée — 141 chapitres couverts sur 142, 206 boîtes.
 
 ### Terminale — Mathématiques (12 / 12)
 
@@ -1916,17 +1916,18 @@ Lycée — 141 chapitres couverts sur 142, 205 boîtes.
 
 ### Terminale — SVT (5 / 5)
 
-- [x] Génétique et évolution — l'essentiel — SVT — Génétique et évolution (23 fiches)
-  - [x] L'origine du génotype, analyser des croisements — Terminale spé — SVT : l'origine du génotype, analyser des croisements (18 fiches)
-  - [x] Complexification des génomes — Terminale spé — SVT : complexification des génomes (16 fiches)
-- [x] Temps, roches et tectonique — SVT — Géologie : temps, roches et tectonique (21 fiches)
-- [x] De la plante sauvage à la plante domestiquée — l'essentiel — Terminale — SVT : de la plante sauvage à la plante domestiquée (18 fiches)
-  - [x] La vie fixée des plantes — Terminale spé — SVT : la vie fixée des plantes (16 fiches)
-- [x] Plantes et climats du passé — SVT — Plantes et climats du passé (21 fiches)
-- [x] Corps humain et santé : immunité, nerfs, muscles, glycémie — l'essentiel — SVT — Corps humain : immunité, nerfs, muscles, glycémie (18 fiches)
-  - [x] Cerveau et mouvement volontaire — Terminale spé — SVT : cerveau et mouvement volontaire (16 fiches)
-  - [x] Produire le mouvement, contraction musculaire et énergie — Terminale spé — SVT : produire le mouvement, contraction musculaire et énergie (16 fiches)
-  - [x] Comportement, stress et cerveau — Terminale — SVT : comportement, stress et cerveau (16 fiches)
+- [x] Génétique et évolution — l'essentiel — Terminale — SVT : évolution des génomes dans les populations et évolution humaine (11 fiches)
+  - [x] L'origine du génotype, analyser des croisements — Terminale — SVT : l'origine du génotype des individus (18 fiches)
+  - [x] Complexification des génomes — Terminale — SVT : complexification des génomes (16 fiches)
+- [x] Temps, roches et tectonique — l'essentiel — Terminale — SVT : le temps et les roches, la datation (12 fiches)
+  - [x] Subduction, collision et croûtes — Terminale — SVT : subduction, collision et croûtes terrestres (9 fiches)
+- [x] De la plante sauvage à la plante domestiquée — l'essentiel — Terminale — SVT : de la plante sauvage à la plante domestiquée (13 fiches)
+  - [x] La vie fixée des plantes — Terminale — SVT : la vie fixée des plantes (13 fiches)
+- [x] Climats du passé et changement climatique — Terminale — SVT : climats du passé et changement climatique (11 fiches)
+- [x] Corps humain et santé : mouvement, énergie, glycémie et stress — l'essentiel — Terminale — SVT : glycémie et diabète (7 fiches)
+  - [x] Cerveau et mouvement volontaire — Terminale — SVT : réflexe, cerveau et mouvement volontaire (17 fiches)
+  - [x] Produire le mouvement, contraction musculaire et énergie — Terminale — SVT : produire le mouvement, contraction musculaire et énergie (15 fiches)
+  - [x] Comportement, stress et cerveau — Terminale — SVT : comportement, stress et cerveau (15 fiches)
 
 ### Terminale — Physique (9 / 9)
 
