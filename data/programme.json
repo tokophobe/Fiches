@@ -14347,7 +14347,7 @@
         {
          "cle": "r40-b8-mathscomp-modeles-evolution",
          "titre": "Terminale — Maths complémentaires : modèles d'évolution discrets et continus",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       },
@@ -14357,7 +14357,7 @@
         {
          "cle": "r57-tle-maths-comp-suites-modeles",
          "titre": "Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme",
-         "fiches": 17
+         "fiches": 14
         }
        ]
       }
@@ -14373,17 +14373,37 @@
         {
          "cle": "r35-tle-mexp-complexes",
          "titre": "Maths expertes — Nombres complexes",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       },
       {
-       "titre": "Divisibilité, congruences, PGCD",
+       "titre": "Divisibilité et congruences",
        "boites": [
         {
          "cle": "r35-tle-mexp-arithmetique",
-         "titre": "Maths expertes — Arithmétique : divisibilité, congruences, PGCD",
-         "fiches": 17
+         "titre": "Terminale — Maths expertes : divisibilité et congruences",
+         "fiches": 11
+        }
+       ]
+      },
+      {
+       "titre": "PGCD, Bézout, Gauss et nombres premiers",
+       "boites": [
+        {
+         "cle": "r57-tle-maths-expertes-arithmetique",
+         "titre": "Terminale — Maths expertes : PGCD, Bézout, Gauss et nombres premiers",
+         "fiches": 13
+        }
+       ]
+      },
+      {
+       "titre": "Chiffrement et nombres premiers",
+       "boites": [
+        {
+         "cle": "r38-a8-mexp-chiffrement-premiers",
+         "titre": "Terminale — Maths expertes : chiffrement et nombres premiers",
+         "fiches": 13
         }
        ]
       },
@@ -14394,26 +14414,6 @@
          "cle": "r35-tle-mexp-matrices-graphes",
          "titre": "Maths expertes — Matrices et graphes",
          "fiches": 18
-        }
-       ]
-      },
-      {
-       "titre": "Chiffrement et nombres premiers",
-       "boites": [
-        {
-         "cle": "r38-a8-mexp-chiffrement-premiers",
-         "titre": "Terminale spé — Maths expertes : chiffrement et nombres premiers",
-         "fiches": 16
-        }
-       ]
-      },
-      {
-       "titre": "Divisibilité, congruences et PGCD",
-       "boites": [
-        {
-         "cle": "r57-tle-maths-expertes-arithmetique",
-         "titre": "Terminale — Maths expertes : divisibilité, congruences et PGCD",
-         "fiches": 16
         }
        ]
       }

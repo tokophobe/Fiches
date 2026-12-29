@@ -664,6 +664,11 @@ testables ainsi.
   gardent leurs exemples chiffrés, règle 15). Dans un texte à trous : intervalles écrits ⟦ ⟧ (un ] ou [ en clair casse les
   trous), pas de crochets Python ni de barre de module |z| (décrire avec des mots). `hdr.py` du dossier a `sans_croises(A)`,
   qui retire d'un trou les fausses réponses égales à la bonne réponse d'un autre trou.
+  Maths complémentaires et maths expertes de terminale relues entières (29 déc. 2026, `tle-mathscomp/` c1-c4,
+  `tle-mexp/` x1-x5) : 9 boîtes, 134 fiches. Doublons entre « modèles d'évolution » et « suites, modèles et logarithme »
+  retirés ; les 2 boîtes d'arithmétique, presque identiques, réparties en « divisibilité et congruences »
+  (`r35-tle-mexp-arithmetique`) et « PGCD, Bézout, Gauss et nombres premiers » (`r57-tle-maths-expertes-arithmetique`).
+  Congruences écrites « (mod n) » dans les textes à trous : la notation « [n] » casse les trous.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

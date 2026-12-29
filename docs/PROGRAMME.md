@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 boîtes, 23356 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 boîtes, 23338 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 141 / 142 | 1 | 203 | 2940 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 203 | 2922 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1823,16 +1823,16 @@ Lycée — 141 chapitres couverts sur 142, 203 boîtes.
 
 - [x] Lois discrètes et lois à densité — Terminale — Maths complémentaires : lois discrètes et lois à densité (19 fiches)
 - [x] Statistique à deux variables et inégalités — Terminale — Maths complémentaires : statistique à deux variables et inégalités (16 fiches)
-- [x] Modèles d'évolution discrets et continus — Terminale — Maths complémentaires : modèles d'évolution discrets et continus (16 fiches)
-- [x] Suites, modèles d'évolution et logarithme — Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme (17 fiches)
+- [x] Modèles d'évolution discrets et continus — Terminale — Maths complémentaires : modèles d'évolution discrets et continus (14 fiches)
+- [x] Suites, modèles d'évolution et logarithme — Terminale — Maths complémentaires : suites, modèles d'évolution et logarithme (14 fiches)
 
 ### Terminale — Mathématiques expertes (5 / 5)
 
-- [x] Nombres complexes — Maths expertes — Nombres complexes (17 fiches)
-- [x] Divisibilité, congruences, PGCD — Maths expertes — Arithmétique : divisibilité, congruences, PGCD (17 fiches)
+- [x] Nombres complexes — Maths expertes — Nombres complexes (16 fiches)
+- [x] Divisibilité et congruences — Terminale — Maths expertes : divisibilité et congruences (11 fiches)
+- [x] PGCD, Bézout, Gauss et nombres premiers — Terminale — Maths expertes : PGCD, Bézout, Gauss et nombres premiers (13 fiches)
+- [x] Chiffrement et nombres premiers — Terminale — Maths expertes : chiffrement et nombres premiers (13 fiches)
 - [x] Matrices et graphes — Maths expertes — Matrices et graphes (18 fiches)
-- [x] Chiffrement et nombres premiers — Terminale spé — Maths expertes : chiffrement et nombres premiers (16 fiches)
-- [x] Divisibilité, congruences et PGCD — Terminale — Maths expertes : divisibilité, congruences et PGCD (16 fiches)
 
 ### Terminale — Philosophie (23 / 24)
 
