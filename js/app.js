@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v355";
+  const APP_VERSION = "v356";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17536,6 +17536,20 @@
      page est rechargée par Safari en pleine Librairie (la trace n'a pas
      son étape « sortie »), le démarrage suivant l'envoie dans l'onglet
      « Erreurs », pour trouver la cause sans deviner. */
+  /* v356 (plantage de Safari / Firefox sur Mac, Librairie du collège) :
+     liens d'essai « ?essai=1 » à « ?essai=6 » (ou « ?essai=tout ») qui
+     retirent chacun un effet d'affichage des blocs (voir la fin de
+     style.css), pour trouver lequel fait planter. À retirer une fois la
+     cause trouvée. */
+  (function applyLibraryTrial() {
+    try {
+      const v = new URLSearchParams(location.search).get("essai");
+      if (!v) return;
+      (v === "tout" ? ["1", "2", "3", "4", "5", "6"] : v.split(",")).forEach((n) => document.documentElement.classList.add(`essai-${n.trim()}`));
+    } catch (e) {
+      /* facultatif */
+    }
+  })();
   const LIB_TRACE_KEY = "fiches_lib_trace";
   function libTrace(patch) {
     try {
@@ -17751,6 +17765,7 @@
     libTraceHeartbeat();
     libTrace({
       etape: "liste commencée",
+      essai: document.documentElement.className.match(/essai-\w+/g) || [],
       enRevision: inRevisionIds.size,
       pouces: libraryRatingsCache.length,
       admin: !!accountIsAdminFlag,
