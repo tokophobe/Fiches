@@ -15800,12 +15800,12 @@
      "nom": "HLP",
      "chapitres": [
       {
-       "titre": "Humanités, littérature et philosophie",
+       "titre": "La recherche de soi",
        "boites": [
         {
          "cle": "bac-hlp-terminale",
-         "titre": "HLP — Humanités, littérature et philosophie",
-         "fiches": 16
+         "titre": "Terminale spé — HLP : la recherche de soi",
+         "fiches": 13
         }
        ]
       },
@@ -15815,7 +15815,7 @@
         {
          "cle": "r38-a8-hlp-humanite-question",
          "titre": "Terminale spé — HLP : l'humanité en question",
-         "fiches": 16
+         "fiches": 17
         }
        ]
       }

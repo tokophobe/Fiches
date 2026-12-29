@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 boîtes, 23427 fiches.
+Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 boîtes, 23425 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 139 / 140 | 1 | 201 | 3011 |
+| [Terminale](#terminale) | 139 / 140 | 1 | 201 | 3009 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1988,8 +1988,8 @@ Lycée — 139 chapitres couverts sur 140, 201 boîtes.
 
 ### Terminale — HLP (2 / 2)
 
-- [x] Humanités, littérature et philosophie — HLP — Humanités, littérature et philosophie (16 fiches)
-- [x] L'humanité en question — Terminale spé — HLP : l'humanité en question (16 fiches)
+- [x] La recherche de soi — Terminale spé — HLP : la recherche de soi (13 fiches)
+- [x] L'humanité en question — Terminale spé — HLP : l'humanité en question (17 fiches)
 
 ### Terminale — Enseignement scientifique (4 / 4)
 
