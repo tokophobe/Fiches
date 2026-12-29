@@ -15313,7 +15313,7 @@
        "boites": [
         {
          "cle": "bac-pc-mecanique",
-         "titre": "Physique — Mécanique : mouvements, lois de Newton et chute libre",
+         "titre": "Terminale — Physique : décrire un mouvement et lois de Newton",
          "fiches": 12
         }
        ],
@@ -15323,8 +15323,8 @@
          "boites": [
           {
            "cle": "r35-tle-physique-champ-kepler",
-           "titre": "Terminale — Physique : mouvement dans un champ et lois de Kepler",
-           "fiches": 16
+           "titre": "Terminale — Physique : gravitation, satellites et lois de Kepler",
+           "fiches": 12
           }
          ]
         },
@@ -15333,8 +15333,8 @@
          "boites": [
           {
            "cle": "r40-b8-physique-satellites-exos",
-           "titre": "Terminale spé — Physique : satellites et planètes, exercices types",
-           "fiches": 16
+           "titre": "Terminale — Physique : satellites et planètes, exercices types",
+           "fiches": 13
           }
          ]
         },
@@ -15343,8 +15343,8 @@
          "boites": [
           {
            "cle": "bac-pc-gravitation-energie",
-           "titre": "Physique — Mécanique : gravitation, énergie et champs",
-           "fiches": 14
+           "titre": "Terminale — Physique : mouvement dans un champ uniforme et énergie",
+           "fiches": 15
           }
          ]
         }
@@ -15355,8 +15355,8 @@
        "boites": [
         {
          "cle": "bac-pc-ondes-lumiere",
-         "titre": "Physique — Ondes, son et lumière",
-         "fiches": 24
+         "titre": "Terminale — Physique : ondes, son, diffraction et interférences",
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -15365,8 +15365,8 @@
          "boites": [
           {
            "cle": "r40-b8-physique-ondes-exos",
-           "titre": "Terminale spé — Physique : diffraction, interférences et effet Doppler en exercices",
-           "fiches": 16
+           "titre": "Terminale — Physique : diffraction, interférences et effet Doppler en exercices",
+           "fiches": 12
           }
          ]
         },
@@ -15397,8 +15397,20 @@
        "boites": [
         {
          "cle": "bac-pc-thermo-electricite",
-         "titre": "Physique — Thermodynamique et circuits RC",
-         "fiches": 22
+         "titre": "Terminale — Physique : thermodynamique et transferts thermiques",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Condensateur et circuit RC",
+         "boites": [
+          {
+           "cle": "r49-tle-phys-circuit-rc",
+           "titre": "Terminale — Physique : condensateur et circuit RC",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -15407,7 +15419,7 @@
        "boites": [
         {
          "cle": "r38-a8-phys-radioactivite",
-         "titre": "Terminale spé — Physique : décroissance radioactive et datation",
+         "titre": "Terminale — Physique : décroissance radioactive et datation",
          "fiches": 16
         }
        ]
@@ -15417,8 +15429,8 @@
        "boites": [
         {
          "cle": "r38-a8-phys-mesure-incertitudes",
-         "titre": "Terminale spé — Physique : mesure et incertitudes",
-         "fiches": 16
+         "titre": "Terminale — Physique : mesure et incertitudes",
+         "fiches": 15
         }
        ]
       },
@@ -15428,7 +15440,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-ondes",
          "titre": "Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques",
-         "fiches": 18
+         "fiches": 17
         }
        ]
       },
@@ -15438,7 +15450,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-sinusoidal",
          "titre": "Terminale STI2D — Physique : énergie électrique en régime sinusoïdal",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       },
@@ -15448,7 +15460,7 @@
         {
          "cle": "r40-b10-tsti2d-phys-mecanique",
          "titre": "Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       }

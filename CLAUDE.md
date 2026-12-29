@@ -669,6 +669,12 @@ testables ainsi.
   retirés ; les 2 boîtes d'arithmétique, presque identiques, réparties en « divisibilité et congruences »
   (`r35-tle-mexp-arithmetique`) et « PGCD, Bézout, Gauss et nombres premiers » (`r57-tle-maths-expertes-arithmetique`).
   Congruences écrites « (mod n) » dans les textes à trous : la notation « [n] » casse les trous.
+  Physique de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-physique/` p1-p16) : 15 boîtes,
+  210 fiches. Les 4 boîtes de mécanique, qui se recoupaient, rangées par chapitre (décrire un mouvement et Newton /
+  champ uniforme et énergie / gravitation et Kepler / satellites en exercices) ; photon, lunette, dualité onde-particule
+  (hors programme) retirés de « ondes » ; thermodynamique coupée en deux (`r49-tle-phys-circuit-rc`, p9_decoupe.json).
+  Écrire chaque question (d) sous un autre angle (situation concrète) : la reprise de la question (b) + « et … ? » est
+  presque toujours signalée « trop proche ».
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

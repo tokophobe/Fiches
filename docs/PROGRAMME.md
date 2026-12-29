@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 boîtes, 23338 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1503 boîtes, 23313 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 141 / 142 | 1 | 203 | 2922 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 204 | 2897 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 141 chapitres couverts sur 142, 203 boîtes.
+Lycée — 141 chapitres couverts sur 142, 204 boîtes.
 
 ### Terminale — Mathématiques (12 / 12)
 
@@ -1930,20 +1930,21 @@ Lycée — 141 chapitres couverts sur 142, 203 boîtes.
 
 ### Terminale — Physique (9 / 9)
 
-- [x] Mouvements et lois de Newton — l'essentiel — Physique — Mécanique : mouvements, lois de Newton et chute libre (12 fiches)
-  - [x] Mouvement dans un champ et lois de Kepler — Terminale — Physique : mouvement dans un champ et lois de Kepler (16 fiches)
-  - [x] Satellites et planètes, exercices types — Terminale spé — Physique : satellites et planètes, exercices types (16 fiches)
-  - [x] Gravitation, énergie et champs — Physique — Mécanique : gravitation, énergie et champs (14 fiches)
-- [x] Ondes, son et lumière — l'essentiel — Physique — Ondes, son et lumière (24 fiches)
-  - [x] Diffraction, interférences et effet Doppler en exercices — Terminale spé — Physique : diffraction, interférences et effet Doppler en exercices (16 fiches)
+- [x] Mouvements et lois de Newton — l'essentiel — Terminale — Physique : décrire un mouvement et lois de Newton (12 fiches)
+  - [x] Mouvement dans un champ et lois de Kepler — Terminale — Physique : gravitation, satellites et lois de Kepler (12 fiches)
+  - [x] Satellites et planètes, exercices types — Terminale — Physique : satellites et planètes, exercices types (13 fiches)
+  - [x] Gravitation, énergie et champs — Terminale — Physique : mouvement dans un champ uniforme et énergie (15 fiches)
+- [x] Ondes, son et lumière — l'essentiel — Terminale — Physique : ondes, son, diffraction et interférences (13 fiches)
+  - [x] Diffraction, interférences et effet Doppler en exercices — Terminale — Physique : diffraction, interférences et effet Doppler en exercices (12 fiches)
   - [x] Le photon, l'effet photoélectrique et le photovoltaïque — Terminale — Physique : le photon, l'effet photoélectrique et le photovoltaïque (17 fiches)
 - [x] Lunette astronomique et mécanique des fluides — Terminale — Physique : lunette astronomique et mécanique des fluides (16 fiches)
-- [x] Thermodynamique et circuits RC — Physique — Thermodynamique et circuits RC (22 fiches)
-- [x] Décroissance radioactive et datation — Terminale spé — Physique : décroissance radioactive et datation (16 fiches)
-- [x] Mesure et incertitudes — Terminale spé — Physique : mesure et incertitudes (16 fiches)
-- [x] Ondes sonores et ondes électromagnétiques (STI2D) — Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques (18 fiches)
-- [x] Énergie électrique en régime sinusoïdal (STI2D) — Terminale STI2D — Physique : énergie électrique en régime sinusoïdal (16 fiches)
-- [x] Énergie mécanique, rotation et statique des fluides (STI2D) — Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides (16 fiches)
+- [x] Thermodynamique et circuits RC — l'essentiel — Terminale — Physique : thermodynamique et transferts thermiques (13 fiches)
+  - [x] Condensateur et circuit RC — Terminale — Physique : condensateur et circuit RC (9 fiches)
+- [x] Décroissance radioactive et datation — Terminale — Physique : décroissance radioactive et datation (16 fiches)
+- [x] Mesure et incertitudes — Terminale — Physique : mesure et incertitudes (15 fiches)
+- [x] Ondes sonores et ondes électromagnétiques (STI2D) — Terminale STI2D — Physique : ondes sonores et ondes électromagnétiques (17 fiches)
+- [x] Énergie électrique en régime sinusoïdal (STI2D) — Terminale STI2D — Physique : énergie électrique en régime sinusoïdal (15 fiches)
+- [x] Énergie mécanique, rotation et statique des fluides (STI2D) — Terminale STI2D — Physique : énergie mécanique, rotation et statique des fluides (15 fiches)
 
 ### Terminale — Chimie (5 / 5)
 
