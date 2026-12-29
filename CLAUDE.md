@@ -650,6 +650,12 @@ testables ainsi.
   (c) phrase à compléter / (d) traduction, fiches-listes coupées (une notion par fiche), doublons entre boîtes retirés,
   connecteurs anglais coupés en deux (`r49-tle-anglais-opinion`). Une fiche sans termes voulus (calcul, « combien… ? »)
   garde `keys: []` (`maj_boites.py` ne l'efface plus), sinon le repère « à jour » ne compte pas sa boîte.
+  STMG et DGEMC de terminale relus entiers (29 déc. 2026, `tle-stmg/` : d1-d7 droit, c1-c3 économie, m1-m2 management,
+  s1-s3 sciences de gestion, dg1-dg2 DGEMC ; 14 boîtes, 238 fiches) : fiches-listes réécrites (une ligne de réponse, la
+  liste dans le texte à trous), « L'essentiel du droit » et « L'essentiel de l'économie » fondues dans les chapitres puis
+  retirées. Pièges de `applique` vus ce jour-là (alertes ajoutées) : un indice au-delà de la fin de la boîte est ignoré
+  (donner une liste au dernier indice) ; une fiche réécrite garde l'ancien `more` / `link` s'ils ne sont pas redonnés
+  (après un retrait au milieu d'une liste, ils glissent sur la fiche voisine : toujours donner `more`, même vide).
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

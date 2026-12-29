@@ -16096,32 +16096,12 @@
      "nom": "Droit et économie",
      "chapitres": [
       {
-       "titre": "L'essentiel du droit",
-       "boites": [
-        {
-         "cle": "r35-tle-stmg-droit",
-         "titre": "Terminale STMG — Droit et économie : l'essentiel du droit",
-         "fiches": 18
-        }
-       ]
-      },
-      {
-       "titre": "L'essentiel de l'économie",
-       "boites": [
-        {
-         "cle": "r35-tle-stmg-economie",
-         "titre": "Terminale STMG — Droit et économie : l'essentiel de l'économie",
-         "fiches": 19
-        }
-       ]
-      },
-      {
        "titre": "Comment le droit encadre-t-il le travail salarié ?",
        "boites": [
         {
          "cle": "r38-a10-tstmg-droit-travail",
          "titre": "Terminale STMG — Droit : comment le droit encadre-t-il le travail salarié ?",
-         "fiches": 17
+         "fiches": 19
         }
        ]
       },
@@ -16151,7 +16131,7 @@
         {
          "cle": "r40-b10-tstmg-droit-entreprendre",
          "titre": "Terminale STMG — Droit : dans quel cadre et comment entreprendre ?",
-         "fiches": 16
+         "fiches": 18
         }
        ]
       },
@@ -16161,7 +16141,7 @@
         {
          "cle": "r40-b10-tstmg-eco-etat",
          "titre": "Terminale STMG — Économie : comment l'État peut-il intervenir dans l'économie ?",
-         "fiches": 17
+         "fiches": 18
         }
        ]
       },
