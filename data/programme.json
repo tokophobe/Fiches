@@ -14828,8 +14828,20 @@
        "boites": [
         {
          "cle": "bac-histoire-annees-30",
-         "titre": "Histoire — La crise des années 1930 et les totalitarismes",
-         "fiches": 19
+         "titre": "Histoire — La crise de 1929 et les régimes totalitaires",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La France et l'Europe face aux totalitarismes (1934-1939)",
+         "boites": [
+          {
+           "cle": "r49-tle-hist-1934-1939",
+           "titre": "Histoire — La France et l'Europe face aux totalitarismes (1934-1939)",
+           "fiches": 7
+          }
+         ]
         }
        ]
       },
@@ -14838,8 +14850,20 @@
        "boites": [
         {
          "cle": "bac-histoire-seconde-guerre",
-         "titre": "Histoire — La Seconde Guerre mondiale",
-         "fiches": 21
+         "titre": "Histoire — La Seconde Guerre mondiale : une guerre d'anéantissement",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La Shoah et la France dans la guerre",
+         "boites": [
+          {
+           "cle": "r49-tle-hist-shoah-france-guerre",
+           "titre": "Histoire — La Seconde Guerre mondiale : la Shoah et la France dans la guerre",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14848,8 +14872,8 @@
        "boites": [
         {
          "cle": "bac-histoire-monde-bipolaire",
-         "titre": "Histoire — Monde bipolaire : ONU, guerre froide et débuts de l'Europe",
-         "fiches": 20
+         "titre": "Histoire — Monde bipolaire : ONU, Bretton Woods et débuts de l'Europe",
+         "fiches": 10
         }
        ],
        "sousthemes": [
@@ -14862,6 +14886,16 @@
            "fiches": 18
           }
          ]
+        },
+        {
+         "titre": "Les débuts de la guerre froide (1947-1955)",
+         "boites": [
+          {
+           "cle": "r49-tle-hist-guerre-froide-debuts",
+           "titre": "Histoire — Monde bipolaire : les débuts de la guerre froide (1947-1955)",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14870,8 +14904,20 @@
        "boites": [
         {
          "cle": "bac-histoire-decolonisation",
-         "titre": "Histoire — Les décolonisations",
-         "fiches": 21
+         "titre": "Histoire — Les décolonisations : indépendances en Asie et en Afrique",
+         "fiches": 14
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La guerre d'Algérie",
+         "boites": [
+          {
+           "cle": "r49-tle-hist-guerre-algerie",
+           "titre": "Histoire — Les décolonisations : la guerre d'Algérie",
+           "fiches": 7
+          }
+         ]
         }
        ]
       },
