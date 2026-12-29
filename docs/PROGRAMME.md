@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1492 boîtes, 23470 fiches.
+Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1496 boîtes, 23470 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1492 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 193 | 3054 |
+| [Terminale](#terminale) | 137 / 138 | 1 | 197 | 3054 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 137 chapitres couverts sur 138, 193 boîtes.
+Lycée — 137 chapitres couverts sur 138, 197 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1877,11 +1877,15 @@ Lycée — 137 chapitres couverts sur 138, 193 boîtes.
 
 ### Terminale — Histoire (8 / 8)
 
-- [x] La crise des années 1930 et les totalitarismes — Histoire — La crise des années 1930 et les totalitarismes (19 fiches)
-- [x] La Seconde Guerre mondiale — Histoire — La Seconde Guerre mondiale (21 fiches)
-- [x] Un monde bipolaire (1945-1970) — l'essentiel — Histoire — Monde bipolaire : ONU, guerre froide et débuts de l'Europe (20 fiches)
+- [x] La crise des années 1930 et les totalitarismes — l'essentiel — Histoire — La crise de 1929 et les régimes totalitaires (12 fiches)
+  - [x] La France et l'Europe face aux totalitarismes (1934-1939) — Histoire — La France et l'Europe face aux totalitarismes (1934-1939) (7 fiches)
+- [x] La Seconde Guerre mondiale — l'essentiel — Histoire — La Seconde Guerre mondiale : une guerre d'anéantissement (10 fiches)
+  - [x] La Shoah et la France dans la guerre — Histoire — La Seconde Guerre mondiale : la Shoah et la France dans la guerre (11 fiches)
+- [x] Un monde bipolaire (1945-1970) — l'essentiel — Histoire — Monde bipolaire : ONU, Bretton Woods et débuts de l'Europe (10 fiches)
   - [x] Conflits, crises et décolonisation (1950-1970) — Histoire — Monde bipolaire : conflits, crises et décolonisation (18 fiches)
-- [x] Les décolonisations — Histoire — Les décolonisations (21 fiches)
+  - [x] Les débuts de la guerre froide (1947-1955) — Histoire — Monde bipolaire : les débuts de la guerre froide (1947-1955) (10 fiches)
+- [x] Les décolonisations — l'essentiel — Histoire — Les décolonisations : indépendances en Asie et en Afrique (14 fiches)
+  - [x] La guerre d'Algérie — Histoire — Les décolonisations : la guerre d'Algérie (7 fiches)
 - [x] Les remises en cause (1970-1991) — l'essentiel — Histoire — 1970-1991 : chocs pétroliers, néolibéralisme et transitions démocratiques (13 fiches)
   - [x] Fin de la guerre froide et France (1974-1991) — Histoire — 1970-1991 : fin de la guerre froide et France des années 1970-1980 (15 fiches)
 - [x] Le monde, l'Europe et la France depuis 1990 — l'essentiel — Histoire — Depuis 1990 : conflits et nouveaux rapports de force (16 fiches)
