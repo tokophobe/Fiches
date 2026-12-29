@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 boîtes, 23410 fiches.
+Mise à jour : 29/12/2026. **1174 chapitres couverts sur 1175** (100 %), 1499 boîtes, 23378 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 141 | 1 | 202 | 2994 |
+| [Terminale](#terminale) | 138 / 139 | 1 | 200 | 2962 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 140 chapitres couverts sur 141, 202 boîtes.
+Lycée — 138 chapitres couverts sur 139, 200 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -2032,15 +2032,13 @@ Lycée — 140 chapitres couverts sur 141, 202 boîtes.
 - [x] Vocabulaire et repères des axes du cycle terminal — Terminale — Italien : vocabulaire et repères des axes du cycle terminal (18 fiches)
 - [x] Subjonctif, passé simple et pronoms — Terminale — Italien : subjonctif, passé simple et pronoms (16 fiches)
 
-### Terminale — Droit et économie (9 / 9)
+### Terminale — Droit et économie (7 / 7)
 
-- [x] L'essentiel du droit — Terminale STMG — Droit et économie : l'essentiel du droit (18 fiches)
-- [x] L'essentiel de l'économie — Terminale STMG — Droit et économie : l'essentiel de l'économie (19 fiches)
-- [x] Comment le droit encadre-t-il le travail salarié ? — Terminale STMG — Droit : comment le droit encadre-t-il le travail salarié ? (17 fiches)
+- [x] Comment le droit encadre-t-il le travail salarié ? — Terminale STMG — Droit : comment le droit encadre-t-il le travail salarié ? (19 fiches)
 - [x] Quel est le rôle du contrat ? — Terminale STMG — Droit : quel est le rôle du contrat ? (16 fiches)
 - [x] Qu'est-ce qu'être responsable ? — Terminale STMG — Droit : qu'est-ce qu'être responsable ? (16 fiches)
-- [x] Dans quel cadre et comment entreprendre ? — Terminale STMG — Droit : dans quel cadre et comment entreprendre ? (16 fiches)
-- [x] Comment l'État peut-il intervenir dans l'économie ? — Terminale STMG — Économie : comment l'État peut-il intervenir dans l'économie ? (17 fiches)
+- [x] Dans quel cadre et comment entreprendre ? — Terminale STMG — Droit : dans quel cadre et comment entreprendre ? (18 fiches)
+- [x] Comment l'État peut-il intervenir dans l'économie ? — Terminale STMG — Économie : comment l'État peut-il intervenir dans l'économie ? (18 fiches)
 - [x] L'influence de l'État sur l'emploi et le chômage — Terminale STMG — Économie : l'influence de l'État sur l'emploi et le chômage (16 fiches)
 - [x] Comment organiser le commerce international ? — Terminale STMG — Économie : comment organiser le commerce international ? (16 fiches)
 

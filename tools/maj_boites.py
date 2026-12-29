@@ -168,6 +168,13 @@ def nouvelle_fiche(src, ch, garder_marques):
             out["w"] = ws if len(ws) > 1 else ws[0]
         if wqs:
             out["wq"] = wqs if len(wqs) > 1 else wqs[0]
+    # 29 déc. 2026 : quand la question change, le complément et le lien de
+    # l'ancienne fiche sont gardés s'ils ne sont pas redonnés : le signaler
+    # (après un retrait de fiche, ils peuvent appartenir à la fiche voisine).
+    if src and "q" in ch and ch["q"] != src.get("question"):
+        for champ in ("more", "link"):
+            if champ not in ch and src.get(champ):
+                print(f"ATTENTION : {champ} gardé de l'ancienne fiche « {src.get('question', '')[:50]} » pour « {ch['q'][:50]} »")
     more = ch.get("more", src.get("more") if src else None)
     if more:
         out["more"] = more
@@ -212,6 +219,11 @@ def applique(lot_path):
         if ch.get("description"):
             b["description"] = ch["description"]
         cards = ch.get("cards", {})
+        # 29 déc. 2026 : un indice au-delà de la fin de la boîte n'est pas
+        # appliqué ; pour ajouter des fiches, donner une liste au dernier indice.
+        hors = sorted((k for k in cards if not k.isdigit() or int(k) >= len(b["cards"])), key=lambda k: (len(k), k))
+        if hors:
+            print(f"ATTENTION {key} : indices ignorés (au-delà des {len(b['cards'])} fiches) : {', '.join(hors)}")
         new = []
         for i, c in enumerate(b["cards"]):
             k = str(i)
