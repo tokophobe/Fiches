@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 boîtes, 23369 fiches.
+Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 boîtes, 23360 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 139 / 140 | 1 | 201 | 2953 |
+| [Terminale](#terminale) | 140 / 141 | 1 | 202 | 2944 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,9 +1795,9 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 139 chapitres couverts sur 140, 201 boîtes.
+Lycée — 140 chapitres couverts sur 141, 202 boîtes.
 
-### Terminale — Mathématiques (10 / 10)
+### Terminale — Mathématiques (11 / 11)
 
 - [x] Suites et récurrence — l'essentiel — Maths — Suites et récurrence (21 fiches)
   - [x] Suites, méthodes classiques du bac — Terminale spé — Maths : suites, méthodes classiques du bac (12 fiches)
@@ -1806,10 +1806,11 @@ Lycée — 139 chapitres couverts sur 140, 201 boîtes.
   - [x] Convexité et fonctions trigonométriques — Maths — Convexité (9 fiches)
   - [x] Étude de fonction, le plan type du bac — Terminale spé — Maths : étude de fonction, le plan type du bac (11 fiches)
 - [x] Fonctions sinus et cosinus — Maths — Fonctions sinus et cosinus (17 fiches)
-- [x] Exponentielle et logarithme népérien — l'essentiel — Maths — Terminale : la fonction exponentielle (12 fiches)
-  - [x] Logarithme népérien en exercices — Terminale spé — Maths : logarithme népérien en exercices (16 fiches)
-  - [x] La fonction logarithme népérien — Maths — Terminale : la fonction logarithme népérien (20 fiches)
-- [x] Primitives, intégrales et équations différentielles — Maths — Primitives, intégrales et équations différentielles (23 fiches)
+- [x] Exponentielle et logarithme népérien — l'essentiel — Maths — Terminale : la fonction exponentielle (10 fiches)
+  - [x] Logarithme népérien en exercices — Terminale spé — Maths : logarithme népérien en exercices (12 fiches)
+  - [x] La fonction logarithme népérien — Maths — Terminale : la fonction logarithme népérien (17 fiches)
+- [x] Primitives et équations différentielles — Maths — Primitives et équations différentielles (14 fiches)
+- [x] Calcul intégral — Maths — Calcul intégral (9 fiches)
 - [x] Dénombrement et probabilités — l'essentiel — Maths — Dénombrement et probabilités (22 fiches)
   - [x] Loi binomiale en exercices — Terminale spé — Maths : loi binomiale en exercices (18 fiches)
 - [x] Géométrie dans l'espace — l'essentiel — Maths — Géométrie dans l'espace (16 fiches)

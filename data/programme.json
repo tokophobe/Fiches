@@ -14195,7 +14195,7 @@
         {
          "cle": "bac-maths-exp-ln",
          "titre": "Maths — Terminale : la fonction exponentielle",
-         "fiches": 12
+         "fiches": 10
         }
        ],
        "sousthemes": [
@@ -14205,7 +14205,7 @@
           {
            "cle": "r40-b8-maths-ln-exos",
            "titre": "Terminale spé — Maths : logarithme népérien en exercices",
-           "fiches": 16
+           "fiches": 12
           }
          ]
         },
@@ -14215,19 +14215,29 @@
           {
            "cle": "bac-maths-logarithme",
            "titre": "Maths — Terminale : la fonction logarithme népérien",
-           "fiches": 20
+           "fiches": 17
           }
          ]
         }
        ]
       },
       {
-       "titre": "Primitives, intégrales et équations différentielles",
+       "titre": "Primitives et équations différentielles",
        "boites": [
         {
          "cle": "bac-maths-integrales",
-         "titre": "Maths — Primitives, intégrales et équations différentielles",
-         "fiches": 23
+         "titre": "Maths — Primitives et équations différentielles",
+         "fiches": 14
+        }
+       ]
+      },
+      {
+       "titre": "Calcul intégral",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-calcul-integral",
+         "titre": "Maths — Calcul intégral",
+         "fiches": 9
         }
        ]
       },
