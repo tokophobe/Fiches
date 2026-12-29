@@ -212,6 +212,11 @@ def applique(lot_path):
         if ch.get("description"):
             b["description"] = ch["description"]
         cards = ch.get("cards", {})
+        # 29 déc. 2026 : un indice au-delà de la fin de la boîte n'est pas
+        # appliqué ; pour ajouter des fiches, donner une liste au dernier indice.
+        hors = sorted((k for k in cards if not k.isdigit() or int(k) >= len(b["cards"])), key=lambda k: (len(k), k))
+        if hors:
+            print(f"ATTENTION {key} : indices ignorés (au-delà des {len(b['cards'])} fiches) : {', '.join(hors)}")
         new = []
         for i, c in enumerate(b["cards"]):
             k = str(i)
