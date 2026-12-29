@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v352";
+  const APP_VERSION = "v353";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17455,6 +17455,7 @@
     const i = libraryVideoPlayers.indexOf(box);
     if (i >= 0) libraryVideoPlayers.splice(i, 1);
     libraryVideoPlayers.push(box);
+    libTrace({ etape: "lecteur vidéo", lecteurs: libraryVideoPlayers.length, iframes: document.querySelectorAll("iframe").length });
     // Pas plus de quelques lecteurs à la fois : les plus anciens, non
     // utilisés, redeviennent de simples images.
     for (let k = 0; libraryVideoPlayers.length > LIBRARY_VIDEO_MAX_PLAYERS && k < libraryVideoPlayers.length; ) {
@@ -17530,11 +17531,39 @@
     window.scrollBy(0, (r.top + r.bottom) / 2 - anchorTop);
   }
   let libraryRenderToken = 0;
+  /* v353 (plantage de Safari sur Mac, filtre « 3ème », 29 déc. 2026) :
+     trace de ce que fait la Librairie, gardée dans le navigateur. Si la
+     page est rechargée par Safari en pleine Librairie (la trace n'a pas
+     son étape « sortie »), le démarrage suivant l'envoie dans l'onglet
+     « Erreurs », pour trouver la cause sans deviner. */
+  const LIB_TRACE_KEY = "fiches_lib_trace";
+  function libTrace(patch) {
+    try {
+      const cur = JSON.parse(localStorage.getItem(LIB_TRACE_KEY) || "null") || {};
+      Object.assign(cur, patch, { ms: Date.now() });
+      localStorage.setItem(LIB_TRACE_KEY, JSON.stringify(cur));
+    } catch (e) {
+      /* facultatif */
+    }
+  }
+  (function reportLibraryCrash() {
+    try {
+      const prev = JSON.parse(localStorage.getItem(LIB_TRACE_KEY) || "null");
+      localStorage.removeItem(LIB_TRACE_KEY);
+      if (!prev || prev.etape === "sortie" || Date.now() - (prev.ms || 0) > 30 * 60 * 1000) return;
+      const details = Object.keys(prev).filter((k) => k !== "ms").map((k) => `${k}=${typeof prev[k] === "object" ? JSON.stringify(prev[k]) : prev[k]}`).join(" ; ");
+      if (window.FichesErrors) window.FichesErrors.report("crash", `Librairie : page rechargée par le navigateur (diag) : ${details}`, "");
+    } catch (e) {
+      /* facultatif */
+    }
+  })();
+  window.addEventListener("pagehide", () => libTrace({ etape: "sortie" }));
   function renderLibraryList(untilId) {
     const list = el("library-list");
     const empty = el("library-empty");
     if (!list) return;
     const token = ++libraryRenderToken; // v309 : arrête un affichage progressif en cours
+    libTrace({ etape: "filtrage", filtre: libraryTaxFilter || {} }); // v353
     const q = librarySearchQuery.trim().toLowerCase();
     let collections = libraryCollectionsCache;
     // Round 20, item 4 : "Mes partages" — ne garde que MES collections
@@ -17705,6 +17734,15 @@
         }
       });
     }
+    libTrace({
+      etape: "liste commencée",
+      filtre: libraryTaxFilter || {},
+      boites: items.length,
+      videos: !!libraryShowVideos,
+      resumes: !!libraryShowSummaries,
+      ecran: `${window.innerWidth}x${window.innerHeight}@${window.devicePixelRatio || 1}`,
+      ajoutees: 0,
+    });
     const buildItem = (it) => {
       if (it.col) return buildRow(it.col);
       const h = document.createElement("li");
@@ -17722,6 +17760,7 @@
       const frag = document.createDocumentFragment();
       for (; i < items.length && i < end; i += 1) frag.appendChild(buildItem(items[i]));
       list.appendChild(frag);
+      libTrace({ etape: i >= items.length ? "liste finie" : "liste en cours", ajoutees: i, noeuds: document.getElementsByTagName("*").length });
     };
     appendUpTo(firstCount);
     const next = () => {
