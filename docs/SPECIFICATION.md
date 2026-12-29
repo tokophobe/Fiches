@@ -1919,6 +1919,8 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 
 > Géographie de terminale relue entière (29 déc. 2026) : 9 boîtes au format Q29 avec 6 fausses réponses ; « Mers et océans » et « La France et l'Union européenne » coupées chacune en deux (règle 16) ; « repères » gardée sans ses 4 fiches en double ; questions oui / non réécrites.
 
+**Q35 — Histoire de terminale : couper les boîtes de 19 à 21 fiches ?** La règle 16 demande des boîtes d'environ 15 fiches. En géographie, « Mers et océans » (22) et « La France et l'Union européenne » (20) ont été coupées en deux. En histoire, quatre boîtes restent plus grosses : la Seconde Guerre mondiale (21), les décolonisations (21), le monde bipolaire (20) et les années 1930 (19). Proposition : les couper aussi en deux (par exemple « la guerre » / « la Shoah, la Résistance et la Libération »). À décider.
+
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
 > Réponse (8 nov. 2026) : il y aura certainement des sous-niveaux sous
