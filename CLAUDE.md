@@ -693,6 +693,11 @@ testables ainsi.
   programmation dynamique dans `bac-nsi-algorithmique`, contraintes d'intégrité dans le cours de SQL. Requêtes SQL d'exercice :
   texte à trous « Requête : [requête entière|6 fausses] ; [raison] », termes `[]`. Piège vu : relancer un lot sans
   `COMPACT=1` après des retraits décale les fiches (une fiche perdue, réparée avec une liste au dernier indice, `FIX=1` de n5).
+  Enseignement scientifique de terminale relu entier (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-es/` es1-es3) :
+  5 boîtes, 59 fiches. Les 2 boîtes « L'essentiel » (`bac-ens-scientifique-terminale`, `-vivant-modeles`) fondues dans les
+  thèmes puis retirées ; climat coupé en deux (`r49-tle-es-effet-serre-futur`), histoire du vivant coupée en deux
+  (`r49-tle-es-humain-demographie-ia`) ; datation au carbone 14 laissée à la 1re. Toute la terminale générale est relue.
+  Piège vu : une fiche ajoutée écrite `x=F(...),` (virgule finale) devient un tuple et fait planter `applique`.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
