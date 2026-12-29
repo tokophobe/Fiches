@@ -1,5 +1,5 @@
 {
- "maj": "28/12/2026",
+ "maj": "29/12/2026",
  "niveaux": [
   {
    "id": "cp",
@@ -14977,8 +14977,20 @@
        "boites": [
         {
          "cle": "bac-geo-mers-oceans",
-         "titre": "Géographie — Mers et océans",
-         "fiches": 22
+         "titre": "Géographie — Mers et océans : espaces maritimes et droit de la mer",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Mers et océans : routes, ports et façades",
+         "boites": [
+          {
+           "cle": "r49-tle-geo-mers-routes-ports",
+           "titre": "Géographie — Mers et océans : routes, ports et façades",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14997,8 +15009,8 @@
        "boites": [
         {
          "cle": "bac-geo-france-ue",
-         "titre": "Géographie — La France et l'Union européenne",
-         "fiches": 20
+         "titre": "Géographie — La France et l'Union européenne : territoires et politiques",
+         "fiches": 12
         }
        ],
        "sousthemes": [
@@ -15011,6 +15023,16 @@
            "fiches": 15
           }
          ]
+        },
+        {
+         "titre": "L'Union européenne : les institutions",
+         "boites": [
+          {
+           "cle": "r49-tle-geo-ue-institutions",
+           "titre": "Géographie — L'Union européenne : les institutions",
+           "fiches": 8
+          }
+         ]
         }
        ]
       },
@@ -15020,7 +15042,7 @@
         {
          "cle": "r38-a9-geo-reperes",
          "titre": "Terminale — Géographie : repères spatiaux et cartes pour le croquis",
-         "fiches": 17
+         "fiches": 13
         },
         {
          "cle": "r40-b9-geo-croquis-methode",

@@ -630,6 +630,11 @@ testables ainsi.
   h1 à h11) : 11 boîtes par chapitre (format Q29, 6 fausses réponses par QCM et par trou),
   boîtes transversales gardées sans les doublons des chapitres (acteurs 18 → 7, lois 17 → 13,
   traités 21 → 13), méthode (16 → 15, fiche sur l'organisation de l'épreuve retirée, règle 18).
+  Géographie de terminale relue entière (29 déc. 2026, `tle-geo/` g1 à g4) : mers et océans
+  coupée en deux (`r49-tle-geo-mers-routes-ports`), France et UE coupée en deux
+  (`r49-tle-geo-ue-institutions`), mondialisation, France dans le monde, repères (17 → 13, doublons
+  retirés), croquis, glossaire ; questions oui / non réécrites. Les boîtes d'histoire de 19 à 21
+  fiches n'ont pas été coupées (règle 16 : vers 15) : à proposer au propriétaire.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1490 boîtes, 23474 fiches.
+Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1492 boîtes, 23470 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 28/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1490 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 137 / 138 | 1 | 191 | 3058 |
+| [Terminale](#terminale) | 137 / 138 | 1 | 193 | 3054 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 137 chapitres couverts sur 138, 191 boîtes.
+Lycée — 137 chapitres couverts sur 138, 193 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1892,11 +1892,13 @@ Lycée — 137 chapitres couverts sur 138, 191 boîtes.
 
 ### Terminale — Géographie (4 / 4)
 
-- [x] Mers et océans — Géographie — Mers et océans (22 fiches)
+- [x] Mers et océans — l'essentiel — Géographie — Mers et océans : espaces maritimes et droit de la mer (11 fiches)
+  - [x] Mers et océans : routes, ports et façades — Géographie — Mers et océans : routes, ports et façades (11 fiches)
 - [x] Mondialisation et dynamiques territoriales — Géographie — Mondialisation et dynamiques territoriales (17 fiches)
-- [x] La France et l'Union européenne dans la mondialisation — l'essentiel — Géographie — La France et l'Union européenne (20 fiches)
+- [x] La France et l'Union européenne dans la mondialisation — l'essentiel — Géographie — La France et l'Union européenne : territoires et politiques (12 fiches)
   - [x] La France dans le monde — Terminale — Géographie : la France dans le monde (15 fiches)
-- [x] Révisions du bac — Terminale — Géographie : repères spatiaux et cartes pour le croquis (17 fiches) ; Terminale — Géographie : méthode du croquis et du schéma (16 fiches) ; Terminale — Géographie : glossaire des notions clés (16 fiches)
+  - [x] L'Union européenne : les institutions — Géographie — L'Union européenne : les institutions (8 fiches)
+- [x] Révisions du bac — Terminale — Géographie : repères spatiaux et cartes pour le croquis (13 fiches) ; Terminale — Géographie : méthode du croquis et du schéma (16 fiches) ; Terminale — Géographie : glossaire des notions clés (16 fiches)
 
 ### Terminale — EMC (3 / 3)
 

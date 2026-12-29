@@ -1917,6 +1917,8 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 
 > Histoire de terminale relue entière (29 déc. 2026) : les 11 boîtes par chapitre (des années 1930 à la Ve République, 191 fiches) réécrites au format Q29, avec 6 fausses réponses par QCM et par trou ; les boîtes transversales « acteurs », « grandes lois » et « conférences et traités » gardées sans les fiches déjà apprises dans les chapitres (17 fiches retirées) ; la boîte de méthode relue (fiche sur l'organisation de l'épreuve retirée, règle 18).
 
+> Géographie de terminale relue entière (29 déc. 2026) : 9 boîtes au format Q29 avec 6 fausses réponses ; « Mers et océans » et « La France et l'Union européenne » coupées chacune en deux (règle 16) ; « repères » gardée sans ses 4 fiches en double ; questions oui / non réécrites.
+
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
 > Réponse (8 nov. 2026) : il y aura certainement des sous-niveaux sous
