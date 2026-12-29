@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v349";
+  const APP_VERSION = "v350";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5524,7 +5524,15 @@
             // v349 (remarque du propriétaire) : les éléments d'une réponse en
             // liste restent flous jusqu'à leur tour, et nets à la fin.
             if (answerTextEl && answerTextEl.querySelector(".memo-apart")) answerTextEl.classList.add("memo-arun");
-            others.forEach((n) => n.classList.add("memo-fade"));
+            // v350 (remarque du propriétaire, 29 déc. 2026) : avec un complément,
+            // les fausses réponses se replient dès le début, pour que la bonne
+            // réponse et le complément remontent vers la question avant la
+            // mise en avant des termes (sur téléphone, une fiche haute cachait
+            // sinon le bas de la fiche pendant tout l'effet).
+            if (keepAtEnd && collapseFaded) {
+              if (outEl) outEl.style.minHeight = `${outEl.offsetHeight}px`;
+              others.forEach((n) => collapseSmoothly(n));
+            } else others.forEach((n) => n.classList.add("memo-fade"));
             later.forEach((n) => n.classList.add("memo-soft"));
           } else if (st.step === "key") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
@@ -5549,11 +5557,8 @@
             // fiche remontait sous le trait bleu, remarque du 28 déc. 2026).
             // v349 (remarques du propriétaire) : repli en douceur (plus de saut)
             // et la feuille garde sa taille (comme les fiches derrière).
-            if (keepAtEnd && collapseFaded) {
-              if (outEl) outEl.style.minHeight = `${outEl.offsetHeight}px`;
-              (fadeEls || []).filter(Boolean).forEach((n) => collapseSmoothly(n));
-            }
-            else if (keepAtEnd) others.forEach((n) => n.classList.remove("memo-fade"));
+            // v350 : le repli est fait dès le début (étape « fade »).
+            if (keepAtEnd && !collapseFaded) others.forEach((n) => n.classList.remove("memo-fade"));
             later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
             // v349 (remarque du propriétaire) : avec un complément, la suite
             // (« Continuer ») vient dès que le complément est redevenu net.
@@ -7129,6 +7134,23 @@
       cloze: card.cloze || null,
       q2: card.q2 || "",
       a2: card.a2 || "",
+      // v350 (remarque #diag du 29 déc. 2026 : pas d'animation en QCM) :
+      // termes importants de la copie, termes retenus pour l'effet, forme
+      // posée et origine de la fiche, pour voir pourquoi l'effet manque.
+      keys: Array.isArray(card.keys) ? card.keys.slice() : null,
+      memoKeys: memoKeysFor(card),
+      forme: reviewForm(card),
+      origine: remarkCardOrigin(card),
+    };
+  }
+  function remarkCardOrigin(card) {
+    const s = subjects.find((x) => x.id === card.subject);
+    return {
+      miroir: card.mirrorSrcId || null,
+      corrigee: !!card.corr,
+      boiteLibrairie: !!(s && s.libraryOriginId),
+      boiteToutePrete: !!(s && String(s.id || "").startsWith("pack-")),
+      boiteDeClasse: !!(s && s.sharedBoxId),
     };
   }
   /** Bouton 💬 ; target : { scope: "fiche" | "boite", card, subjectId,

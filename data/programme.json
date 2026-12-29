@@ -1,5 +1,5 @@
 {
- "maj": "28/12/2026",
+ "maj": "29/12/2026",
  "niveaux": [
   {
    "id": "cp",
@@ -439,18 +439,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le son « u » et le son « i »",
-       "boites": []
-      },
-      {
-       "titre": "Comprendre une consigne écrite",
-       "boites": []
-      },
-      {
-       "titre": "Lire à voix haute avec fluidité",
-       "boites": []
       }
      ]
     },
@@ -923,10 +911,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Les matériaux et les objets de la maison",
-       "boites": []
       }
      ]
     },
@@ -2208,18 +2192,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Se présenter et dire son âge",
-       "boites": []
-      },
-      {
-       "titre": "Les animaux",
-       "boites": []
-      },
-      {
-       "titre": "Le corps et le visage",
-       "boites": []
       }
      ]
     },
@@ -2292,10 +2264,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "Nager et se déplacer dans l'eau",
-       "boites": []
       }
      ]
     }
@@ -3373,14 +3341,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "La famille et les animaux familiers",
-       "boites": []
-      },
-      {
-       "titre": "Les vêtements et les couleurs",
-       "boites": []
       }
      ]
     },
@@ -4656,10 +4616,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "Le débat réglé et l'esprit critique",
-       "boites": []
       }
      ]
     },
@@ -4812,14 +4768,6 @@
          "fiches": 14
         }
        ]
-      },
-      {
-       "titre": "La maison et les pièces",
-       "boites": []
-      },
-      {
-       "titre": "Les sports et les loisirs avec can",
-       "boites": []
       }
      ]
     }
@@ -5053,30 +5001,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Le passé simple de tous les verbes",
-       "boites": []
-      },
-      {
-       "titre": "Le plus-que-parfait et le passé antérieur",
-       "boites": []
-      },
-      {
-       "titre": "Le discours direct et indirect",
-       "boites": []
-      },
-      {
-       "titre": "Les homophones leur / leurs et peu / peut / peux",
-       "boites": []
-      },
-      {
-       "titre": "Les préfixes, les suffixes et les familles de mots",
-       "boites": []
-      },
-      {
-       "titre": "Lire et écrire un texte argumentatif simple",
-       "boites": []
       }
      ]
     },
@@ -5293,26 +5217,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le cercle, rayon, diamètre et compas",
-       "boites": []
-      },
-      {
-       "titre": "Mesurer et tracer des angles",
-       "boites": []
-      },
-      {
-       "titre": "Le volume et la contenance du pavé droit",
-       "boites": []
-      },
-      {
-       "titre": "Se repérer sur un plan et dans un quadrillage",
-       "boites": []
-      },
-      {
-       "titre": "Programmer des déplacements (Scratch)",
-       "boites": []
       }
      ]
     },
@@ -5419,18 +5323,6 @@
          "fiches": 15
         }
        ]
-      },
-      {
-       "titre": "Classer les êtres vivants",
-       "boites": []
-      },
-      {
-       "titre": "La digestion et l'alimentation équilibrée",
-       "boites": []
-      },
-      {
-       "titre": "Les objets en mouvement et la vitesse",
-       "boites": []
       }
      ]
     },
@@ -5861,18 +5753,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le prétérit des verbes courants",
-       "boites": []
-      },
-      {
-       "titre": "Les animaux et décrire un animal",
-       "boites": []
-      },
-      {
-       "titre": "Faire des achats et la monnaie",
-       "boites": []
       }
      ]
     }
@@ -12018,10 +11898,6 @@
          ]
         }
        ]
-      },
-      {
-       "titre": "Méthode du commentaire de texte",
-       "boites": []
       }
      ]
     },
@@ -12229,7 +12105,7 @@
         {
          "cle": "r37-hist-modele-britannique",
          "titre": "Seconde — Histoire : le modèle britannique et son influence",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       },
@@ -12506,10 +12382,6 @@
        ]
       },
       {
-       "titre": "Mesure et incertitudes",
-       "boites": []
-      },
-      {
        "titre": "Révisions de l'année",
        "boites": [
         {
@@ -12642,14 +12514,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Programmer en Python",
-       "boites": []
-      },
-      {
-       "titre": "Le Web et les données structurées",
-       "boites": []
       }
      ]
     },
@@ -12706,14 +12570,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Comment devenons-nous des acteurs sociaux ?",
-       "boites": []
-      },
-      {
-       "titre": "Comment crée-t-on des richesses et comment les mesure-t-on ?",
-       "boites": []
       }
      ]
     },
@@ -12848,10 +12704,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Se présenter et la vie quotidienne",
-       "boites": []
       }
      ]
     }
@@ -13531,10 +13383,6 @@
        ]
       },
       {
-       "titre": "Mesure et incertitudes",
-       "boites": []
-      },
-      {
        "titre": "Énergie et puissance (STI2D)",
        "boites": [
         {
@@ -13679,14 +13527,6 @@
          "fiches": 17
         }
        ]
-      },
-      {
-       "titre": "Représentation des données (entiers, réels, textes)",
-       "boites": []
-      },
-      {
-       "titre": "Langages et programmation (fonctions, tests)",
-       "boites": []
       }
      ]
     },
@@ -13773,14 +13613,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Comment les agents économiques se financent-ils ?",
-       "boites": []
-      },
-      {
-       "titre": "Quelles sont les principales défaillances du marché ?",
-       "boites": []
       }
      ]
     },
@@ -13971,14 +13803,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Imaginaires",
-       "boites": []
-      },
-      {
-       "titre": "Rencontres",
-       "boites": []
       }
      ]
     },
@@ -14005,10 +13829,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14025,10 +13845,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14045,10 +13861,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Vocabulaire des axes du cycle terminal",
-       "boites": []
       }
      ]
     },
@@ -14583,23 +14395,11 @@
      "chapitres": [
       {
        "titre": "Notions, repères et citations du bac",
-       "boites": [
-        {
-         "cle": "philosophie-bac",
-         "titre": "Philosophie — Bac : les repères conceptuels essentiels",
-         "fiches": 19
-        }
-       ],
+       "boites": [],
        "sousthemes": [
         {
          "titre": "Citations célèbres et leurs auteurs",
-         "boites": [
-          {
-           "cle": "philosophie-bac-citations",
-           "titre": "Philosophie — Bac : citations célèbres et leurs auteurs",
-           "fiches": 19
-          }
-         ]
+         "boites": []
         }
        ]
       },
@@ -14608,40 +14408,24 @@
        "boites": [
         {
          "cle": "bac-philo-auteurs-oeuvres",
-         "titre": "Philosophie — Auteurs : de l'Antiquité à la Renaissance",
-         "fiches": 14
+         "titre": "Terminale — Philosophie : grandes œuvres et leurs auteurs (Antiquité-XVIIIe siècle)",
+         "fiches": 13
         }
        ],
        "sousthemes": [
         {
          "titre": "Auteurs des XVIIe et XVIIIe siècles",
-         "boites": [
-          {
-           "cle": "bac-philo-auteurs-modernes",
-           "titre": "Philosophie — Auteurs : XVIIe et XVIIIe siècles",
-           "fiches": 14
-          }
-         ]
+         "boites": []
         },
         {
          "titre": "Auteurs des XIXe et XXe siècles",
          "boites": [
           {
            "cle": "bac-philo-auteurs-contemporains",
-           "titre": "Philosophie — Auteurs : XIXe et XXe siècles",
-           "fiches": 16
+           "titre": "Terminale — Philosophie : grandes œuvres et leurs auteurs (XIXe-XXe siècles)",
+           "fiches": 9
           }
          ]
-        }
-       ]
-      },
-      {
-       "titre": "Définir les 17 notions",
-       "boites": [
-        {
-         "cle": "bac-philo-definir-notions",
-         "titre": "Philosophie — Définir les 17 notions",
-         "fiches": 17
         }
        ]
       },
@@ -14650,8 +14434,20 @@
        "boites": [
         {
          "cle": "bac-philo-methode",
-         "titre": "Philosophie — Méthode de la dissertation et de l'explication",
-         "fiches": 13
+         "titre": "Terminale — Philosophie : méthode de la dissertation",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Méthode de l'explication de texte",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-methode-explication",
+           "titre": "Terminale — Philosophie : méthode de l'explication de texte",
+           "fiches": 6
+          }
+         ]
         }
        ]
       },
@@ -14660,8 +14456,8 @@
        "boites": [
         {
          "cle": "r35-tle-philo-citations-notions",
-         "titre": "Terminale — Philosophie : citations clés classées par notion",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : citations clés à connaître",
+         "fiches": 11
         }
        ]
       },
@@ -14670,8 +14466,20 @@
        "boites": [
         {
          "cle": "r35-tle-philo-reperes-conceptuels",
-         "titre": "Terminale — Philosophie : les repères conceptuels expliqués",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : les repères (1) connaître et raisonner",
+         "fiches": 15
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Les repères (2) : agir, juger, distinguer",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-reperes-2",
+           "titre": "Terminale — Philosophie : les repères (2) agir, juger, distinguer",
+           "fiches": 15
+          }
+         ]
         }
        ]
       },
@@ -14680,38 +14488,20 @@
        "boites": [
         {
          "cle": "r35-tle-philo-conscience-inconscient",
-         "titre": "Terminale — Philosophie : la conscience et l'inconscient en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la conscience",
+         "fiches": 9
         }
-       ]
-      },
-      {
-       "titre": "L'art, la technique et le travail",
-       "boites": [
+       ],
+       "sousthemes": [
         {
-         "cle": "r37-tle-philo-art-technique-travail",
-         "titre": "Terminale — Philosophie : l'art, la technique et le travail",
-         "fiches": 18
-        }
-       ]
-      },
-      {
-       "titre": "La justice, l'État et le devoir",
-       "boites": [
-        {
-         "cle": "r37-tle-philo-justice-etat-devoir",
-         "titre": "Terminale — Philosophie : la justice, l'État et le devoir",
-         "fiches": 18
-        }
-       ]
-      },
-      {
-       "titre": "La science, la vérité et la religion",
-       "boites": [
-        {
-         "cle": "r37-tle-philo-science-verite-religion",
-         "titre": "Terminale — Philosophie : la science, la vérité et la religion",
-         "fiches": 17
+         "titre": "L'inconscient",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-inconscient",
+           "titre": "Terminale — Philosophie : l'inconscient",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -14720,8 +14510,20 @@
        "boites": [
         {
          "cle": "r38-a9-philo-bonheur-desir",
-         "titre": "Terminale — Philosophie : le bonheur et le désir en détail",
-         "fiches": 18
+         "titre": "Terminale — Philosophie : le bonheur",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le désir",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-desir",
+           "titre": "Terminale — Philosophie : le désir",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -14730,7 +14532,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-temps",
-         "titre": "Terminale — Philosophie : le temps en détail",
+         "titre": "Terminale — Philosophie : le temps",
          "fiches": 16
         }
        ]
@@ -14740,7 +14542,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-langage",
-         "titre": "Terminale — Philosophie : le langage en détail",
+         "titre": "Terminale — Philosophie : le langage",
          "fiches": 16
         }
        ]
@@ -14760,17 +14562,7 @@
        "boites": [
         {
          "cle": "r38-a9-philo-nature",
-         "titre": "Terminale — Philosophie : la nature en détail",
-         "fiches": 16
-        }
-       ]
-      },
-      {
-       "titre": "Sujets classiques de dissertation et problématiques",
-       "boites": [
-        {
-         "cle": "r38-a9-philo-sujets",
-         "titre": "Terminale — Philosophie : sujets classiques de dissertation et problématiques",
+         "titre": "Terminale — Philosophie : la nature",
          "fiches": 16
         }
        ]
@@ -14780,8 +14572,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-raison",
-         "titre": "Terminale — Philosophie : la raison en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la raison, définitions et raisonnements",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La raison : débats et limites",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-raison-debats",
+           "titre": "Terminale — Philosophie : la raison, débats et limites",
+           "fiches": 7
+          }
+         ]
         }
        ]
       },
@@ -14790,8 +14594,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-religion",
-         "titre": "Terminale — Philosophie : la religion en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : la religion, définitions, foi et raison",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La religion : critiques, société et politique",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-religion-critiques",
+           "titre": "Terminale — Philosophie : la religion, critiques, société et politique",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14800,8 +14616,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-art",
-         "titre": "Terminale — Philosophie : l'art en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : l'art, définitions et grands auteurs",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "L'art : débats modernes",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-art-debats",
+           "titre": "Terminale — Philosophie : l'art, débats modernes",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14810,8 +14638,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-technique",
-         "titre": "Terminale — Philosophie : la technique en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la technique, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La technique : débats modernes",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-technique-debats",
+           "titre": "Terminale — Philosophie : la technique, débats modernes",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14820,8 +14660,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-travail",
-         "titre": "Terminale — Philosophie : le travail en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : le travail, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le travail : organisation, critiques et éloges",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-travail-critiques",
+           "titre": "Terminale — Philosophie : le travail, organisation, critiques et éloges",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14830,8 +14682,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-etat",
-         "titre": "Terminale — Philosophie : l'État en détail",
-         "fiches": 17
+         "titre": "Terminale — Philosophie : l'État, définitions et grands auteurs",
+         "fiches": 12
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "L'État : critiques et débats",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-etat-critiques",
+           "titre": "Terminale — Philosophie : l'État, critiques et débats",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14840,8 +14704,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-justice",
-         "titre": "Terminale — Philosophie : la justice en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la justice, définitions et grands auteurs",
+         "fiches": 13
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La justice : punir et partager",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-justice-punir-partager",
+           "titre": "Terminale — Philosophie : la justice, punir et partager",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -14850,8 +14726,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-devoir",
-         "titre": "Terminale — Philosophie : le devoir en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : le devoir, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Le devoir : débats et critiques",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-devoir-debats",
+           "titre": "Terminale — Philosophie : le devoir, débats et critiques",
+           "fiches": 9
+          }
+         ]
         }
        ]
       },
@@ -14860,8 +14748,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-science",
-         "titre": "Terminale — Philosophie : la science en détail",
-         "fiches": 16
+         "titre": "Terminale — Philosophie : la science, définitions et grands auteurs",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La science : débats et limites",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-science-debats",
+           "titre": "Terminale — Philosophie : la science, débats et limites",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14870,8 +14770,20 @@
        "boites": [
         {
          "cle": "r40-b9-philo-verite",
-         "titre": "Terminale — Philosophie : la vérité en détail",
-         "fiches": 15
+         "titre": "Terminale — Philosophie : la vérité, définitions et grands auteurs",
+         "fiches": 10
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "La vérité : le doute et les débats",
+         "boites": [
+          {
+           "cle": "r49-tle-philo-verite-doute-debats",
+           "titre": "Terminale — Philosophie : la vérité, le doute et les débats",
+           "fiches": 10
+          }
+         ]
         }
        ]
       },
@@ -14881,7 +14793,7 @@
         {
          "cle": "r40-b9-philo-auteurs-antiquite",
          "titre": "Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance",
-         "fiches": 17
+         "fiches": 16
         }
        ]
       },
@@ -14891,7 +14803,7 @@
         {
          "cle": "r40-b9-philo-auteurs-classiques",
          "titre": "Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       },
@@ -14901,7 +14813,7 @@
         {
          "cle": "r40-b9-philo-auteurs-contemporains",
          "titre": "Terminale — Philosophie : grands auteurs des XIXe et XXe siècles",
-         "fiches": 16
+         "fiches": 13
         }
        ]
       }
@@ -15035,22 +14947,22 @@
         {
          "cle": "r38-a9-hist-acteurs",
          "titre": "Terminale — Histoire : acteurs et personnages clés (1929-années 2010)",
-         "fiches": 18
+         "fiches": 7
         },
         {
          "cle": "r38-a9-hist-lois-france",
          "titre": "Terminale — Histoire : grandes lois et réformes de la France (1945-années 2010)",
-         "fiches": 17
+         "fiches": 13
         },
         {
          "cle": "r40-b9-histoire-conferences",
          "titre": "Terminale — Histoire : grandes conférences et traités (1938-années 2000)",
-         "fiches": 21
+         "fiches": 13
         },
         {
          "cle": "r40-b9-histoire-methode",
          "titre": "Terminale — Histoire : méthode de l'analyse de document et de la question problématisée",
-         "fiches": 16
+         "fiches": 15
         }
        ]
       }
@@ -15065,8 +14977,20 @@
        "boites": [
         {
          "cle": "bac-geo-mers-oceans",
-         "titre": "Géographie — Mers et océans",
-         "fiches": 22
+         "titre": "Géographie — Mers et océans : espaces maritimes et droit de la mer",
+         "fiches": 11
+        }
+       ],
+       "sousthemes": [
+        {
+         "titre": "Mers et océans : routes, ports et façades",
+         "boites": [
+          {
+           "cle": "r49-tle-geo-mers-routes-ports",
+           "titre": "Géographie — Mers et océans : routes, ports et façades",
+           "fiches": 11
+          }
+         ]
         }
        ]
       },
@@ -15085,8 +15009,8 @@
        "boites": [
         {
          "cle": "bac-geo-france-ue",
-         "titre": "Géographie — La France et l'Union européenne",
-         "fiches": 20
+         "titre": "Géographie — La France et l'Union européenne : territoires et politiques",
+         "fiches": 12
         }
        ],
        "sousthemes": [
@@ -15099,6 +15023,16 @@
            "fiches": 15
           }
          ]
+        },
+        {
+         "titre": "L'Union européenne : les institutions",
+         "boites": [
+          {
+           "cle": "r49-tle-geo-ue-institutions",
+           "titre": "Géographie — L'Union européenne : les institutions",
+           "fiches": 8
+          }
+         ]
         }
        ]
       },
@@ -15108,7 +15042,7 @@
         {
          "cle": "r38-a9-geo-reperes",
          "titre": "Terminale — Géographie : repères spatiaux et cartes pour le croquis",
-         "fiches": 17
+         "fiches": 13
         },
         {
          "cle": "r40-b9-geo-croquis-methode",
@@ -15794,10 +15728,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "La recherche de soi",
-       "boites": []
       }
      ]
     },
@@ -16180,10 +16110,6 @@
          "fiches": 16
         }
        ]
-      },
-      {
-       "titre": "Le droit et les grands enjeux du monde contemporain",
-       "boites": []
       }
      ]
     },

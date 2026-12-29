@@ -91,6 +91,8 @@ def affiche(r):
             print(f"  Texte à trous : {snap['cloze'].get('text', '')}")
         if snap.get("q2"):
             print(f"  Question poussée : {snap['q2']}")
+        if "keys" in snap:  # v350 : termes importants de la copie
+            print(f"  Termes importants : {snap.get('keys')} ; retenus pour l'animation : {snap.get('memoKeys')} ; forme : {snap.get('forme')} ; origine : {snap.get('origine')}")
     print(f"  Remarque : {r.get('body', '')}")
     if snap.get("diag"):  # v329 : remarque « #diag »
         print("  Diagnostic : " + json.dumps(snap["diag"], ensure_ascii=False, indent=1))

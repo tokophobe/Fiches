@@ -589,8 +589,52 @@ testables ainsi.
   par trou) et les 8 boîtes de langues (`1re-langues/`, 28 déc. : (c) = phrase
   à compléter, (d) = sa traduction, autre phrase que (a) si la fiche demande
   déjà une traduction ; « que » mis dans le trou en espagnol, le contrôle
-  d'élision étant fait pour le français). Reste en 1re non scientifique :
-  droit, économie.
+  d'élision étant fait pour le français). 1re STMG relue aussi (28 déc.
+  2026 : 2 boîtes de droit et 2 d'économie plus « régler un litige » ;
+  `1re-stmg/`) : toute la 1re non scientifique est relue.
+  2nde : toute l'histoire faite (28 déc. 2026, `2nde-histoire/`, `ajout.py` :
+  termes + 3 fausses réponses de plus par QCM et par trou ; fiche Jefferson
+  en double retirée du modèle britannique), toute la géographie et l'EMC
+  (28 déc. ; `2nde-geo/`, `2nde-emc/` ; « France : mobilités » et EMC
+  « libertés » réécrites entièrement), les 5 boîtes de SES (`2nde-ses/` ; prix,
+  raisonnement, diplôme-emploi réécrites) et les 5 boîtes de français
+  (`2nde-francais/` ; grammaire : 3 fausses réponses gardées quand il n'y a
+  pas d'autre forme crédible) ; langues (`2nde-langues/`) : anglais
+  générations, vocabulaire des axes et grammaire (textes à trous remis en
+  contexte), espagnol ville, espagnol passé, allemand grammaire, italien,
+  anglais travail, allemand générations, espagnol trabajo et vocabulaire
+  des axes (textes à trous écrits) faits : toute la 2nde non scientifique est
+  relue ; suite : maths et sciences de 2nde, ou la terminale.
+  Conjugaisons : 3 fausses réponses gardées dans les trous quand les autres
+  formes ne seraient pas crédibles. Alertes mineures restantes (STMG, 2nde) à faire
+  relire par le propriétaire avant `accepte`.
+  Terminale, philosophie (28 déc. 2026, Q33) : 3 boîtes regroupées fondues dans
+  les notions puis retirées ; 10 notions réécrites, 9 coupées en deux (clés
+  `r49-tle-philo-…`) ; scripts `Fiches-contenu/outils/relecture/tle-philo/`
+  (p1 à p10, `*_decoupe.json`). Pour un lot qui ajoute des fiches (liste à
+  un indice), ne l'appliquer qu'une fois, puis repasser à des clés par indice.
+  Puis (28 déc.) conscience → conscience + inconscient, bonheur-désir →
+  bonheur + désir, raison coupée en deux ; temps, langage, nature réécrits
+  (p11 à p16) : toutes les notions sont faites. Reste : citations, repères,
+  sujets et les 3 boîtes d'auteurs (à relire contre les doublons).
+  Puis (28 déc., p17 à p21) citations (doublons retirés, 4 ajoutées),
+  repères (12 du programme ajoutés, coupés en deux : `r49-tle-philo-reperes-2`),
+  3 boîtes d'auteurs (5 doublons retirés). Q34 (p22) : `r38-a9-philo-sujets` retirée,
+  `bac-philo-methode` = méthode de la dissertation (12) + nouvelle
+  `r49-tle-philo-methode-explication` (6). p23 : anciennes boîtes « Philosophie — … »
+  (`philosophie-bac`, `-citations`, `bac-philo-auteurs-modernes`, `bac-philo-definir-notions`)
+  retirées ; `bac-philo-auteurs-oeuvres` et `bac-philo-auteurs-contemporains` = grandes
+  œuvres et leurs auteurs. Recenser une matière par `data/programme.json`, pas par le nom des
+  boîtes (beaucoup s'appellent « Histoire — … », « Philosophie — … »).
+  Histoire de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-histoire/`
+  h1 à h11) : 11 boîtes par chapitre (format Q29, 6 fausses réponses par QCM et par trou),
+  boîtes transversales gardées sans les doublons des chapitres (acteurs 18 → 7, lois 17 → 13,
+  traités 21 → 13), méthode (16 → 15, fiche sur l'organisation de l'épreuve retirée, règle 18).
+  Géographie de terminale relue entière (29 déc. 2026, `tle-geo/` g1 à g4) : mers et océans
+  coupée en deux (`r49-tle-geo-mers-routes-ports`), France et UE coupée en deux
+  (`r49-tle-geo-ue-institutions`), mondialisation, France dans le monde, repères (17 → 13, doublons
+  retirés), croquis, glossaire ; questions oui / non réécrites. Les boîtes d'histoire de 19 à 21
+  fiches n'ont pas été coupées (règle 16 : vers 15) : à proposer au propriétaire.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
   espaces productifs, espaces ruraux, Chine, notions ; dossiers
   `1re-geo-*`) : questions oui / non ou qui citaient leurs propositions

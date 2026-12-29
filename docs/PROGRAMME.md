@@ -4,32 +4,32 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 28/12/2026. **1179 chapitres couverts sur 1228** (96 %), 1484 boîtes, 23587 fiches.
+Mise à jour : 29/12/2026. **1173 chapitres couverts sur 1174** (100 %), 1492 boîtes, 23470 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
 
 | Classe | Chapitres couverts | À créer | Boîtes | Fiches |
 |---|---|---|---|---|
-| [CP](#cp) | 107 / 111 | 4 | 107 | 1527 |
-| [CE1](#ce1) | 110 / 114 | 4 | 110 | 1621 |
-| [CE2](#ce2) | 110 / 112 | 2 | 110 | 1636 |
-| [CM1](#cm1) | 130 / 133 | 3 | 130 | 1904 |
-| [CM2](#cm2) | 93 / 110 | 17 | 93 | 1409 |
+| [CP](#cp) | 107 / 107 | 0 | 107 | 1527 |
+| [CE1](#ce1) | 110 / 110 | 0 | 110 | 1621 |
+| [CE2](#ce2) | 110 / 110 | 0 | 110 | 1636 |
+| [CM1](#cm1) | 130 / 130 | 0 | 130 | 1904 |
+| [CM2](#cm2) | 93 / 93 | 0 | 93 | 1409 |
 | [6e](#6e) | 62 / 62 | 0 | 106 | 1738 |
 | [5e](#5e) | 87 / 87 | 0 | 118 | 1945 |
 | [4e](#4e) | 82 / 82 | 0 | 120 | 1940 |
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
-| [Seconde](#seconde) | 55 / 62 | 7 | 73 | 1242 |
-| [Première](#première) | 92 / 102 | 10 | 116 | 1895 |
-| [Terminale](#terminale) | 143 / 145 | 2 | 185 | 3170 |
+| [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
+| [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
+| [Terminale](#terminale) | 137 / 138 | 1 | 193 | 3054 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
 
-Primaire — 107 chapitres couverts sur 111, 107 boîtes.
+Primaire — 107 chapitres couverts sur 107, 107 boîtes.
 
-### CP — Français (43 / 46)
+### CP — Français (43 / 43)
 
 - [x] Les sons et leurs écritures — CP — Français : les sons et leurs écritures (16 fiches)
 - [x] Les petits mots-outils — CP — Français : les petits mots-outils (16 fiches)
@@ -74,9 +74,6 @@ Primaire — 107 chapitres couverts sur 111, 107 boîtes.
 - [x] Ranger les mots dans l'ordre alphabétique — CP — Français : ranger les mots dans l'ordre alphabétique (14 fiches)
 - [x] Écrire les majuscules et les minuscules — CP — Français : écrire les majuscules et les minuscules (13 fiches)
 - [x] Écrire les mots invariables courants — CP — Français : écrire les mots invariables courants (16 fiches)
-- [ ] Le son « u » et le son « i » — *à créer*
-- [ ] Comprendre une consigne écrite — *à créer*
-- [ ] Lire à voix haute avec fluidité — *à créer*
 
 ### CP — Mathématiques (33 / 33)
 
@@ -114,7 +111,7 @@ Primaire — 107 chapitres couverts sur 111, 107 boîtes.
 - [x] Décrire les figures (côtés et sommets) — CP — Maths : décrire les figures (côtés et sommets) (14 fiches)
 - [x] Lire un énoncé et un tableau — CP — Maths : lire un énoncé et un tableau (14 fiches)
 
-### CP — Questionner le monde (13 / 14)
+### CP — Questionner le monde (13 / 13)
 
 - [x] Se repérer dans l'espace — CP — Questionner le monde : se repérer dans l'espace (14 fiches)
 - [x] Les animaux et ce qu'ils mangent — CP — Questionner le monde : les animaux et ce qu'ils mangent (14 fiches)
@@ -129,7 +126,6 @@ Primaire — 107 chapitres couverts sur 111, 107 boîtes.
 - [x] Les saisons, les mois et le calendrier — CP — Questionner le monde : les saisons, les mois et le calendrier (15 fiches)
 - [x] Passé, présent et ligne du temps de ma vie — CP — Questionner le monde : passé, présent et ligne du temps de ma vie (14 fiches)
 - [x] L'école, le quartier et les paysages — CP — Questionner le monde : l'école, le quartier et les paysages (15 fiches)
-- [ ] Les matériaux et les objets de la maison — *à créer*
 
 ### CP — EMC (5 / 5)
 
@@ -164,7 +160,7 @@ Primaire — 107 chapitres couverts sur 111, 107 boîtes.
 
 ## CE1
 
-Primaire — 110 chapitres couverts sur 114, 110 boîtes.
+Primaire — 110 chapitres couverts sur 110, 110 boîtes.
 
 ### CE1 — Français (43 / 43)
 
@@ -278,15 +274,12 @@ Primaire — 110 chapitres couverts sur 114, 110 boîtes.
 - [x] Marianne, le drapeau, l'hymne et le 14 juillet — CE1 — EMC : Marianne, le drapeau, l'hymne et le 14 juillet (16 fiches)
 - [x] Coopérer et respecter les règles du débat — CE1 — EMC : coopérer et respecter les règles du débat (16 fiches)
 
-### CE1 — Anglais (4 / 7)
+### CE1 — Anglais (4 / 4)
 
 - [x] La famille — CE1 — Anglais : la famille (15 fiches)
 - [x] Les jours de la semaine — CE1 — Anglais : les jours de la semaine (16 fiches)
 - [x] La nourriture et dire ce qu'on aime — CE1 — Anglais : la nourriture et dire ce qu'on aime (15 fiches)
 - [x] Les vêtements — CE1 — Anglais : les vêtements (15 fiches)
-- [ ] Se présenter et dire son âge — *à créer*
-- [ ] Les animaux — *à créer*
-- [ ] Le corps et le visage — *à créer*
 
 ### CE1 — Éducation artistique (3 / 3)
 
@@ -294,17 +287,16 @@ Primaire — 110 chapitres couverts sur 114, 110 boîtes.
 - [x] Les familles d'instruments et l'orchestre — CE1 — Éducation artistique : les familles d'instruments et l'orchestre (15 fiches)
 - [x] Couleurs, formes et matières en arts plastiques — CE1 — Éducation artistique : couleurs, formes et matières en arts plastiques (14 fiches)
 
-### CE1 — Éducation physique (3 / 4)
+### CE1 — Éducation physique (3 / 3)
 
 - [x] Jeux collectifs, règles et fair-play — CE1 — Éducation physique : jeux collectifs, règles et fair-play (15 fiches)
 - [x] Courir, sauter, lancer en athlétisme — CE1 — Éducation physique : courir, sauter, lancer en athlétisme (15 fiches)
 - [x] S'orienter et danser — CE1 — Éducation physique : s'orienter et danser (14 fiches)
-- [ ] Nager et se déplacer dans l'eau — *à créer*
 
 
 ## CE2
 
-Primaire — 110 chapitres couverts sur 112, 110 boîtes.
+Primaire — 110 chapitres couverts sur 110, 110 boîtes.
 
 ### CE2 — Français (43 / 43)
 
@@ -417,15 +409,13 @@ Primaire — 110 chapitres couverts sur 112, 110 boîtes.
 - [x] La solidarité et l'entraide — CE2 — EMC : la solidarité et l'entraide (15 fiches)
 - [x] Les dangers d'Internet et des écrans — CE2 — EMC : les dangers d'Internet et des écrans (15 fiches)
 
-### CE2 — Anglais (5 / 7)
+### CE2 — Anglais (5 / 5)
 
 - [x] Se saluer, les couleurs et les nombres — CE2 — Anglais : se saluer, les couleurs et les nombres (16 fiches)
 - [x] L'heure, les jours de la semaine et les mois — CE2 — Anglais : l'heure, les jours de la semaine et les mois (15 fiches)
 - [x] La météo et les saisons — CE2 — Anglais : la météo et les saisons (15 fiches)
 - [x] La maison et ses pièces — CE2 — Anglais : la maison et ses pièces (15 fiches)
 - [x] Les sports et loisirs avec can / can't — CE2 — Anglais : les sports et loisirs avec can / can't (15 fiches)
-- [ ] La famille et les animaux familiers — *à créer*
-- [ ] Les vêtements et les couleurs — *à créer*
 
 ### CE2 — Éducation artistique (3 / 3)
 
@@ -442,7 +432,7 @@ Primaire — 110 chapitres couverts sur 112, 110 boîtes.
 
 ## CM1
 
-Primaire — 130 chapitres couverts sur 133, 130 boîtes.
+Primaire — 130 chapitres couverts sur 130, 130 boîtes.
 
 ### CM1 — Français (31 / 31)
 
@@ -569,7 +559,7 @@ Primaire — 130 chapitres couverts sur 133, 130 boîtes.
 - [x] Régions, départements et grandes villes — CM1 — Géographie : régions, départements et grandes villes (15 fiches)
 - [x] La France d'outre-mer — CM1 — Géographie : la France d'outre-mer (16 fiches)
 
-### CM1 — EMC (6 / 7)
+### CM1 — EMC (6 / 6)
 
 - [x] Respecter autrui et les règles de vie collective — CM1 — EMC : respecter autrui et les règles de vie collective (14 fiches)
 - [x] Les valeurs et les symboles de la République — CM1 — EMC : les valeurs et les symboles de la République (14 fiches)
@@ -577,7 +567,6 @@ Primaire — 130 chapitres couverts sur 133, 130 boîtes.
 - [x] Égalité, discriminations et harcèlement — CM1 — EMC : égalité, discriminations et harcèlement (14 fiches)
 - [x] La commune, le conseil municipal et le maire — CM1 — EMC : la commune, le conseil municipal et le maire (13 fiches)
 - [x] Sécurité routière et premiers secours (protéger, alerter) — CM1 — EMC : sécurité routière et premiers secours (protéger, alerter) (14 fiches)
-- [ ] Le débat réglé et l'esprit critique — *à créer*
 
 ### CM1 — Technologie (4 / 4)
 
@@ -586,7 +575,7 @@ Primaire — 130 chapitres couverts sur 133, 130 boîtes.
 - [x] La chaîne d'énergie et le circuit électrique simple — CM1 — Technologie : la chaîne d'énergie et le circuit électrique simple (13 fiches)
 - [x] Algorithmes et programmation avec Scratch — CM1 — Technologie : algorithmes et programmation avec Scratch (14 fiches)
 
-### CM1 — Anglais (10 / 12)
+### CM1 — Anglais (10 / 10)
 
 - [x] Se présenter, nationalité et épeler — CM1 — Anglais : se présenter, nationalité et épeler (16 fiches)
 - [x] Les nombres jusqu'à 100 — CM1 — Anglais : les nombres jusqu'à 100 (15 fiches)
@@ -598,15 +587,13 @@ Primaire — 130 chapitres couverts sur 133, 130 boîtes.
 - [x] Les animaux et leurs habitats — CM1 — Anglais : les animaux et leurs habitats (14 fiches)
 - [x] Fêtes et traditions des pays anglophones — CM1 — Anglais : fêtes et traditions des pays anglophones (14 fiches)
 - [x] Les verbes d'action au présent simple — CM1 — Anglais : les verbes d'action au présent simple (14 fiches)
-- [ ] La maison et les pièces — *à créer*
-- [ ] Les sports et les loisirs avec can — *à créer*
 
 
 ## CM2
 
-Primaire — 93 chapitres couverts sur 110, 93 boîtes.
+Primaire — 93 chapitres couverts sur 93, 93 boîtes.
 
-### CM2 — Français (22 / 28)
+### CM2 — Français (22 / 22)
 
 - [x] Les temps du passé — CM2 — Français : les temps du passé (17 fiches)
 - [x] Les compléments circonstanciels — CM2 — Français : les compléments circonstanciels (15 fiches)
@@ -630,14 +617,8 @@ Primaire — 93 chapitres couverts sur 110, 93 boîtes.
 - [x] Comparaison, métaphore et personnification — CM2 — Français : comparaison, métaphore et personnification (14 fiches)
 - [x] Registres familier, courant et soutenu — CM2 — Français : registres familier, courant et soutenu (14 fiches)
 - [x] Récit, poème, théâtre et autobiographie — CM2 — Français : récit, poème, théâtre et autobiographie (15 fiches)
-- [ ] Le passé simple de tous les verbes — *à créer*
-- [ ] Le plus-que-parfait et le passé antérieur — *à créer*
-- [ ] Le discours direct et indirect — *à créer*
-- [ ] Les homophones leur / leurs et peu / peut / peux — *à créer*
-- [ ] Les préfixes, les suffixes et les familles de mots — *à créer*
-- [ ] Lire et écrire un texte argumentatif simple — *à créer*
 
-### CM2 — Mathématiques (21 / 26)
+### CM2 — Mathématiques (21 / 21)
 
 - [x] Périmètre, aire et angles — CM2 — Maths : périmètre, aire et angles (15 fiches)
 - [x] Les grands nombres jusqu'au milliard — CM2 — Maths : les grands nombres jusqu'au milliard (16 fiches)
@@ -660,13 +641,8 @@ Primaire — 93 chapitres couverts sur 110, 93 boîtes.
 - [x] Prismes, pyramides et autres solides — CM2 — Maths : prismes, pyramides et autres solides (18 fiches)
 - [x] Diagrammes en barres, circulaires et courbes — CM2 — Maths : diagrammes en barres, circulaires et courbes (16 fiches)
 - [x] Les probabilités, « a chances sur b » — CM2 — Maths : les probabilités, « a chances sur b » (16 fiches)
-- [ ] Le cercle, rayon, diamètre et compas — *à créer*
-- [ ] Mesurer et tracer des angles — *à créer*
-- [ ] Le volume et la contenance du pavé droit — *à créer*
-- [ ] Se repérer sur un plan et dans un quadrillage — *à créer*
-- [ ] Programmer des déplacements (Scratch) — *à créer*
 
-### CM2 — Sciences (10 / 13)
+### CM2 — Sciences (10 / 10)
 
 - [x] La Terre dans le système solaire — CM2 — Sciences : la Terre dans le système solaire (16 fiches)
 - [x] Les chaînes alimentaires — CM2 — Sciences : les chaînes alimentaires (15 fiches)
@@ -678,9 +654,6 @@ Primaire — 93 chapitres couverts sur 110, 93 boîtes.
 - [x] La Lune, ses phases et les éclipses — CM2 — Sciences : la Lune, ses phases et les éclipses (16 fiches)
 - [x] Les volcans et les séismes — CM2 — Sciences : les volcans et les séismes (15 fiches)
 - [x] Le cycle de l'eau et l'eau potable — CM2 — Sciences : le cycle de l'eau et l'eau potable (15 fiches)
-- [ ] Classer les êtres vivants — *à créer*
-- [ ] La digestion et l'alimentation équilibrée — *à créer*
-- [ ] Les objets en mouvement et la vitesse — *à créer*
 
 ### CM2 — Histoire (13 / 13)
 
@@ -729,16 +702,13 @@ Primaire — 93 chapitres couverts sur 110, 93 boîtes.
 - [x] L'histoire du vélo et du téléphone — CM2 — Technologie : l'histoire du vélo et du téléphone (14 fiches)
 - [x] Concevoir et fabriquer un objet — CM2 — Technologie : concevoir et fabriquer un objet (14 fiches)
 
-### CM2 — Anglais (5 / 8)
+### CM2 — Anglais (5 / 5)
 
 - [x] Se présenter et le présent simple — CM2 — Anglais : se présenter et le présent simple (15 fiches)
 - [x] Ma journée (daily routine) — CM2 — Anglais : ma journée (daily routine) (17 fiches)
 - [x] Les pays et les nationalités du monde anglophone — CM2 — Anglais : les pays et les nationalités du monde anglophone (16 fiches)
 - [x] Villes, capitales et monuments anglophones — CM2 — Anglais : villes, capitales et monuments anglophones (15 fiches)
 - [x] Les prépositions de lieu et ma chambre — CM2 — Anglais : les prépositions de lieu et ma chambre (16 fiches)
-- [ ] Le prétérit des verbes courants — *à créer*
-- [ ] Les animaux et décrire un animal — *à créer*
-- [ ] Faire des achats et la monnaie — *à créer*
 
 
 ## 6e
@@ -1477,9 +1447,9 @@ Collège — 108 chapitres couverts sur 108, 211 boîtes.
 
 ## Seconde
 
-Lycée — 55 chapitres couverts sur 62, 73 boîtes.
+Lycée — 55 chapitres couverts sur 55, 73 boîtes.
 
-### Seconde — Français (6 / 7)
+### Seconde — Français (6 / 6)
 
 - [x] La poésie du Moyen Âge au XVIIIe siècle — l'essentiel — Seconde — Français : la poésie du Moyen Âge au XVIIIe siècle (17 fiches)
   - [ ] Le sonnet et la poésie de la Pléiade — *à créer*
@@ -1495,7 +1465,6 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 - [x] Grammaire, accords, valeurs du verbe et propositions — Seconde — Français : grammaire, accords, valeurs du verbe et propositions (19 fiches)
 - [x] Les figures de style — l'essentiel — Français — Figures de style : analogie, opposition et insistance (15 fiches)
   - [x] Figures de substitution, de sonorité et de construction — Français — Figures de style : substitution, sonorités et construction (15 fiches)
-- [ ] Méthode du commentaire de texte — *à créer*
 
 ### Seconde — Mathématiques (5 / 5)
 
@@ -1525,7 +1494,7 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
   - [ ] Grandes découvertes et premiers empires coloniaux — *à créer*
   - [ ] Renaissance, humanisme et réformes religieuses — *à créer*
 - [x] L'affirmation de l'État dans le royaume de France — Seconde — Histoire : l'affirmation de l'État dans le royaume de France (17 fiches)
-- [x] Le modèle britannique et son influence — Seconde — Histoire : le modèle britannique et son influence (17 fiches)
+- [x] Le modèle britannique et son influence — Seconde — Histoire : le modèle britannique et son influence (16 fiches)
 - [x] Les Lumières, les sciences et la société d'ordres — l'essentiel — Seconde — Histoire : les Lumières, les sciences et la société d'ordres (17 fiches)
   - [ ] Traites et économie atlantique au XVIIIe siècle — *à créer*
   - [ ] Tensions et crises de l'Ancien Régime — *à créer*
@@ -1556,14 +1525,13 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 - [x] Procréation et sexualité humaine — Seconde — SVT : procréation et sexualité humaine (18 fiches)
 - [x] Microorganismes, microbiote humain et santé — Seconde — SVT : microorganismes, microbiote humain et santé (16 fiches)
 
-### Seconde — Physique (5 / 6)
+### Seconde — Physique (5 / 5)
 
 - [x] Mouvements, forces et signaux — l'essentiel — Seconde — Physique : mouvements, forces et signaux (18 fiches)
   - [x] Actions mécaniques et modélisation par des forces — Seconde — Physique : actions mécaniques et modélisation par des forces (18 fiches)
 - [x] Émission, propagation et perception du son — Seconde — Physique : émission, propagation et perception du son (16 fiches)
 - [x] Lumière, spectres et lentilles minces — Seconde — Physique : lumière, spectres et lentilles minces (17 fiches)
 - [x] Circuits électriques et capteurs — Seconde — Physique : circuits électriques et capteurs (17 fiches)
-- [ ] Mesure et incertitudes — *à créer*
 - [x] Révisions de l'année — l'essentiel — Physique-chimie — Seconde : formules du mouvement, des forces et des ondes (14 fiches)
   - [x] Formules de chimie et d'électricité — Physique-chimie — Seconde : formules de chimie et d'électricité (16 fiches)
 
@@ -1576,24 +1544,20 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 - [x] Transformations physiques, chimiques et nucléaires — l'essentiel — Seconde — Chimie : transformations physiques, chimiques et nucléaires (18 fiches)
   - [x] Synthèse, extraction et identification d'espèces chimiques — Seconde — Chimie : synthèse, extraction et identification d'espèces chimiques (17 fiches)
 
-### Seconde — SNT (4 / 6)
+### Seconde — SNT (4 / 4)
 
 - [x] Internet, web, données et photo numérique — Seconde — SNT : internet, web, données et photo numérique (17 fiches)
 - [x] Localisation, cartographie et objets connectés — Seconde — SNT : localisation, cartographie et objets connectés (17 fiches)
 - [x] Les réseaux sociaux et les graphes — Seconde — SNT : les réseaux sociaux et les graphes (18 fiches)
 - [x] La photographie numérique — Seconde — SNT : la photographie numérique (16 fiches)
-- [ ] Programmer en Python — *à créer*
-- [ ] Le Web et les données structurées — *à créer*
 
-### Seconde — SES (5 / 7)
+### Seconde — SES (5 / 5)
 
 - [x] Les grandes questions de base — Seconde — SES : les grandes questions de base (16 fiches)
 - [x] Comment s'organise la vie politique ? — Seconde — SES : comment s'organise la vie politique ? (16 fiches)
 - [x] Comment raisonnent économistes, sociologues et politistes ? — Seconde — SES : comment raisonnent économistes, sociologues et politistes ? (18 fiches)
 - [x] Comment se forment les prix sur un marché ? — Seconde — SES : comment se forment les prix sur un marché ? (16 fiches)
 - [x] Diplôme, emploi et salaire — Seconde — SES : diplôme, emploi et salaire (16 fiches)
-- [ ] Comment devenons-nous des acteurs sociaux ? — *à créer*
-- [ ] Comment crée-t-on des richesses et comment les mesure-t-on ? — *à créer*
 
 ### Seconde — Anglais (4 / 4)
 
@@ -1614,15 +1578,14 @@ Lycée — 55 chapitres couverts sur 62, 73 boîtes.
 - [x] Vivre entre générations — Seconde — Allemand : vivre entre générations (17 fiches)
 - [x] Subordonnées, prétérit et déclinaisons — Seconde — Allemand : subordonnées, prétérit et déclinaisons (16 fiches)
 
-### Seconde — Italien (1 / 2)
+### Seconde — Italien (1 / 1)
 
 - [x] Le passé composé et l'imparfait — Seconde — Italien : le passé composé et l'imparfait (16 fiches)
-- [ ] Se présenter et la vie quotidienne — *à créer*
 
 
 ## Première
 
-Lycée — 92 chapitres couverts sur 102, 116 boîtes.
+Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ### Première — Français (7 / 7)
 
@@ -1697,7 +1660,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Variation génétique et santé — 1ère spé SVT — Variation génétique et santé (15 fiches)
 - [x] Le fonctionnement du système immunitaire — 1ère spé SVT — Le fonctionnement du système immunitaire (17 fiches)
 
-### Première — Physique (5 / 6)
+### Première — Physique (5 / 5)
 
 - [x] Interactions fondamentales et notion de champ — l'essentiel — 1ère spé Physique-chimie — Interactions fondamentales et notion de champ (15 fiches)
   - [x] Mouvement et deuxième loi de Newton — 1ère spé Physique-chimie — Mouvement et deuxième loi de Newton (15 fiches)
@@ -1706,7 +1669,6 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Ondes et signaux : célérité, retard, période et longueur d'onde — l'essentiel — 1ère spé Physique-chimie — Ondes mécaniques progressives : célérité, retard, période et longueur d'onde (18 fiches)
   - [x] Lentilles minces convergentes et images — 1ère spé Physique-chimie — Lentilles minces convergentes et images (15 fiches)
   - [x] Synthèses additive et soustractive — 1ère spé Physique-chimie — Couleurs : synthèses additive et soustractive (15 fiches)
-- [ ] Mesure et incertitudes — *à créer*
 - [x] Énergie et puissance (STI2D) — 1ère STI2D — Physique : énergie et puissance (18 fiches)
 - [x] Révisions de l'année — 1ère spé Physique-chimie — Énergie mécanique, travail et ondes (19 fiches)
 
@@ -1719,17 +1681,15 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
   - [x] Combustions et énergie libérée — 1ère spé Physique-chimie — Combustions et énergie libérée (18 fiches)
 - [x] Réactions acido-basiques, pH et solutions tampons (STL) — 1ère STL — Chimie : réactions acido-basiques, pH et solutions tampons (17 fiches)
 
-### Première — NSI (5 / 7)
+### Première — NSI (5 / 5)
 
 - [x] Types et valeurs de base — 1ère spé NSI — Représentation des données : types et valeurs de base (22 fiches)
 - [x] Tris, dichotomie, glouton et k plus proches voisins — 1ère spé NSI — Algorithmes : tris, dichotomie, glouton et k plus proches voisins (16 fiches)
 - [x] HTML, HTTP et formulaires — 1ère spé NSI — Interactions sur le Web : HTML, HTTP et formulaires (16 fiches)
 - [x] Architectures matérielles et systèmes d'exploitation — 1ère spé NSI — Architectures matérielles et systèmes d'exploitation (16 fiches)
 - [x] P-uplets, tableaux et dictionnaires — 1ère spé NSI — Python : p-uplets, tableaux et dictionnaires (17 fiches)
-- [ ] Représentation des données (entiers, réels, textes) — *à créer*
-- [ ] Langages et programmation (fonctions, tests) — *à créer*
 
-### Première — SES (8 / 10)
+### Première — SES (8 / 8)
 
 - [x] Marchés, concurrence et monnaie — 1ère spé SES — Marchés, concurrence et monnaie (17 fiches)
 - [x] La socialisation — 1ère spé SES — La socialisation (15 fiches)
@@ -1739,8 +1699,6 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Une affaire individuelle ou collective ? — 1ère spé SES — Voter : une affaire individuelle ou collective ? (16 fiches)
 - [x] Comment se construisent et évoluent les liens sociaux ? — 1ère spé SES — Comment se construisent et évoluent les liens sociaux ? (16 fiches)
 - [x] Comment l'entreprise est-elle organisée et gouvernée ? — 1ère spé SES — Comment l'entreprise est-elle organisée et gouvernée ? (16 fiches)
-- [ ] Comment les agents économiques se financent-ils ? — *à créer*
-- [ ] Quelles sont les principales défaillances du marché ? — *à créer*
 
 ### Première — HGGSP (5 / 5)
 
@@ -1769,27 +1727,22 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 - [x] Vocabulaire des axes du cycle terminal — 1ère — Anglais : vocabulaire des axes du cycle terminal (19 fiches)
 - [x] Expressions pour présenter un document et prendre la parole — 1ère — Anglais : expressions pour présenter un document et prendre la parole (18 fiches)
 
-### Première — LLCER anglais (1 / 3)
+### Première — LLCER anglais (1 / 1)
 
 - [x] Repères de littérature anglophone — 1ère spé — LLCER anglais : repères de littérature anglophone (16 fiches)
-- [ ] Imaginaires — *à créer*
-- [ ] Rencontres — *à créer*
 
-### Première — Espagnol (2 / 3)
+### Première — Espagnol (2 / 2)
 
 - [x] Le subjonctif présent et ses emplois — 1ère — Espagnol : le subjonctif présent et ses emplois (16 fiches)
 - [x] Repères de civilisation hispanique — 1ère — Espagnol : repères de civilisation hispanique (16 fiches)
-- [ ] Vocabulaire des axes du cycle terminal — *à créer*
 
-### Première — Allemand (1 / 2)
+### Première — Allemand (1 / 1)
 
 - [x] Subjonctif II, passif et relatives — 1ère — Allemand : subjonctif II, passif et relatives (16 fiches)
-- [ ] Vocabulaire des axes du cycle terminal — *à créer*
 
-### Première — Italien (1 / 2)
+### Première — Italien (1 / 1)
 
 - [x] Futur, conditionnel et hypothèse — 1ère — Italien : futur, conditionnel et hypothèse (16 fiches)
-- [ ] Vocabulaire des axes du cycle terminal — *à créer*
 
 ### Première — Droit et économie (5 / 5)
 
@@ -1842,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 102, 116 boîtes.
 
 ## Terminale
 
-Lycée — 143 chapitres couverts sur 145, 185 boîtes.
+Lycée — 137 chapitres couverts sur 138, 193 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1878,40 +1831,49 @@ Lycée — 143 chapitres couverts sur 145, 185 boîtes.
 - [x] Chiffrement et nombres premiers — Terminale spé — Maths expertes : chiffrement et nombres premiers (16 fiches)
 - [x] Divisibilité, congruences et PGCD — Terminale — Maths expertes : divisibilité, congruences et PGCD (16 fiches)
 
-### Terminale — Philosophie (29 / 29)
+### Terminale — Philosophie (23 / 24)
 
-- [x] Notions, repères et citations du bac — l'essentiel — Philosophie — Bac : les repères conceptuels essentiels (19 fiches)
-  - [x] Citations célèbres et leurs auteurs — Philosophie — Bac : citations célèbres et leurs auteurs (19 fiches)
-- [x] Auteurs et œuvres majeurs — l'essentiel — Philosophie — Auteurs : de l'Antiquité à la Renaissance (14 fiches)
-  - [x] Auteurs des XVIIe et XVIIIe siècles — Philosophie — Auteurs : XVIIe et XVIIIe siècles (14 fiches)
-  - [x] Auteurs des XIXe et XXe siècles — Philosophie — Auteurs : XIXe et XXe siècles (16 fiches)
-- [x] Définir les 17 notions — Philosophie — Définir les 17 notions (17 fiches)
-- [x] Méthode de la dissertation et de l'explication — Philosophie — Méthode de la dissertation et de l'explication (13 fiches)
-- [x] Citations clés classées par notion — Terminale — Philosophie : citations clés classées par notion (18 fiches)
-- [x] Les repères conceptuels expliqués — Terminale — Philosophie : les repères conceptuels expliqués (18 fiches)
-- [x] La conscience et l'inconscient en détail — Terminale — Philosophie : la conscience et l'inconscient en détail (17 fiches)
-- [x] L'art, la technique et le travail — Terminale — Philosophie : l'art, la technique et le travail (18 fiches)
-- [x] La justice, l'État et le devoir — Terminale — Philosophie : la justice, l'État et le devoir (18 fiches)
-- [x] La science, la vérité et la religion — Terminale — Philosophie : la science, la vérité et la religion (17 fiches)
-- [x] Le bonheur et le désir en détail — Terminale — Philosophie : le bonheur et le désir en détail (18 fiches)
-- [x] Le temps en détail — Terminale — Philosophie : le temps en détail (16 fiches)
-- [x] Le langage en détail — Terminale — Philosophie : le langage en détail (16 fiches)
+- [ ] Notions, repères et citations du bac — l'essentiel — *à créer*
+  - [ ] Citations célèbres et leurs auteurs — *à créer*
+- [x] Auteurs et œuvres majeurs — l'essentiel — Terminale — Philosophie : grandes œuvres et leurs auteurs (Antiquité-XVIIIe siècle) (13 fiches)
+  - [ ] Auteurs des XVIIe et XVIIIe siècles — *à créer*
+  - [x] Auteurs des XIXe et XXe siècles — Terminale — Philosophie : grandes œuvres et leurs auteurs (XIXe-XXe siècles) (9 fiches)
+- [x] Méthode de la dissertation et de l'explication — l'essentiel — Terminale — Philosophie : méthode de la dissertation (12 fiches)
+  - [x] Méthode de l'explication de texte — Terminale — Philosophie : méthode de l'explication de texte (6 fiches)
+- [x] Citations clés classées par notion — Terminale — Philosophie : citations clés à connaître (11 fiches)
+- [x] Les repères conceptuels expliqués — l'essentiel — Terminale — Philosophie : les repères (1) connaître et raisonner (15 fiches)
+  - [x] Les repères (2) : agir, juger, distinguer — Terminale — Philosophie : les repères (2) agir, juger, distinguer (15 fiches)
+- [x] La conscience et l'inconscient en détail — l'essentiel — Terminale — Philosophie : la conscience (9 fiches)
+  - [x] L'inconscient — Terminale — Philosophie : l'inconscient (9 fiches)
+- [x] Le bonheur et le désir en détail — l'essentiel — Terminale — Philosophie : le bonheur (10 fiches)
+  - [x] Le désir — Terminale — Philosophie : le désir (9 fiches)
+- [x] Le temps en détail — Terminale — Philosophie : le temps (16 fiches)
+- [x] Le langage en détail — Terminale — Philosophie : le langage (16 fiches)
 - [x] La liberté en détail — Terminale — Philosophie : la liberté en détail (16 fiches)
-- [x] La nature en détail — Terminale — Philosophie : la nature en détail (16 fiches)
-- [x] Sujets classiques de dissertation et problématiques — Terminale — Philosophie : sujets classiques de dissertation et problématiques (16 fiches)
-- [x] La raison en détail — Terminale — Philosophie : la raison en détail (17 fiches)
-- [x] La religion en détail — Terminale — Philosophie : la religion en détail (17 fiches)
-- [x] L'art en détail — Terminale — Philosophie : l'art en détail (16 fiches)
-- [x] La technique en détail — Terminale — Philosophie : la technique en détail (16 fiches)
-- [x] Le travail en détail — Terminale — Philosophie : le travail en détail (16 fiches)
-- [x] L'État en détail — Terminale — Philosophie : l'État en détail (17 fiches)
-- [x] La justice en détail — Terminale — Philosophie : la justice en détail (16 fiches)
-- [x] Le devoir en détail — Terminale — Philosophie : le devoir en détail (16 fiches)
-- [x] La science en détail — Terminale — Philosophie : la science en détail (16 fiches)
-- [x] La vérité en détail — Terminale — Philosophie : la vérité en détail (15 fiches)
-- [x] Grands auteurs de l'Antiquité à la Renaissance — Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance (17 fiches)
-- [x] Grands auteurs des XVIIe et XVIIIe siècles — Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles (16 fiches)
-- [x] Grands auteurs des XIXe et XXe siècles — Terminale — Philosophie : grands auteurs des XIXe et XXe siècles (16 fiches)
+- [x] La nature en détail — Terminale — Philosophie : la nature (16 fiches)
+- [x] La raison en détail — l'essentiel — Terminale — Philosophie : la raison, définitions et raisonnements (10 fiches)
+  - [x] La raison : débats et limites — Terminale — Philosophie : la raison, débats et limites (7 fiches)
+- [x] La religion en détail — l'essentiel — Terminale — Philosophie : la religion, définitions, foi et raison (12 fiches)
+  - [x] La religion : critiques, société et politique — Terminale — Philosophie : la religion, critiques, société et politique (11 fiches)
+- [x] L'art en détail — l'essentiel — Terminale — Philosophie : l'art, définitions et grands auteurs (13 fiches)
+  - [x] L'art : débats modernes — Terminale — Philosophie : l'art, débats modernes (11 fiches)
+- [x] La technique en détail — l'essentiel — Terminale — Philosophie : la technique, définitions et grands auteurs (11 fiches)
+  - [x] La technique : débats modernes — Terminale — Philosophie : la technique, débats modernes (10 fiches)
+- [x] Le travail en détail — l'essentiel — Terminale — Philosophie : le travail, définitions et grands auteurs (11 fiches)
+  - [x] Le travail : organisation, critiques et éloges — Terminale — Philosophie : le travail, organisation, critiques et éloges (10 fiches)
+- [x] L'État en détail — l'essentiel — Terminale — Philosophie : l'État, définitions et grands auteurs (12 fiches)
+  - [x] L'État : critiques et débats — Terminale — Philosophie : l'État, critiques et débats (10 fiches)
+- [x] La justice en détail — l'essentiel — Terminale — Philosophie : la justice, définitions et grands auteurs (13 fiches)
+  - [x] La justice : punir et partager — Terminale — Philosophie : la justice, punir et partager (11 fiches)
+- [x] Le devoir en détail — l'essentiel — Terminale — Philosophie : le devoir, définitions et grands auteurs (11 fiches)
+  - [x] Le devoir : débats et critiques — Terminale — Philosophie : le devoir, débats et critiques (9 fiches)
+- [x] La science en détail — l'essentiel — Terminale — Philosophie : la science, définitions et grands auteurs (11 fiches)
+  - [x] La science : débats et limites — Terminale — Philosophie : la science, débats et limites (10 fiches)
+- [x] La vérité en détail — l'essentiel — Terminale — Philosophie : la vérité, définitions et grands auteurs (10 fiches)
+  - [x] La vérité : le doute et les débats — Terminale — Philosophie : la vérité, le doute et les débats (10 fiches)
+- [x] Grands auteurs de l'Antiquité à la Renaissance — Terminale — Philosophie : grands auteurs de l'Antiquité à la Renaissance (16 fiches)
+- [x] Grands auteurs des XVIIe et XVIIIe siècles — Terminale — Philosophie : grands auteurs des XVIIe et XVIIIe siècles (15 fiches)
+- [x] Grands auteurs des XIXe et XXe siècles — Terminale — Philosophie : grands auteurs des XIXe et XXe siècles (13 fiches)
 
 ### Terminale — Histoire (8 / 8)
 
@@ -1926,15 +1888,17 @@ Lycée — 143 chapitres couverts sur 145, 185 boîtes.
   - [x] Union européenne et France depuis 1990 — Histoire — Depuis 1990 : Union européenne et France (10 fiches)
 - [x] La Ve République — l'essentiel — Histoire — Ve République : les institutions (16 fiches)
   - [x] Présidents et grands moments de la Ve République — Histoire — Ve République : présidents et grands moments (12 fiches)
-- [x] Révisions du bac — Terminale — Histoire : acteurs et personnages clés (1929-années 2010) (18 fiches) ; Terminale — Histoire : grandes lois et réformes de la France (1945-années 2010) (17 fiches) ; Terminale — Histoire : grandes conférences et traités (1938-années 2000) (21 fiches) ; Terminale — Histoire : méthode de l'analyse de document et de la question problématisée (16 fiches)
+- [x] Révisions du bac — Terminale — Histoire : acteurs et personnages clés (1929-années 2010) (7 fiches) ; Terminale — Histoire : grandes lois et réformes de la France (1945-années 2010) (13 fiches) ; Terminale — Histoire : grandes conférences et traités (1938-années 2000) (13 fiches) ; Terminale — Histoire : méthode de l'analyse de document et de la question problématisée (15 fiches)
 
 ### Terminale — Géographie (4 / 4)
 
-- [x] Mers et océans — Géographie — Mers et océans (22 fiches)
+- [x] Mers et océans — l'essentiel — Géographie — Mers et océans : espaces maritimes et droit de la mer (11 fiches)
+  - [x] Mers et océans : routes, ports et façades — Géographie — Mers et océans : routes, ports et façades (11 fiches)
 - [x] Mondialisation et dynamiques territoriales — Géographie — Mondialisation et dynamiques territoriales (17 fiches)
-- [x] La France et l'Union européenne dans la mondialisation — l'essentiel — Géographie — La France et l'Union européenne (20 fiches)
+- [x] La France et l'Union européenne dans la mondialisation — l'essentiel — Géographie — La France et l'Union européenne : territoires et politiques (12 fiches)
   - [x] La France dans le monde — Terminale — Géographie : la France dans le monde (15 fiches)
-- [x] Révisions du bac — Terminale — Géographie : repères spatiaux et cartes pour le croquis (17 fiches) ; Terminale — Géographie : méthode du croquis et du schéma (16 fiches) ; Terminale — Géographie : glossaire des notions clés (16 fiches)
+  - [x] L'Union européenne : les institutions — Géographie — L'Union européenne : les institutions (8 fiches)
+- [x] Révisions du bac — Terminale — Géographie : repères spatiaux et cartes pour le croquis (13 fiches) ; Terminale — Géographie : méthode du croquis et du schéma (16 fiches) ; Terminale — Géographie : glossaire des notions clés (16 fiches)
 
 ### Terminale — EMC (3 / 3)
 
@@ -2014,11 +1978,10 @@ Lycée — 143 chapitres couverts sur 145, 185 boîtes.
 - [x] De nouveaux espaces de conquête — Terminale spé — HGGSP : de nouveaux espaces de conquête (16 fiches)
 - [x] L'enjeu de la connaissance — Terminale spé — HGGSP : l'enjeu de la connaissance (18 fiches)
 
-### Terminale — HLP (2 / 3)
+### Terminale — HLP (2 / 2)
 
 - [x] Humanités, littérature et philosophie — HLP — Humanités, littérature et philosophie (16 fiches)
 - [x] L'humanité en question — Terminale spé — HLP : l'humanité en question (16 fiches)
-- [ ] La recherche de soi — *à créer*
 
 ### Terminale — Enseignement scientifique (4 / 4)
 
@@ -2072,11 +2035,10 @@ Lycée — 143 chapitres couverts sur 145, 185 boîtes.
 - [x] L'influence de l'État sur l'emploi et le chômage — Terminale STMG — Économie : l'influence de l'État sur l'emploi et le chômage (16 fiches)
 - [x] Comment organiser le commerce international ? — Terminale STMG — Économie : comment organiser le commerce international ? (16 fiches)
 
-### Terminale — DGEMC (2 / 3)
+### Terminale — DGEMC (2 / 2)
 
 - [x] Qu'est-ce que le droit ? — Terminale — DGEMC : qu'est-ce que le droit ? (17 fiches)
 - [x] Le couple, la famille et la filiation — Terminale — DGEMC : le couple, la famille et la filiation (16 fiches)
-- [ ] Le droit et les grands enjeux du monde contemporain — *à créer*
 
 ### Terminale — Management (2 / 2)
 
