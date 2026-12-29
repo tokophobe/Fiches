@@ -15621,42 +15621,72 @@
      "nom": "SES",
      "chapitres": [
       {
-       "titre": "Croissance, commerce international, environnement",
+       "titre": "Croissance et commerce international",
        "boites": [
         {
          "cle": "bac-ses-croissance-commerce",
-         "titre": "SES — Croissance, commerce international, environnement",
-         "fiches": 17
+         "titre": "SES — Croissance et commerce international",
+         "fiches": 13
         }
        ]
       },
       {
-       "titre": "Chômage, crises financières, politiques européennes",
+       "titre": "Comment lutter contre le chômage ?",
        "boites": [
         {
          "cle": "bac-ses-chomage-finance-europe",
-         "titre": "SES — Chômage, crises financières, politiques européennes",
-         "fiches": 24
+         "titre": "SES — Comment lutter contre le chômage ?",
+         "fiches": 9
         }
        ]
       },
       {
-       "titre": "Structure sociale, mobilité, école",
+       "titre": "Crises financières et politiques européennes",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-crises-europe",
+         "titre": "SES — Crises financières et politiques européennes",
+         "fiches": 15
+        }
+       ]
+      },
+      {
+       "titre": "Structure sociale et mutations du travail",
        "boites": [
         {
          "cle": "bac-ses-sociologie",
-         "titre": "SES — Structure sociale, mobilité, école",
-         "fiches": 20
+         "titre": "SES — Structure sociale et mutations du travail",
+         "fiches": 9
         }
        ]
       },
       {
-       "titre": "Engagement, justice sociale, environnement",
+       "titre": "Mobilité sociale et réussite scolaire",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-mobilite-ecole",
+         "titre": "SES — Mobilité sociale et réussite scolaire",
+         "fiches": 11
+        }
+       ]
+      },
+      {
+       "titre": "Engagement politique et justice sociale",
        "boites": [
         {
          "cle": "bac-ses-politique-justice",
-         "titre": "SES — Engagement, justice sociale, environnement",
-         "fiches": 19
+         "titre": "SES — Engagement politique et justice sociale",
+         "fiches": 16
+        }
+       ]
+      },
+      {
+       "titre": "L'action publique pour l'environnement",
+       "boites": [
+        {
+         "cle": "r49-tle-ses-environnement",
+         "titre": "SES — L'action publique pour l'environnement",
+         "fiches": 7
         }
        ]
       },
@@ -15666,22 +15696,22 @@
         {
          "cle": "r35-tle-ses-auteurs-notions",
          "titre": "Terminale — SES : auteurs et notions clés à citer",
-         "fiches": 18
+         "fiches": 11
         },
         {
          "cle": "r40-b8-ses-calculs",
          "titre": "Terminale spé — SES : calculs et lecture de données statistiques",
-         "fiches": 16
+         "fiches": 15
         },
         {
          "cle": "r40-b8-ses-methode-ec",
          "titre": "Terminale spé — SES : méthode de l'épreuve composée",
-         "fiches": 16
+         "fiches": 11
         },
         {
          "cle": "r40-b8-ses-methode-dissertation",
          "titre": "Terminale spé — SES : méthode de la dissertation",
-         "fiches": 16
+         "fiches": 14
         }
        ]
       }

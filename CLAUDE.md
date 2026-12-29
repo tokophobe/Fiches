@@ -641,6 +641,10 @@ testables ainsi.
   connaissance » coupée en deux (`r49-tle-hggsp-renseignement-cyber`), boîtes transversales fondues dans
   `bac-hggsp-terminale` (« Notions et repères », 11 fiches) et `bac-hggsp-reperes` retirée (doublons des thèmes).
   Thème 4 « patrimoine » : aucune boîte (à créer).
+  SES de terminale relues entières (29 déc. 2026, `tle-ses/` s1 à s9) : 4 boîtes de thèmes coupées par chapitres
+  (`r49-tle-ses-crises-europe`, `-mobilite-ecole`, `-environnement`, qui réunit les fiches d'environnement des deux
+  anciennes boîtes), doublons retirés des auteurs (18 → 11) et des calculs (16 → 15), méthodes (règle 18 : 11 et 14).
+  Avec une liste dont on retire des fiches, donner `q` et `a` à chaque fiche (sinon la question d'avant reste à l'indice).
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

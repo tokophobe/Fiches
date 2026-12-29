@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1172 chapitres couverts sur 1173** (100 %), 1497 boîtes, 23442 fiches.
+Mise à jour : 29/12/2026. **1175 chapitres couverts sur 1176** (100 %), 1500 boîtes, 23427 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1172 chapitres couverts sur 1173** (100 %), 1497 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 136 / 137 | 1 | 198 | 3026 |
+| [Terminale](#terminale) | 139 / 140 | 1 | 201 | 3011 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,7 +1795,7 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 136 chapitres couverts sur 137, 198 boîtes.
+Lycée — 139 chapitres couverts sur 140, 201 boîtes.
 
 ### Terminale — Mathématiques (9 / 9)
 
@@ -1965,13 +1965,16 @@ Lycée — 136 chapitres couverts sur 137, 198 boîtes.
 - [x] Bases de données relationnelles et SQL — Terminale spé NSI — Bases de données relationnelles et SQL (16 fiches)
 - [x] Récursivité, programmation objet et diviser pour régner — Terminale spé NSI — Récursivité, programmation objet et diviser pour régner (16 fiches)
 
-### Terminale — SES (5 / 5)
+### Terminale — SES (8 / 8)
 
-- [x] Croissance, commerce international, environnement — SES — Croissance, commerce international, environnement (17 fiches)
-- [x] Chômage, crises financières, politiques européennes — SES — Chômage, crises financières, politiques européennes (24 fiches)
-- [x] Structure sociale, mobilité, école — SES — Structure sociale, mobilité, école (20 fiches)
-- [x] Engagement, justice sociale, environnement — SES — Engagement, justice sociale, environnement (19 fiches)
-- [x] Révisions du bac — Terminale — SES : auteurs et notions clés à citer (18 fiches) ; Terminale spé — SES : calculs et lecture de données statistiques (16 fiches) ; Terminale spé — SES : méthode de l'épreuve composée (16 fiches) ; Terminale spé — SES : méthode de la dissertation (16 fiches)
+- [x] Croissance et commerce international — SES — Croissance et commerce international (13 fiches)
+- [x] Comment lutter contre le chômage ? — SES — Comment lutter contre le chômage ? (9 fiches)
+- [x] Crises financières et politiques européennes — SES — Crises financières et politiques européennes (15 fiches)
+- [x] Structure sociale et mutations du travail — SES — Structure sociale et mutations du travail (9 fiches)
+- [x] Mobilité sociale et réussite scolaire — SES — Mobilité sociale et réussite scolaire (11 fiches)
+- [x] Engagement politique et justice sociale — SES — Engagement politique et justice sociale (16 fiches)
+- [x] L'action publique pour l'environnement — SES — L'action publique pour l'environnement (7 fiches)
+- [x] Révisions du bac — Terminale — SES : auteurs et notions clés à citer (11 fiches) ; Terminale spé — SES : calculs et lecture de données statistiques (15 fiches) ; Terminale spé — SES : méthode de l'épreuve composée (11 fiches) ; Terminale spé — SES : méthode de la dissertation (14 fiches)
 
 ### Terminale — HGGSP (6 / 6)
 
