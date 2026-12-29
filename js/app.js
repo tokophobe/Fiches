@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v354";
+  const APP_VERSION = "v355";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17552,12 +17552,26 @@
       localStorage.removeItem(LIB_TRACE_KEY);
       if (!prev || prev.etape === "sortie" || Date.now() - (prev.ms || 0) > 30 * 60 * 1000) return;
       const details = Object.keys(prev).filter((k) => k !== "ms").map((k) => `${k}=${typeof prev[k] === "object" ? JSON.stringify(prev[k]) : prev[k]}`).join(" ; ");
-      if (window.FichesErrors) window.FichesErrors.report("crash", `Librairie : page rechargée par le navigateur (diag) : ${details}`, "");
+      // v355 : message court (même empreinte à chaque plantage), détails complets dans la pile.
+      if (window.FichesErrors) window.FichesErrors.report("crash", `Librairie : page rechargée par le navigateur (diag) : etape=${prev.etape || ""}`, details);
     } catch (e) {
       /* facultatif */
     }
   })();
   window.addEventListener("pagehide", () => libTrace({ etape: "sortie" }));
+  // v355 : battement pendant l'affichage de la Librairie (le dernier dit
+  // jusqu'à quand la page a vécu, en millisecondes après le début).
+  let libTraceStart = 0;
+  let libTraceBeat = null;
+  function libTraceHeartbeat() {
+    libTraceStart = Date.now();
+    clearInterval(libTraceBeat);
+    let n = 0;
+    libTraceBeat = setInterval(() => {
+      libTrace({ vivant: Date.now() - libTraceStart });
+      if (++n > 40) clearInterval(libTraceBeat);
+    }, 250);
+  }
   function renderLibraryList(untilId) {
     const list = el("library-list");
     const empty = el("library-empty");
@@ -17734,8 +17748,12 @@
         }
       });
     }
+    libTraceHeartbeat();
     libTrace({
       etape: "liste commencée",
+      enRevision: inRevisionIds.size,
+      pouces: libraryRatingsCache.length,
+      admin: !!accountIsAdminFlag,
       filtre: libraryTaxFilter || {},
       boites: items.length,
       videos: !!libraryShowVideos,
@@ -17767,7 +17785,8 @@
       libTrace({ etape: i >= items.length ? "liste finie" : "liste en cours", ajoutees: i, noeuds: document.getElementsByTagName("*").length });
       // v354 : étape du dessin à l'écran (le plantage peut venir de là).
       const done = i;
-      requestAnimationFrame(() => libTrace({ dessin: `${done} boîtes à l'écran` }));
+      const t0 = Date.now() - libTraceStart;
+      requestAnimationFrame(() => libTrace({ dessin: `${done} boîtes à l'écran`, dessinMs: `${t0} → ${Date.now() - libTraceStart}` }));
     };
     appendUpTo(firstCount);
     const next = () => {
