@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 boîtes, 23360 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1502 boîtes, 23356 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1501 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 141 | 1 | 202 | 2944 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 203 | 2940 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1795,9 +1795,9 @@ Lycée — 92 chapitres couverts sur 92, 116 boîtes.
 
 ## Terminale
 
-Lycée — 140 chapitres couverts sur 141, 202 boîtes.
+Lycée — 141 chapitres couverts sur 142, 203 boîtes.
 
-### Terminale — Mathématiques (11 / 11)
+### Terminale — Mathématiques (12 / 12)
 
 - [x] Suites et récurrence — l'essentiel — Maths — Suites et récurrence (21 fiches)
   - [x] Suites, méthodes classiques du bac — Terminale spé — Maths : suites, méthodes classiques du bac (12 fiches)
@@ -1811,11 +1811,12 @@ Lycée — 140 chapitres couverts sur 141, 202 boîtes.
   - [x] La fonction logarithme népérien — Maths — Terminale : la fonction logarithme népérien (17 fiches)
 - [x] Primitives et équations différentielles — Maths — Primitives et équations différentielles (14 fiches)
 - [x] Calcul intégral — Maths — Calcul intégral (9 fiches)
-- [x] Dénombrement et probabilités — l'essentiel — Maths — Dénombrement et probabilités (22 fiches)
+- [x] Dénombrement et probabilités conditionnelles — Maths — Dénombrement et probabilités conditionnelles (9 fiches)
+- [x] Variables aléatoires, loi binomiale et loi des grands nombres — l'essentiel — Maths — Variables aléatoires, loi binomiale et loi des grands nombres (13 fiches)
   - [x] Loi binomiale en exercices — Terminale spé — Maths : loi binomiale en exercices (18 fiches)
 - [x] Géométrie dans l'espace — l'essentiel — Maths — Géométrie dans l'espace (16 fiches)
-  - [x] Droites et plans de l'espace en exercices — Terminale spé — Maths : droites et plans de l'espace en exercices (17 fiches)
-- [x] Algorithmique et Python — Terminale spé — Maths : algorithmique et Python (18 fiches)
+  - [x] Droites et plans de l'espace en exercices — Terminale spé — Maths : droites et plans de l'espace en exercices (14 fiches)
+- [x] Algorithmique et Python — Terminale spé — Maths : algorithmique et Python (17 fiches)
 - [x] Nombres complexes et forme exponentielle (STI2D) — Terminale STI2D — Maths : nombres complexes et forme exponentielle (16 fiches)
 
 ### Terminale — Mathématiques complémentaires (4 / 4)

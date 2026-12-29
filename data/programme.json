@@ -14242,12 +14242,22 @@
        ]
       },
       {
-       "titre": "Dénombrement et probabilités",
+       "titre": "Dénombrement et probabilités conditionnelles",
        "boites": [
         {
          "cle": "bac-maths-probabilites",
-         "titre": "Maths — Dénombrement et probabilités",
-         "fiches": 22
+         "titre": "Maths — Dénombrement et probabilités conditionnelles",
+         "fiches": 9
+        }
+       ]
+      },
+      {
+       "titre": "Variables aléatoires, loi binomiale et loi des grands nombres",
+       "boites": [
+        {
+         "cle": "r49-tle-maths-variables-aleatoires",
+         "titre": "Maths — Variables aléatoires, loi binomiale et loi des grands nombres",
+         "fiches": 13
         }
        ],
        "sousthemes": [
@@ -14279,7 +14289,7 @@
           {
            "cle": "r40-b8-maths-espace-exos",
            "titre": "Terminale spé — Maths : droites et plans de l'espace en exercices",
-           "fiches": 17
+           "fiches": 14
           }
          ]
         }
@@ -14291,7 +14301,7 @@
         {
          "cle": "r38-a8-maths-algo-python",
          "titre": "Terminale spé — Maths : algorithmique et Python",
-         "fiches": 18
+         "fiches": 17
         }
        ]
       },

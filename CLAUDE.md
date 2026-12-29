@@ -656,6 +656,14 @@ testables ainsi.
   retirées. Pièges de `applique` vus ce jour-là (alertes ajoutées) : un indice au-delà de la fin de la boîte est ignoré
   (donner une liste au dernier indice) ; une fiche réécrite garde l'ancien `more` / `link` s'ils ne sont pas redonnés
   (après un retrait au milieu d'une liste, ils glissent sur la fiche voisine : toujours donner `more`, même vide).
+  Maths de terminale (spécialité) relues entières (29 déc. 2026, format validé par le propriétaire sur la boîte d'essai
+  « Limites et continuité » ; `Fiches-contenu/outils/relecture/tle-maths/` t1-t22) : 19 boîtes, 268 fiches ; découpées :
+  convexité / « Fonctions sinus et cosinus » (`r49-tle-maths-trigonometrie`), primitives et équations différentielles /
+  « Calcul intégral » (`r49-tle-maths-calcul-integral`), dénombrement et probabilités conditionnelles / « Variables
+  aléatoires… » (`r49-tle-maths-variables-aleatoires`) ; doublons entre boîtes de cours et d'exercices retirés (les exercices
+  gardent leurs exemples chiffrés, règle 15). Dans un texte à trous : intervalles écrits ⟦ ⟧ (un ] ou [ en clair casse les
+  trous), pas de crochets Python ni de barre de module |z| (décrire avec des mots). `hdr.py` du dossier a `sans_croises(A)`,
+  qui retire d'un trou les fausses réponses égales à la bonne réponse d'un autre trou.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
