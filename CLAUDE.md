@@ -687,6 +687,12 @@ testables ainsi.
   en deux (`r49-tle-svt-tectonique`, v4_decoupe.json) ; « plantes et climats » devient « climats du passé » ; « corps
   humain » devient « glycémie et diabète » (immunité retirée : programme de 1re). Question (d) en situation concrète dès
   l'écriture (ex. « Pourquoi la jambe se lève-t-elle quand le médecin tape sous le genou ? ») : moins d'alertes à corriger.
+  NSI de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-nsi/` n1-n7) : 7 boîtes, 88 fiches.
+  Les 11 fiches de bases de données de `bac-nsi-bdd-reseaux` (doublons du cours `r57-tle-nsi-sql`) retirées : elle devient
+  « processus, réseaux et sécurité » ; récursivité et objet dans `r57-tle-nsi-poo-recursivite`, diviser pour régner et
+  programmation dynamique dans `bac-nsi-algorithmique`, contraintes d'intégrité dans le cours de SQL. Requêtes SQL d'exercice :
+  texte à trous « Requête : [requête entière|6 fausses] ; [raison] », termes `[]`. Piège vu : relancer un lot sans
+  `COMPACT=1` après des retraits décale les fiches (une fiche perdue, réparée avec une liste au dernier indice, `FIX=1` de n5).
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

@@ -15611,8 +15611,8 @@
        "boites": [
         {
          "cle": "bac-nsi-structures-algos",
-         "titre": "NSI — Structures de données",
-         "fiches": 16
+         "titre": "Terminale — NSI : structures de données",
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15621,30 +15621,30 @@
          "boites": [
           {
            "cle": "bac-nsi-algorithmique",
-           "titre": "NSI — Algorithmique",
-           "fiches": 12
+           "titre": "Terminale — NSI : algorithmique",
+           "fiches": 9
           }
          ]
         }
        ]
       },
       {
-       "titre": "Bases de données, réseaux et systèmes",
+       "titre": "Architectures, systèmes d'exploitation et réseaux",
        "boites": [
         {
          "cle": "bac-nsi-bdd-reseaux",
-         "titre": "NSI — Bases de données, réseaux et systèmes",
-         "fiches": 24
+         "titre": "Terminale — NSI : processus, réseaux et sécurité",
+         "fiches": 14
         }
        ]
       },
       {
-       "titre": "Récursivité, paradigmes et calculabilité",
+       "titre": "Langages : calculabilité, paradigmes et mise au point",
        "boites": [
         {
          "cle": "r37-tle-nsi-langages-programmation",
-         "titre": "Terminale — NSI : récursivité, paradigmes et calculabilité",
-         "fiches": 16
+         "titre": "Terminale — NSI : calculabilité, paradigmes et mise au point",
+         "fiches": 12
         }
        ]
       },
@@ -15653,8 +15653,8 @@
        "boites": [
         {
          "cle": "r40-b8-nsi-sql-exos",
-         "titre": "Terminale spé — NSI : requêtes SQL types du bac",
-         "fiches": 16
+         "titre": "Terminale — NSI : requêtes SQL types du bac",
+         "fiches": 11
         }
        ]
       },
@@ -15663,18 +15663,18 @@
        "boites": [
         {
          "cle": "r57-tle-nsi-sql",
-         "titre": "Terminale spé NSI — Bases de données relationnelles et SQL",
-         "fiches": 16
+         "titre": "Terminale — NSI : bases de données relationnelles et SQL",
+         "fiches": 18
         }
        ]
       },
       {
-       "titre": "Récursivité, programmation objet et diviser pour régner",
+       "titre": "Récursivité et programmation objet",
        "boites": [
         {
          "cle": "r57-tle-nsi-poo-recursivite",
-         "titre": "Terminale spé NSI — Récursivité, programmation objet et diviser pour régner",
-         "fiches": 16
+         "titre": "Terminale — NSI : récursivité et programmation objet",
+         "fiches": 10
         }
        ]
       }

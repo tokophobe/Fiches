@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1505 boîtes, 23237 fiches.
+Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1505 boîtes, 23209 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 29/12/2026. **1177 chapitres couverts sur 1178** (100 %), 1505 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 141 / 142 | 1 | 206 | 2821 |
+| [Terminale](#terminale) | 141 / 142 | 1 | 206 | 2793 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -1963,13 +1963,13 @@ Lycée — 141 chapitres couverts sur 142, 206 boîtes.
 
 ### Terminale — NSI (6 / 6)
 
-- [x] Structures de données et algorithmique — l'essentiel — NSI — Structures de données (16 fiches)
-  - [x] Algorithmique — NSI — Algorithmique (12 fiches)
-- [x] Bases de données, réseaux et systèmes — NSI — Bases de données, réseaux et systèmes (24 fiches)
-- [x] Récursivité, paradigmes et calculabilité — Terminale — NSI : récursivité, paradigmes et calculabilité (16 fiches)
-- [x] Requêtes SQL types du bac — Terminale spé — NSI : requêtes SQL types du bac (16 fiches)
-- [x] Bases de données relationnelles et SQL — Terminale spé NSI — Bases de données relationnelles et SQL (16 fiches)
-- [x] Récursivité, programmation objet et diviser pour régner — Terminale spé NSI — Récursivité, programmation objet et diviser pour régner (16 fiches)
+- [x] Structures de données et algorithmique — l'essentiel — Terminale — NSI : structures de données (14 fiches)
+  - [x] Algorithmique — Terminale — NSI : algorithmique (9 fiches)
+- [x] Architectures, systèmes d'exploitation et réseaux — Terminale — NSI : processus, réseaux et sécurité (14 fiches)
+- [x] Langages : calculabilité, paradigmes et mise au point — Terminale — NSI : calculabilité, paradigmes et mise au point (12 fiches)
+- [x] Requêtes SQL types du bac — Terminale — NSI : requêtes SQL types du bac (11 fiches)
+- [x] Bases de données relationnelles et SQL — Terminale — NSI : bases de données relationnelles et SQL (18 fiches)
+- [x] Récursivité et programmation objet — Terminale — NSI : récursivité et programmation objet (10 fiches)
 
 ### Terminale — SES (8 / 8)
 
