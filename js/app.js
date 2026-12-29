@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v351";
+  const APP_VERSION = "v352";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17348,6 +17348,7 @@
     const [collections, ratings] = await Promise.all([Sync.library.list(), Sync.library.listRatings(), loadLibraryChapters()]);
     libraryCollectionsCache = collections;
     libraryRatingsCache = ratings;
+    renderLibraryAdminFilter(); // v352
     renderLibraryList();
   }
 
@@ -17542,6 +17543,9 @@
       collections = collections.filter((col) => col.owner_id === accountCurrentUser.id);
     }
     collections = collections.filter((col) => collectionMatchesTaxFilter(col, libraryTaxFilter));
+    if (accountIsAdminFlag && libraryFreshFilter) {
+      collections = collections.filter((col) => LibraryRules.matchesFreshnessFilter(libraryFreshnessOf(col), libraryFreshFilter));
+    }
     if (libraryTagFilter.length > 0) {
       collections = collections.filter((col) => {
         const t = collectionTags(col);
@@ -17617,6 +17621,15 @@
       const li = document.createElement("li");
       li.dataset.colId = col.id;
       li.className = "subject-row library-row library-row--cycled" + (inRevisions ? " library-row--in-revisions" : "");
+      // v352 : repère de l'administrateur (boîte à jour / mise à jour récemment).
+      const fresh = accountIsAdminFlag ? libraryFreshnessOf(col) : null;
+      if (fresh && fresh.upToDate) li.classList.add("library-row--up-to-date");
+      if (fresh && fresh.recent) li.classList.add("library-row--recent");
+      if (fresh && fresh.lastImport) li.classList.add("library-row--last-import");
+      const freshDate = fresh && fresh.at ? new Date(fresh.at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
+      const freshLabel = !fresh || (!fresh.upToDate && !fresh.recent && !fresh.lastImport)
+        ? ""
+        : [fresh.lastImport ? `Dernière importation (${freshDate})` : fresh.recent ? `Mise à jour le ${freshDate}` : "", fresh.upToDate ? "À jour" : "Pas encore au format actuel"].filter(Boolean).join(" · ");
       // Round 56 : liseré à la couleur du cycle de la boîte.
       const cycleKey = collectionCycleKey(col);
       li.dataset.cycle = cycleKey;
@@ -17629,6 +17642,7 @@
         <span class="card-row-meta">${n} fiche${n > 1 ? "s" : ""}${levelLabel}</span>
         ${libraryShowSummaries && descriptionText ? `<p class="library-row-summary">${escapeHtml(descriptionText)}</p>` : ""}
         ${inRevisions ? `<span class="library-row-in-revisions">Déjà dans mes révisions</span>` : ""}
+        ${freshLabel ? `<span class="library-row-fresh">${escapeHtml(freshLabel)}</span>` : ""}
       `;
       const vid = learnLinkInfo(col.link);
       if (vid && vid.ytId && libraryShowVideos) {
@@ -17722,6 +17736,59 @@
      par tools/programme.py) — chargé une fois, sans bloquer la Librairie
      s'il manque (liste simple). */
   let libraryChaptersIndex = null;
+  /* v352 (demande du propriétaire, 29 déc. 2026) : pour l'administrateur,
+     couleur des boîtes à jour / mises à jour récemment, et filtre
+     (LibraryRules.boxFreshness). Filtre gardé pendant la visite. */
+  let libraryUpToDateKeys = new Set();
+  let libraryFreshFilter = "";
+  let libraryLastImportIds = new Set();
+  let libraryLastImportFor = null;
+  function libraryFreshnessOf(col) {
+    // Dernière importation recalculée quand la liste des boîtes change.
+    if (libraryLastImportFor !== libraryCollectionsCache) {
+      libraryLastImportFor = libraryCollectionsCache;
+      libraryLastImportIds = LibraryRules.lastImportIds(libraryCollectionsCache);
+    }
+    const f = LibraryRules.boxFreshness(col, libraryUpToDateKeys, Date.now());
+    f.lastImport = libraryLastImportIds.has(col.id);
+    return f;
+  }
+  function renderLibraryAdminFilter() {
+    const box = el("library-admin-filter");
+    if (!box) return;
+    box.hidden = !accountIsAdminFlag;
+    if (!accountIsAdminFlag) {
+      libraryFreshFilter = "";
+      return;
+    }
+    let nUp = 0;
+    let nRecent = 0;
+    let nLast = 0;
+    libraryCollectionsCache.forEach((col) => {
+      const f = libraryFreshnessOf(col);
+      if (f.upToDate) nUp += 1;
+      if (f.recent) nRecent += 1;
+      if (f.lastImport) nLast += 1;
+    });
+    const counts = { "": libraryCollectionsCache.length, ajour: nUp, recent: nRecent, last: nLast };
+    box.querySelectorAll("[data-fresh]").forEach((btn) => {
+      const v = btn.dataset.fresh;
+      btn.classList.toggle("is-active", v === libraryFreshFilter);
+      btn.setAttribute("aria-pressed", String(v === libraryFreshFilter));
+      const n = btn.querySelector(".library-admin-filter-n");
+      if (n) n.textContent = String(counts[v] || 0);
+    });
+  }
+  const libraryAdminFilterEl = el("library-admin-filter");
+  if (libraryAdminFilterEl) {
+    libraryAdminFilterEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fresh]");
+      if (!btn) return;
+      libraryFreshFilter = btn.dataset.fresh;
+      renderLibraryAdminFilter();
+      renderLibraryList();
+    });
+  }
   let libraryChaptersLoading = null;
   function loadLibraryChapters() {
     if (libraryChaptersIndex) return Promise.resolve(libraryChaptersIndex);
@@ -17730,6 +17797,8 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           libraryChaptersIndex = data && data.matieres ? data : null;
+          // v352 : boîtes toutes prêtes au format actuel (repère administrateur).
+          libraryUpToDateKeys = new Set((data && Array.isArray(data.aJour) && data.aJour) || []);
           return libraryChaptersIndex;
         })
         .catch(() => null)
