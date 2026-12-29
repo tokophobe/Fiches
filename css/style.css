@@ -9481,17 +9481,3 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 :root.is-night-mode .library-row-fresh { background: rgba(0, 0, 0, 0.3); color: #e2e8f0; }
 :root.is-night-mode .library-admin-filter button { background: transparent; color: inherit; }
 
-/* v356 : liens d'essai du plantage de la Librairie sur Mac (?essai=N, voir
-   applyLibraryTrial dans app.js). À retirer une fois la cause trouvée. */
-/* 1. boîtes déjà en révision : pas de transparence */
-html.essai-1 .library-row--in-revisions { opacity: 1 !important; }
-/* 2. ombre et bordure colorée des blocs */
-html.essai-2 #view-library .library-row--cycled { box-shadow: none !important; border: 2px solid #cbd5e1 !important; }
-/* 3. liseré de couleur à gauche des blocs */
-html.essai-3 #view-library .library-row--cycled::before { display: none !important; }
-/* 4. textes ajoutés : « Déjà dans mes révisions », pouces, repères */
-html.essai-4 .library-row-in-revisions, html.essai-4 .library-rating-row, html.essai-4 .library-row-fresh { display: none !important; }
-/* 5. couleur de fond de la page selon le cycle */
-html.essai-5 body, html.essai-5 #view-library { background: #eef2f7 !important; }
-/* 6. icônes des blocs */
-html.essai-6 #view-library .library-row .icon-inline-svg { display: none !important; }

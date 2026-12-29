@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v357";
+  const APP_VERSION = "v358";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17461,7 +17461,6 @@
     const i = libraryVideoPlayers.indexOf(box);
     if (i >= 0) libraryVideoPlayers.splice(i, 1);
     libraryVideoPlayers.push(box);
-    libTrace({ etape: "lecteur vidéo", lecteurs: libraryVideoPlayers.length, iframes: document.querySelectorAll("iframe").length });
     // Pas plus de quelques lecteurs à la fois : les plus anciens, non
     // utilisés, redeviennent de simples images.
     for (let k = 0; libraryVideoPlayers.length > LIBRARY_VIDEO_MAX_PLAYERS && k < libraryVideoPlayers.length; ) {
@@ -17537,67 +17536,11 @@
     window.scrollBy(0, (r.top + r.bottom) / 2 - anchorTop);
   }
   let libraryRenderToken = 0;
-  /* v353 (plantage de Safari sur Mac, filtre « 3ème », 29 déc. 2026) :
-     trace de ce que fait la Librairie, gardée dans le navigateur. Si la
-     page est rechargée par Safari en pleine Librairie (la trace n'a pas
-     son étape « sortie »), le démarrage suivant l'envoie dans l'onglet
-     « Erreurs », pour trouver la cause sans deviner. */
-  /* v356 (plantage de Safari / Firefox sur Mac, Librairie du collège) :
-     liens d'essai « ?essai=1 » à « ?essai=6 » (ou « ?essai=tout ») qui
-     retirent chacun un effet d'affichage des blocs (voir la fin de
-     style.css), pour trouver lequel fait planter. À retirer une fois la
-     cause trouvée. */
-  (function applyLibraryTrial() {
-    try {
-      const v = new URLSearchParams(location.search).get("essai");
-      if (!v) return;
-      (v === "tout" ? ["1", "2", "3", "4", "5", "6"] : v.split(",")).forEach((n) => document.documentElement.classList.add(`essai-${n.trim()}`));
-    } catch (e) {
-      /* facultatif */
-    }
-  })();
-  const LIB_TRACE_KEY = "fiches_lib_trace";
-  function libTrace(patch) {
-    try {
-      const cur = JSON.parse(localStorage.getItem(LIB_TRACE_KEY) || "null") || {};
-      Object.assign(cur, patch, { ms: Date.now() });
-      localStorage.setItem(LIB_TRACE_KEY, JSON.stringify(cur));
-    } catch (e) {
-      /* facultatif */
-    }
-  }
-  (function reportLibraryCrash() {
-    try {
-      const prev = JSON.parse(localStorage.getItem(LIB_TRACE_KEY) || "null");
-      localStorage.removeItem(LIB_TRACE_KEY);
-      if (!prev || prev.etape === "sortie" || Date.now() - (prev.ms || 0) > 30 * 60 * 1000) return;
-      const details = Object.keys(prev).filter((k) => k !== "ms").map((k) => `${k}=${typeof prev[k] === "object" ? JSON.stringify(prev[k]) : prev[k]}`).join(" ; ");
-      // v355 : message court (même empreinte à chaque plantage), détails complets dans la pile.
-      if (window.FichesErrors) window.FichesErrors.report("crash", `Librairie : page rechargée par le navigateur (diag) : etape=${prev.etape || ""}`, details);
-    } catch (e) {
-      /* facultatif */
-    }
-  })();
-  window.addEventListener("pagehide", () => libTrace({ etape: "sortie" }));
-  // v355 : battement pendant l'affichage de la Librairie (le dernier dit
-  // jusqu'à quand la page a vécu, en millisecondes après le début).
-  let libTraceStart = 0;
-  let libTraceBeat = null;
-  function libTraceHeartbeat() {
-    libTraceStart = Date.now();
-    clearInterval(libTraceBeat);
-    let n = 0;
-    libTraceBeat = setInterval(() => {
-      libTrace({ vivant: Date.now() - libTraceStart });
-      if (++n > 40) clearInterval(libTraceBeat);
-    }, 250);
-  }
   function renderLibraryList(untilId) {
     const list = el("library-list");
     const empty = el("library-empty");
     if (!list) return;
     const token = ++libraryRenderToken; // v309 : arrête un affichage progressif en cours
-    libTrace({ etape: "filtrage", filtre: libraryTaxFilter || {} }); // v353
     const q = librarySearchQuery.trim().toLowerCase();
     let collections = libraryCollectionsCache;
     // Round 20, item 4 : "Mes partages" — ne garde que MES collections
@@ -17768,23 +17711,7 @@
         }
       });
     }
-    libTraceHeartbeat();
-    libTrace({
-      etape: "liste commencée",
-      essai: document.documentElement.className.match(/essai-\w+/g) || [],
-      enRevision: inRevisionIds.size,
-      pouces: libraryRatingsCache.length,
-      admin: !!accountIsAdminFlag,
-      filtre: libraryTaxFilter || {},
-      boites: items.length,
-      videos: !!libraryShowVideos,
-      resumes: !!libraryShowSummaries,
-      ecran: `${window.innerWidth}x${window.innerHeight}@${window.devicePixelRatio || 1}`,
-      ajoutees: 0,
-    });
     const buildItem = (it) => {
-      // v354 : boîte en cours de construction (diagnostic du plantage de Safari).
-      if (it.col) libTrace({ etape: "construction", boite: `${String(it.col.source_subject_id || it.col.id).slice(0, 60)} ${String(it.col.name || "").slice(0, 60)}` });
       if (it.col) return buildRow(it.col);
       const h = document.createElement("li");
       h.className = it.cls;
@@ -17799,15 +17726,8 @@
     const firstCount = Math.max(30, untilId ? items.findIndex((it) => it.col && String(it.col.id) === String(untilId)) + 15 : 0);
     const appendUpTo = (end) => {
       const frag = document.createDocumentFragment();
-      const from = i;
       for (; i < items.length && i < end; i += 1) frag.appendChild(buildItem(items[i]));
-      libTrace({ etape: "insertion", de: from, a: i });
       list.appendChild(frag);
-      libTrace({ etape: i >= items.length ? "liste finie" : "liste en cours", ajoutees: i, noeuds: document.getElementsByTagName("*").length });
-      // v354 : étape du dessin à l'écran (le plantage peut venir de là).
-      const done = i;
-      const t0 = Date.now() - libTraceStart;
-      requestAnimationFrame(() => libTrace({ dessin: `${done} boîtes à l'écran`, dessinMs: `${t0} → ${Date.now() - libTraceStart}` }));
     };
     appendUpTo(firstCount);
     const next = () => {
