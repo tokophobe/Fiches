@@ -705,6 +705,10 @@ testables ainsi.
   œuvres). Règles vues : un mot en clair dans (c) doit figurer dans la question (d), même s'il est dans la question (a/b) ; un mot
   d'une bonne réponse ne doit pas y figurer ; une majuscule de (d) doit exister dans les questions ou réponses de la boîte (sinon
   « nom nouveau ») ; un titre d'œuvre en clair se retire ou devient un trou.
+  Voies technologiques de terminale relues (30 déc. 2026, `Fiches-contenu/outils/relecture/tle-techno/` t1-t6 ; `fx.py` :
+  `Fx(script).q2 / .c / .r` corrige un script de lot en place) : SI, STI2D, STL biochimie et biotechnologies, ST2S biologie et
+  système de santé (6 boîtes, 100 fiches, réponses sur une ligne, 0 alerte) : toute la terminale est relue. Boîte de santé :
+  éviter le mot « santé » dans les questions (d), il est dans presque toutes les réponses.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

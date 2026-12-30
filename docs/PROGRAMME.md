@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 30/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1505 boîtes, 23191 fiches.
+Mise à jour : 30/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1505 boîtes, 23190 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**
@@ -22,7 +22,7 @@ Mise à jour : 30/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1505 bo
 | [3e](#3e) | 108 / 108 | 0 | 211 | 3492 |
 | [Seconde](#seconde) | 55 / 55 | 0 | 73 | 1241 |
 | [Première](#première) | 92 / 92 | 0 | 116 | 1895 |
-| [Terminale](#terminale) | 140 / 141 | 1 | 206 | 2775 |
+| [Terminale](#terminale) | 140 / 141 | 1 | 206 | 2774 |
 | [Autres boîtes](#autres-boîtes) | 1 / 1 | 0 | 5 | 68 |
 
 ## CP
@@ -2074,7 +2074,7 @@ Lycée — 140 chapitres couverts sur 141, 206 boîtes.
 
 ### Terminale — Biochimie (1 / 1)
 
-- [x] Respiration, fermentation et enzymes du métabolisme — Terminale STL — Biochimie : respiration, fermentation et enzymes du métabolisme (18 fiches)
+- [x] Respiration, fermentation et enzymes du métabolisme — Terminale STL — Biochimie : respiration, fermentation et enzymes du métabolisme (17 fiches)
 
 ### Terminale — Biologie et physiopathologie humaines (1 / 1)
 
