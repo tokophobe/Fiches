@@ -1958,7 +1958,7 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 > Réponse : oui (30 déc. 2026). Fait le jour même : les 64 boîtes (19 d'histoire, 9 de géographie, 36 de philosophie) n'ont plus aucune alerte. Chaque question (d) part d'une situation ou reprend les mots non appris du texte à trous ; les titres d'œuvres et les dates sont devenus des trous, avec d'autres œuvres de la même époque comme fausses réponses. Il reste en terminale 6 boîtes des voies technologiques (ST2S, STL, STI2D, SI) jamais relues. Relues à leur tour le 30 déc. 2026 (100 fiches, 0 alerte) : toute la terminale est relue.
 
 **Q37 — Trous trop longs (règle 20) : les reprendre tout de suite dans toute la Librairie ?** Le nouveau contrôle signale 1 893 trous trop longs ou plus complets que leurs fausses réponses, dans 341 boîtes : 1 370 en terminale (189 boîtes), 248 en 1re, 185 en 2nde, 90 au collège. Les 3 boîtes des remarques du 30 déc. sont corrigées. Proposition : reprendre d'abord la terminale (boîte par boîte, avec les autres points de la règle 20), puis la 1re et la 2nde, avant de continuer les maths et sciences de 2nde.
-> Réponse : oui (30 déc. 2026), la terminale d'abord. Faits le jour même : voies technologiques, SVT, physique, EMC, chimie et maths de terminale (1 370 → 815 trous à reprendre).
+> Réponse : oui (30 déc. 2026), la terminale d'abord. Faits le jour même : voies technologiques, SVT, physique, EMC, chimie, maths et philosophie de terminale (1 370 → 649 trous à reprendre).
 
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).

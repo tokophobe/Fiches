@@ -717,7 +717,7 @@ testables ainsi.
   Q37 en cours (30 déc. 2026, `Fiches-contenu/outils/relecture/q37/`) : `trous.py stats [niveau]` / `voir CLÉS…` (trous
   signalés ⚠), `fait2.py` (spec {clé: {indice: {"b": {n° de trou: "[rép|fausses] texte [rép|fausses]"}, "c", "q2", "q", "a",
   "wrongs", "keys"}}} ; numéros de trous et texte de départ lus dans la version d'avant Q37, commit 9bfe157 de Fiches-contenu :
-  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t19 : voies technologiques, SVT, physique, EMC, chimie, maths faits (1 370 → 815
+  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t25 : voies technologiques, SVT, physique, EMC, chimie, maths, philosophie faits (1 370 → 649
   trous en terminale). Méthode : allonger les fausses réponses à la longueur de la bonne, ou couper la réponse en plusieurs trous
   séparés par des mots en clair (qui doivent alors figurer dans la question (d)).
   v359 : terme nié barré dans les listes de fiches (`cardRowQuestionHtml`, `.card-row-key--neg`).
