@@ -4,7 +4,7 @@ Fichier **généré** par `python3 tools/programme.py genere` à partir de
 `data/programme.json` : ne pas le modifier à la main. La même liste est
 présentée sur le site, page `site/programme.html`.
 
-Mise à jour : 29/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1505 boîtes, 23191 fiches.
+Mise à jour : 30/12/2026. **1176 chapitres couverts sur 1177** (100 %), 1505 boîtes, 23191 fiches.
 
 - [x] chapitre couvert — boîte(s) associée(s) et nombre de fiches
 - [ ] chapitre **à créer**

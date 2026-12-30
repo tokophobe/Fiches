@@ -698,6 +698,13 @@ testables ainsi.
   thèmes puis retirées ; climat coupé en deux (`r49-tle-es-effet-serre-futur`), histoire du vivant coupée en deux
   (`r49-tle-es-humain-demographie-ia`) ; datation au carbone 14 laissée à la 1re. Toute la terminale générale est relue.
   Piège vu : une fiche ajoutée écrite `x=F(...),` (virgule finale) devient un tuple et fait planter `applique`.
+  Q36 (30 déc. 2026) : philosophie, histoire et géographie de terminale reprises (64 boîtes, ~850 alertes → 0 ;
+  `Fiches-contenu/outils/relecture/tle-q36/`). Outils : `voir.py CLÉS…` (fiches à alertes, texte à trous en [réponse|fausses]),
+  `fait.py SPEC.json LOT.json` (spec {clé: {indice: {"q2", "c": texte à crochets, "r": [[ancien, nouveau]…], "keys"}}} ; `r`
+  remplace dans le texte à trous actuel et se rejoue sans erreur), `titres.py` (`T`/`T2` : trou « titre, en année » avec 6 autres
+  œuvres). Règles vues : un mot en clair dans (c) doit figurer dans la question (d), même s'il est dans la question (a/b) ; un mot
+  d'une bonne réponse ne doit pas y figurer ; une majuscule de (d) doit exister dans les questions ou réponses de la boîte (sinon
+  « nom nouveau ») ; un titre d'œuvre en clair se retire ou devient un trou.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,
