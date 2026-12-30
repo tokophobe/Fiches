@@ -9374,6 +9374,12 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+/* v359 : terme nié (« ! ») barré, comme pendant l'effet de mémorisation. */
+.card-row-key--neg {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.12em;
+  text-decoration-color: #b6604a;
+}
 /* Forme (b) : la réponse sous la question, sur la même face. */
 .memo-answer {
   margin-top: 14px;

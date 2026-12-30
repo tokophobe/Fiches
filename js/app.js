@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v358";
+  const APP_VERSION = "v359";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5172,7 +5172,15 @@
     const keys = memoKeysFor(card);
     if (!keys.length) return toDisplayHtml(card.question || "");
     return MemoEffect.segments(stripHtml(card.question || ""), keys)
-      .map((sg) => (sg.key >= 0 ? `<span class="card-row-key" title="Terme important (effet de mémorisation)">${escapeHtml(sg.text)}</span>` : escapeHtml(sg.text)))
+      // v359 (demande du propriétaire) : un terme nié (« ! ») apparaît barré
+      // dans les listes de fiches, comme pendant l'effet de mémorisation.
+      .map((sg) =>
+        sg.key < 0
+          ? escapeHtml(sg.text)
+          : sg.neg
+            ? `<span class="card-row-key card-row-key--neg" title="Terme important barré (effet de mémorisation)">${escapeHtml(sg.text)}</span>`
+            : `<span class="card-row-key" title="Terme important (effet de mémorisation)">${escapeHtml(sg.text)}</span>`
+      )
       .join("");
   }
   function cardSectionsHtml(card, full) {

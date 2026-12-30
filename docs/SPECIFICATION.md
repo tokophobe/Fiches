@@ -1266,7 +1266,13 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      « n'a pas de **patrimoine distinct** ») s'écrit avec un « ! » devant
      dans les termes importants : il apparaît **barré pendant sa mise en
      avant**, et seulement à ce moment. On ne met pas « ne pas confondre
-     avec » en avant (trop d'éléments).
+     avec » en avant (trop d'éléments). Dans les listes de fiches (page
+     d'une boîte, Librairie), un terme nié est barré en permanence, pour
+     qu'on le repère en relisant (v359, 30 déc. 2026).
+   - **Ce sur quoi porte la question est en surbrillance** (remarques du
+     30 déc. 2026) : « Combien d'**habitants** ? », « Que reproduit un
+     **algorithme** d'apprentissage ? » ; deux notions d'égale importance
+     le sont toutes les deux (« l'**humain** et le **chimpanzé** »).
    - **Pas de classe dans les questions** (remarque du 28 déc. 2026) : jamais
      « Terminale : » ni « en terminale » dans une question : la réponse ne
      dépend pas de la classe, et une notion d'une autre classe va dans la
@@ -1366,6 +1372,28 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
    restent sur un exemple (« Va, je ne te hais point » : quelle figure ?) ;
    le texte à trous et la question poussée font apprendre la définition de
    la figure (« La litote dit moins pour faire entendre plus »).
+20. **Des trous courts, et des fausses réponses qui se lisent seules**
+   (remarques du 30 déc. 2026, règles générales).
+   - **Un trou trop long se coupe en plusieurs trous** : une réponse de
+     plus de 45 caractères, ou qui enchaîne plusieurs informations (« des
+     glaces qui fondent : la surface devient plus sombre, l'albédo
+     baisse… »), devient autant de trous (« la fonte des glaces », « plus
+     sombre », « l'albédo », « plus »).
+   - **Dans un trou aussi, la bonne réponse n'est pas plus complète que
+     les fausses** : sinon elle se devine à sa longueur. On allonge les
+     fausses réponses, ou l'on sort du trou la partie commune (« à trois
+     pieux » écrit après le trou).
+   - **Un terme technique est toujours un trou** (« l'albédo »).
+   - **Chaque fausse réponse se lit seule** : les propositions sont
+     tirées au hasard, l'élève ne lit pas d'abord la première. Si l'une
+     précise « des espèces », toutes le précisent (« la couleur des
+     espèces », pas « leur couleur ») ; une précision utile à toutes
+     (« émis par la Terre ») est reprise par toutes.
+   - **Accord de la question et de la réponse** : une question au pluriel
+     (« les émissions ») n'attend pas une réponse au singulier (« il
+     reste ») ; on reformule l'une ou l'autre (« le CO₂ émis… il reste »).
+   Le contrôle automatique signale les deux premiers points ; les deux
+   autres se vérifient en relisant.
 
 ---
 
@@ -1925,6 +1953,8 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 **Q36 — Terminale : reprendre les questions (d) et les textes à trous de la philosophie, de l'histoire et de la géographie ?** Ces matières ont été relues en premier (28-29 déc. 2026). Le contrôle automatique y relève encore environ 850 alertes dans 70 boîtes : des questions (d) qui reprennent la question (b) en ajoutant « et … ? » (au lieu d'une situation concrète, comme en sciences), et des informations écrites en clair dans les textes à trous au lieu d'être des trous. Le contenu des fiches est bon ; seules ces deux formes sont à reprendre. Proposition : les reprendre boîte par boîte avant de passer au collège. À décider.
 > Réponse : oui (30 déc. 2026). Fait le jour même : les 64 boîtes (19 d'histoire, 9 de géographie, 36 de philosophie) n'ont plus aucune alerte. Chaque question (d) part d'une situation ou reprend les mots non appris du texte à trous ; les titres d'œuvres et les dates sont devenus des trous, avec d'autres œuvres de la même époque comme fausses réponses. Il reste en terminale 6 boîtes des voies technologiques (ST2S, STL, STI2D, SI) jamais relues. Relues à leur tour le 30 déc. 2026 (100 fiches, 0 alerte) : toute la terminale est relue.
 
+**Q37 — Trous trop longs (règle 20) : les reprendre tout de suite dans toute la Librairie ?** Le nouveau contrôle signale 1 893 trous trop longs ou plus complets que leurs fausses réponses, dans 341 boîtes : 1 370 en terminale (189 boîtes), 248 en 1re, 185 en 2nde, 90 au collège. Les 3 boîtes des remarques du 30 déc. sont corrigées. Proposition : reprendre d'abord la terminale (boîte par boîte, avec les autres points de la règle 20), puis la 1re et la 2nde, avant de continuer les maths et sciences de 2nde. À décider.
+
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
 > Réponse (8 nov. 2026) : il y aura certainement des sous-niveaux sous
@@ -2006,6 +2036,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v359 | 30 déc. 2026 | Listes de fiches : un terme important nié (« ! ») est barré, pour le voir en relisant (§5.7, règle 13). Contenu : règle 20 (trous courts, bonne réponse pas plus complète que les fausses, terme technique en trou, fausses réponses qui se lisent seules, accord question / réponse) et « ce sur quoi porte la question est en surbrillance » ; 15 remarques traitées (enseignement scientifique et philosophie de terminale) ; nouveau contrôle automatique des trous (Q37) ; voies technologiques de terminale relues (6 boîtes, 100 fiches) ; liste des fiches à vérifier chaque année élargie (santé, économie, climat : 168 fiches). |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : nouvelle règle des textes à trous (§5.7, règle 11) — tant qu'une information est à apprendre, elle est un trou ; fiche « apologue » corrigée ; contrôle automatique ajouté ; les 1 573 textes signalés dans la Librairie ont été relus : 178 réécrits (informations mises en trous, sujets nommés), les autres acceptés (mots de liaison, sujet déjà donné par la question). |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : lot 13 — formes (c) et (d) écrites pour les 20 boîtes de 4e dont la vidéo est transcrite (326 fiches, 97 extraits de vidéo), tous les contrôles automatiques à zéro ; quelques questions de QCM qui citaient leurs propositions reformulées. |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : fin du lot 12 — formes (c) et (d) écrites pour les 25 boîtes de 3e « r37- » dont la vidéo est transcrite (393 fiches, 120 extraits de vidéo), avec tous les contrôles automatiques à zéro. |

@@ -709,6 +709,15 @@ testables ainsi.
   `Fx(script).q2 / .c / .r` corrige un script de lot en place) : SI, STI2D, STL biochimie et biotechnologies, ST2S biologie et
   système de santé (6 boîtes, 100 fiches, réponses sur une ligne, 0 alerte) : toute la terminale est relue. Boîte de santé :
   éviter le mot « santé » dans les questions (d), il est dans presque toutes les réponses.
+  Remarques du 30 déc. 2026 → règle 20 (spéc. §5.7) : trou de plus de 45 caractères coupé en plusieurs trous, bonne
+  réponse d'un trou pas plus complète que les fausses (contrôle `trous_trop_longs` de `qualite`, catégorie « trous longs » :
+  1 893 alertes dans 341 boîtes au 30 déc., Q37), terme technique en trou, chaque fausse réponse se lit seule, accord
+  question / réponse ; règle 13 : ce sur quoi porte la question est en surbrillance. Outil : `tle-q36/fait.py` accepte aussi
+  `q`, `a`, `wrongs`, `more` ; corrections dans `Fiches-contenu/outils/relecture/remarques-30dec/`.
+  v359 : terme nié barré dans les listes de fiches (`cardRowQuestionHtml`, `.card-row-key--neg`).
+  Données qui évoluent (demande du propriétaire, 30 déc. 2026) : `tools/fiches_a_verifier.py` couvre aussi santé (ONDAM,
+  CSBM, agences), économie (SMIC, chômage, dette) et climat (GIEC, COP) ; relancer après chaque lot qui touche ces sujets
+  et le rappeler au propriétaire avant chaque rentrée.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

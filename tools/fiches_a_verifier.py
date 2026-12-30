@@ -44,6 +44,13 @@ THEMES = [
      "Liste des membres (élargie depuis 2024)."),
     ("France : chiffres et statuts récents", r"(nombre|combien)\b.{0,30}(agriculteurs|exploitants)|(rang|superficie|2e)\b.{0,40}ZEE|ZEE\b.{0,30}(rang|superficie|2e)|statut de « métropole »|aujourd'hui \d+ métropoles|(combien|compte)\b.{0,30}régions|vols intérieurs|indice de (réparabilité|durabilité)|rang .{0,40}producteurs agricoles",
      "INSEE, Agreste, textes de loi : chiffres, nombre de métropoles et de régions, lois récentes."),
+    # 30 déc. 2026 (demande du propriétaire : vérifier régulièrement les données qui évoluent).
+    ("Santé : institutions et financement", r"\bONDAM\b|\bCSBM\b|consommation de soins|Santé publique France|Haute Autorité de santé|\bANSM\b|agence régionale de santé|(?-i:\bARS\b)|reste à charge|Sécurité sociale\s*:?\s*environ",
+     "Chiffres de la DREES (comptes de la santé), lois de financement de la Sécurité sociale, agences créées ou fusionnées."),
+    ("Économie et emploi : chiffres récents", r"\bSMIC\b|taux de chômage|dette publique|taux d'inflation|PIB (de la France|mondial|par habitant)|taux de pauvreté|prélèvements obligatoires",
+     "INSEE, Eurostat, Banque de France : derniers chiffres connus."),
+    ("Climat : rapports et accords", r"\bGIEC\b|\bCOP ?\d+|accord de Paris|neutralité carbone",
+     "Dernier rapport du GIEC, objectifs et conférences (COP) récents."),
     ("Mots « aujourd'hui », « actuel », « en 202x »", r"(?<!, )\b(aujourd'hui|actuellement|actuelle?)\b(?!, c'est).{0,60}\d|\ben 202\d\b|depuis 202\d",
      "Toute fiche qui donne un chiffre « actuel » ou une année récente."),
 ]
