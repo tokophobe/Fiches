@@ -714,6 +714,12 @@ testables ainsi.
   1 893 alertes dans 341 boîtes au 30 déc., Q37), terme technique en trou, chaque fausse réponse se lit seule, accord
   question / réponse ; règle 13 : ce sur quoi porte la question est en surbrillance. Outil : `tle-q36/fait.py` accepte aussi
   `q`, `a`, `wrongs`, `more` ; corrections dans `Fiches-contenu/outils/relecture/remarques-30dec/`.
+  Q37 en cours (30 déc. 2026, `Fiches-contenu/outils/relecture/q37/`) : `trous.py stats [niveau]` / `voir CLÉS…` (trous
+  signalés ⚠), `fait2.py` (spec {clé: {indice: {"b": {n° de trou: "[rép|fausses] texte [rép|fausses]"}, "c", "q2", "q", "a",
+  "wrongs", "keys"}}} ; numéros de trous et texte de départ lus dans la version d'avant Q37, commit 9bfe157 de Fiches-contenu :
+  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t10 : voies technologiques, SVT, physique, EMC faits (1 370 → 1 052
+  trous en terminale). Méthode : allonger les fausses réponses à la longueur de la bonne, ou couper la réponse en plusieurs trous
+  séparés par des mots en clair (qui doivent alors figurer dans la question (d)).
   v359 : terme nié barré dans les listes de fiches (`cardRowQuestionHtml`, `.card-row-key--neg`).
   Données qui évoluent (demande du propriétaire, 30 déc. 2026) : `tools/fiches_a_verifier.py` couvre aussi santé (ONDAM,
   CSBM, agences), économie (SMIC, chômage, dette) et climat (GIEC, COP) ; relancer après chaque lot qui touche ces sujets
