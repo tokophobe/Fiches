@@ -1384,6 +1384,10 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      fausses réponses, ou l'on sort du trou la partie commune (« à trois
      pieux » écrit après le trou).
    - **Un terme technique est toujours un trou** (« l'albédo »).
+   - **Des termes de même importance sont tous des trous, ou aucun**
+     (remarque du 30 déc. 2026) : on ne fait pas apprendre « la mer
+     Rouge » en laissant en clair « la Méditerranée », « l'Atlantique » et
+     « le Pacifique ».
    - **Chaque fausse réponse se lit seule** : les propositions sont
      tirées au hasard, l'élève ne lit pas d'abord la première. Si l'une
      précise « des espèces », toutes le précisent (« la couleur des
