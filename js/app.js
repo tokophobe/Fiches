@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v359";
+  const APP_VERSION = "v360";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -671,6 +671,22 @@
     const inputEl = multiline ? areaEl : lineInputEl;
     const otherInputEl = multiline ? lineInputEl : areaEl;
     if (otherInputEl) otherInputEl.hidden = true;
+    // v360 : `checklist` = [{ value, label, note, checked, disabled }] → cases
+    // à cocher ; le bouton principal (value true) résout avec les valeurs
+    // cochées et reste inactif tant que rien n'est coché.
+    const checklistEl = el("robot-modal-checklist");
+    const checklist = Array.isArray(opts.checklist) && checklistEl ? opts.checklist : null;
+    if (checklistEl) {
+      checklistEl.hidden = !checklist;
+      checklistEl.innerHTML = checklist
+        ? checklist
+            .map(
+              (o) => `<li><label class="robot-modal-check${o.disabled ? " is-disabled" : ""}"><input type="checkbox" value="${escapeHtml(String(o.value))}"${o.checked ? " checked" : ""}${o.disabled ? " disabled" : ""} /><span class="robot-modal-check-label">${escapeHtml(o.label || "")}</span>${o.note ? `<span class="robot-modal-check-note">${escapeHtml(o.note)}</span>` : ""}</label></li>`
+            )
+            .join("")
+        : "";
+    }
+    const checkedValues = () => (checklist ? [...checklistEl.querySelectorAll("input:checked:not(:disabled)")].map((x) => x.value) : []);
     if (!overlay || !textEl || !actions) {
       // Repli très défensif si jamais le balisage manque (ne devrait pas
       // arriver) : on ne bloque pas l'appli, on résout juste positivement.
@@ -734,10 +750,19 @@
         btn.dataset.sound = b.value === false || b.value === null ? "cancel" : b.primary || b.danger ? "confirm" : "click";
         btn.addEventListener("click", () => {
           if (hasInput && b.value === true) close((inputEl.value || "").trim() || null);
+          else if (checklist && b.value === true) close(checkedValues());
           else close(b.value);
         });
         actions.appendChild(btn);
       });
+      if (checklist) {
+        const primaryBtn = actions.querySelector(".robot-modal-btn--primary");
+        const sync = () => {
+          if (primaryBtn) primaryBtn.disabled = checkedValues().length === 0;
+        };
+        checklistEl.onchange = sync;
+        sync();
+      }
       overlay.hidden = false;
       positionRobotModal();
       document.addEventListener("keydown", onKeydown, true);
@@ -16225,39 +16250,108 @@
   function billingErrorText(res) {
     return (BILLING_ERRORS[res.error] || `L'opération n'a pas pu se faire : ${res.error}`) + (res.detail && !BILLING_ERRORS[res.error] ? `\n\nDétail : ${res.detail}` : "");
   }
-  async function shareLibraryCollectionToClass(col) {
-    const ctx = libraryShareToClassCtx;
-    if (!ctx || !col) return;
-    if (await blockLibraryShareToClass(ctx.klass && ctx.klass.id)) return;
-    const name = col.name || "Collection";
-    // v243 : le serveur recopie lui-même les fiches complètes de la
-    // Librairie (même pour un enseignant sans abonnement) ; l'aperçu suffit.
+  /** v243 : fiches d'une boîte de la Librairie pour un partage (le serveur
+   *  recopie lui-même les fiches complètes, même pour un enseignant sans
+   *  abonnement ; l'aperçu suffit). null si le chargement échoue. */
+  async function libraryCardsForClassShare(col) {
     const res0 = await Sync.library.cards(col.id);
     const boxCards = res0 && Array.isArray(res0.cards) ? res0.cards : null;
-    if (!boxCards) {
-      await robotAlert("Impossible de charger les fiches de cette boîte. Vérifie ta connexion et réessaie.");
-      return;
-    }
-    const { error } = await Sync.classes.shareBox(ctx.klass.id, name, boxCards, [], { libraryCollectionId: col.id, link: col.link || "", taxonomy: col.taxonomy || {} });
+    if (!boxCards) await robotAlert("Impossible de charger les fiches de cette boîte. Vérifie ta connexion et réessaie.");
+    return boxCards;
+  }
+  /** Partage une boîte de la Librairie dans une classe (limites de la
+   *  formule vérifiées) et l'annonce dans la messagerie de la classe.
+   *  Renvoie true si c'est fait. */
+  async function shareLibraryCollectionWithClass(col, klass, boxCards) {
+    if (await blockLibraryShareToClass(klass.id)) return false;
+    const name = col.name || "Collection";
+    const { error } = await Sync.classes.shareBox(klass.id, name, boxCards, [], { libraryCollectionId: col.id, link: col.link || "", taxonomy: col.taxonomy || {} });
     if (error) {
       if (/library_class_limit|library_class_box_limit/.test(error)) {
         const r = await Sync.billing.classUsage();
         const usage = (r && r.data) || {};
-        if (!(await libraryLimitMessage(/box_limit/.test(error) ? "boxes" : "classes", usage.quota || {}, usage.classes || [], ctx.klass.id))) return shareLibraryCollectionToClass(col);
-        return;
+        if (!(await libraryLimitMessage(/box_limit/.test(error) ? "boxes" : "classes", usage.quota || {}, usage.classes || [], klass.id))) return shareLibraryCollectionWithClass(col, klass, boxCards);
+        return false;
       }
-      await robotAlert("Erreur lors du partage : " + error);
-      return;
+      await robotAlert(`Erreur lors du partage avec « ${klass.name || "la classe"} » : ${error}`);
+      return false;
     }
-    refreshCoveredClasses().catch(() => {});
     try {
-      await Sync.messages.send(ctx.klass.id, `📚 « ${name} » a été partagée dans la classe (depuis la Librairie).`);
+      await Sync.messages.send(klass.id, `📚 « ${name} » a été partagée dans la classe (depuis la Librairie).`);
     } catch (e) {
       /* best-effort */
     }
+    return true;
+  }
+  async function shareLibraryCollectionToClass(col) {
+    const ctx = libraryShareToClassCtx;
+    if (!ctx || !col) return;
+    const boxCards = await libraryCardsForClassShare(col);
+    if (!boxCards) return;
+    if (!(await shareLibraryCollectionWithClass(col, ctx.klass, boxCards))) return;
+    refreshCoveredClasses().catch(() => {});
     setLibraryShareToClass(null);
-    showToast(`« ${name} » partagée avec la classe`);
+    showToast(`« ${col.name || "Collection"} » partagée avec la classe`);
     openClassDetailView(ctx.klass, ctx.role);
+  }
+  /** v360 : « Proposer à une classe » (compte enseignant, page d'une boîte
+   *  de la Librairie) — l'enseignant coche une ou plusieurs de ses classes ;
+   *  la boîte arrive dans leurs boîtes partagées, annoncée dans la
+   *  messagerie de chaque classe. Les classes qui l'ont déjà sont grisées. */
+  let proposeLibraryInFlight = false;
+  async function proposeLibraryCollectionToClasses(col) {
+    if (!col || proposeLibraryInFlight) return;
+    proposeLibraryInFlight = true;
+    try {
+      if (!accountCurrentUser && Sync.isConfigured()) accountCurrentUser = (await Sync.auth.getUser()) || null;
+      if (!accountCurrentUser) {
+        await robotAlert("Connecte-toi à ton compte pour proposer une boîte de la Librairie à tes classes.");
+        return;
+      }
+      if (libraryCardCount(col) === 0) {
+        await robotAlert("Cette boîte ne contient aucune fiche.");
+        return;
+      }
+      const classes = (await Sync.classes.listAsTeacher()) || [];
+      if (!classes.length) {
+        await robotAlert("Tu n'as pas encore de classe : crée-en une depuis École → Mes classes, puis reviens ici.");
+        return;
+      }
+      const shared = await Promise.all(
+        classes.map(async (k) => ((await Sync.classes.listSharedBoxes(k.id).catch(() => [])) || []).some((b) => b.library_collection_id === col.id))
+      );
+      const name = col.name || "Collection";
+      if (shared.every(Boolean)) {
+        await robotAlert(classes.length > 1 ? `« ${name} » est déjà partagée dans toutes tes classes.` : `« ${name} » est déjà partagée dans ta classe.`);
+        return;
+      }
+      const several = classes.length > 1;
+      const freeCount = shared.filter((x) => !x).length;
+      const picked = await showRobotMessage(
+        `À quelle${several ? "s" : ""} classe${several ? "s" : ""} proposer « ${name} » ? Tes élèves la trouveront dans les boîtes de la classe, et un message le leur annoncera.`,
+        {
+          checklist: classes.map((k, i) => ({ value: k.id, label: k.name || "Classe", note: shared[i] ? "déjà partagée" : "", disabled: shared[i], checked: freeCount === 1 && !shared[i] })),
+          buttons: [
+            { label: "Annuler", value: null },
+            { label: "Proposer", value: true, primary: true },
+          ],
+          cancelValue: null,
+        }
+      );
+      if (!Array.isArray(picked) || !picked.length) return;
+      const boxCards = await libraryCardsForClassShare(col);
+      if (!boxCards) return;
+      const done = [];
+      for (const id of picked) {
+        const klass = classes.find((k) => k.id === id);
+        if (klass && (await shareLibraryCollectionWithClass(col, klass, boxCards))) done.push(klass.name || "Classe");
+      }
+      if (!done.length) return;
+      refreshCoveredClasses().catch(() => {});
+      showToast(done.length > 1 ? `« ${name} » proposée à ${done.length} classes` : `« ${name} » proposée à « ${done[0]} »`);
+    } finally {
+      proposeLibraryInFlight = false;
+    }
   }
 
   // Round 54 : quitter une classe (élève) / la supprimer (enseignant).
@@ -18184,8 +18278,14 @@
     btn.disabled = false;
     // v257 (Q9) : compte enseignant — « Ajouter aux révisions » / « Retirer
     // des révisions » (celles du compte élève).
-    const teacher = activeRole() === "teacher";
-    btn.textContent = inRev ? (teacher ? "Retirer des révisions" : "Mettre en pause la révision") : teacher ? "Ajouter aux révisions" : "Ajouter à mes révisions";
+    // v360 : dans le compte enseignant, « Proposer à une classe » remplace
+    // « Ajouter aux révisions » (demande du propriétaire, 31 déc. 2026).
+    if (activeRole() === "teacher") {
+      btn.textContent = "Proposer à une classe";
+      btn.onclick = () => proposeLibraryCollectionToClasses(col);
+      return;
+    }
+    btn.textContent = inRev ? "Mettre en pause la révision" : "Ajouter à mes révisions";
     btn.onclick = async () => {
       if (isLibraryCollectionInRevisions(col.id)) await removeLibraryCollectionFromRevisions(col);
       else await addLibraryCollectionToRevisions(col);

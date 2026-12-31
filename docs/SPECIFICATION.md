@@ -143,7 +143,7 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
 | Progression (v256) | Jauge « Ma progression » sur la page d'une boîte, affichage en jauge dans l'organisation | Pas de jauge |
 | Nouvelle boîte (v256, v311) | Rangée toute seule d'après sa classification, elle entre dans mes révisions | Rangée toute seule d'après sa classification, elle reste **hors** de mes révisions (on pourra l'y ajouter depuis le compte élève) |
 | Mon agenda (v256) | Évènements créés dans le compte élève + échéances reçues des classes suivies | Évènements créés dans le compte enseignant + échéances données à ses classes |
-| Librairie : bouton d'une boîte (v257, v313) | « Ajouter à mes révisions » / « Mettre en pause la révision » | « Ajouter aux révisions » / « Retirer des révisions » (celles du compte élève) |
+| Librairie : bouton d'une boîte (v257, v313, v360) | « Ajouter à mes révisions » / « Mettre en pause la révision » | « Proposer à une classe » (v360) : l'enseignant coche une ou plusieurs de ses classes (celles qui ont déjà la boîte sont grisées) ; la boîte arrive dans leurs boîtes partagées et un message l'annonce dans la messagerie de chaque classe. Il n'y a plus de bouton de révision dans ce compte. |
 | Publier une boîte dans la Librairie (v275) | **Non** : ni bouton « Publier dans la Librairie » (le bloc de la page d'une boîte s'appelle alors « Classification »), ni filtres « mes boîtes publiées / non publiées » dans l'organisation, ni « Mes boîtes publiées » dans la Librairie | Oui |
 | Librairie (le reste), fiches, statistiques, défi du jour | Identiques | Identiques |
 
@@ -1428,7 +1428,11 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
   **mise à jour chez les élèves** quand l'enseignant modifie sa boîte.
   Un message automatique l'annonce dans la messagerie.
 - **Partager une boîte de la Librairie** dans une classe : soumis aux
-  droits de son abonnement (§7.4).
+  droits de son abonnement (§7.4). Deux chemins : depuis la page de la
+  classe (« Depuis la Librairie »), ou depuis la page d'une boîte de la
+  Librairie avec « Proposer à une classe » (v360), qui permet d'en cocher
+  plusieurs d'un coup. Dans les deux cas, un message automatique l'annonce
+  dans la messagerie de la classe.
 - **Échéance de classe** : en l'ajoutant, l'enseignant choisit les boîtes
   à réviser **parmi les boîtes partagées avec la classe** (y compris
   celles de la Librairie, v319). La page de l'évènement a deux blocs
@@ -2047,6 +2051,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v360 | 31 déc. 2026 | Compte enseignant : sur la page d'une boîte de la Librairie, « Proposer à une classe » remplace « Ajouter aux révisions » ; on coche une ou plusieurs classes, la boîte arrive dans leurs boîtes partagées et la messagerie de chaque classe l'annonce (§3.2, §6.1). Contenu : Q39 (questions qui citaient leurs propositions, maths de 1re relues). |
 | v359 | 30 déc. 2026 | Listes de fiches : un terme important nié (« ! ») est barré, pour le voir en relisant (§5.7, règle 13). Contenu : règle 20 (trous courts, bonne réponse pas plus complète que les fausses, terme technique en trou, fausses réponses qui se lisent seules, accord question / réponse) et « ce sur quoi porte la question est en surbrillance » ; 15 remarques traitées (enseignement scientifique et philosophie de terminale) ; nouveau contrôle automatique des trous (Q37) ; voies technologiques de terminale relues (6 boîtes, 100 fiches) ; liste des fiches à vérifier chaque année élargie (santé, économie, climat : 168 fiches). |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : nouvelle règle des textes à trous (§5.7, règle 11) — tant qu'une information est à apprendre, elle est un trou ; fiche « apologue » corrigée ; contrôle automatique ajouté ; les 1 573 textes signalés dans la Librairie ont été relus : 178 réécrits (informations mises en trous, sujets nommés), les autres acceptés (mots de liaison, sujet déjà donné par la question). |
 | — | 24 nov. 2026 | Contenu seulement (rien ne change dans l'appli) : lot 13 — formes (c) et (d) écrites pour les 20 boîtes de 4e dont la vidéo est transcrite (326 fiches, 97 extraits de vidéo), tous les contrôles automatiques à zéro ; quelques questions de QCM qui citaient leurs propositions reformulées. |
