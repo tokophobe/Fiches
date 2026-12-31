@@ -717,8 +717,8 @@ testables ainsi.
   Q37 en cours (30 déc. 2026, `Fiches-contenu/outils/relecture/q37/`) : `trous.py stats [niveau]` / `voir CLÉS…` (trous
   signalés ⚠), `fait2.py` (spec {clé: {indice: {"b": {n° de trou: "[rép|fausses] texte [rép|fausses]"}, "c", "q2", "q", "a",
   "wrongs", "keys"}}} ; numéros de trous et texte de départ lus dans la version d'avant Q37, commit 9bfe157 de Fiches-contenu :
-  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t25 : voies technologiques, SVT, physique, EMC, chimie, maths, philosophie faits (1 370 → 649
-  trous en terminale). Méthode : allonger les fausses réponses à la longueur de la bonne, ou couper la réponse en plusieurs trous
+  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t54 : toute la terminale faite (31 déc. 2026, 1 370 → 0 ; reste 523 trous en 1re, 2nde et collège ; Q38 : une ligne de code entière, requête SQL ou def, peut rester un seul trou, exception dans `trous_trop_longs`).
+  Méthode : allonger les fausses réponses à la longueur de la bonne, ou couper la réponse en plusieurs trous
   séparés par des mots en clair (qui doivent alors figurer dans la question (d)).
   v359 : terme nié barré dans les listes de fiches (`cardRowQuestionHtml`, `.card-row-key--neg`).
   Données qui évoluent (demande du propriétaire, 30 déc. 2026) : `tools/fiches_a_verifier.py` couvre aussi santé (ONDAM,
