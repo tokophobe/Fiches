@@ -635,6 +635,16 @@ def qualite(keys=None):
                 print(f"[{b['key']}#{i}] {msg} : {c['question'][:60]}")
             if c["question"] in acceptees:
                 continue  # alerte relue et acceptée (commande « accepte »)
+            # 31 déc. 2026 (Q39) : question qui cite plusieurs de ses
+            # propositions sous forme de liste (« Lequel de ces agents est
+            # mutagène : l'eau, les rayons UV… ou le glucose ? ») ; posée sans
+            # ses propositions, elle ne se suffit pas. Les vrais exercices (comparer des nombres, choisir un
+            # homophone) s'acceptent avec « accepte ».
+            props_q = [re.sub(r"<[^>]+>", " ", str(x)).split("\n")[0].strip(" .") for x in [c["answer"]] + w]
+            cites_q = [x for x in props_q if x and sans_accents(x) in sans_accents(c["question"])]
+            if len(cites_q) >= 2 and re.search(r":[^?]*\bou\b", c["question"]):
+                stats["indice"] += 1
+                print(f"[{b['key']}#{i}] la question cite ses propositions en liste : la réécrire pour qu'elle se suffise (Q39) : {c['question'][:70]}")
             principale = re.sub(r"<[^>]+>", " ", c["answer"]).split("\n")[0].strip()
             if w:
                 # Indice : un mot de la question qu'on retrouve dans la bonne
