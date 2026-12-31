@@ -397,10 +397,15 @@ complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
 - **Affichage sur la fiche** : pendant la révision, la barre est à côté de
   « Question » (elle remplace les pastilles « QCM », « Texte à trous »,
   « Approfondie »). Les cases sont neutres au départ et se remplissent de
-  couleur : la 1re case (à gauche) en orange, la dernière en violet, avec
-  toutes les couleurs de l'arc-en-ciel réparties entre les deux (le rouge
-  est écarté, il pourrait passer pour une erreur). Les cases gagnées se
-  remplissent sur la fiche juste après la réponse.
+  couleur : la 1re case (à gauche) en rouge, puis orange, jaune, vert,
+  **cyan au milieu**, bleu, et la dernière en violet (v366, remarque du
+  propriétaire : les couleurs changeaient trop lentement au début et trop
+  vite à la fin ; le rouge, d'abord écarté, revient avant l'orange).
+- **Animation après la réponse** (v366) : avant la fiche suivante, les
+  cases qui changent s'animent une à une sur la fiche — elles grossissent
+  en s'allumant, rétrécissent en s'éteignant — puis une courte pause.
+  Pendant ce temps, les boutons de note sont inactifs. À la fin de l'effet
+  de mémorisation, la fiche ne s'efface plus, pour qu'on voie ces cases.
 - **Boîtes et dossiers** : la barre réunit toutes les cases de leurs
   fiches. Trop nombreuses pour être dessinées une à une (plus de 200 dans
   une boîte), elles forment une **barre continue** (décision du 31 déc.
@@ -2061,6 +2066,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v366 | 31 déc. 2026 | Barre de progression : couleurs du rouge au violet, le cyan au milieu ; après chaque réponse, les cases qui s'allument ou s'éteignent s'animent avant la fiche suivante (la fiche ne s'efface plus à la fin de l'effet de mémorisation). |
 | v365 | 31 déc. 2026 | Révision : la fiche ne se retourne plus en question simple (b) ni en question poussée (d) ; la réponse apparaît sous la question, comme pour les autres formes, et la barre de progression reste visible. |
 | v364 | 31 déc. 2026 | Nouvelle barre de progression (§4.6) : une case par élément à mémoriser (QCM 2, question 3, texte à trous 2 par trou + 1, question poussée 3), qui recule quand l'élève régresse ; sur la fiche, à côté de « Question », à la place des pastilles « QCM », « Texte à trous », « Approfondie », cases de l'orange au violet ; barre continue du même dégradé pour les boîtes et les dossiers. Couleurs de la jauge retirées de Darwin Admin. |
 | v363 | 31 déc. 2026 | Effet de mémorisation en QCM : la bonne réponse remonte sous la question (fausses réponses repliées en douceur) aussi pour les fiches sans complément. |

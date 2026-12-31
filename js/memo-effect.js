@@ -93,7 +93,7 @@
    *  question, puis disparition. */
   // v361 : terme nié — il redevient net (strikeAt), puis un trait le barre
 // (strike) ; sa mise en avant dure negExtra de plus.
-const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, out: 450, strikeAt: 900, strike: 500, negExtra: 600 };
+const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, strikeAt: 900, strike: 500, negExtra: 600 };
 
   /** v348 (remarque du propriétaire, 28 déc. 2026) : réponse faite de
    *  plusieurs éléments (« France, Royaume-Uni, Russie », « … et … ») :
@@ -156,8 +156,6 @@ const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 
     }
     t.push({ step: "restore", at });
     at += TIMING.restore + TIMING.hold;
-    t.push({ step: "out", at });
-    at += TIMING.out;
     t.push({ step: "end", at });
     return t;
   }

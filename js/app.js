@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v365";
+  const APP_VERSION = "v366";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2105,13 +2105,40 @@
       .map((on, i) => `<span class="card-progress-cell${on ? " is-filled" : ""}" style="--h:${CardForms.rainbowHue(i, n)}"></span>`)
       .join("");
   }
-  function renderCardProgress(card) {
+  // v366 : cases affichées pour la fiche en cours (pour animer celles qui
+  // changent après la réponse).
+  let progressShown = { id: null, cells: [] };
+  function renderCardProgress(card, anim) {
+    const cells = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
+    const n = cells.length;
+    const before = anim && progressShown.id === (card && card.id) && progressShown.cells.length === n ? progressShown.cells : null;
+    let k = 0;
+    const html = cells
+      .map((on, i) => {
+        let cls = on ? " is-filled" : "";
+        let delay = "";
+        if (before && before[i] !== on) {
+          cls += on ? " is-lighting" : " is-dimming";
+          delay = `;--d:${k++ * 90}ms`;
+        }
+        return `<span class="card-progress-cell${cls}" style="--h:${CardForms.rainbowHue(i, n)}${delay}"></span>`;
+      })
+      .join("");
     ["card-progress", "qcm-sheet-progress"].forEach((id) => {
       const node = el(id);
       if (!node) return;
-      node.innerHTML = card ? cardProgressHtml(card) : "";
-      node.classList.toggle("card-progress--many", node.children.length > 16);
+      node.innerHTML = html;
+      node.classList.toggle("card-progress--many", n > 16);
     });
+    progressShown = { id: card ? card.id : null, cells };
+    return k;
+  }
+  /** v366 (demande du propriétaire) : après la réponse, les cases qui
+   *  s'allument ou s'éteignent s'animent une à une ; la fiche suivante
+   *  arrive ensuite. Résout quand l'animation est finie. */
+  function animateCardProgress(card) {
+    const changed = renderCardProgress(card, true);
+    return new Promise((resolve) => setTimeout(resolve, changed ? Math.min(changed - 1, 8) * 90 + 1100 : 0));
   }
 
   /** Exposé pour que sync.js puisse dénormaliser le nom de la boîte sur chaque ligne envoyée. */
@@ -4473,9 +4500,7 @@
     const uid = Math.random().toString(36).slice(2, 9);
     const clipId = `pers-gauge-clip-${uid}`;
     const gradId = `pers-gauge-grad-${uid}`;
-    const stops = [0, 0.2, 0.4, 0.6, 0.8, 1]
-      .map((t) => `<stop offset="${t * 100}%" stop-color="hsl(${Math.round(CardForms.RAINBOW_HUE_START + (CardForms.RAINBOW_HUE_END - CardForms.RAINBOW_HUE_START) * t)} 78% 52%)" />`)
-      .join("");
+    const stops = CardForms.RAINBOW_STOPS.map(([t, h]) => `<stop offset="${t * 100}%" stop-color="hsl(${h} 78% 52%)" />`).join("");
     let svg = `<svg class="pers-gauge-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">`;
     svg += `<defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${width}" height="${barHeight}" rx="${barHeight / 2}" /></clipPath>`;
     svg += `<linearGradient id="${gradId}" x1="0" y1="0" x2="${width}" y2="0" gradientUnits="userSpaceOnUse">${stops}</linearGradient></defs>`;
@@ -5506,7 +5531,7 @@
      La question s'efface sauf ses termes importants (champ `keys`), les
      éléments de `fadeEls` (fausses réponses, consignes) s'effacent en même
      temps ; puis chaque terme important est mis en avant, puis la réponse
-     (`answerEl`) ; enfin tout disparaît (`outEl`), sauf si `keepAtEnd`. */
+     (`answerEl`) ; la fiche (`outEl`) garde sa taille et reste affichée (v366). */
   function memoKeysFor(card) {
     return typeof MemoEffect !== "undefined" && card ? MemoEffect.keysFor(card) : [];
   }
@@ -5597,9 +5622,9 @@
             // v349 (remarque du propriétaire) : avec un complément, la suite
             // (« Continuer ») vient dès que le complément est redevenu net.
             if (keepAtEnd) at(st.at + MEMO_SHARPEN_MS, () => resolve(true));
-          } else if (st.step === "out") {
-            if (!keepAtEnd && outEl) outEl.classList.add("memo-out");
           } else if (st.step === "end") {
+            // v366 : la fiche ne s'efface plus à la fin de l'effet — les
+            // cases de la barre de progression s'animent d'abord dessus.
             resolve(true);
           }
         });
@@ -5650,8 +5675,8 @@
     const mc = el("memo-continue");
     if (mc) mc.hidden = true;
     memoEffectToken++;
-    document.querySelectorAll(".memo-run, .memo-fade, .memo-out, .memo-soft, .memo-gone, .memo-arun, .memo-collapse").forEach((n) => {
-      n.classList.remove("memo-run", "memo-fade", "memo-out", "memo-soft", "memo-gone", "memo-arun", "memo-collapse");
+    document.querySelectorAll(".memo-run, .memo-fade, .memo-soft, .memo-gone, .memo-arun, .memo-collapse").forEach((n) => {
+      n.classList.remove("memo-run", "memo-fade", "memo-soft", "memo-gone", "memo-arun", "memo-collapse");
       n.style.removeProperty("max-height");
       n.style.removeProperty("margin-top");
     });
@@ -5921,9 +5946,9 @@
     const results = st.blanks.map((x) => (x.free ? { free: true, ok: !!x.known, right: !!x.known } : { free: false, ok: x.firstOk === true, right: !!x.locked }));
     const idx = CardForms.progressiveClozeRating(results);
     currentCard.clozeFree = CardForms.nextClozeFree(results);
-    // v364 : « Je le savais » d'un trou sans propositions (barre de progression).
+    // v364 : « Je le savais » d'un trou sans propositions (barre de progression,
+    // animée après la note, v366).
     currentCard.clozeKnew = CardForms.nextClozeKnew(results);
-    renderCardProgress(currentCard);
     persist(currentCard);
     const rating = REVISION_ALGO_RATING_ORDER[idx];
     const missed = results.some((r) => r.free && !r.ok);
@@ -6101,6 +6126,11 @@
     const ratingLogId = await logRating(currentCard, rating);
     captureRatingSnapshot(ratingLogId);
     const updated = await rateScheduledCard(rating, extra);
+    // v366 : les cases gagnées ou perdues s'animent sur la fiche avant
+    // qu'elle parte (boutons de note bloqués pendant ce temps).
+    ratingRowEl.classList.add("is-memo-busy");
+    await animateCardProgress(updated);
+    ratingRowEl.classList.remove("is-memo-busy");
     // Suivi de la séance (règle des 10 fiches, fiches à revoir deux fois,
     // proposition de passer à la boîte suivante).
     const id = updated.id;
@@ -6133,8 +6163,6 @@
       reviewCount: (currentCard.reviewCount || 0) + 1,
     });
     trackCardInterval(updated, updated.interval);
-    // v364 : les cases gagnées se remplissent sur la fiche avant qu'elle parte.
-    renderCardProgress(updated);
     await persist(updated);
 
     const idx = cards.findIndex((c) => c.id === updated.id);
