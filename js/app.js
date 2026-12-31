@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v368";
+  const APP_VERSION = "v369";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2114,7 +2114,14 @@
   let progressAnimating = { id: null, until: 0 };
   function renderCardProgress(card, anim) {
     if (!anim && card && progressAnimating.id === card.id && Date.now() < progressAnimating.until) return 0;
-    const cells = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
+    const fresh = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
+    // v369 (remarque du propriétaire) : tant que la fiche est affichée, la
+    // barre garde l'état du début de la question ; un nouvel affichage de la
+    // même fiche (trous enregistrés pendant le texte à trous, retour du
+    // serveur) ne l'avance pas en douce — tout s'anime après la note. Une
+    // fiche modifiée (nombre de cases différent) est redessinée.
+    const keep = !anim && card && progressShown.id === card.id && progressShown.cells.length === fresh.length;
+    const cells = keep ? progressShown.cells : fresh;
     const n = cells.length;
     const before = anim && progressShown.id === (card && card.id) && progressShown.cells.length === n ? progressShown.cells : null;
     // v367 (remarque du propriétaire) : une case toutes les
@@ -4868,6 +4875,8 @@
   function showNextCard() {
     const wasFlipped = isFlipped;
     isFlipped = false;
+    // v369 : nouvel affichage → la barre repart de l'état de la fiche.
+    progressShown = { id: null, cells: [] };
 
     if (wasFlipped) {
       // Item 2 : le contenu change au MILIEU du retournement (la fiche est
@@ -6094,7 +6103,9 @@
     const undoBtn = el("undo-rating-btn");
     if (undoBtn) undoBtn.hidden = true;
 
-    // Restaure la fiche à son état d'avant notation.
+    // Restaure la fiche à son état d'avant notation (v369 : barre redessinée
+    // d'après cet état).
+    progressShown = { id: null, cells: [] };
     await persist(snap.card);
     const idx = cards.findIndex((c) => c.id === snap.card.id);
     if (idx >= 0) cards[idx] = snap.card;

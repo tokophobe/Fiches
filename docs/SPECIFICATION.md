@@ -2069,6 +2069,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v369 | 31 déc. 2026 | Correction (remarque du propriétaire) : en texte à trous (et dans toutes les formes), la barre de la fiche garde l'état du début de la question jusqu'à la note ; les cases gagnées s'animent toutes après la note (elles s'allumaient avant, sans animation, quand les trous trouvés étaient enregistrés). |
 | v368 | 31 déc. 2026 | Correction (remarque du propriétaire) : avec 2 ou 3 cases à allumer, certaines s'allumaient d'un coup — l'enregistrement de la fiche sur le serveur la redessinait pendant l'animation. |
 | v367 | 31 déc. 2026 | Animation de la barre de progression : temps fixe par case (l'animation dure plus longtemps quand plus de cases changent) ; la dernière case reste plus longtemps en évidence. |
 | v366 | 31 déc. 2026 | Barre de progression : couleurs du rouge au violet, le cyan au milieu ; après chaque réponse, les cases qui s'allument ou s'éteignent s'animent avant la fiche suivante (la fiche ne s'efface plus à la fin de l'effet de mémorisation). |
