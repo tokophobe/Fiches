@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v367";
+  const APP_VERSION = "v368";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2108,7 +2108,12 @@
   // v366 : cases affichées pour la fiche en cours (pour animer celles qui
   // changent après la réponse).
   let progressShown = { id: null, cells: [] };
+  // v368 : pendant l'animation, un nouvel affichage de la même fiche (retour
+  // de l'enregistrement sur le serveur, qui redessine la fiche) ne redessine
+  // pas la barre : sinon les cases pas encore animées s'allumaient d'un coup.
+  let progressAnimating = { id: null, until: 0 };
   function renderCardProgress(card, anim) {
+    if (!anim && card && progressAnimating.id === card.id && Date.now() < progressAnimating.until) return 0;
     const cells = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
     const n = cells.length;
     const before = anim && progressShown.id === (card && card.id) && progressShown.cells.length === n ? progressShown.cells : null;
@@ -2148,6 +2153,7 @@
   function animateCardProgress(card) {
     const changed = renderCardProgress(card, true);
     const wait = changed ? (changed - 1) * PROGRESS_CELL_STEP_MS + PROGRESS_LAST_CELL_MS + PROGRESS_END_PAUSE_MS : 0;
+    progressAnimating = { id: card ? card.id : null, until: Date.now() + wait };
     return new Promise((resolve) => setTimeout(resolve, wait));
   }
 
