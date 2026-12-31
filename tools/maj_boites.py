@@ -687,7 +687,11 @@ def trous_trop_longs(cloze):
         rep = str(t.get("answer", ""))
         fausses = [str(x) for x in t.get("wrongs", [])]
         plus_long = max((len(x) for x in fausses), default=0)
-        if len(rep) > 45:
+        # 31 déc. 2026 (Q38) : une ligne de code demandée en entier (requête
+        # SQL, définition Python) reste un seul trou, comme le veut le format
+        # des exercices de NSI ; seule la comparaison des longueurs compte.
+        code = re.match(r"\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|def )", rep)
+        if len(rep) > 45 and not code:
             out.append(f"trou {n} : réponse trop longue ({len(rep)} caractères), à couper en plusieurs trous : {rep[:50]}")
         elif fausses and len(rep) > 1.4 * plus_long and len(rep) - plus_long > 12:
             out.append(f"trou {n} : bonne réponse plus complète que les fausses ({len(rep)} / {plus_long} caractères) : {rep[:50]}")
