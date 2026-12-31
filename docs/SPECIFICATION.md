@@ -1267,7 +1267,12 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      dans les termes importants : pendant sa mise en avant, il redevient
      net, puis **un trait le barre de gauche à droite** (v361, demande du
      propriétaire du 31 déc. 2026 ; sa mise en avant dure un peu plus
-     longtemps) ; il reste barré jusqu'à la fin de l'effet. On ne met pas « ne pas confondre
+     longtemps) ; il reste barré jusqu'à la fin de l'effet. Même chose pour
+     un **terme opposé à la notion** (remarque du 31 déc. 2026, « doute
+     sceptique ») : « en quoi le doute cartésien diffère-t-il du **doute
+     sceptique** », « contrairement au **plaisir** », « et non à son
+     **incipit** », « se distingue de l'**opinion** » (contrôle automatique).
+     On ne met pas « ne pas confondre
      avec » en avant (trop d'éléments). Dans les listes de fiches (page
      d'une boîte, Librairie), un terme nié est barré en permanence, pour
      qu'on le repère en relisant (v359, 30 déc. 2026).
