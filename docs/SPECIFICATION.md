@@ -1961,6 +1961,7 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 > Réponse : oui (30 déc. 2026), la terminale d'abord. Faits le jour même : voies technologiques, SVT, physique, EMC, chimie, maths et philosophie de terminale (1 370 → 649 trous à reprendre). Le 31 déc. 2026, le reste de la terminale (histoire, géographie, SES, NSI, STMG, HGGSP, DGEMC, HLP, enseignement scientifique, langues) : plus aucun trou à reprendre en terminale. Restent 523 trous en 1re, en 2nde et au collège.
 
 **Q38 — Une ligne de code peut-elle rester un seul trou ?** Dans les exercices de NSI, la réponse attendue est une requête SQL entière ou une définition Python (« SELECT nom, prenom FROM eleve WHERE classe = 'TG2'; »). Elle dépasse souvent 45 caractères, mais la couper en morceaux casse le format des exercices décidé le 29 déc. 2026 et laisse les mots du langage en clair. Choix fait le 31 déc. 2026, en attendant ta réponse : une ligne de code demandée en entier reste un seul trou ; on vérifie toujours que la bonne réponse n'est pas plus longue que les fausses. Es-tu d'accord ?
+> Réponse : oui (31 déc. 2026).
 
 **Q14 bis — Sous-niveaux de la catégorie « autres ».** Les catégories
 sont désormais « école & études » et « autres » (fait le 8 nov. 2026).
