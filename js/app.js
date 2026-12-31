@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v369";
+  const APP_VERSION = "v370";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5642,7 +5642,10 @@
             // v349 (remarques du propriétaire) : repli en douceur (plus de saut)
             // et la feuille garde sa taille (comme les fiches derrière).
             // v350 : le repli est fait dès le début (étape « fade »).
-            if (keepAtEnd && !collapseFaded) others.forEach((n) => n.classList.remove("memo-fade"));
+            // v370 (remarque du propriétaire) : aussi sans complément — l'étiquette
+            // « Question » et sa barre de progression reviennent avant
+            // l'animation des cases.
+            if (!collapseFaded) others.forEach((n) => n.classList.remove("memo-fade"));
             later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
             // v349 (remarque du propriétaire) : avec un complément, la suite
             // (« Continuer ») vient dès que le complément est redevenu net.
