@@ -519,6 +519,12 @@ def termes_importants(c):
         kf = sans_accents(k)
         if not nie and re.search(r"(\bpas|\bsans|\bjamais)\s+(\w+\s+){0,3}$", qf[: qf.find(kf)] if kf in qf else ""):
             out.append(f"terme nié dans la question : l'écrire « !{k} » pour qu'il soit barré ({k})")
+        # 31 déc. 2026 (remarque du propriétaire, « doute sceptique ») : un
+        # terme opposé à la notion (« contrairement au plaisir », « diffère-t-il
+        # du doute sceptique », « et non à son incipit ») est barré lui aussi.
+        avant = qf[: qf.find(kf)] if kf in qf else ""
+        if not nie and re.search(r"(contrairement (a|au|aux)|a la difference (de|du|des|d')|par opposition (a|au|aux)|differe(nt)?(-t-(il|elle|ils|elles))? (de|du|des|d')|se distingue(nt)?(-t-(il|elle|ils|elles))? (de|du|des|d')|s'oppose(nt)?(-t-(il|elle|ils|elles))? (a|au|aux)|\bet non( pas)?|ne pas confondre avec|plutot que|au lieu (de|du|d'))\s+(\S+\s+){0,3}$", avant):
+            out.append(f"terme opposé à la notion : l'écrire « !{k} » pour qu'il soit barré ({k})")
         if kf not in qf:
             out.append(f"terme absent de la question ({k})")
             continue

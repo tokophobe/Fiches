@@ -1267,7 +1267,13 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      dans les termes importants : pendant sa mise en avant, il redevient
      net, puis **un trait le barre de gauche à droite** (v361, demande du
      propriétaire du 31 déc. 2026 ; sa mise en avant dure un peu plus
-     longtemps) ; il reste barré jusqu'à la fin de l'effet. On ne met pas « ne pas confondre
+     longtemps) ; il reste barré jusqu'à la fin de l'effet, puis le trait
+     s'estompe doucement et le terme redevient normal (v362). Même chose pour
+     un **terme opposé à la notion** (remarque du 31 déc. 2026, « doute
+     sceptique ») : « en quoi le doute cartésien diffère-t-il du **doute
+     sceptique** », « contrairement au **plaisir** », « et non à son
+     **incipit** », « se distingue de l'**opinion** » (contrôle automatique).
+     On ne met pas « ne pas confondre
      avec » en avant (trop d'éléments). Dans les listes de fiches (page
      d'une boîte, Librairie), un terme nié est barré en permanence, pour
      qu'on le repère en relisant (v359, 30 déc. 2026).
@@ -2053,6 +2059,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v362 | 31 déc. 2026 | Effet de mémorisation : à la fin, le trait des termes barrés s'estompe doucement et ils redeviennent normaux (§5.7, règle 13). Contenu : termes opposés à la notion barrés (9 fiches) et contrôle automatique. |
 | v361 | 31 déc. 2026 | Effet de mémorisation : un terme nié apparaît d'abord net, puis un trait le barre en animation, de gauche à droite ; il reste barré jusqu'à la fin de l'effet (§5.7, règle 13). |
 | v360 | 31 déc. 2026 | Compte enseignant : sur la page d'une boîte de la Librairie, « Proposer à une classe » remplace « Ajouter aux révisions » ; on coche une ou plusieurs classes, la boîte arrive dans leurs boîtes partagées et la messagerie de chaque classe l'annonce (§3.2, §6.1). Contenu : Q39 (questions qui citaient leurs propositions, maths de 1re relues). |
 | v359 | 30 déc. 2026 | Listes de fiches : un terme important nié (« ! ») est barré, pour le voir en relisant (§5.7, règle 13). Contenu : règle 20 (trous courts, bonne réponse pas plus complète que les fausses, terme technique en trou, fausses réponses qui se lisent seules, accord question / réponse) et « ce sur quoi porte la question est en surbrillance » ; 15 remarques traitées (enseignement scientifique et philosophie de terminale) ; nouveau contrôle automatique des trous (Q37) ; voies technologiques de terminale relues (6 boîtes, 100 fiches) ; liste des fiches à vérifier chaque année élargie (santé, économie, climat : 168 fiches). |
