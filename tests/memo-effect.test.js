@@ -73,3 +73,14 @@ test("chaque élément d'une réponse en liste a son temps dans l'effet (v348)",
   assert.ok(t.find((s) => s.step === "part").at >= a + M.TIMING.answer);
   assert.strictEqual(M.timeline(1, 1).filter((s) => s.step === "part").length, 0);
 });
+
+test("un terme nié se barre après sa mise en avant, qui dure plus longtemps (v361)", () => {
+  const t = M.timeline(2, 1, [0]);
+  const k0 = t.find((s) => s.step === "key" && s.index === 0).at;
+  const k1 = t.find((s) => s.step === "key" && s.index === 1).at;
+  const st = t.filter((s) => s.step === "strike");
+  assert.deepStrictEqual(st.map((s) => s.index), [0]);
+  assert.ok(st[0].at > k0 && st[0].at + M.TIMING.strike <= k1);
+  assert.strictEqual(k1 - k0, M.TIMING.perKey + M.TIMING.negExtra);
+  assert.strictEqual(M.timeline(2).filter((s) => s.step === "strike").length, 0);
+});

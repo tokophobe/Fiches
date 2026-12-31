@@ -9355,7 +9355,15 @@ body:not(.profile-teacher) #library-mine-toggle { display: none !important; }
 .memo-run .memo-key.is-on { opacity: 1; filter: none; }
 /* v343 : terme nié dans la question (« à ne pas confondre avec un
    registre ») : barré, seulement pendant sa mise en avant. */
-.memo-run .memo-key.memo-neg.is-on { text-decoration: line-through; text-decoration-thickness: 0.12em; text-decoration-color: #b6604a; }
+/* v361 : le trait se dessine de gauche à droite (dégradé dont la largeur
+   passe de 0 à 100 %), une fois le terme net, et reste jusqu'à la fin. */
+.memo-key.memo-neg {
+  background: linear-gradient(#b6604a, #b6604a) no-repeat 0 58% / 0% 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: opacity 1s ease, filter 1s ease, background-size 0.5s ease-in-out;
+}
+.memo-key.memo-neg.memo-struck { background-size: 100% 0.12em; }
 .qcm-choice.memo-soft,
 .memo-soft { opacity: 0.35; filter: blur(1.2px); transition: opacity 1s ease, filter 1s ease; }
 .memo-fade { transition: opacity 1.1s ease !important; opacity: 0 !important; pointer-events: none; }

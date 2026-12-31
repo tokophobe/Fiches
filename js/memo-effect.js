@@ -91,7 +91,9 @@
   /** Minutage (millisecondes) pour n termes importants : effacement du
    *  reste, puis chaque terme, puis la réponse, puis retour du reste de la
    *  question, puis disparition. */
-  const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, out: 450 };
+  // v361 : terme nié — il redevient net (strikeAt), puis un trait le barre
+// (strike) ; sa mise en avant dure negExtra de plus.
+const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, out: 450, strikeAt: 900, strike: 500, negExtra: 600 };
 
   /** v348 (remarque du propriétaire, 28 déc. 2026) : réponse faite de
    *  plusieurs éléments (« France, Royaume-Uni, Russie », « … et … ») :
@@ -130,14 +132,18 @@
     return answerParts(text).filter((p) => p.part >= 0).length;
   }
 
-  function timeline(nKeys, nParts) {
+  /** `negs` (facultatif) : rangs des termes niés (« !terme »), dont la mise
+   *  en avant est suivie d'un trait qui les barre (étape « strike »). */
+  function timeline(nKeys, nParts, negs) {
+    const neg = new Set(negs || []);
     const t = [];
     let at = 0;
     t.push({ step: "fade", at });
     at += TIMING.fade;
     for (let i = 0; i < nKeys; i++) {
       t.push({ step: "key", index: i, at });
-      at += TIMING.perKey;
+      if (neg.has(i)) t.push({ step: "strike", index: i, at: at + TIMING.strikeAt });
+      at += TIMING.perKey + (neg.has(i) ? TIMING.negExtra : 0);
     }
     t.push({ step: "answer", at });
     at += TIMING.answer;

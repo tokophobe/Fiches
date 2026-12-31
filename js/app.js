@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v360";
+  const APP_VERSION = "v361";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5530,7 +5530,10 @@
     return new Promise((resolve) => {
       if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
       const plain = stripHtml(text || "");
-      questionEl.innerHTML = MemoEffect.segments(plain, keys)
+      const segs = MemoEffect.segments(plain, keys);
+      // v361 : rangs des termes niés, barrés en animation après leur mise en avant.
+      const negKeys = segs.filter((sg) => sg.key >= 0 && sg.neg).map((sg) => sg.key);
+      questionEl.innerHTML = segs
         .map((sg) => (sg.key >= 0 ? `<span class="memo-key${sg.neg ? " memo-neg" : ""}" data-k="${sg.key}">${escapeHtml(sg.text)}</span>` : `<span class="memo-dim">${escapeHtml(sg.text)}</span>`))
         .join("");
       const later = (laterEls || []).filter(Boolean);
@@ -5544,7 +5547,7 @@
       if (nParts > 1 && answerTextEl.children.length === 0) {
         answerTextEl.innerHTML = parts.map((p) => (p.part >= 0 ? `<span class="memo-apart" data-p="${p.part}">${escapeHtml(p.text)}</span>` : escapeHtml(p.text))).join("");
       }
-      const steps = MemoEffect.timeline(keys.length, nParts > 1 && answerTextEl.querySelector(".memo-apart") ? nParts : 1);
+      const steps = MemoEffect.timeline(keys.length, nParts > 1 && answerTextEl.querySelector(".memo-apart") ? nParts : 1, negKeys);
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
       steps.forEach((st) => {
@@ -5571,6 +5574,11 @@
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             const k = questionEl.querySelector(`.memo-key[data-k="${st.index}"]`);
             if (k) k.classList.add("is-on");
+          } else if (st.step === "strike") {
+            // v361 (demande du propriétaire) : le terme nié, une fois net, se
+            // barre en animation, et reste barré jusqu'à la fin de l'effet.
+            const k = questionEl.querySelector(`.memo-key[data-k="${st.index}"]`);
+            if (k) k.classList.add("memo-struck");
           } else if (st.step === "answer") {
             questionEl.querySelectorAll(".memo-key.is-on").forEach((n) => n.classList.remove("is-on"));
             if (answerEl) answerEl.classList.remove("memo-soft");
