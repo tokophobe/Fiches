@@ -148,11 +148,14 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   à l'autre ; `qcmMode` n'est plus qu'un reflet de `form === "a"`. Les
   champs `q2`, `a2`, `cloze` doivent suivre la fiche partout
   (`LEVEL2_FIELDS` dans `app.js` et `admin/admin.js`, `shareableCard`
-  dans `sync.js`, `cardContentKey`, `tools/maj_boites.py`). Jauge (v297,
-  spéc. §4.6) : une case par forme, dernière note à chaque forme dans
-  `formRatings` (fiches plus anciennes : `legacyFormRatings`) ;
-  `CardForms.gaugeCounts` sert à `buildPersGaugeSvg` et au tri des
-  échéances. Listes de fiches (v302) : `cardSectionsHtml` (une section
+  dans `sync.js`, `cardContentKey`, `tools/maj_boites.py`). Barre de progression
+  (v364, spéc. §4.6, remplace la jauge à 4 couleurs de la v297) :
+  `CardForms.progressCells` (une case par élément à mémoriser, état actuel :
+  elle recule ; dernière note à chaque forme dans `formRatings`, trous dans
+  `clozeFree` et `clozeKnew`) ; `renderCardProgress` à côté de « Question »
+  (`#card-progress`, `#qcm-sheet-progress`, couleurs `CardForms.rainbowHue`) ;
+  `CardForms.progressTotals` sert à `buildPersGaugeSvg` (barre continue) et
+  au tri des échéances. Listes de fiches (v302) : `cardSectionsHtml` (une section
   par forme, la plus poussée seule par défaut ; bouton filtre
   `.card-forms-filter-btn`, classe `card-forms-all` sur `<body>`, choix
   gardé dans `fiches_card_forms_all`) ; `dmCardFields` (appli) et

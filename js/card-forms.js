@@ -301,12 +301,7 @@
     return list.length && list.every((r) => r.free) ? 3 : 2;
   }
 
-  /* ---------- Jauge de progression (§4.6, décidé le 18 nov. 2026) ----------
-     Une case par forme de la fiche : (b) seul = 1 case, (a)+(b) = 2,
-     fiche complète = 4 (5 avec la forme (cbis), v303). Chaque case garde la dernière note obtenue à sa
-     forme ; une forme jamais posée compte « Je ne sais pas ». En (a) et
-     (c), « Je sais » compte « Parfaitement » (ces formes n'ont pas de
-     « Parfaitement » : la fiche monte). */
+  /* ---------- Dernière note à chaque forme (v297) ---------- */
 
   function isNote(n) {
     return Number.isInteger(n) && n >= 0 && n <= 3;
@@ -345,39 +340,97 @@
     return { ...formRatingsOf(card, lastRating), [form]: rating };
   }
 
-  /** Cases de la jauge d'une fiche : une note (0-3) par forme qu'elle a,
-   *  dans l'ordre (a) (b) (c) (d) (forme jamais notée : sue si déjà
-   *  dépassée, sinon « Je ne sais pas »). */
-  function gaugeNotes(card, lastRating) {
-    const f = forms(card);
-    const notes = formRatingsOf(card, lastRating);
-    // v300 : une forme jamais notée mais déjà dépassée (par exemple un
-    // texte à trous ajouté à une fiche déjà en question poussée, qui n'y
-    // redescendra jamais si elle est sue) compte comme sue ; une forme
-    // ajoutée au-dessus de la forme actuelle part en gris.
-    const cur = ORDER.indexOf(currentForm(card));
-    return ORDER.filter((k) => f[k]).map((k) => {
-      const n = isNote(notes[k]) ? notes[k] : ORDER.indexOf(k) < cur ? 3 : 0;
-      return (k === "a" || k === "c") && n === 2 ? 3 : n;
-    });
+  /* ---------- Barre de progression (v364, demande du propriétaire du
+     31 déc. 2026, spéc. §4.6) ----------
+     Une case par élément à mémoriser :
+     - (a) QCM : 2 cases — juste avec 1 erreur ; passage en (b) (juste du
+       premier coup, qui fait monter tout de suite) ;
+     - (b) question : 3 cases — « Vague idée », « Je sais », « Parfaitement »
+       ou passage à la forme suivante ;
+     - (c) texte à trous : 1 case par trou (trouvé du premier coup, il passe
+       sans propositions), puis 1 case par trou « Je le savais » sans
+       propositions, puis 1 case pour le passage en (d) (sans (d) : tout
+       retrouvé 2 fois de suite) ;
+     - (d) question poussée : 3 cases — « Vague idée », « Je sais »,
+       « Parfaitement ».
+     La barre montre l'état actuel (elle recule) : les formes en dessous de
+     la forme actuelle sont pleines, celles au-dessus vides ; à la forme
+     actuelle, la dernière note donnée à cette forme, sans la case de
+     passage (la fiche n'est pas encore montée). */
+  /** Mémoire « Je le savais » des trous posés sans propositions. */
+  function nextClozeKnew(results) {
+    return (results || []).map((r) => !!(r && r.free && r.ok));
   }
-
-  /** Nombre de cases par note [0, 1, 2, 3] pour un ensemble de fiches ;
-   *  `lastRatingOf(card)` donne l'ancienne dernière note (fiches d'avant
-   *  la v297). Le total des cases remplace le nombre de fiches. */
-  function gaugeCounts(cards, lastRatingOf) {
-    const counts = [0, 0, 0, 0];
-    (cards || []).forEach((c) => {
-      gaugeNotes(c, lastRatingOf ? lastRatingOf(c) : undefined).forEach((n) => {
-        counts[n] += 1;
-      });
+  function clozeKnewFlags(card) {
+    const c = card || {};
+    const n = c.cloze && Array.isArray(c.cloze.blanks) ? c.cloze.blanks.length : 0;
+    const f = c.clozeKnew;
+    return Array.isArray(f) && f.length === n ? f.map((x) => x === true) : new Array(n).fill(false);
+  }
+  function fill(n, k) {
+    return Array.from({ length: n }, (_, i) => i < k);
+  }
+  /** Cases de la barre d'une fiche, dans l'ordre (a) (b) (c) (d) :
+   *  tableau de booléens (true = case remplie). */
+  function progressCells(card, lastRating) {
+    const c = card || {};
+    const f = forms(c);
+    const cur = currentForm(c);
+    const ci = ORDER.indexOf(cur === "cbis" ? "c" : cur);
+    const notes = formRatingsOf(c, lastRating);
+    const note = (k) => (isNote(notes[k]) ? notes[k] : 0);
+    const nBlanks = f.c ? c.cloze.blanks.length : 0;
+    const cells = [];
+    ["a", "b", "c", "d"].forEach((k) => {
+      if (!f[k]) return;
+      const n = k === "a" ? 2 : k === "c" ? 2 * nBlanks + 1 : 3;
+      const ki = ORDER.indexOf(k);
+      if (ki < ci) return cells.push(...fill(n, n));
+      if (ki > ci) return cells.push(...fill(n, 0));
+      const top = !above(f, k);
+      if (k === "a") return cells.push(...fill(n, note("a") >= 1 ? 1 : 0));
+      if (k === "c") {
+        const free = clozeFreeFlags(c);
+        const knew = clozeKnewFlags(c);
+        const streak = Number(c.form === "c" ? c.formStreak : 0) || 0;
+        return cells.push(...free, ...knew.map((x, i) => x && free[i]), top && streak >= 2);
+      }
+      // (b) et (d) : « Vague idée » 1, « Je sais » 2, « Parfaitement » 3 ;
+      // en (b), la 3e case est le passage (fiche montée), ou, en (b) seule,
+      // « Parfaitement » / « Je sais » 2 fois de suite.
+      let k2 = note(k);
+      if (k === "b") {
+        const streak = Number(c.form === "b" ? c.formStreak : 0) || 0;
+        k2 = top && (k2 === 3 || (k2 === 2 && streak >= 2)) ? 3 : Math.min(k2, 2);
+      }
+      cells.push(...fill(n, k2));
     });
-    return counts;
+    return cells;
+  }
+  /** Total des cases et cases remplies d'un ensemble de fiches (barre d'une
+   *  boîte ou d'un dossier) ; `lastRatingOf(card)` donne l'ancienne dernière
+   *  note (fiches d'avant la v297). */
+  function progressTotals(cards, lastRatingOf) {
+    let filled = 0;
+    let total = 0;
+    (cards || []).forEach((c) => {
+      const cells = progressCells(c, lastRatingOf ? lastRatingOf(c) : undefined);
+      total += cells.length;
+      filled += cells.filter(Boolean).length;
+    });
+    return { filled, total };
+  }
+  /** Couleur d'une case : de l'orange (1re case) au violet (dernière), en
+   *  passant par toutes les couleurs de l'arc-en-ciel (le rouge est écarté). */
+  const RAINBOW_HUE_START = 30;
+  const RAINBOW_HUE_END = 280;
+  function rainbowHue(i, n) {
+    return n > 1 ? Math.round(RAINBOW_HUE_START + ((RAINBOW_HUE_END - RAINBOW_HUE_START) * i) / (n - 1)) : RAINBOW_HUE_START;
   }
 
   const api = {
     ORDER, FORM_UP_DELAY_MIN, clozeFreeFlags, nextClozeFree, progressiveClozeRating, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
-    legacyFormRatings, withFormRating, gaugeNotes, gaugeCounts,
+    legacyFormRatings, withFormRating, nextClozeKnew, clozeKnewFlags, progressCells, progressTotals, rainbowHue, RAINBOW_HUE_START, RAINBOW_HUE_END,
     QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
     QCM_AVOID_ROUNDS, qcmAvoidTexts, tickQcmAvoid, noteQcmWrong,
   };

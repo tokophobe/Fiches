@@ -367,50 +367,46 @@ Les autres présentations essayées (la page à trois boutons seule, le
 « parcours guidé » de la v267) et les liens « Autres présentations » ont
 été supprimés en v277 (Q11).
 
-### 4.6 La jauge de progression
+### 4.6 La barre de progression
 
-Barre à 4 couleurs (du gris au vert), une par note : « Je ne sais pas »
-(gris, ce qui n'a jamais été noté compte aussi ici), « Vague idée »,
-« Je sais », « Parfaitement » (vert foncé).
+Depuis la v364 (demande du propriétaire du 31 déc. 2026, qui remplace la
+jauge à 4 couleurs de la v297) : une fiche a **autant de cases que
+d'éléments à mémoriser**, selon ses formes (§4.7) :
 
-Depuis la v297 (décision du 18 nov. 2026, qui remplace les 8 couleurs
-envisagées) : la jauge ne compte plus des fiches mais des **cases**, une
-par **forme** de chaque fiche (§4.7) :
-- une fiche en question seule = 1 case ; QCM + question = 2 cases ;
-  fiche complète (QCM, question, texte à trous, question poussée) =
-  4 cases ;
-- chaque case garde la **dernière note obtenue à sa forme** ; une forme
-  jamais posée compte « Je ne sais pas » ;
-- en QCM (a) et en texte à trous (c), qui n'ont pas de « Parfaitement »
-  (la fiche monte d'une forme), **« Je sais » compte « Parfaitement »**,
-  pour la jauge seulement ;
-- chaque couleur occupe la part de ses cases dans le total des cases de
-  la boîte (ou du dossier). Une boîte entièrement sue est donc toute vert
-  foncé, quelles que soient ses fiches.
+| Forme | Cases | Ce qui remplit chaque case |
+|---|---|---|
+| **(a)** QCM | 2 | juste avec 1 erreur ; passage en (b) (juste du premier coup, qui fait monter tout de suite). 2 erreurs : aucune case. |
+| **(b)** question | 3 | « Vague idée » ; « Je sais » ; « Parfaitement » ou passage à la forme suivante. « Je ne sais pas » : aucune case. |
+| **(c)** texte à trous | 2 par trou + 1 | 1 case par trou trouvé du premier coup (il passe alors sans propositions : une seule case pour les deux, décision du 31 déc. 2026) ; 1 case par trou « Je le savais » sans propositions (« Je ne le savais pas » : aucune) ; 1 case pour le passage en (d) (sans (d) : tous les trous retrouvés 2 fois de suite). |
+| **(d)** question poussée | 3 | « Vague idée » ; « Je sais » ; « Parfaitement ». « Je ne sais pas » : aucune case. |
 
-*Exemple* (boîte de 3 fiches : question seule ; QCM + question ; fiche
-complète → 1 + 2 + 4 = 7 cases). Au début : 7/7 gris. QCM de la 2e fiche
-juste du premier coup : 1/7 vert foncé. La même fiche, revenue en
-question, « Je ne sais pas » : toujours 1/7 (sa case QCM garde sa note),
-et elle redescend en QCM ; QCM raté deux fois : 7/7 gris. Fiche complète :
-QCM juste, puis question « Parfaitement », puis texte à trous juste au
-2e essai : 2/7 vert foncé, 1/7 « Vague idée », 4/7 gris.
+*Exemples* : fiche simple (b) = 3 cases ; QCM + question = 5 ; fiche
+complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
 
-- **Descente** : seule la case de la forme ratée change ; celle de la
-  forme où la fiche redescend garde sa note.
-- **Fiches notées avant la v297**, qui ne retenaient qu'une seule note :
-  cette note va à la forme où elle a été donnée, et une forme déjà
-  dépassée (QCM d'une fiche passée en question) compte comme sue.
-- **Forme ajoutée à une fiche** (par exemple une question poussée
-  rédigée plus tard) : sa case part en gris, la jauge de la boîte
-  baisse — il y a du nouveau à apprendre (accepté le 18 nov. 2026).
-  Exception (v300) : une forme ajoutée **en dessous** de la forme où la
-  fiche est déjà (un texte à trous ajouté à une fiche déjà en question
-  poussée) compte comme sue, puisque la fiche n'y redescend que si
-  l'élève échoue ; sans cela, une boîte entièrement sue ne devenait
-  jamais toute vert foncé (constaté par le propriétaire le 18 nov. 2026).
-- Le tri des échéances du programme de révision, à date égale, utilise
-  la même règle (part des cases « Je sais » ou « Parfaitement »).
+- **La barre montre l'état actuel : elle recule** (décision du 31 déc.
+  2026). Les formes en dessous de la forme actuelle sont pleines, celles
+  au-dessus vides ; à la forme actuelle, les cases correspondent à la
+  dernière réponse donnée à cette forme. Une fiche qui redescend de (b) en
+  (a) perd ses cases de (b) (et la case « passage en (b) ») ; un trou oublié
+  sans propositions perd ses cases.
+- **Affichage sur la fiche** : pendant la révision, la barre est à côté de
+  « Question » (elle remplace les pastilles « QCM », « Texte à trous »,
+  « Approfondie »). Les cases sont neutres au départ et se remplissent de
+  couleur : la 1re case (à gauche) en orange, la dernière en violet, avec
+  toutes les couleurs de l'arc-en-ciel réparties entre les deux (le rouge
+  est écarté, il pourrait passer pour une erreur). Les cases gagnées se
+  remplissent sur la fiche juste après la réponse.
+- **Boîtes et dossiers** : la barre réunit toutes les cases de leurs
+  fiches. Trop nombreuses pour être dessinées une à une (plus de 200 dans
+  une boîte), elles forment une **barre continue** (décision du 31 déc.
+  2026), du même dégradé orange → violet, remplie à proportion des cases
+  remplies.
+- **Forme ajoutée à une fiche** (par exemple une question poussée rédigée
+  plus tard) : ses cases s'ajoutent, vides (ou pleines si la fiche est
+  déjà au-dessus) ; la barre de la boîte baisse un peu.
+- Le tri des échéances du programme de révision, à date égale, utilise la
+  part des cases remplies.
+- Les couleurs de la jauge ne se règlent plus dans Darwin Admin.
 - Les smileys des boutons d'évaluation gardent leurs couleurs.
 
 ### 4.7 Niveaux d'une fiche — 🟠 en cours (étapes 1 à 4 livrées, v296-v298)
@@ -529,12 +525,11 @@ Une fiche peut être posée sous quatre formes, en deux niveaux :
   « 1 heure plus tard » en plus.
 - Le délai de **1 heure** sera réglable dans Darwin Admin.
 
-#### Jauge de progression (décision Q25 revue le 18 nov. 2026)
+#### Barre de progression
 
-Les 4 couleurs actuelles sont gardées ; la jauge compte une case par
-forme de chaque fiche (règle et exemple au §4.6). L'idée d'abord retenue
-le 17 nov. (8 couleurs, 4 par niveau, et smileys assortis) est
-abandonnée : trop de couleurs, risque de confusion.
+Depuis la v364 (31 déc. 2026), une case par élément à mémoriser de chaque
+forme, de l'orange au violet (§4.6). Elle remplace la jauge à 4 couleurs
+(une case par forme) décidée le 18 nov. 2026 (Q25).
 
 #### Rédaction des fiches (à reporter au §5.7 une fois validé)
 
@@ -2061,6 +2056,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v364 | 31 déc. 2026 | Nouvelle barre de progression (§4.6) : une case par élément à mémoriser (QCM 2, question 3, texte à trous 2 par trou + 1, question poussée 3), qui recule quand l'élève régresse ; sur la fiche, à côté de « Question », à la place des pastilles « QCM », « Texte à trous », « Approfondie », cases de l'orange au violet ; barre continue du même dégradé pour les boîtes et les dossiers. Couleurs de la jauge retirées de Darwin Admin. |
 | v363 | 31 déc. 2026 | Effet de mémorisation en QCM : la bonne réponse remonte sous la question (fausses réponses repliées en douceur) aussi pour les fiches sans complément. |
 | v362 | 31 déc. 2026 | Effet de mémorisation : à la fin, le trait des termes barrés s'estompe doucement et ils redeviennent normaux (§5.7, règle 13). Contenu : termes opposés à la notion barrés (9 fiches) et contrôle automatique. |
 | v361 | 31 déc. 2026 | Effet de mémorisation : un terme nié apparaît d'abord net, puis un trait le barre en animation, de gauche à droite ; il reste barré jusqu'à la fin de l'effet (§5.7, règle 13). |
