@@ -300,8 +300,10 @@ Une séance continue tant qu'on répond. Ordre de passage :
   début ; puis tout disparaît et la fiche suivante arrive (en environ 7
   secondes).
   - Forme (a), QCM : l'effet se joue après la bonne réponse, au 2e essai
-    comme après un raté. S'il y a un complément à lire, la fiche reste
-    affichée après l'effet, avec le bouton « Continuer ».
+    comme après un raté. Les fausses réponses se replient en douceur dès le
+    début et la bonne réponse remonte sous la question, qu'il y ait un
+    complément ou non (v350, v363). S'il y a un complément à lire, la fiche
+    reste affichée après l'effet, avec le bouton « Continuer ».
   - Forme (b) : la fiche ne se retourne plus. En la touchant, la réponse
     s'affiche sous la question, sur la même face ; l'élève s'évalue, puis
     l'effet se joue avant la fiche suivante.
@@ -2059,6 +2061,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v363 | 31 déc. 2026 | Effet de mémorisation en QCM : la bonne réponse remonte sous la question (fausses réponses repliées en douceur) aussi pour les fiches sans complément. |
 | v362 | 31 déc. 2026 | Effet de mémorisation : à la fin, le trait des termes barrés s'estompe doucement et ils redeviennent normaux (§5.7, règle 13). Contenu : termes opposés à la notion barrés (9 fiches) et contrôle automatique. |
 | v361 | 31 déc. 2026 | Effet de mémorisation : un terme nié apparaît d'abord net, puis un trait le barre en animation, de gauche à droite ; il reste barré jusqu'à la fin de l'effet (§5.7, règle 13). |
 | v360 | 31 déc. 2026 | Compte enseignant : sur la page d'une boîte de la Librairie, « Proposer à une classe » remplace « Ajouter aux révisions » ; on coche une ou plusieurs classes, la boîte arrive dans leurs boîtes partagées et la messagerie de chaque classe l'annonce (§3.2, §6.1). Contenu : Q39 (questions qui citaient leurs propositions, maths de 1re relues). |
