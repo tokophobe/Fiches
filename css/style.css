@@ -9535,6 +9535,22 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
   45% { transform: scale(0.5); }
   100% { background: var(--cell-empty); transform: scale(1); }
 }
+/* v367 : la dernière case qui change reste plus longtemps en évidence
+   (1,4 s, comme PROGRESS_LAST_CELL_MS dans app.js). */
+.card-progress-cell.is-lighting.is-last { animation: card-cell-on-last 1.4s ease var(--d, 0ms) both; }
+.card-progress-cell.is-dimming.is-last { animation: card-cell-off-last 1.4s ease var(--d, 0ms) both; }
+@keyframes card-cell-on-last {
+  0% { background: var(--cell-empty); transform: scale(1); }
+  20% { background: hsl(var(--h) 78% 52%); transform: scale(1.8); box-shadow: 0 0 8px hsl(var(--h) 78% 52%); }
+  75% { background: hsl(var(--h) 78% 52%); transform: scale(1.8); box-shadow: 0 0 8px hsl(var(--h) 78% 52%); }
+  100% { background: hsl(var(--h) 78% 52%); transform: scale(1); box-shadow: none; }
+}
+@keyframes card-cell-off-last {
+  0% { background: hsl(var(--h) 78% 52%); transform: scale(1); }
+  20% { transform: scale(0.45); }
+  75% { background: var(--cell-empty); transform: scale(0.45); }
+  100% { background: var(--cell-empty); transform: scale(1); }
+}
 @media (prefers-reduced-motion: reduce) {
   .card-progress-cell.is-lighting, .card-progress-cell.is-dimming { animation-duration: 0.01s; }
 }

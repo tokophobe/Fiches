@@ -403,7 +403,10 @@ complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
   vite à la fin ; le rouge, d'abord écarté, revient avant l'orange).
 - **Animation après la réponse** (v366) : avant la fiche suivante, les
   cases qui changent s'animent une à une sur la fiche — elles grossissent
-  en s'allumant, rétrécissent en s'éteignant — puis une courte pause.
+  en s'allumant, rétrécissent en s'éteignant. Le temps est fixe par case
+  (environ un tiers de seconde, v367) : plus il y a de cases, plus
+  l'animation dure ; la dernière case reste plus longtemps en évidence
+  (environ 1,5 seconde), puis la fiche suivante arrive.
   Pendant ce temps, les boutons de note sont inactifs. À la fin de l'effet
   de mémorisation, la fiche ne s'efface plus, pour qu'on voie ces cases.
 - **Boîtes et dossiers** : la barre réunit toutes les cases de leurs
@@ -2066,6 +2069,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v367 | 31 déc. 2026 | Animation de la barre de progression : temps fixe par case (l'animation dure plus longtemps quand plus de cases changent) ; la dernière case reste plus longtemps en évidence. |
 | v366 | 31 déc. 2026 | Barre de progression : couleurs du rouge au violet, le cyan au milieu ; après chaque réponse, les cases qui s'allument ou s'éteignent s'animent avant la fiche suivante (la fiche ne s'efface plus à la fin de l'effet de mémorisation). |
 | v365 | 31 déc. 2026 | Révision : la fiche ne se retourne plus en question simple (b) ni en question poussée (d) ; la réponse apparaît sous la question, comme pour les autres formes, et la barre de progression reste visible. |
 | v364 | 31 déc. 2026 | Nouvelle barre de progression (§4.6) : une case par élément à mémoriser (QCM 2, question 3, texte à trous 2 par trou + 1, question poussée 3), qui recule quand l'élève régresse ; sur la fiche, à côté de « Question », à la place des pastilles « QCM », « Texte à trous », « Approfondie », cases de l'orange au violet ; barre continue du même dégradé pour les boîtes et les dossiers. Couleurs de la jauge retirées de Darwin Admin. |

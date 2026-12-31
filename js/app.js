@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v366";
+  const APP_VERSION = "v367";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2112,14 +2112,18 @@
     const cells = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
     const n = cells.length;
     const before = anim && progressShown.id === (card && card.id) && progressShown.cells.length === n ? progressShown.cells : null;
-    let k = 0;
+    // v367 (remarque du propriétaire) : une case toutes les
+    // PROGRESS_CELL_STEP_MS, l'une après l'autre ; la dernière reste plus
+    // longtemps en évidence (classe is-last).
+    const changedIdx = before ? cells.map((on, i) => (before[i] !== on ? i : -1)).filter((i) => i >= 0) : [];
     const html = cells
       .map((on, i) => {
         let cls = on ? " is-filled" : "";
         let delay = "";
-        if (before && before[i] !== on) {
-          cls += on ? " is-lighting" : " is-dimming";
-          delay = `;--d:${k++ * 90}ms`;
+        const k = changedIdx.indexOf(i);
+        if (k >= 0) {
+          cls += (on ? " is-lighting" : " is-dimming") + (k === changedIdx.length - 1 ? " is-last" : "");
+          delay = `;--d:${k * PROGRESS_CELL_STEP_MS}ms`;
         }
         return `<span class="card-progress-cell${cls}" style="--h:${CardForms.rainbowHue(i, n)}${delay}"></span>`;
       })
@@ -2131,14 +2135,20 @@
       node.classList.toggle("card-progress--many", n > 16);
     });
     progressShown = { id: card ? card.id : null, cells };
-    return k;
+    return changedIdx.length;
   }
+  /** v367 : temps entre deux cases, et durée de la dernière (voir
+   *  .card-progress-cell.is-last dans style.css), puis une courte pause. */
+  const PROGRESS_CELL_STEP_MS = 350;
+  const PROGRESS_LAST_CELL_MS = 1400;
+  const PROGRESS_END_PAUSE_MS = 250;
   /** v366 (demande du propriétaire) : après la réponse, les cases qui
    *  s'allument ou s'éteignent s'animent une à une ; la fiche suivante
    *  arrive ensuite. Résout quand l'animation est finie. */
   function animateCardProgress(card) {
     const changed = renderCardProgress(card, true);
-    return new Promise((resolve) => setTimeout(resolve, changed ? Math.min(changed - 1, 8) * 90 + 1100 : 0));
+    const wait = changed ? (changed - 1) * PROGRESS_CELL_STEP_MS + PROGRESS_LAST_CELL_MS + PROGRESS_END_PAUSE_MS : 0;
+    return new Promise((resolve) => setTimeout(resolve, wait));
   }
 
   /** Exposé pour que sync.js puisse dénormaliser le nom de la boîte sur chaque ligne envoyée. */
