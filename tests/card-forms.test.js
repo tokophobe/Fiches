@@ -380,10 +380,12 @@ test("barre d'une boîte : total des cases de ses fiches et cases remplies", () 
   const t = F.progressTotals([B_ONLY, at(AB, "b", { formRatings: { b: HARD } })]);
   assert.deepEqual(t, { filled: 3, total: 8 });
 });
-test("couleurs : de l'orange (1re case) au violet (dernière), sans rouge", () => {
-  assert.equal(F.rainbowHue(0, 10), F.RAINBOW_HUE_START);
-  assert.equal(F.rainbowHue(9, 10), F.RAINBOW_HUE_END);
-  assert.ok(F.RAINBOW_HUE_START >= 25 && F.RAINBOW_HUE_END >= 260);
+test("couleurs : du rouge (1re case) au violet (dernière), le cyan au milieu (v366)", () => {
+  assert.equal(F.rainbowHue(0, 21), 0, "rouge");
+  assert.equal(F.rainbowHue(20, 21), 280, "violet");
+  assert.equal(F.rainbowHue(10, 21), 185, "cyan au milieu");
+  assert.equal(F.rainbowHueAt(0.125), 30, "orange juste après le rouge");
+  for (let i = 1; i < 21; i++) assert.ok(F.rainbowHue(i, 21) >= F.rainbowHue(i - 1, 21), "la teinte avance toujours");
 });
 test("mémoire « Je le savais » : seulement pour un trou posé sans propositions et retrouvé", () => {
   assert.deepEqual(F.nextClozeKnew([{ free: true, ok: true }, { free: false, ok: true }, { free: true, ok: false }]), [true, false, false]);

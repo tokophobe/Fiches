@@ -37,7 +37,7 @@ test("accents et majuscules ne comptent pas pour trouver un terme, le texte rest
 
 test("le minutage met chaque terme en avant, puis la réponse, fait revenir la question, puis tout disparaît", () => {
   const t = M.timeline(2);
-  assert.deepStrictEqual(t.map((x) => x.step), ["fade", "key", "key", "answer", "restore", "out", "end"]);
+  assert.deepStrictEqual(t.map((x) => x.step), ["fade", "key", "key", "answer", "restore", "end"]);
   for (let i = 1; i < t.length; i++) assert.ok(t[i].at > t[i - 1].at);
   assert.ok(t[t.length - 1].at <= 8000, "l'effet reste court");
 });

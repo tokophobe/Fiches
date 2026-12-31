@@ -420,17 +420,36 @@
     });
     return { filled, total };
   }
-  /** Couleur d'une case : de l'orange (1re case) au violet (dernière), en
-   *  passant par toutes les couleurs de l'arc-en-ciel (le rouge est écarté). */
-  const RAINBOW_HUE_START = 30;
-  const RAINBOW_HUE_END = 280;
+  /** Couleur d'une case : du rouge (1re case) au violet (dernière), en
+   *  passant par toutes les couleurs de l'arc-en-ciel. v366 (remarque du
+   *  propriétaire) : teinte par paliers [position, teinte], le cyan au
+   *  milieu (une teinte qui avance régulièrement s'attardait dans les jaunes
+   *  et les verts, puis filait dans les bleus). */
+  const RAINBOW_STOPS = [
+    [0, 0], // rouge
+    [0.125, 30], // orange
+    [0.25, 55], // jaune
+    [0.375, 120], // vert
+    [0.5, 185], // cyan
+    [0.75, 228], // bleu
+    [1, 280], // violet
+  ];
+  function rainbowHueAt(t) {
+    const x = Math.min(1, Math.max(0, t));
+    for (let k = 1; k < RAINBOW_STOPS.length; k++) {
+      const [t1, h1] = RAINBOW_STOPS[k];
+      const [t0, h0] = RAINBOW_STOPS[k - 1];
+      if (x <= t1) return Math.round(h0 + ((h1 - h0) * (x - t0)) / (t1 - t0));
+    }
+    return RAINBOW_STOPS[RAINBOW_STOPS.length - 1][1];
+  }
   function rainbowHue(i, n) {
-    return n > 1 ? Math.round(RAINBOW_HUE_START + ((RAINBOW_HUE_END - RAINBOW_HUE_START) * i) / (n - 1)) : RAINBOW_HUE_START;
+    return rainbowHueAt(n > 1 ? i / (n - 1) : 0);
   }
 
   const api = {
     ORDER, FORM_UP_DELAY_MIN, clozeFreeFlags, nextClozeFree, progressiveClozeRating, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
-    legacyFormRatings, withFormRating, nextClozeKnew, clozeKnewFlags, progressCells, progressTotals, rainbowHue, RAINBOW_HUE_START, RAINBOW_HUE_END,
+    legacyFormRatings, withFormRating, nextClozeKnew, clozeKnewFlags, progressCells, progressTotals, rainbowHue, rainbowHueAt, RAINBOW_STOPS,
     QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
     QCM_AVOID_ROUNDS, qcmAvoidTexts, tickQcmAvoid, noteQcmWrong,
   };
