@@ -8048,7 +8048,8 @@ body.card-forms-all .card-sec--extra { display: block; }
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease 0.15s;
   box-shadow: 0 2px 8px rgba(30, 60, 100, 0.12);
 }
-.card-stack:has(#flip-card.is-flipped) .card-learn-link { opacity: 1; pointer-events: auto; }
+.card-stack:has(#flip-card.is-flipped) .card-learn-link,
+.card-stack:has(#flip-card.memo-revealed) .card-learn-link { opacity: 1; pointer-events: auto; } /* v365 : réponse sous la question */
 .card-stack:has(#flip-card.is-flipped) .card-learn-link:active { transform: translateX(-50%) scale(0.97); }
 body.is-qcm-review .card-learn-link { display: none; }
 .qcm-learn-link { margin: 10px auto 2px; display: flex; }

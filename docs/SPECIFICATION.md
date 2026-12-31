@@ -307,8 +307,13 @@ Une séance continue tant qu'on répond. Ordre de passage :
   - Forme (b) : la fiche ne se retourne plus. En la touchant, la réponse
     s'affiche sous la question, sur la même face ; l'élève s'évalue, puis
     l'effet se joue avant la fiche suivante.
-  - Une fiche sans termes importants s'affiche comme avant. Les formes (c),
-    (cbis) et (d) ne sont pas encore concernées.
+  - Depuis la v365 (demande du propriétaire du 31 déc. 2026), **aucune
+    fiche ne se retourne** : en question simple (b) comme en question
+    poussée (d), avec ou sans termes importants, la réponse (et son
+    encadré « À retenir aussi ») apparaît sous la question en touchant la
+    fiche, comme pour le QCM et le texte à trous ; la barre de progression
+    reste visible à côté de « Question ». L'effet de mémorisation ne se
+    joue que pour une fiche (b) qui a des termes importants.
   - Les termes importants sont écrits par Claude dans les boîtes toutes
     prêtes (pas encore modifiables dans l'appli). Dans les listes de fiches
     (page d'une boîte, Librairie), ils sont soulignés de pointillés dans la
@@ -2056,6 +2061,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v365 | 31 déc. 2026 | Révision : la fiche ne se retourne plus en question simple (b) ni en question poussée (d) ; la réponse apparaît sous la question, comme pour les autres formes, et la barre de progression reste visible. |
 | v364 | 31 déc. 2026 | Nouvelle barre de progression (§4.6) : une case par élément à mémoriser (QCM 2, question 3, texte à trous 2 par trou + 1, question poussée 3), qui recule quand l'élève régresse ; sur la fiche, à côté de « Question », à la place des pastilles « QCM », « Texte à trous », « Approfondie », cases de l'orange au violet ; barre continue du même dégradé pour les boîtes et les dossiers. Couleurs de la jauge retirées de Darwin Admin. |
 | v363 | 31 déc. 2026 | Effet de mémorisation en QCM : la bonne réponse remonte sous la question (fausses réponses repliées en douceur) aussi pour les fiches sans complément. |
 | v362 | 31 déc. 2026 | Effet de mémorisation : à la fin, le trait des termes barrés s'estompe doucement et ils redeviennent normaux (§5.7, règle 13). Contenu : termes opposés à la notion barrés (9 fiches) et contrôle automatique. |
