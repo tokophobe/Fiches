@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v361";
+  const APP_VERSION = "v362";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5588,6 +5588,9 @@
             if (pEl) pEl.classList.add("is-on");
           } else if (st.step === "restore") {
             if (answerTextEl) answerTextEl.classList.remove("memo-arun");
+            // v362 (demande du propriétaire) : les termes barrés redeviennent
+            // normaux, le trait s'estompant doucement.
+            questionEl.querySelectorAll(".memo-struck").forEach((n) => n.classList.add("memo-unstrike"));
             // Le reste de la question réapparaît progressivement, avec le
             // complément de réponse.
             questionEl.classList.remove("memo-run");

@@ -9357,13 +9357,18 @@ body:not(.profile-teacher) #library-mine-toggle { display: none !important; }
    registre ») : barré, seulement pendant sa mise en avant. */
 /* v361 : le trait se dessine de gauche à droite (dégradé dont la largeur
    passe de 0 à 100 %), une fois le terme net, et reste jusqu'à la fin. */
+/* v362 : à la fin de l'effet, le trait s'estompe (sa transparence,
+   --memo-strike-alpha, passe de 1 à 0 ; sans @property, il disparaît d'un coup). */
+@property --memo-strike-alpha { syntax: "<number>"; inherits: false; initial-value: 1; }
 .memo-key.memo-neg {
-  background: linear-gradient(#b6604a, #b6604a) no-repeat 0 58% / 0% 0.12em;
+  --memo-strike-alpha: 1;
+  background: linear-gradient(rgba(182, 96, 74, var(--memo-strike-alpha)), rgba(182, 96, 74, var(--memo-strike-alpha))) no-repeat 0 58% / 0% 0.12em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  transition: opacity 1s ease, filter 1s ease, background-size 0.5s ease-in-out;
+  transition: opacity 1s ease, filter 1s ease, background-size 0.5s ease-in-out, --memo-strike-alpha 0.9s ease;
 }
 .memo-key.memo-neg.memo-struck { background-size: 100% 0.12em; }
+.memo-key.memo-neg.memo-struck.memo-unstrike { --memo-strike-alpha: 0; }
 .qcm-choice.memo-soft,
 .memo-soft { opacity: 0.35; filter: blur(1.2px); transition: opacity 1s ease, filter 1s ease; }
 .memo-fade { transition: opacity 1.1s ease !important; opacity: 0 !important; pointer-events: none; }
