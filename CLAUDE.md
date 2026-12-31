@@ -687,6 +687,43 @@ testables ainsi.
   en deux (`r49-tle-svt-tectonique`, v4_decoupe.json) ; « plantes et climats » devient « climats du passé » ; « corps
   humain » devient « glycémie et diabète » (immunité retirée : programme de 1re). Question (d) en situation concrète dès
   l'écriture (ex. « Pourquoi la jambe se lève-t-elle quand le médecin tape sous le genou ? ») : moins d'alertes à corriger.
+  NSI de terminale relue entière (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-nsi/` n1-n7) : 7 boîtes, 88 fiches.
+  Les 11 fiches de bases de données de `bac-nsi-bdd-reseaux` (doublons du cours `r57-tle-nsi-sql`) retirées : elle devient
+  « processus, réseaux et sécurité » ; récursivité et objet dans `r57-tle-nsi-poo-recursivite`, diviser pour régner et
+  programmation dynamique dans `bac-nsi-algorithmique`, contraintes d'intégrité dans le cours de SQL. Requêtes SQL d'exercice :
+  texte à trous « Requête : [requête entière|6 fausses] ; [raison] », termes `[]`. Piège vu : relancer un lot sans
+  `COMPACT=1` après des retraits décale les fiches (une fiche perdue, réparée avec une liste au dernier indice, `FIX=1` de n5).
+  Enseignement scientifique de terminale relu entier (29 déc. 2026, `Fiches-contenu/outils/relecture/tle-es/` es1-es3) :
+  5 boîtes, 59 fiches. Les 2 boîtes « L'essentiel » (`bac-ens-scientifique-terminale`, `-vivant-modeles`) fondues dans les
+  thèmes puis retirées ; climat coupé en deux (`r49-tle-es-effet-serre-futur`), histoire du vivant coupée en deux
+  (`r49-tle-es-humain-demographie-ia`) ; datation au carbone 14 laissée à la 1re. Toute la terminale générale est relue.
+  Piège vu : une fiche ajoutée écrite `x=F(...),` (virgule finale) devient un tuple et fait planter `applique`.
+  Q36 (30 déc. 2026) : philosophie, histoire et géographie de terminale reprises (64 boîtes, ~850 alertes → 0 ;
+  `Fiches-contenu/outils/relecture/tle-q36/`). Outils : `voir.py CLÉS…` (fiches à alertes, texte à trous en [réponse|fausses]),
+  `fait.py SPEC.json LOT.json` (spec {clé: {indice: {"q2", "c": texte à crochets, "r": [[ancien, nouveau]…], "keys"}}} ; `r`
+  remplace dans le texte à trous actuel et se rejoue sans erreur), `titres.py` (`T`/`T2` : trou « titre, en année » avec 6 autres
+  œuvres). Règles vues : un mot en clair dans (c) doit figurer dans la question (d), même s'il est dans la question (a/b) ; un mot
+  d'une bonne réponse ne doit pas y figurer ; une majuscule de (d) doit exister dans les questions ou réponses de la boîte (sinon
+  « nom nouveau ») ; un titre d'œuvre en clair se retire ou devient un trou.
+  Voies technologiques de terminale relues (30 déc. 2026, `Fiches-contenu/outils/relecture/tle-techno/` t1-t6 ; `fx.py` :
+  `Fx(script).q2 / .c / .r` corrige un script de lot en place) : SI, STI2D, STL biochimie et biotechnologies, ST2S biologie et
+  système de santé (6 boîtes, 100 fiches, réponses sur une ligne, 0 alerte) : toute la terminale est relue. Boîte de santé :
+  éviter le mot « santé » dans les questions (d), il est dans presque toutes les réponses.
+  Remarques du 30 déc. 2026 → règle 20 (spéc. §5.7) : trou de plus de 45 caractères coupé en plusieurs trous, bonne
+  réponse d'un trou pas plus complète que les fausses (contrôle `trous_trop_longs` de `qualite`, catégorie « trous longs » :
+  1 893 alertes dans 341 boîtes au 30 déc., Q37), terme technique en trou, chaque fausse réponse se lit seule, accord
+  question / réponse ; règle 13 : ce sur quoi porte la question est en surbrillance. Outil : `tle-q36/fait.py` accepte aussi
+  `q`, `a`, `wrongs`, `more` ; corrections dans `Fiches-contenu/outils/relecture/remarques-30dec/`.
+  Q37 en cours (30 déc. 2026, `Fiches-contenu/outils/relecture/q37/`) : `trous.py stats [niveau]` / `voir CLÉS…` (trous
+  signalés ⚠), `fait2.py` (spec {clé: {indice: {"b": {n° de trou: "[rép|fausses] texte [rép|fausses]"}, "c", "q2", "q", "a",
+  "wrongs", "keys"}}} ; numéros de trous et texte de départ lus dans la version d'avant Q37, commit 9bfe157 de Fiches-contenu :
+  un lot se rejoue sans risque), `sh lance.sh tN` ; lots t1-t54 : toute la terminale faite (31 déc. 2026, 1 370 → 0) ; lots t55-t69 : toute la 1re (31 déc., 374 → 0 ; reste 2nde 345 et collège ; Q39 faite le 31 déc. : contrôle « la question cite ses propositions en liste » dans `qualite` (s'accepte pour les vrais exercices : comparer des nombres, choisir une orthographe ou une forme), 101 questions réécrites (`Fiches-contenu/outils/corrections/q39/`), 52 exercices acceptés, maths de 1re `r40-b7-ma-suites-algo` et `-derivees` relues (`outils/relecture/1re-maths-q39/` ; acceptation d'une question reportée à la main quand son texte change : `qualite_ok`, `unique_ok`, `rappel_ok` sont rangés par texte de question)) ; Q38 : une ligne de code entière, requête SQL ou def, peut rester un seul trou, exception dans `trous_trop_longs`).
+  Méthode : allonger les fausses réponses à la longueur de la bonne, ou couper la réponse en plusieurs trous
+  séparés par des mots en clair (qui doivent alors figurer dans la question (d)).
+  v359 : terme nié barré dans les listes de fiches (`cardRowQuestionHtml`, `.card-row-key--neg`).
+  Données qui évoluent (demande du propriétaire, 30 déc. 2026) : `tools/fiches_a_verifier.py` couvre aussi santé (ONDAM,
+  CSBM, agences), économie (SMIC, chômage, dette) et climat (GIEC, COP) ; relancer après chaque lot qui touche ces sujets
+  et le rappeler au propriétaire avant chaque rentrée.
   Boîtes de classe copiées d'anciennes boîtes « pack-… » du compte enseignant : jamais mises à jour
   (Darwin Admin ne met à jour que la Librairie) ; les remplacer par la version de la Librairie.
   Toute la géographie de 1re relue aussi (27 déc. 2026 : métropolisation,

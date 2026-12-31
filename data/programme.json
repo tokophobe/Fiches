@@ -1,5 +1,5 @@
 {
- "maj": "29/12/2026",
+ "maj": "30/12/2026",
  "niveaux": [
   {
    "id": "cp",
@@ -15611,8 +15611,8 @@
        "boites": [
         {
          "cle": "bac-nsi-structures-algos",
-         "titre": "NSI — Structures de données",
-         "fiches": 16
+         "titre": "Terminale — NSI : structures de données",
+         "fiches": 14
         }
        ],
        "sousthemes": [
@@ -15621,30 +15621,30 @@
          "boites": [
           {
            "cle": "bac-nsi-algorithmique",
-           "titre": "NSI — Algorithmique",
-           "fiches": 12
+           "titre": "Terminale — NSI : algorithmique",
+           "fiches": 9
           }
          ]
         }
        ]
       },
       {
-       "titre": "Bases de données, réseaux et systèmes",
+       "titre": "Architectures, systèmes d'exploitation et réseaux",
        "boites": [
         {
          "cle": "bac-nsi-bdd-reseaux",
-         "titre": "NSI — Bases de données, réseaux et systèmes",
-         "fiches": 24
+         "titre": "Terminale — NSI : processus, réseaux et sécurité",
+         "fiches": 14
         }
        ]
       },
       {
-       "titre": "Récursivité, paradigmes et calculabilité",
+       "titre": "Langages : calculabilité, paradigmes et mise au point",
        "boites": [
         {
          "cle": "r37-tle-nsi-langages-programmation",
-         "titre": "Terminale — NSI : récursivité, paradigmes et calculabilité",
-         "fiches": 16
+         "titre": "Terminale — NSI : calculabilité, paradigmes et mise au point",
+         "fiches": 12
         }
        ]
       },
@@ -15653,8 +15653,8 @@
        "boites": [
         {
          "cle": "r40-b8-nsi-sql-exos",
-         "titre": "Terminale spé — NSI : requêtes SQL types du bac",
-         "fiches": 16
+         "titre": "Terminale — NSI : requêtes SQL types du bac",
+         "fiches": 11
         }
        ]
       },
@@ -15663,18 +15663,18 @@
        "boites": [
         {
          "cle": "r57-tle-nsi-sql",
-         "titre": "Terminale spé NSI — Bases de données relationnelles et SQL",
-         "fiches": 16
+         "titre": "Terminale — NSI : bases de données relationnelles et SQL",
+         "fiches": 18
         }
        ]
       },
       {
-       "titre": "Récursivité, programmation objet et diviser pour régner",
+       "titre": "Récursivité et programmation objet",
        "boites": [
         {
          "cle": "r57-tle-nsi-poo-recursivite",
-         "titre": "Terminale spé NSI — Récursivité, programmation objet et diviser pour régner",
-         "fiches": 16
+         "titre": "Terminale — NSI : récursivité et programmation objet",
+         "fiches": 10
         }
        ]
       }
@@ -15890,24 +15890,34 @@
      "nom": "Enseignement scientifique",
      "chapitres": [
       {
-       "titre": "L'essentiel de Terminale",
+       "titre": "Science, climat et société",
        "boites": [
         {
-         "cle": "bac-ens-scientifique-terminale",
-         "titre": "Enseignement scientifique — Terminale : climat et énergies",
-         "fiches": 20
+         "cle": "r40-b9-es-climat",
+         "titre": "Terminale — Enseignement scientifique : atmosphère, carbone et climat observé",
+         "fiches": 10
         }
        ],
        "sousthemes": [
         {
-         "titre": "Histoire du vivant et modèles",
+         "titre": "Effet de serre, rétroactions et climat du futur",
          "boites": [
           {
-           "cle": "bac-ens-scientifique-vivant-modeles",
-           "titre": "Enseignement scientifique — Terminale : histoire du vivant et modèles",
-           "fiches": 7
+           "cle": "r49-tle-es-effet-serre-futur",
+           "titre": "Terminale — Enseignement scientifique : effet de serre, rétroactions et climat du futur",
+           "fiches": 12
           }
          ]
+        }
+       ]
+      },
+      {
+       "titre": "Le futur des énergies",
+       "boites": [
+        {
+         "cle": "r38-a9-es-energies",
+         "titre": "Terminale — Enseignement scientifique : le futur des énergies",
+         "fiches": 18
         }
        ]
       },
@@ -15916,28 +15926,20 @@
        "boites": [
         {
          "cle": "r37-tle-es-histoire-vivant",
-         "titre": "Terminale — Enseignement scientifique : une histoire du vivant",
-         "fiches": 17
+         "titre": "Terminale — Enseignement scientifique : biodiversité et évolution",
+         "fiches": 10
         }
-       ]
-      },
-      {
-       "titre": "Le futur des énergies en détail",
-       "boites": [
+       ],
+       "sousthemes": [
         {
-         "cle": "r38-a9-es-energies",
-         "titre": "Terminale — Enseignement scientifique : le futur des énergies en détail",
-         "fiches": 16
-        }
-       ]
-      },
-      {
-       "titre": "Science, climat et société en détail",
-       "boites": [
-        {
-         "cle": "r40-b9-es-climat",
-         "titre": "Terminale — Enseignement scientifique : science, climat et société en détail",
-         "fiches": 17
+         "titre": "Évolution humaine, démographie et intelligence artificielle",
+         "boites": [
+          {
+           "cle": "r49-tle-es-humain-demographie-ia",
+           "titre": "Terminale — Enseignement scientifique : évolution humaine, démographie et intelligence artificielle",
+           "fiches": 9
+          }
+         ]
         }
        ]
       }
@@ -16361,7 +16363,7 @@
         {
          "cle": "r40-b10-tstl-biochimie-metabolisme",
          "titre": "Terminale STL — Biochimie : respiration, fermentation et enzymes du métabolisme",
-         "fiches": 18
+         "fiches": 17
         }
        ]
       }

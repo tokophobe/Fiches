@@ -575,7 +575,7 @@ def qualite(keys=None):
     fausses ; et textes à trous (article qui trahit, trous collés).
     Liste à relire : une alerte n'est pas toujours une erreur."""
     d = charge()
-    stats = {"indice": 0, "détail": 0, "forme": 0, "texte à trous": 0, "formes poussées": 0, "infos hors trous": 0, "réponse hors trous": 0, "seul": 0, "plusieurs réponses": 0, "termes importants": 0}
+    stats = {"indice": 0, "détail": 0, "forme": 0, "texte à trous": 0, "formes poussées": 0, "infos hors trous": 0, "réponse hors trous": 0, "seul": 0, "plusieurs réponses": 0, "termes importants": 0, "trous longs": 0}
     for b in d["boxes"]:
         if keys and b["key"] not in keys:
             continue
@@ -635,6 +635,16 @@ def qualite(keys=None):
                 print(f"[{b['key']}#{i}] {msg} : {c['question'][:60]}")
             if c["question"] in acceptees:
                 continue  # alerte relue et acceptée (commande « accepte »)
+            # 31 déc. 2026 (Q39) : question qui cite plusieurs de ses
+            # propositions sous forme de liste (« Lequel de ces agents est
+            # mutagène : l'eau, les rayons UV… ou le glucose ? ») ; posée sans
+            # ses propositions, elle ne se suffit pas. Les vrais exercices (comparer des nombres, choisir un
+            # homophone) s'acceptent avec « accepte ».
+            props_q = [re.sub(r"<[^>]+>", " ", str(x)).split("\n")[0].strip(" .") for x in [c["answer"]] + w]
+            cites_q = [x for x in props_q if x and sans_accents(x) in sans_accents(c["question"])]
+            if len(cites_q) >= 2 and re.search(r":[^?]*\bou\b", c["question"]):
+                stats["indice"] += 1
+                print(f"[{b['key']}#{i}] la question cite ses propositions en liste : la réécrire pour qu'elle se suffise (Q39) : {c['question'][:70]}")
             principale = re.sub(r"<[^>]+>", " ", c["answer"]).split("\n")[0].strip()
             if w:
                 # Indice : un mot de la question qu'on retrouve dans la bonne
@@ -662,6 +672,10 @@ def qualite(keys=None):
                 for msg in probleme_texte_a_trous(c["cloze"]) + fausses_trompeuses(c["cloze"], boite_de_langue(b)):
                     stats["texte à trous"] += 1
                     print(f"[{b['key']}#{i}] texte à trous : {msg}")
+            if c.get("cloze"):
+                for msg in trous_trop_longs(c["cloze"]):
+                    stats["trous longs"] += 1
+                    print(f"[{b['key']}#{i}] texte à trous : {msg}")
             hors = infos_hors_trous(c, exercice_de_langue(b))
             if hors:
                 stats["infos hors trous"] += 1
@@ -671,6 +685,27 @@ def qualite(keys=None):
                 print(f"[{b['key']}#{i}] {msg} : {c['question'][:60]}")
     print("alertes :", ", ".join(f"{k} {v}" for k, v in stats.items()))
     return sum(stats.values())
+
+
+def trous_trop_longs(cloze):
+    """30 déc. 2026 (remarques du propriétaire, règle générale) : la bonne
+    réponse d'un trou ne doit pas être plus complète que ses fausses
+    réponses (elle se devinerait à sa longueur), et une réponse trop longue
+    se coupe en plusieurs trous."""
+    out = []
+    for n, t in enumerate(cloze.get("blanks", []), 1):
+        rep = str(t.get("answer", ""))
+        fausses = [str(x) for x in t.get("wrongs", [])]
+        plus_long = max((len(x) for x in fausses), default=0)
+        # 31 déc. 2026 (Q38) : une ligne de code demandée en entier (requête
+        # SQL, définition Python) reste un seul trou, comme le veut le format
+        # des exercices de NSI ; seule la comparaison des longueurs compte.
+        code = re.match(r"\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|def )", rep)
+        if len(rep) > 45 and not code:
+            out.append(f"trou {n} : réponse trop longue ({len(rep)} caractères), à couper en plusieurs trous : {rep[:50]}")
+        elif fausses and len(rep) > 1.4 * plus_long and len(rep) - plus_long > 12:
+            out.append(f"trou {n} : bonne réponse plus complète que les fausses ({len(rep)} / {plus_long} caractères) : {rep[:50]}")
+    return out
 
 
 def controles_apres_enregistrement(keys):
