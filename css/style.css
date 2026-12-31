@@ -7617,10 +7617,6 @@ body:has(#view-library.is-active[data-cycle]) {
   display: inline-block; padding: 1px 7px; border-radius: 999px; font-family: var(--font-type);
   font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; background: #c2570f; color: #fff; vertical-align: 1px;
 }
-/* v300 : pastilles « Texte à trous » et « Approfondie » (niveau 2, §4.7)
-   dans une couleur douce : fond pâle, texte vert sourd. */
-.qcm-chip.qcm-chip--level2 { background: color-mix(in srgb, #3e7c6b 14%, transparent); color: #3e7c6b; border: 1px solid color-mix(in srgb, #3e7c6b 35%, transparent); padding: 0 6px; }
-:root.is-night-mode .qcm-chip.qcm-chip--level2 { color: #8fd3bb; background: color-mix(in srgb, #8fd3bb 14%, transparent); border-color: color-mix(in srgb, #8fd3bb 35%, transparent); }
 /* Formulaire de fiche */
 .qcm-fields { margin: 2px 0 14px; }
 /* v300 : blocs facultatifs de l'écran d'une fiche, pliés par défaut ;
@@ -7648,8 +7644,6 @@ body:has(#view-library.is-active[data-cycle]) {
 .qcm-wrong-input:focus { outline: 2px solid #ef7d2d; outline-offset: 0; }
 /* Liste des fiches */
 /* Révision */
-.card-qcm-badge { margin-left: 6px; }
-.card-qcm-badge[hidden] { display: none; }
 .qcm-panel {
   /* Round 62 : dans la pile de la fiche, à la place de la fiche. */
   position: absolute; top: 0; left: 0; right: 0; z-index: 4;
@@ -9511,3 +9505,21 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 :root.is-night-mode .library-row-fresh { background: rgba(0, 0, 0, 0.3); color: #e2e8f0; }
 :root.is-night-mode .library-admin-filter button { background: transparent; color: inherit; }
 
+/* v364 (demande du propriétaire, 31 déc. 2026, spéc. §4.6) : barre de
+   progression d'une fiche à côté de « Question » — une case par élément à
+   mémoriser, neutre au départ, remplie de l'orange (1re case) au violet
+   (dernière) ; elle remplace les pastilles « QCM », « Texte à trous »,
+   « Approfondie ». */
+.card-label--with-progress { display: inline-flex; align-items: center; gap: 10px; }
+.card-progress { display: inline-flex; gap: 2px; vertical-align: middle; }
+.card-progress:empty { display: none; }
+.card-progress-cell {
+  width: 9px; height: 9px; border-radius: 2px;
+  background: color-mix(in srgb, var(--ink-soft) 22%, transparent);
+  transition: background-color 0.5s ease;
+}
+.card-progress--many .card-progress-cell { width: 6px; }
+.card-progress-cell.is-filled { background: hsl(var(--h) 78% 52%); }
+/* Barre d'une boîte ou d'un dossier : continue, même dégradé, remplie à
+   proportion des cases remplies. */
+.pers-gauge-svg .pers-gauge-empty { fill: color-mix(in srgb, var(--ink-soft) 22%, transparent); }

@@ -20,7 +20,7 @@
   // v238 : version de Darwin Admin (la même que l'appli, voir sw.js), et
   // avertissement quand une version plus récente est en ligne (le
   // navigateur garde parfois l'ancienne : Ctrl + Maj + R).
-  const ADMIN_VERSION = "v363";
+  const ADMIN_VERSION = "v364";
   // v281 : les erreurs de Darwin Admin portent aussi leur version
   // (js/error-report.js lit window.FICHES_APP_VERSION).
   window.FICHES_APP_VERSION = ADMIN_VERSION;
@@ -4632,14 +4632,8 @@
           algoErr
         )
       );
-      root.appendChild(
-        section(
-          "Jauge des boîtes (4 couleurs)",
-          "Part des fiches selon leur dernière note (jamais notée = « Je ne sais pas »).",
-          [["persGaugeColors"]],
-          M.PERS_GAUGE_ZONE_ORDER.map((k) => setRow(M.PERS_GAUGE_ZONE_LABELS[k], colorCtrl(["persGaugeColors", k])))
-        )
-      );
+      // v364 : plus de couleurs réglables pour la jauge des boîtes (barre
+      // arc-en-ciel, spéc. §4.6).
       root.appendChild(
         section(
           "Infos sous les boutons d'évaluation",

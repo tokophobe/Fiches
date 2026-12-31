@@ -194,76 +194,6 @@ function rate(card, rating) {
 const B_ONLY = { question: "Capitale de l'Italie ?", answer: "Rome" };
 const AB = { question: "Capitale de l'Espagne ?", answer: "Madrid", wrongs: ["Séville", "Barcelone", "Valence"] };
 
-test("jauge : une case par forme — (b) seul 1, (a)+(b) 2, fiche complète 4", () => {
-  assert.equal(F.gaugeNotes(B_ONLY).length, 1);
-  assert.equal(F.gaugeNotes(AB).length, 2);
-  assert.equal(F.gaugeNotes(CONFUCIUS).length, 4);
-  assert.deepEqual(F.gaugeCounts([B_ONLY, AB, CONFUCIUS]), [7, 0, 0, 0], "au début, tout est gris : 7 cases sur 7");
-});
-
-test("jauge : l'exemple du propriétaire (boîte de 3 fiches, 7 cases)", () => {
-  let ab = AB;
-  let full = CONFUCIUS;
-  const box = () => F.gaugeCounts([B_ONLY, ab, full]);
-  ab = rate(ab, GOOD); // QCM juste du premier coup : « Je sais » compte « Parfaitement »
-  assert.deepEqual(box(), [6, 0, 0, 1]);
-  assert.equal(F.currentForm(ab), "b");
-  ab = rate(ab, AGAIN); // en (b), « Je ne sais pas » : la case (a) reste verte
-  assert.deepEqual(box(), [6, 0, 0, 1]);
-  assert.equal(F.currentForm(ab), "a");
-  ab = rate(ab, AGAIN); // en (a), raté deux fois : retour au tout gris
-  assert.deepEqual(box(), [7, 0, 0, 0]);
-  full = rate(full, GOOD); // fiche complète : QCM juste du premier coup
-  full = rate(full, EASY); // (b) « Parfaitement »
-  assert.equal(F.currentForm(full), "c");
-  full = rate(full, F.clozeRating(false, true)); // (c) juste à la 2e tentative
-  assert.deepEqual(box(), [4, 1, 0, 2], "2/7 vert foncé, 1/7 « Vague idée », 4/7 gris");
-});
-
-test("jauge : en (a) et (c), « Je sais » compte « Parfaitement », pas en (b) ni en (d)", () => {
-  const notes = F.gaugeNotes({ ...CONFUCIUS, formRatings: { a: GOOD, b: GOOD, c: GOOD, d: GOOD } });
-  assert.deepEqual(notes, [EASY, GOOD, EASY, GOOD]);
-});
-
-test("jauge : boîte entièrement sue = toute vert foncé, quel que soit le type des fiches", () => {
-  const sue = [
-    { ...B_ONLY, lastRating: EASY },
-    { ...AB, form: "b", formRatings: { a: GOOD, b: EASY } },
-    { ...CONFUCIUS, form: "d", formRatings: { a: GOOD, b: EASY, c: GOOD, d: EASY } },
-  ];
-  assert.deepEqual(F.gaugeCounts(sue), [0, 0, 0, 7]);
-});
-
-test("jauge : en descendant de (d) à (c), seule la case (d) devient grise", () => {
-  let full = { ...CONFUCIUS, form: "d", formMax: "d", formRatings: { a: GOOD, b: EASY, c: GOOD, d: EASY } };
-  full = rate(full, AGAIN);
-  assert.equal(F.currentForm(full), "c");
-  assert.deepEqual(F.gaugeNotes(full), [EASY, EASY, EASY, AGAIN]);
-});
-
-test("jauge : fiches notées avant la mise à jour — une forme déjà dépassée compte comme sue", () => {
-  // Ancienne fiche QCM passée en question, dernière note « Parfaitement ».
-  assert.deepEqual(F.gaugeNotes({ ...AB, qcmMode: false, lastRating: EASY }), [EASY, EASY]);
-  // Ancienne fiche encore en QCM, dernière note « Vague idée ».
-  assert.deepEqual(F.gaugeNotes({ ...AB, lastRating: HARD }), [HARD, AGAIN]);
-  // Fiche (b) seul : sa dernière note, comme avant.
-  assert.deepEqual(F.gaugeNotes({ ...B_ONLY, lastRating: GOOD }), [GOOD]);
-  // Fiche montée de (a) à (b) en v296 : la case (a) est verte, (b) pas encore notée…
-  let v296 = { ...AB, form: "b", formMax: "b", lastRatedForm: "a", lastRating: GOOD };
-  assert.deepEqual(F.gaugeNotes(v296), [EASY, AGAIN]);
-  // … et le reste après un « Je ne sais pas » en (b).
-  v296 = rate(v296, AGAIN);
-  assert.deepEqual(F.gaugeNotes(v296), [EASY, AGAIN]);
-});
-
-test("jauge : des formes ajoutées à une fiche déjà sue partent en gris (décision du 18 nov. 2026)", () => {
-  const sue = { ...AB, form: "b", formRatings: { a: GOOD, b: EASY } };
-  const enrichie = { ...sue, q2: "Quelle est la capitale de l'Espagne, au centre du pays ?", a2: "Madrid" };
-  assert.deepEqual(F.gaugeNotes(enrichie), [EASY, EASY, AGAIN]);
-});
-
-/* ---------- Texte à trous : découpage du texte (écran de l'étape 3) ---------- */
-
 test("texte à trous : le texte est coupé autour de chaque trou « ___ »", () => {
   const parts = F.clozeSegments(CONFUCIUS.cloze.text);
   assert.equal(parts.length, CONFUCIUS.cloze.blanks.length + 1, "un morceau de plus que de trous");
@@ -295,20 +225,6 @@ test("saisie : phrase vide = pas de texte à trous ; erreurs expliquées à l'au
   assert.match(F.clozeFromBrackets("La capitale est [Paris].", [["Lyon", "Nice"]]).error, /de 3 à 6 réponses fausses pour le trou 1/);
   assert.match(F.clozeFromBrackets("La capitale est [Paris].", [["Lyon", "paris", "Nice"]]).error, /différentes/);
 });
-
-test("jauge : une forme ajoutée en dessous de la forme actuelle compte comme sue (v300)", () => {
-  // Fiche déjà en question poussée (d), notée avant l'arrivée de son texte
-  // à trous : elle n'y redescendra pas tant qu'elle est sue.
-  const enD = { ...CONFUCIUS, form: "d", formMax: "d", formRatings: { a: GOOD, b: EASY, d: EASY } };
-  assert.deepEqual(F.gaugeNotes(enD), [EASY, EASY, EASY, EASY]);
-  // Après un « Je ne sais pas » en (d), elle redescend en (c) : sa case (c)
-  // n'est plus dépassée et compte en gris tant qu'elle n'est pas réussie.
-  const redescendue = rate(enD, AGAIN);
-  assert.equal(F.currentForm(redescendue), "c");
-  assert.deepEqual(F.gaugeNotes(redescendue), [EASY, EASY, AGAIN, AGAIN]);
-});
-
-/* ---------- Texte à trous en une ligne, et saisie des réponses fausses par ligne (v301) ---------- */
 
 test("texte à trous en une ligne : phrase à crochets puis réponses fausses de chaque trou", () => {
   const two = { text: "La capitale de ___ est ___.", blanks: [{ answer: "l'Islande", wrongs: ["la Norvège", "la Suède", "la Finlande"] }, { answer: "Reykjavik", wrongs: ["Oslo", "Stockholm", "Helsinki"] }] };
@@ -417,4 +333,58 @@ test("Fiche-liste de méthode : posée seulement en texte à trous puis en quest
   assert.equal(F.afterRating({ ...card, form: "d" }, "d", 0).form, "c", "« Je ne sais pas » en (d) redescend en (c)");
   assert.equal(F.afterRating({ ...card, form: "c" }, "c", 0).form, "c", "en (c), on ne descend pas plus bas");
   assert.equal(F.currentForm({ ...card, cloze: null, q2: "", a2: "" }), "a", "sans formes poussées, la fiche reste normale");
+});
+
+/* ---------- Barre de progression (v364, spéc. §4.6) ---------- */
+const bits = (card) => F.progressCells(card).map((x) => (x ? 1 : 0)).join("");
+// Confucius : 4 trous → (a) 2 + (b) 3 + (c) 2 × 4 + 1 + (d) 3 = 17 cases.
+test("barre : une case par élément à mémoriser — QCM 2, question 3, texte à trous 2 par trou + 1, question poussée 3", () => {
+  assert.equal(F.progressCells(B_ONLY).length, 3);
+  assert.equal(F.progressCells(AB).length, 5);
+  assert.equal(F.progressCells(CONFUCIUS).length, 2 + 3 + 2 * CONFUCIUS.cloze.blanks.length + 1 + 3);
+  assert.equal(F.progressCells(CONFUCIUS).filter(Boolean).length, 0, "au départ, aucune case remplie");
+});
+test("barre : QCM — 2 erreurs 0 case, 1 erreur 1 case, juste du premier coup = passage en (b), 2 cases", () => {
+  assert.equal(bits(at(AB, "a", { formRatings: { a: AGAIN } })), "00000");
+  assert.equal(bits(at(AB, "a", { formRatings: { a: HARD } })), "10000");
+  assert.equal(bits(at(AB, "b", { formRatings: { a: GOOD } })), "11000");
+});
+test("barre : question — Vague idée 1, Je sais 2, passage à la forme suivante 3", () => {
+  assert.equal(bits(at(AB, "b", { formRatings: { b: HARD } })), "11100");
+  assert.equal(bits(at(AB, "b", { formRatings: { b: GOOD }, formStreak: 1 })), "11110");
+  // (b) seule : « Parfaitement » ou « Je sais » 2 fois de suite remplit la 3e case.
+  assert.equal(bits(at(B_ONLY, "b", { formRatings: { b: EASY } })), "111");
+  assert.equal(bits(at(B_ONLY, "b", { formRatings: { b: GOOD }, formStreak: 2 })), "111");
+  assert.equal(bits(at(B_ONLY, "b", { formRatings: { b: GOOD }, formStreak: 1 })), "110");
+});
+test("barre : texte à trous — un trou trouvé du premier coup puis « Je le savais » sans propositions, puis le passage en (d)", () => {
+  const n = CONFUCIUS.cloze.blanks.length;
+  const c = at(CONFUCIUS, "c", { clozeFree: [true, true, false, false].slice(0, n), clozeKnew: [true, false, false, false].slice(0, n) });
+  const cells = F.progressCells(c);
+  assert.deepEqual(cells.slice(0, 5), [true, true, true, true, true], "QCM et question pleins");
+  assert.deepEqual(cells.slice(5, 5 + n), [true, true, false, false].slice(0, n));
+  assert.deepEqual(cells.slice(5 + n, 5 + 2 * n), [true, false, false, false].slice(0, n));
+  assert.equal(cells[5 + 2 * n], false, "passage en (d) : pas encore");
+  assert.equal(F.progressCells(at(CONFUCIUS, "d")).slice(0, 5 + 2 * n + 1).every(Boolean), true);
+});
+test("barre : question poussée — Vague idée 1, Je sais 2, Parfaitement 3", () => {
+  const cells = (r) => F.progressCells(at(CONFUCIUS, "d", { formRatings: { d: r } })).slice(-3).map((x) => (x ? 1 : 0)).join("");
+  assert.equal(cells(HARD), "100");
+  assert.equal(cells(GOOD), "110");
+  assert.equal(cells(EASY), "111");
+});
+test("barre : elle recule — redescendue de (b) en (a), les cases de (b) se vident", () => {
+  assert.equal(bits(at(AB, "a", { formRatings: { a: GOOD, b: AGAIN } })), "10000");
+});
+test("barre d'une boîte : total des cases de ses fiches et cases remplies", () => {
+  const t = F.progressTotals([B_ONLY, at(AB, "b", { formRatings: { b: HARD } })]);
+  assert.deepEqual(t, { filled: 3, total: 8 });
+});
+test("couleurs : de l'orange (1re case) au violet (dernière), sans rouge", () => {
+  assert.equal(F.rainbowHue(0, 10), F.RAINBOW_HUE_START);
+  assert.equal(F.rainbowHue(9, 10), F.RAINBOW_HUE_END);
+  assert.ok(F.RAINBOW_HUE_START >= 25 && F.RAINBOW_HUE_END >= 260);
+});
+test("mémoire « Je le savais » : seulement pour un trou posé sans propositions et retrouvé", () => {
+  assert.deepEqual(F.nextClozeKnew([{ free: true, ok: true }, { free: false, ok: true }, { free: true, ok: false }]), [true, false, false]);
 });

@@ -267,7 +267,7 @@
   // Chaque fiche porte :
   //  - dd         : dernier délai d'interrogation appliqué
   //  - lastReviewed : date de la dernière interrogation (TE = maintenant − elle)
-  //  - lastRating : dernière note (0 à 3) — jauge 4 couleurs
+  //  - lastRating : dernière note (0 à 3)
   //  - inSprint / ddBeforeSprint / sprintNext / sprintUntil : mode sprint
   // Boutons : 0 = je ne sais pas (again), 1 = vague idée (hard),
   // 2 = je sais (good), 3 = je sais parfaitement (easy).
@@ -296,23 +296,7 @@
   const SPRINT_EVENT_DAY_DELAY_MIN = 30;
   // Nombre minimal d'autres fiches entre deux passages d'une même fiche.
   const SESSION_MIN_GAP = 10;
-  // Jauge 4 couleurs : proportion des fiches selon leur dernière note
-  // (jamais notée = 0). Dégradé du gris vers un joli vert. Les clés
-  // historiques (court/moyen/long/tresLong) sont gardées pour la synchro
-  // des réglages et correspondent aux notes 0/1/2/3.
-  const DEFAULT_PERS_GAUGE_COLORS = {
-    court: "#B8BEC6", // 0 — gris
-    moyen: "#9DB5A2", // 1 — gris-vert
-    long: "#86D69B", // 2 — vert clair
-    tresLong: "#22C55E", // 3 — vert vif
-  };
-  const PERS_GAUGE_ZONE_ORDER = ["court", "moyen", "long", "tresLong"];
-  const PERS_GAUGE_ZONE_LABELS = {
-    court: "Je ne sais pas",
-    moyen: "Vague idée",
-    long: "Je sais",
-    tresLong: "Parfait",
-  };
+  // v364 : plus de couleurs de jauge (barre arc-en-ciel, spéc. §4.6).
   // Disposition dispersée de la page d'accueil (item 3) : position (x,y en
   // pixels, coin haut-gauche du cercle) + diamètre (px) par bouton — tailles
   // différentes selon l'importance (Réviser le plus grand, Développeur le
@@ -700,13 +684,9 @@
       },
       // Round 42 : nouvel algorithme. D'anciens réglages (version < 2,
       // coefTe/coefDd/abat…) sont remplacés par les valeurs par défaut,
-      // couleurs de la jauge comprises. Tableaux clonés (jamais partagés
+      // Tableaux clonés (jamais partagés
       // avec les valeurs par défaut).
       revisionAlgo: buildRevisionAlgoSettings(parsed.revisionAlgo),
-      persGaugeColors:
-        parsed.revisionAlgo && parsed.revisionAlgo.version === REVISION_ALGO_VERSION
-          ? { ...DEFAULT_PERS_GAUGE_COLORS, ...(parsed.persGaugeColors || {}) }
-          : { ...DEFAULT_PERS_GAUGE_COLORS },
       // Item 4 : mode nuit — un jeu de couleurs parallèle et réglable pour
       // chacun des groupes ci-dessus, plus un simple drapeau on/off (dont
       // l'état effectif est en réalité piloté par le bouton en topbar, pas
@@ -1056,12 +1036,6 @@
       controls: REVIEW_LAYOUT_FIELDS.map((f) => ({ c: "n", label: f.title, p: ["reviewLayout", f.key], opts: { step: f.step || 1, min: 0, unit: f.unit } })),
     });
     out.push({ id: "reviewInfo", title: "Délais sous les boutons d'évaluation", sel: ["#review-score-info", ".stamp-sub"], controls: [{ c: "s", label: "Masquer ces délais", p: ["reviewInfo", "hideDelays"] }] });
-    out.push({
-      id: "persGauge",
-      title: "Jauge des boîtes",
-      sel: [".pers-gauge-svg"],
-      controls: PERS_GAUGE_ZONE_ORDER.map((k) => ({ c: "c", label: PERS_GAUGE_ZONE_LABELS[k], p: ["persGaugeColors", k] })),
-    });
     ["library", "other"].forEach((k) => {
       out.push({
         id: `taxTint.${k}`,
@@ -1181,7 +1155,6 @@
     DEFAULT_NIGHT_RATING_BTN_BG_COLOR,
     DEFAULT_NIGHT_TEXT_COLORS_SET,
     DEFAULT_ORG_ICON_BANK_CHOICES,
-    DEFAULT_PERS_GAUGE_COLORS,
     DEFAULT_RATING_BTN_BG_COLOR,
     DEFAULT_RATING_COLORS,
     DEFAULT_RATING_ICONS,
@@ -1200,8 +1173,6 @@
     HOME_LAYOUT_TITLES,
     ICON_LIBRARY,
     LOGO_SHADOW_FILTER,
-    PERS_GAUGE_ZONE_LABELS,
-    PERS_GAUGE_ZONE_ORDER,
     RATING_COLORS_TITLES,
     REVIEW_LAYOUT_FIELDS,
     TAX_LEVELS,

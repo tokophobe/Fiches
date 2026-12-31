@@ -633,7 +633,7 @@
             <button class="stack-card stack-card--front" id="flip-card" type="button" aria-label="Retourner la fiche">
               <div class="rule-line"></div>
               <div class="card-face card-face--question">
-                <span class="card-label">Question <span class="qcm-chip card-qcm-badge" id="card-qcm-badge" hidden>QCM</span><span class="qcm-chip qcm-chip--level2 card-qcm-badge" id="card-level-badge" hidden>Approfondie</span></span>
+                <span class="card-label card-label--with-progress">Question <span class="card-progress" id="card-progress" aria-hidden="true"></span></span>
                 <p class="card-text" id="question-text"></p>
                 <!-- v322 : effet de mémorisation, forme (b) : la réponse
                      s'affiche sous la question (la fiche ne se retourne pas). -->
@@ -652,7 +652,7 @@
                sous la fiche. -->
           <div class="qcm-panel" id="qcm-panel" hidden>
             <div class="qcm-sheet" id="qcm-sheet">
-              <span class="card-label">Question <span class="qcm-chip" id="qcm-sheet-chip">QCM</span></span>
+              <span class="card-label card-label--with-progress">Question <span class="card-progress" id="qcm-sheet-progress" aria-hidden="true"></span></span>
               <div class="qcm-sheet-rule" aria-hidden="true"></div>
               <div class="card-text qcm-question" id="qcm-question"></div>
               <div class="qcm-choices" id="qcm-choices" role="group" aria-label="Réponses"></div>

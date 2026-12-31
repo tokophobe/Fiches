@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v363";
+  const APP_VERSION = "v364";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -42,7 +42,6 @@
     DEFAULT_NIGHT_RATING_BTN_BG_COLOR,
     DEFAULT_NIGHT_TEXT_COLORS_SET,
     DEFAULT_ORG_ICON_BANK_CHOICES,
-    DEFAULT_PERS_GAUGE_COLORS,
     DEFAULT_RATING_BTN_BG_COLOR,
     DEFAULT_RATING_COLORS,
     DEFAULT_RATING_ICONS,
@@ -61,8 +60,6 @@
     HOME_LAYOUT_TITLES,
     ICON_LIBRARY,
     LOGO_SHADOW_FILTER,
-    PERS_GAUGE_ZONE_LABELS,
-    PERS_GAUGE_ZONE_ORDER,
     RATING_COLORS_TITLES,
     REVIEW_LAYOUT_FIELDS,
     REVIEW_LAYOUT_REF_HEIGHT,
@@ -2087,12 +2084,8 @@
     // Round 46 : le nom de la boîte n'est plus dans la fiche mais au-dessus
     // (à la place du sélecteur de boîtes), avec sa jauge.
     questionTextEl.innerHTML = toDisplayHtml(reviewQuestion(card));
-    // v296 : question poussée (forme d, §4.7) signalée sur la fiche.
-    const levelBadge = el("card-level-badge");
-    if (levelBadge) {
-      levelBadge.hidden = reviewForm(card) !== "d";
-      levelBadge.textContent = "Approfondie";
-    }
+    // v364 : barre de progression de la fiche (à la place des pastilles).
+    renderCardProgress(card);
     renderReviewCurrentBox(card);
     renderSubjectBarCount();
     const constructionBtn = el("construction-current-btn");
@@ -2100,6 +2093,25 @@
       constructionBtn.hidden = false;
       constructionBtn.classList.toggle("is-active-construction", !!card.underConstruction);
     }
+  }
+
+  /** v364 (spéc. §4.6) : barre de progression d'une fiche — une case par
+   *  élément à mémoriser (CardForms.progressCells), remplie de l'orange au
+   *  violet. */
+  function cardProgressHtml(card) {
+    const cells = CardForms.progressCells(card, cardLastRating(card));
+    const n = cells.length;
+    return cells
+      .map((on, i) => `<span class="card-progress-cell${on ? " is-filled" : ""}" style="--h:${CardForms.rainbowHue(i, n)}"></span>`)
+      .join("");
+  }
+  function renderCardProgress(card) {
+    ["card-progress", "qcm-sheet-progress"].forEach((id) => {
+      const node = el(id);
+      if (!node) return;
+      node.innerHTML = card ? cardProgressHtml(card) : "";
+      node.classList.toggle("card-progress--many", node.children.length > 16);
+    });
   }
 
   /** Exposé pour que sync.js puisse dénormaliser le nom de la boîte sur chaque ligne envoyée. */
@@ -4450,51 +4462,29 @@
    *  tombe dans chacun des 4 paliers réglables (gris clair/vert clair/vert/
    *  vert foncé). `pool` peut être null/vide : jauge grise pleine. */
   function buildPersGaugeSvg(pool, { width = 200, barHeight = 14, showLabels = false } = {}) {
-    const settings = loadDevSettings();
-    const colors = settings.persGaugeColors;
-    const list = pool || [];
-    // Round 42 : proportion selon la DERNIÈRE NOTE (0 à 3, jamais notée =
-    // 0) — dégradé gris -> vert vif. v297 (§4.6) : une case par forme de
-    // chaque fiche (QCM, question, texte à trous, question poussée) au
-    // lieu d'une par fiche.
-    const notes = CardForms.gaugeCounts(list, cardLastRating);
-    const counts = {};
-    PERS_GAUGE_ZONE_ORDER.forEach((key, i) => {
-      counts[key] = notes[i];
-    });
-    const total = notes.reduce((a, b) => a + b, 0);
+    // v364 (spéc. §4.6) : barre continue, dégradé de l'orange au violet,
+    // remplie à proportion des cases remplies des fiches (CardForms.progressTotals).
+    const prog = CardForms.progressTotals(pool || [], cardLastRating);
+    const ratio = prog.total > 0 ? prog.filled / prog.total : 0;
     const barY = 2;
     const height = barY * 2 + barHeight + (showLabels ? 14 : 0);
-    // Round 22, item 1 : les extrémités de la barre (gauche ET droite)
-    // doivent être arrondies, comme sur l'image de référence — les
-    // segments individuels restent carrés entre eux (jointures nettes),
-    // seuls les deux bouts de la barre entière sont ronds. Un simple
-    // `rx` sur chaque `<rect>` de segment ne suffit pas (seul le
-    // segment tout à droite se retrouverait arrondi, et seulement
-    // partiellement puisqu'un rect avec `rx` est arrondi des DEUX
-    // côtés) : la barre entière est donc dessinée dans un groupe
-    // découpé (`clip-path`) par un rectangle à coins arrondis de la
-    // largeur totale, qui masque proprement les coins carrés des
-    // rectangles de segments qui dépassent de cette forme.
-    const clipId = `pers-gauge-clip-${Math.random().toString(36).slice(2, 9)}`;
+    // Round 22 : extrémités arrondies — la barre est découpée (clip-path)
+    // par un rectangle à coins arrondis de toute la largeur.
+    const uid = Math.random().toString(36).slice(2, 9);
+    const clipId = `pers-gauge-clip-${uid}`;
+    const gradId = `pers-gauge-grad-${uid}`;
+    const stops = [0, 0.2, 0.4, 0.6, 0.8, 1]
+      .map((t) => `<stop offset="${t * 100}%" stop-color="hsl(${Math.round(CardForms.RAINBOW_HUE_START + (CardForms.RAINBOW_HUE_END - CardForms.RAINBOW_HUE_START) * t)} 78% 52%)" />`)
+      .join("");
     let svg = `<svg class="pers-gauge-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">`;
-    svg += `<defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${width}" height="${barHeight}" rx="${barHeight / 2}" /></clipPath></defs>`;
+    svg += `<defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${width}" height="${barHeight}" rx="${barHeight / 2}" /></clipPath>`;
+    svg += `<linearGradient id="${gradId}" x1="0" y1="0" x2="${width}" y2="0" gradientUnits="userSpaceOnUse">${stops}</linearGradient></defs>`;
     svg += `<g clip-path="url(#${clipId})">`;
-    svg += `<rect x="0" y="${barY}" width="${width}" height="${barHeight}" fill="${colors.court}" />`;
-    if (total > 0) {
-      let x = 0;
-      for (const key of PERS_GAUGE_ZONE_ORDER) {
-        const w = (counts[key] / total) * width;
-        if (w > 0) {
-          svg += `<rect x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="${barHeight}" fill="${colors[key]}" />`;
-        }
-        x += w;
-      }
-    }
+    svg += `<rect class="pers-gauge-empty" x="0" y="${barY}" width="${width}" height="${barHeight}" />`;
+    if (ratio > 0) svg += `<rect x="0" y="${barY}" width="${(ratio * width).toFixed(1)}" height="${barHeight}" fill="url(#${gradId})" />`;
     svg += `</g>`;
     if (showLabels) {
-      const pct = (key) => (total > 0 ? Math.round((counts[key] / total) * 100) : 0);
-      svg += `<text x="0" y="${barY + barHeight + 12}" font-size="9" font-family="sans-serif" fill="var(--ink-soft, #64748b)">${PERS_GAUGE_ZONE_ORDER.map((k) => `${PERS_GAUGE_ZONE_LABELS[k]} ${pct(k)}%`).join(" · ")}</text>`;
+      svg += `<text x="0" y="${barY + barHeight + 12}" font-size="9" font-family="sans-serif" fill="var(--ink-soft, #64748b)">${prog.filled} case${prog.filled > 1 ? "s" : ""} sur ${prog.total} (${Math.round(ratio * 100)} %)</text>`;
     }
     svg += `</svg>`;
     return svg;
@@ -5314,20 +5304,14 @@
     renderCardLearnLink(card);
     updateReviewRemarkBtn(card); // v305 : remarque pour Claude (administrateur)
     const panel = el("qcm-panel");
-    const badge = el("card-qcm-badge");
     const hint = document.querySelector("#flip-card .tap-hint");
     if (qcmState && qcmState.timer) clearTimeout(qcmState.timer);
     const cloze = isClozeCard(card);
     const qcm = isQcmCard(card);
     // v298 : le texte à trous se fait dans la même fiche que le QCM.
     document.body.classList.toggle("is-qcm-review", qcm || cloze);
-    if (badge) badge.hidden = !qcm;
     if (hint) hint.textContent = qcm || cloze ? "Choisis la bonne réponse ci-dessous" : "Touche la fiche pour voir la réponse";
-    const chip = el("qcm-sheet-chip");
-    if (chip) {
-      chip.textContent = cloze ? "Texte à trous" : "QCM";
-      chip.classList.toggle("qcm-chip--level2", cloze); // couleur douce (v300)
-    }
+    renderCardProgress(card);
     if (cloze) {
       answerSeenCardId = null;
       setRatingInvite(false, true);
@@ -5928,6 +5912,9 @@
     const results = st.blanks.map((x) => (x.free ? { free: true, ok: !!x.known, right: !!x.known } : { free: false, ok: x.firstOk === true, right: !!x.locked }));
     const idx = CardForms.progressiveClozeRating(results);
     currentCard.clozeFree = CardForms.nextClozeFree(results);
+    // v364 : « Je le savais » d'un trou sans propositions (barre de progression).
+    currentCard.clozeKnew = CardForms.nextClozeKnew(results);
+    renderCardProgress(currentCard);
     persist(currentCard);
     const rating = REVISION_ALGO_RATING_ORDER[idx];
     const missed = results.some((r) => r.free && !r.ok);
@@ -6137,6 +6124,8 @@
       reviewCount: (currentCard.reviewCount || 0) + 1,
     });
     trackCardInterval(updated, updated.interval);
+    // v364 : les cases gagnées se remplissent sur la fiche avant qu'elle parte.
+    renderCardProgress(updated);
     await persist(updated);
 
     const idx = cards.findIndex((c) => c.id === updated.id);
@@ -11473,11 +11462,9 @@
       // le tri à égalité de date devient la proportion (%) de fiches déjà
       // en persistance moyen/long/très long terme (donc pas "court terme").
       const list = pool || [];
-      // Round 42 : part des notes 2 ou 3 ; v297 : comptées par forme, comme
-      // la jauge (§4.6).
-      const notes = CardForms.gaugeCounts(list, cardLastRating);
-      const slots = notes.reduce((a, b) => a + b, 0);
-      const score = slots > 0 ? Math.round(((notes[2] + notes[3]) / slots) * 100) : 0;
+      // v364 : part des cases remplies de la barre de progression (§4.6).
+      const prog = CardForms.progressTotals(list, cardLastRating);
+      const score = prog.total > 0 ? Math.round((prog.filled / prog.total) * 100) : 0;
       return {
         linkId,
         type,
