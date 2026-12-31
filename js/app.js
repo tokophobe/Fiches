@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v364";
+  const APP_VERSION = "v365";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -4978,14 +4978,18 @@
     }
     // v322 : forme (b) avec termes importants — la réponse apparaît sous la
     // question, sur la même face (l'effet de mémorisation suit l'évaluation).
-    if (!isFlipped && isMemoNormalCard(currentCard)) {
+    // v365 (demande du propriétaire) : pour toutes les questions (b) et (d),
+    // comme pour le QCM et le texte à trous ; la barre de progression reste
+    // visible avec la réponse.
+    if (!isFlipped && isInlineAnswerCard(currentCard)) {
       if (memoRevealCardId !== currentCard.id) {
         const ma = el("memo-answer-text");
         if (ma) {
           // Réponse et complément séparés : le complément ne revient qu'à
           // la fin de l'effet.
-          const parts = qcmAnswerParts(currentCard);
-          const extra = [parts.rest ? toDisplayHtml(parts.rest) : "", currentCard.more && stripHtml(currentCard.more).trim() ? toDisplayHtml(currentCard.more) : ""].filter(Boolean).join("<br>");
+          const parts = reviewForm(currentCard) === "d" ? { main: currentCard.a2 || "", rest: "" } : qcmAnswerParts(currentCard);
+          const more = reviewForm(currentCard) === "d" ? "" : currentCard.more;
+          const extra = [parts.rest ? toDisplayHtml(parts.rest) : "", more && stripHtml(more).trim() ? toDisplayHtml(more) : ""].filter(Boolean).join("<br>");
           ma.innerHTML = `<span class="memo-answer-inner">${toDisplayHtml(parts.main)}</span>` + (extra ? `<span class="card-more memo-answer-more">${extra}</span>` : "");
           ma.hidden = false;
         }
@@ -5665,6 +5669,11 @@
   let memoRevealCardId = null;
   function isMemoNormalCard(card) {
     return !!card && reviewForm(card) === "b" && memoKeysFor(card).length > 0;
+  }
+  /** v365 : questions (b) et (d) — la réponse s'affiche sous la question,
+   *  la fiche ne se retourne plus. */
+  function isInlineAnswerCard(card) {
+    return !!card && ["b", "d"].includes(reviewForm(card));
   }
   /** Forme (a) : effet après la réponse, puis la fiche suivante (ou
    *  « Continuer » s'il y a un complément à lire). */
