@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v362";
+  const APP_VERSION = "v363";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5565,7 +5565,9 @@
             // réponse et le complément remontent vers la question avant la
             // mise en avant des termes (sur téléphone, une fiche haute cachait
             // sinon le bas de la fiche pendant tout l'effet).
-            if (keepAtEnd && collapseFaded) {
+            // v363 (demande du propriétaire) : aussi sans complément — la bonne
+            // réponse remonte toujours sous la question.
+            if (collapseFaded) {
               if (outEl) outEl.style.minHeight = `${outEl.offsetHeight}px`;
               others.forEach((n) => collapseSmoothly(n));
             } else others.forEach((n) => n.classList.add("memo-fade"));
