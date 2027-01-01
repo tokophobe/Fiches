@@ -9524,3 +9524,30 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
   border-color: var(--library-cycle-color, var(--blue));
   box-shadow: inset 0 0 0 1px var(--library-cycle-color, var(--blue));
 }
+
+/* v374 : flèches ‹ › aux bords de la ligne de classement, sur ordinateur
+   (souris) seulement, du côté où il reste des listes à voir. */
+.tax-row-wrap { position: relative; }
+.tax-row-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, #d8dce3);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 0 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  z-index: 2;
+}
+.tax-row-arrow--left { left: -8px; }
+.tax-row-arrow--right { right: -8px; }
+@media (hover: hover) and (pointer: fine) {
+  .tax-row-arrow:not([hidden]) { display: flex; align-items: center; justify-content: center; }
+}
