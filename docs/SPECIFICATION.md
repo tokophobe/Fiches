@@ -421,6 +421,15 @@ complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
   (environ 1,5 seconde), puis la fiche suivante arrive.
   Pendant ce temps, les boutons de note sont inactifs. À la fin de l'effet
   de mémorisation, la fiche ne s'efface plus, pour qu'on voie ces cases.
+  v376 (remarques du propriétaire) : chaque case qui s'allume joue une
+  petite note, de plus en plus aiguë d'une case à l'autre ; une case qui
+  s'éteint joue une note qui descend.
+- **Score du jour** (v376) : dans le bandeau du haut, à côté du bouton
+  Accueil, un compteur part de 0 chaque jour. Chaque case allumée après une
+  réponse ajoute 1 point : un « +1 », « +2 »… part de la barre de la fiche
+  et rejoint le compteur, qui grossit un instant. Une case éteinte n'enlève
+  rien. Le score est gardé sur l'appareil, pour ce compte (pas dans le
+  compte enseignant).
 - **Boîtes et dossiers** : la barre réunit toutes les cases de leurs
   fiches. Trop nombreuses pour être dessinées une à une (plus de 200 dans
   une boîte), elles forment une **barre continue** (décision du 31 déc.
@@ -667,12 +676,9 @@ forme, de l'orange au violet (§4.6). Elle remplace la jauge à 4 couleurs
    boîte, la liste « Fiches » et la Librairie, chaque fiche est dans son
    propre bloc ; à l'intérieur, une section par forme, séparées par un
    trait fin et titrées (« Question », « QCM — réponses fausses »,
-   « Texte à trous », « Question poussée »). **Par défaut, seule la forme
-   la plus poussée est affichée** (la question poussée, sinon la
-   question) ; un **bouton filtre** (picto de calques, en haut à droite à
-   côté du drapeau des fiches signalées) affiche toutes les formes. Ce
-   choix est retenu sur l'appareil ; le bouton n'apparaît que si une des
-   fiches a plusieurs formes.
+   « Texte à trous », « Question poussée »). Depuis la v376 (remarque du
+   propriétaire), **chaque fiche est toujours affichée en entier**, toutes
+   ses formes ; le bouton filtre « toutes les formes » est retiré.
    **Saisie (v299 ; v300 : les blocs facultatifs — complément, réponses
    fausses, texte à trous, question poussée — sont pliés, et se déplient
    avec leur chevron ⌄ ; ceux d'une fiche modifiée qui sont remplis
@@ -1547,7 +1553,11 @@ tout de suite, la liste à jour suit.
   (v280) et sur le bouton « Messagerie » de la page de la classe.
 - **Messages de darwin** (v279) : rangés avec les signalements ; voir
   §7.2.
-- **Signalements** : on signale une fiche erronée (drapeau), ou depuis
+- **Commentaires** (appelés « signalements » jusqu'à la v376, remarque du
+  propriétaire du 1er janv. 2027 : « Faire un commentaire sur cette fiche /
+  boîte », pages « Commentaires », « Commentaires reçus », « Commentaires
+  envoyés » ; le drapeau qu'on met sur ses propres fiches devient « Marquer
+  cette fiche à corriger ») : on signale une fiche erronée (drapeau), ou depuis
   la v287 **toute la boîte** (bouton « Signaler cette boîte » en bas de
   la page d'une boîte de classe ou prise dans la Librairie).
   - Boîte partagée avec une **classe** → le signalement va à
@@ -2106,6 +2116,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v376 | 1er janv. 2027 | Remarques du propriétaire. Listes de fiches : plus de bouton « toutes les formes », chaque fiche toujours affichée en entier. « Signaler » devient « Faire un commentaire » (pages « Commentaires », « Commentaires reçus / envoyés ») ; le drapeau de ses propres fiches devient « Marquer cette fiche à corriger ». Barre de progression : une note par case qui s'allume ou s'éteint ; score du jour dans le bandeau, avec des « +N » qui rejoignent le compteur. Contenu : verbes irréguliers (3 boîtes), la question ne donne que le verbe en français. |
 | v375 | 1er janv. 2027 | Effet de mémorisation plus rapide après une bonne réponse (« Je savais », « Parfaitement », QCM juste du premier coup) ; rythme inchangé après une erreur. |
 | v374 | 1er janv. 2027 | Classement sur ordinateur (remarque du propriétaire) : plus de glisser à la souris (un clic sur une liste faisait suivre la ligne à la souris) ; deux flèches ‹ › aux bords de la ligne, du côté où il reste des listes à voir. |
 | v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. QCM : les fausses réponses s'affichent comme la bonne, 1re ligne seulement (avant, elles s'affichaient en entier et la bonne réponse, plus courte, se repérait sur 441 fiches) ; le « : » final de la 1re ligne ne s'affiche plus. Contenu : 15 remarques (philosophie de terminale, CP, verbes irréguliers), nouvelles règles d'écriture (§5.7 règle 13), Q40. |

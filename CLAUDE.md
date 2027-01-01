@@ -155,7 +155,9 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `clozeFree` et `clozeKnew`) ; `renderCardProgress` à côté de « Question »
   (`#card-progress`, `#qcm-sheet-progress`, couleurs `CardForms.rainbowHue`) ;
   `CardForms.progressTotals` sert à `buildPersGaugeSvg` (barre continue) et
-  au tri des échéances. Listes de fiches (v302) : `cardSectionsHtml` (une section
+  au tri des échéances. v376 : sons des cases (`cell-on-0`…`cell-on-7`,
+  `cell-off`, `score` dans `js/sounds.js`) ; score du jour (`js/daily-score.js`,
+  testé ; `flyDailyScore`, `#daily-score`, clé `fiches_daily_score` par compte). Listes de fiches (v302) : `cardSectionsHtml` (une section
   par forme, la plus poussée seule par défaut ; bouton filtre
   `.card-forms-filter-btn`, classe `card-forms-all` sur `<body>`, choix
   gardé dans `fiches_card_forms_all`) ; `dmCardFields` (appli) et

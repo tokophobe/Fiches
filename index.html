@@ -180,6 +180,9 @@
       <button type="button" class="btn btn--ghost home-btn" id="home-btn" title="Retour à l'accueil" aria-label="Retour à l'accueil" hidden>
         <svg class="tab-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       </button>
+      <!-- v376 : score du jour (cases de la barre de progression allumées
+           aujourd'hui ; repart de 0 chaque jour). -->
+      <span class="daily-score" id="daily-score" title="Score du jour : cases gagnées aujourd'hui" aria-label="Score du jour">0</span>
     </div>
     <div class="header-right">
       <!-- Round 14 : petit logo "darwin" dans le bandeau du haut, entre le
@@ -338,9 +341,9 @@
     <button class="tab" role="tab" aria-selected="false" data-view="review-hub" hidden>Réviser</button>
     <button class="tab" role="tab" aria-selected="false" data-view="revision-program" hidden>Révisions prioritaires</button>
     <button class="tab" role="tab" aria-selected="false" data-view="revision-reinforce" hidden>Renforcer mes connaissances</button>
-    <button class="tab" role="tab" aria-selected="false" data-view="reports-hub" hidden>Signalements</button>
-    <button class="tab" role="tab" aria-selected="false" data-view="reports" hidden>Signalements reçus</button>
-    <button class="tab" role="tab" aria-selected="false" data-view="reports-sent" hidden>Signalements émis</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="reports-hub" hidden>Commentaires</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="reports" hidden>Commentaires reçus</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="reports-sent" hidden>Commentaires envoyés</button>
     <button class="tab" role="tab" aria-selected="false" data-view="darwin-messages" hidden>Messages de darwin</button>
     <button class="tab" role="tab" aria-selected="false" data-view="classes" hidden>Classes</button>
     <button class="tab" role="tab" aria-selected="false" data-view="classes-join" hidden>Rejoindre une classe</button>
@@ -410,9 +413,9 @@
              l'utilisateur a fait ou reçu au moins un signalement. Pastille :
              signalements reçus pas encore traités + réponses / traitements
              de ses signalements pas encore vus. -->
-        <button type="button" class="home-circle home-circle--icon-only" data-key="reports" title="Signalements" data-go="reports-hub" id="home-reports-circle" hidden>
+        <button type="button" class="home-circle home-circle--icon-only" data-key="reports" title="Commentaires" data-go="reports-hub" id="home-reports-circle" hidden>
           <svg class="home-circle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V3"/><path d="M4 4h14l-2 4 2 4H4"/></svg>
-          <span>Signalements</span>
+          <span>Commentaires</span>
           <span class="home-circle-badge" id="home-reports-badge" hidden>0</span>
         </button>
         <!-- v247 : « Mes classes » remplace « École » (page supprimée) et
@@ -670,9 +673,9 @@
           <button class="card-icon-btn card-undo-btn" id="undo-rating-btn" type="button" hidden title="Revenir à la fiche précédente (annule la dernière évaluation)" aria-label="Annuler la dernière évaluation">◀️</button>
           <!-- Boutons secondaires repliés par défaut (item 1c) : un simple
                bouton "révéler" à la place, qui les fait apparaître. -->
-          <button class="card-icon-btn card-reveal-btn" id="reveal-secondary-icons-btn" type="button" title="Afficher les actions supplémentaires" aria-label="Afficher les actions supplémentaires (signaler, éditer)"></button>
+          <button class="card-icon-btn card-reveal-btn" id="reveal-secondary-icons-btn" type="button" title="Afficher les actions supplémentaires" aria-label="Afficher les actions supplémentaires (commenter, modifier)"></button>
           <div id="secondary-icons-wrap" hidden>
-                        <button class="card-icon-btn card-construction-btn" id="construction-current-btn" type="button" hidden title="Signaler cette fiche" aria-label="Signaler cette fiche">🚩</button>
+                        <button class="card-icon-btn card-construction-btn" id="construction-current-btn" type="button" hidden title="Faire un commentaire sur cette fiche" aria-label="Faire un commentaire sur cette fiche">🚩</button>
             <button class="card-icon-btn card-edit-btn" id="edit-current-btn" type="button" hidden title="Modifier cette fiche" aria-label="Modifier cette fiche">✎</button>
           </div>
         </div>
@@ -889,12 +892,11 @@
 
       <div class="card-list-header">
         <h2 class="section-title card-list-title">Fiches (<span id="total-count">0</span>)</h2>
-        <button type="button" class="construction-filter-btn" id="construction-filter-btn" title="N'afficher que les fiches signalées">
+        <button type="button" class="construction-filter-btn" id="construction-filter-btn" title="N'afficher que les fiches marquées à corriger">
           <span id="construction-filter-icon">🚩</span>
           <span class="construction-filter-badge" id="construction-filter-badge" hidden>0</span>
         </button>
         <!-- v302 : toutes les formes de chaque fiche (sinon la plus poussée). -->
-        <button type="button" class="construction-filter-btn card-forms-filter-btn" id="cards-forms-filter" title="Afficher toutes les formes de chaque fiche (QCM, question, texte à trous, question poussée)" aria-pressed="false" hidden><svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg></button>
       </div>
       <ul class="card-list" id="card-list"></ul>
     </section>
@@ -1484,7 +1486,7 @@
          classe ou d'une collection de la Librairie). -->
     <section id="view-report-card" class="view">
       <form class="card-form" id="report-card-form">
-        <h3 class="settings-block-title" id="report-card-title">Signaler une fiche à son auteur</h3>
+        <h3 class="settings-block-title" id="report-card-title">Faire un commentaire sur cette fiche</h3>
         <p class="field-hint" id="report-card-meta"></p>
         <div class="report-card-preview" id="report-card-preview"></div>
         <label class="field">
@@ -1504,12 +1506,12 @@
       <div class="classes-role-circles" id="reports-hub-circles">
         <button type="button" class="classes-role-circle" id="reports-hub-sent-btn">
           <span class="classes-role-circle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>
-          <span>Signalements émis</span>
+          <span>Commentaires envoyés</span>
           <span class="home-circle-badge" id="reports-hub-sent-badge" hidden>0</span>
         </button>
         <button type="button" class="classes-role-circle" id="reports-hub-received-btn">
           <span class="classes-role-circle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><path d="M4 22V3"/><path d="M4 4h14l-2 4 2 4H4"/></svg></span>
-          <span>Signalements reçus</span>
+          <span>Commentaires reçus</span>
           <span class="home-circle-badge" id="reports-hub-received-badge" hidden>0</span>
         </button>
         <!-- v279 (publication avec relecture, étape D) : échanges avec darwin
@@ -1523,9 +1525,9 @@
     </section>
 
     <section id="view-reports" class="view" aria-labelledby="tab-reports">
-      <h2 class="section-title">Signalements reçus</h2>
+      <h2 class="section-title">Commentaires reçus</h2>
       <ul class="subject-list" id="reports-list"></ul>
-      <p class="field-hint" id="reports-empty" hidden>Aucun signalement reçu.</p>
+      <p class="field-hint" id="reports-empty" hidden>Aucun commentaire reçu.</p>
     </section>
 
     <!-- v279 : Messages de darwin (docs/SPECIFICATION.md §7.2). -->
@@ -1535,7 +1537,7 @@
     </section>
     <section id="view-reports-sent" class="view" aria-labelledby="tab-reports-sent">
       <ul class="subject-list" id="reports-sent-list"></ul>
-      <p class="field-hint" id="reports-sent-empty" hidden>Tu n'as encore signalé aucune fiche.</p>
+      <p class="field-hint" id="reports-sent-empty" hidden>Tu n'as encore fait aucun commentaire.</p>
     </section>
 
     <!-- Round 34 : page d'une boîte (v254 : ouverte depuis l'organisation). -->
@@ -2043,7 +2045,6 @@
            de page « Voir les fiches »). -->
       <div class="library-cards-head">
         <p class="cards-count-title library-detail-cards-title" id="library-cards-count"></p>
-        <button type="button" class="construction-filter-btn card-forms-filter-btn" id="library-forms-filter" title="Afficher toutes les formes de chaque fiche (QCM, question, texte à trous, question poussée)" aria-pressed="false" hidden><svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg></button>
       </div>
       <p class="field-hint library-cards-note" id="library-cards-note" hidden></p>
       <ul class="library-cards-list" id="library-cards-list"></ul>
@@ -2196,6 +2197,7 @@
 <script src="js/profile-rules.js"></script>
 <script src="js/library-rules.js"></script>
 <script src="js/card-forms.js"></script>
+<script src="js/daily-score.js"></script>
 <script src="js/org-tree.js"></script>
 <script src="js/publication-rules.js"></script>
 <script src="js/db.js"></script>
