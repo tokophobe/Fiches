@@ -5336,7 +5336,15 @@
     }
     if (!raw || !raw.includes("\n")) return { main: original, rest: "" };
     const lines = raw.split("\n");
-    return { main: lines[0], rest: lines.slice(1).join("\n").trim() };
+    // v373 (remarque du propriétaire) : la 1re ligne s'affiche seule, sans
+    // le « : » qui annonçait la suite (« Une couleur chaude : »).
+    return { main: lines[0].replace(/\s*:\s*$/, ""), rest: lines.slice(1).join("\n").trim() };
+  }
+  /** v373 : une fausse réponse du QCM s'affiche comme la bonne — sa 1re
+   *  ligne seulement, sans « : » final (avant, elle s'affichait en entier
+   *  et la bonne réponse, plus courte, se repérait). */
+  function qcmWrongText(w) {
+    return qcmAnswerParts({ answer: w }).main;
   }
   /** v237 : liens de la fiche affichée (sous la fiche une fois retournée,
    *  ou dans la fiche QCM une fois la bonne réponse trouvée). */
@@ -5386,7 +5394,7 @@
     // QCM de cette fiche (s'il en reste assez d'autres).
     const items = shuffledCopy(
       [{ html: toDisplayHtml(qcmAnswerParts(card).main), ok: true }].concat(
-        CardForms.pickQcmWrongs(card.wrongs, null, CardForms.qcmAvoidTexts(card.qcmAvoid)).map((w) => ({ html: escapeHtml(w), w, ok: false }))
+        CardForms.pickQcmWrongs(card.wrongs, null, CardForms.qcmAvoidTexts(card.qcmAvoid)).map((w) => ({ html: escapeHtml(qcmWrongText(w)), w, ok: false }))
       )
     );
     if (Array.isArray(card.qcmAvoid) && card.qcmAvoid.length) {

@@ -1303,6 +1303,23 @@ les boîtes toutes prêtes de darwin, et celles que Claude rédige.
      30 déc. 2026) : « Combien d'**habitants** ? », « Que reproduit un
      **algorithme** d'apprentissage ? » ; deux notions d'égale importance
      le sont toutes les deux (« l'**humain** et le **chimpanzé** »).
+     Remarques du 31 déc. 2026 (« à généraliser ») : le **thème de la
+     question** est toujours en surbrillance (« la **vérité** », « l'**homme**
+     est la mesure… »), ainsi que les mots qui lui donnent son sens (« qu'est-ce
+     qui **manque** à l'opinion », « quand une **idée** est-elle **vraie** »),
+     sauf s'ils sont déjà dans la réponse. Un terme mis en **opposition** est
+     barré (« distingue le mensonge de l'**erreur** »).
+   - **Tout ce qui est utile à apprendre va en trou** (remarque du 31 déc.
+     2026, « à généraliser ») : auteur, œuvre, doctrine (« Dans [les
+     Méditations], [Descartes] imagine [le malin génie] : un être
+     tout-puissant et trompeur… »), à condition qu'il reste assez de mots en
+     clair pour retrouver les réponses. **En philosophie, pas de date à
+     apprendre** (remarque du 31 déc. 2026).
+   - **Exercice de langue sans propositions** (remarque du 1er janv. 2027) :
+     un trou posé sans propositions porte le mot en français entre
+     parenthèses comme indication (« She ___ (choisir) the blue dress ») ; une
+     réponse de langue n'est pas traduite entre parenthèses dans le QCM (elle
+     se devinait : « Yellow (jaune) »).
    - **Pas de classe dans les questions** (remarque du 28 déc. 2026) : jamais
      « Terminale : » ni « en terminale » dans une question : la réponse ne
      dépend pas de la classe, et une notion d'une autre classe va dans la
@@ -1997,6 +2014,8 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 **Q38 — Une ligne de code peut-elle rester un seul trou ?** Dans les exercices de NSI, la réponse attendue est une requête SQL entière ou une définition Python (« SELECT nom, prenom FROM eleve WHERE classe = 'TG2'; »). Elle dépasse souvent 45 caractères, mais la couper en morceaux casse le format des exercices décidé le 29 déc. 2026 et laisse les mots du langage en clair. Choix fait le 31 déc. 2026, en attendant ta réponse : une ligne de code demandée en entier reste un seul trou ; on vérifie toujours que la bonne réponse n'est pas plus longue que les fausses. Es-tu d'accord ?
 > Réponse : oui (31 déc. 2026).
 
+**Q40 — Généraliser les remarques de philosophie du 31 déc. 2026 ?** Tu as demandé de généraliser deux principes : le thème de la question toujours en surbrillance, et tout ce qui est utile à apprendre (auteur, œuvre) mis en trou. Ils sont appliqués aux deux boîtes sur la vérité et notés dans les règles d'écriture (§5.7, règle 13). Les appliquer à toute la Librairie veut dire relire environ 4 200 fiches qui ont des termes en surbrillance et leurs textes à trous. Proposition : les appliquer matière par matière, en commençant par toute la philosophie de terminale (environ 40 boîtes), puis les autres matières de terminale, dans le même passage que la reprise Q37. À décider.
+
 **Q39 — Deux défauts anciens repérés pendant Q37 : les reprendre ?** (1) 111 questions citent encore leurs propositions (« Lequel de ces agents est mutagène : l'eau, les rayons UV, le glucose ou la lumière visible ? »), surtout en 3e (47), en 5e (19) et en 1re (18, SVT surtout), alors que la règle 9 l'interdit ; le contrôle automatique ne les voit pas quand les propositions sont longues. (2) Deux boîtes de maths de 1re (« suites et algorithmes », « dérivées ») n'ont jamais été relues au format actuel : presque toutes leurs réponses tiennent sur plusieurs lignes. Proposition : réécrire les 111 questions (et renforcer le contrôle), et relire les deux boîtes de maths au format validé pour la terminale. À décider.
 > Réponse : oui (31 déc. 2026). Fait le jour même : le contrôle repère maintenant toute question qui cite plusieurs de ses propositions en liste (167 trouvées). 101 questions de connaissance réécrites pour se suffire, avec un indice précis pour n'attendre qu'une réponse (« Quel rayonnement du Soleil est un agent mutagène pour la peau ? ») ; une question « vrai ou faux » de CP réécrite ; 52 vrais exercices acceptés, la liste faisant l'exercice (comparer des nombres ou des fractions, choisir une orthographe, un son, une forme correcte). Les deux boîtes de maths de 1re (33 fiches) sont au format de la terminale : réponse sur une ligne, détail dans le complément, 6 fausses réponses.
 
@@ -2081,7 +2100,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
-| v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. |
+| v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. QCM : les fausses réponses s'affichent comme la bonne, 1re ligne seulement (avant, elles s'affichaient en entier et la bonne réponse, plus courte, se repérait sur 441 fiches) ; le « : » final de la 1re ligne ne s'affiche plus. Contenu : 15 remarques (philosophie de terminale, CP, verbes irréguliers), nouvelles règles d'écriture (§5.7 règle 13), Q40. |
 | v372 | 1er janv. 2027 | Barre de progression des fiches : les cases remplies sont toujours toutes à gauche, les vides à droite (plus de case éteinte au milieu). |
 | v371 | 1er janv. 2027 | Barre de progression des boîtes et dossiers : couleur unie qui passe du rouge au violet à mesure qu'elle avance (même palette que les cases des fiches, inchangées). |
 | v370 | 31 déc. 2026 | Correction (remarque du propriétaire) : en question simple avec effet de mémorisation, l'étiquette « Question » et sa barre de progression, estompées pendant l'effet, reviennent à la fin (même sans complément), pour qu'on voie l'animation des cases. |
