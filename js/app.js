@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v370";
+  const APP_VERSION = "v371";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -4512,24 +4512,22 @@
    *  tombe dans chacun des 4 paliers réglables (gris clair/vert clair/vert/
    *  vert foncé). `pool` peut être null/vide : jauge grise pleine. */
   function buildPersGaugeSvg(pool, { width = 200, barHeight = 14, showLabels = false } = {}) {
-    // v364 (spéc. §4.6) : barre continue, dégradé de l'orange au violet,
-    // remplie à proportion des cases remplies des fiches (CardForms.progressTotals).
+    // v364 (spéc. §4.6) : barre continue, remplie à proportion des cases remplies des fiches (CardForms.progressTotals).
     const prog = CardForms.progressTotals(pool || [], cardLastRating);
     const ratio = prog.total > 0 ? prog.filled / prog.total : 0;
     const barY = 2;
     const height = barY * 2 + barHeight + (showLabels ? 14 : 0);
     // Round 22 : extrémités arrondies — la barre est découpée (clip-path)
     // par un rectangle à coins arrondis de toute la largeur.
-    const uid = Math.random().toString(36).slice(2, 9);
-    const clipId = `pers-gauge-clip-${uid}`;
-    const gradId = `pers-gauge-grad-${uid}`;
-    const stops = CardForms.RAINBOW_STOPS.map(([t, h]) => `<stop offset="${t * 100}%" stop-color="hsl(${h} 78% 52%)" />`).join("");
+    // v371 (demande du propriétaire) : couleur unie, qui passe du rouge au
+    // violet (même palette que les cases des fiches) à mesure que la barre
+    // avance.
+    const clipId = `pers-gauge-clip-${Math.random().toString(36).slice(2, 9)}`;
     let svg = `<svg class="pers-gauge-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">`;
-    svg += `<defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${width}" height="${barHeight}" rx="${barHeight / 2}" /></clipPath>`;
-    svg += `<linearGradient id="${gradId}" x1="0" y1="0" x2="${width}" y2="0" gradientUnits="userSpaceOnUse">${stops}</linearGradient></defs>`;
+    svg += `<defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${width}" height="${barHeight}" rx="${barHeight / 2}" /></clipPath></defs>`;
     svg += `<g clip-path="url(#${clipId})">`;
     svg += `<rect class="pers-gauge-empty" x="0" y="${barY}" width="${width}" height="${barHeight}" />`;
-    if (ratio > 0) svg += `<rect x="0" y="${barY}" width="${(ratio * width).toFixed(1)}" height="${barHeight}" fill="url(#${gradId})" />`;
+    if (ratio > 0) svg += `<rect x="0" y="${barY}" width="${(ratio * width).toFixed(1)}" height="${barHeight}" fill="hsl(${CardForms.rainbowHueAt(ratio)} 78% 52%)" />`;
     svg += `</g>`;
     if (showLabels) {
       svg += `<text x="0" y="${barY + barHeight + 12}" font-size="9" font-family="sans-serif" fill="var(--ink-soft, #64748b)">${prog.filled} case${prog.filled > 1 ? "s" : ""} sur ${prog.total} (${Math.round(ratio * 100)} %)</text>`;
