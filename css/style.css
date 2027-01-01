@@ -7943,15 +7943,12 @@ body.is-qcm-review .qcm-sheet { padding-bottom: 46px; }
 .card-row-wrong-tag { font-style: italic; opacity: 0.75; }
 /* v302 : une fiche = un bloc ; à l'intérieur, une section par forme
    (QCM, question, texte à trous, question poussée) séparées par un trait
-   fin ; seule la plus poussée est visible par défaut, le bouton filtre
-   « toutes les formes » (body.card-forms-all) montre les autres. Le trait
+   fin ; v376 : toutes les sections sont toujours visibles. Le trait
    et la marge de la première section visible sont masqués par le
    décalage de .card-secs-in. */
 .card-secs { overflow: hidden; }
 .card-secs-in { margin-top: -21px; } /* marge + trait + retrait de la 1re section visible */
 .card-sec { border-top: 1px solid var(--rule-soft, rgba(0, 0, 0, 0.1)); padding-top: 10px; margin-top: 10px; }
-.card-sec--extra { display: none; }
-body.card-forms-all .card-sec--extra { display: block; }
 .card-sec-label { display: block; margin: 0 0 4px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
 .card-sec .card-row-q { margin: 0 0 4px; }
 .card-sec .card-row-a { margin: 0; }
@@ -7968,10 +7965,6 @@ body.card-forms-all .card-sec--extra { display: block; }
   margin: 0 0 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
-.card-forms-filter-btn { display: inline-flex; align-items: center; justify-content: center; color: var(--ink-soft); }
-.card-forms-filter-btn[hidden] { display: none; }
-.card-forms-filter-btn .icon-inline-svg { width: 17px; height: 17px; }
-.card-forms-filter-btn.is-active { color: var(--ink); }
 .library-cards-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .library-cards-head .library-detail-cards-title { margin-bottom: 0; }
 
@@ -9557,3 +9550,42 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 body.memo-fast :is(.memo-dim, .memo-key, .memo-answer-inner, .memo-soft, .memo-apart, .memo-fade, .memo-answer-more, #qcm-more, #qcm-learn-link) {
   transition-duration: 0.55s !important;
 }
+
+/* v376 (remarque du propriétaire) : score du jour dans le bandeau, à côté
+   du bouton Accueil ; « +N » qui vole de la barre de la fiche vers lui. */
+.daily-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 8px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--action-color, var(--blue)) 14%, transparent);
+  color: var(--action-color, var(--blue));
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 13px;
+}
+body.profile-teacher .daily-score { display: none; }
+.daily-score.is-bumping { animation: daily-score-bump 0.45s ease; }
+@keyframes daily-score-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.daily-score-fly {
+  position: fixed;
+  z-index: 9999;
+  transform: translate(0, 0);
+  margin-left: -14px;
+  font-family: var(--font-type);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--action-color, var(--blue));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.75s ease-in;
+}
+@media (prefers-reduced-motion: reduce) { .daily-score-fly { transition-duration: 0.01s; } }

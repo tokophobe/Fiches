@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v375";
+  const APP_VERSION = "v376";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2144,8 +2144,82 @@
       node.classList.toggle("card-progress--many", n > 16);
     });
     progressShown = { id: card ? card.id : null, cells };
+    // v376 : un son par case qui change (de plus en plus aigu), au moment
+    // où elle s'anime.
+    let lit = 0;
+    changedIdx.forEach((i, k) => {
+      const sound = cells[i] ? `cell-on-${Math.min(lit++, 7)}` : "cell-off";
+      setTimeout(() => playSound(sound), k * PROGRESS_CELL_STEP_MS);
+    });
     return changedIdx.length;
   }
+  /* v376 (remarque du propriétaire) : score du jour dans le bandeau, à côté
+     du bouton Accueil — chaque case allumée après une réponse ajoute 1
+     point (règle dans js/daily-score.js) ; un « +N » part de la barre de la
+     fiche et rejoint le compteur. */
+  const DAILY_SCORE_KEY = "fiches_daily_score";
+  function readDailyScoreState() {
+    try {
+      return JSON.parse(localStorage.getItem(DAILY_SCORE_KEY) || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+  function renderDailyScore() {
+    const node = el("daily-score");
+    if (node) node.textContent = String(DailyScore.current(readDailyScoreState(), new Date()));
+  }
+  function addDailyScore(gained) {
+    const next = DailyScore.add(readDailyScoreState(), gained, new Date());
+    try {
+      localStorage.setItem(DAILY_SCORE_KEY, JSON.stringify(next));
+    } catch (e) {
+      /* stockage indisponible : le score vaut pour cette visite */
+    }
+    renderDailyScore();
+    const node = el("daily-score");
+    if (node) {
+      node.classList.remove("is-bumping");
+      void node.offsetWidth;
+      node.classList.add("is-bumping");
+    }
+  }
+  renderDailyScore();
+  // Nouveau jour pendant que l'appli reste ouverte : le compteur repart de 0.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) renderDailyScore();
+  });
+  /** Fait partir « +N » de la barre visible de la fiche vers le compteur,
+   *  puis ajoute les points. */
+  function flyDailyScore(gained, delay) {
+    if (!(gained > 0)) return;
+    setTimeout(() => {
+      const target = el("daily-score");
+      const from = [el("qcm-sheet-progress"), el("card-progress")].find((x) => x && x.offsetParent && x.children.length);
+      if (!target || !from || !target.offsetParent) {
+        addDailyScore(gained);
+        return;
+      }
+      const a = from.getBoundingClientRect();
+      const b = target.getBoundingClientRect();
+      const fly = document.createElement("span");
+      fly.className = "daily-score-fly";
+      fly.textContent = `+${gained}`;
+      fly.style.left = `${a.left + a.width / 2}px`;
+      fly.style.top = `${a.top}px`;
+      document.body.appendChild(fly);
+      requestAnimationFrame(() => {
+        fly.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top - a.top}px) scale(0.7)`;
+        fly.style.opacity = "0.2";
+      });
+      setTimeout(() => {
+        fly.remove();
+        addDailyScore(gained);
+        playSound("score");
+      }, DAILY_SCORE_FLY_MS);
+    }, delay);
+  }
+  const DAILY_SCORE_FLY_MS = 750;
   /** v367 : temps entre deux cases, et durée de la dernière (voir
    *  .card-progress-cell.is-last dans style.css), puis une courte pause. */
   const PROGRESS_CELL_STEP_MS = 350;
@@ -2155,7 +2229,12 @@
    *  s'allument ou s'éteignent s'animent une à une ; la fiche suivante
    *  arrive ensuite. Résout quand l'animation est finie. */
   function animateCardProgress(card) {
+    const before = progressShown.id === (card && card.id) ? progressShown.cells.filter(Boolean).length : null;
     const changed = renderCardProgress(card, true);
+    // v376 : les cases gagnées partent vers le score du jour, pendant que la
+    // dernière reste en évidence.
+    const gained = before === null ? 0 : progressShown.cells.filter(Boolean).length - before;
+    if (gained > 0) flyDailyScore(gained, (changed - 1) * PROGRESS_CELL_STEP_MS + 250);
     const wait = changed ? (changed - 1) * PROGRESS_CELL_STEP_MS + PROGRESS_LAST_CELL_MS + PROGRESS_END_PAUSE_MS : 0;
     progressAnimating = { id: card ? card.id : null, until: Date.now() + wait };
     return new Promise((resolve) => setTimeout(resolve, wait));
@@ -5226,9 +5305,8 @@
   /** v302 : contenu d'une fiche dans les listes (page d'une boîte,
    *  organisation, liste « Fiches », Librairie) — une section par forme
    *  (§4.7), séparées par un trait fin : question (b) et réponses fausses
-   *  du QCM (a), texte à trous (c), question poussée (d). Par défaut seule la plus poussée est
-   *  visible ((d), sinon (b)) ; le bouton filtre « toutes les formes »
-   *  montre les autres (classe card-forms-all sur <body>). `full` :
+   *  du QCM (a), texte à trous (c), question poussée (d), toutes visibles
+   *  (v376). `full` :
    *  réponses entières (sinon aperçu de la Librairie : question et début
    *  de réponse seulement). */
   /** v323 : question d'une liste de fiches, termes importants (effet de
@@ -5277,50 +5355,8 @@
     return `<div class="card-secs"><div class="card-secs-in">${html}</div></div>`;
   }
   /** La fiche a-t-elle d'autres formes que celle affichée par défaut ? */
-  function cardHasExtraForms(card) {
-    const f = CardForms.forms(card || {});
-    return f.b ? f.a || f.c || f.d : f.c && f.d;
-  }
-  /* v302 : bouton filtre « toutes les formes », commun aux listes de
-     fiches ; le choix est retenu sur cet appareil. */
-  const CARD_FORMS_ALL_KEY = "fiches_card_forms_all";
-  let cardFormsAll = false;
-  try {
-    cardFormsAll = localStorage.getItem(CARD_FORMS_ALL_KEY) === "1";
-  } catch (e) {
-    /* stockage indisponible : réglage par défaut */
-  }
-  const CARD_FORMS_ICON =
-    '<svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 17 12 22 21 17"/></svg>';
-  function cardFormsFilterBtnHtml(id) {
-    return `<button type="button" class="construction-filter-btn card-forms-filter-btn" id="${id}" title="Afficher toutes les formes de chaque fiche (QCM, question, texte à trous, question poussée)" aria-pressed="false">${CARD_FORMS_ICON}</button>`;
-  }
-  function applyCardFormsMode() {
-    document.body.classList.toggle("card-forms-all", cardFormsAll);
-    document.querySelectorAll(".card-forms-filter-btn").forEach((b) => {
-      b.classList.toggle("is-active", cardFormsAll);
-      b.setAttribute("aria-pressed", String(cardFormsAll));
-    });
-  }
-  /** Branche un bouton filtre et ne le montre que si une des fiches
-   *  listées a plusieurs formes. */
-  function bindCardFormsFilter(btn, listCards) {
-    if (!btn) return;
-    btn.hidden = !listCards.some(cardHasExtraForms);
-    if (!btn.dataset.bound) {
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => {
-        cardFormsAll = !cardFormsAll;
-        try {
-          localStorage.setItem(CARD_FORMS_ALL_KEY, cardFormsAll ? "1" : "0");
-        } catch (e) {
-          /* rien : le choix vaut pour cette visite */
-        }
-        applyCardFormsMode();
-      });
-    }
-    applyCardFormsMode();
-  }
+  /* v376 (remarque du propriétaire) : plus de bouton « toutes les formes »
+     — les listes de fiches montrent toujours chaque fiche en entier. */
   /** v232 : en QCM, seule la 1re ligne d'une réponse en texte simple est
    *  proposée parmi les choix (les réponses fausses n'ont qu'une ligne :
    *  sinon la bonne réponse se repérait à sa longueur) ; les lignes
@@ -6772,11 +6808,11 @@
     // peut la corriger, et la correction va dans la Librairie elle-même.
     if (isLibraryMirrorSubject(card.subject) && !accountIsAdminFlag) {
       const go = await showRobotMessage(
-        "Cette fiche vient de la Librairie : elle se met à jour toute seule, tu ne peux pas la modifier. Si tu y vois une erreur, signale-la avec le drapeau : darwin sera prévenu.",
+        "Cette fiche vient de la Librairie : elle se met à jour toute seule, tu ne peux pas la modifier. Si tu y vois une erreur, fais un commentaire avec le drapeau : darwin sera prévenu.",
         {
           buttons: [
             { label: "OK", value: false },
-            { label: "Signaler", value: true, primary: true },
+            { label: "Faire un commentaire", value: true, primary: true },
           ],
         }
       );
@@ -7050,7 +7086,6 @@
       badge.textContent = String(constructionCount);
     }
     if (constructionFilterBtn) constructionFilterBtn.classList.toggle("is-active", cardsConstructionFilter);
-    bindCardFormsFilter(el("cards-forms-filter"), visible);
 
     if (visible.length === 0) {
       const li = document.createElement("li");
@@ -7058,7 +7093,7 @@
       li.textContent = cardsSearchQuery
         ? "Aucune fiche ne correspond à cette recherche."
         : cardsConstructionFilter
-        ? "Aucune fiche signalée dans ce périmètre."
+        ? "Aucune fiche marquée à corriger dans ce périmètre."
         : "Aucune fiche pour l'instant. Ajoute la première ci-dessus.";
       cardListEl.appendChild(li);
       return;
@@ -7117,7 +7152,7 @@
     constructionBtn.className = "card-row-flag" + (card.underConstruction ? " is-flagged" : "");
     constructionBtn.type = "button";
     constructionBtn.innerHTML = getIconMarkupFor("construction");
-    constructionBtn.title = isReadonlyMirrorCard(card) ? "Signaler cette fiche à son auteur" : card.underConstruction ? "Retirer le signalement" : "Signaler cette fiche (à corriger)";
+    constructionBtn.title = isReadonlyMirrorCard(card) ? "Faire un commentaire sur cette fiche" : card.underConstruction ? "Retirer la marque « à corriger »" : "Marquer cette fiche à corriger";
     constructionBtn.setAttribute("aria-label", constructionBtn.title);
     constructionBtn.addEventListener("click", () => signalCard(card.id));
     side.appendChild(constructionBtn);
@@ -9331,8 +9366,8 @@
     account: "Mon compte",
     "box-create": "Nouvelle boîte",
     "creation-detail": "Boîte",
-    "report-card": "Signaler",
-    reports: "Signalements",
+    "report-card": "Commentaire",
+    reports: "Commentaires",
     classes: "Classes",
     "classes-student": "Mes classes",
     "classes-join": "Rejoindre une classe",
@@ -9516,16 +9551,16 @@
     "report-card": {
       dynamic: () => {
         try {
-          return reportCardContext && !reportCardContext.card ? "Signaler une boîte" : "Signaler une fiche";
+          return reportCardContext && !reportCardContext.card ? "Faire un commentaire sur cette boîte" : "Faire un commentaire sur cette fiche";
         } catch {
-          return "Signaler une fiche";
+          return "Faire un commentaire sur cette fiche";
         }
       },
       hide: ["#view-report-card .settings-block-title"],
     },
-    reports: { text: "Signalements reçus", hide: ["#view-reports > h2.section-title"] },
-    "reports-hub": "Signalements",
-    "reports-sent": "Signalements émis",
+    reports: { text: "Commentaires reçus", hide: ["#view-reports > h2.section-title"] },
+    "reports-hub": "Commentaires",
+    "reports-sent": "Commentaires envoyés",
     "darwin-messages": "Messages de darwin",
     classes: { text: "Mes classes", hide: ["#view-classes > h2.section-title"] },
     "classes-student": { text: "Mes classes", hide: ["#view-classes-student > h2.section-title"] },
@@ -18219,7 +18254,6 @@
     }
     const cards = res.cards;
     const fullAccess = res.full;
-    bindCardFormsFilter(el("library-forms-filter"), fullAccess ? cards : []);
     if (listEl) {
       listEl.className = "library-cards-list library-detail-cards";
       listEl.innerHTML =
@@ -19996,7 +20030,7 @@
         // v287 (étape E) : signaler toute la boîte (Librairie → darwin,
         // classe → l'enseignant qui l'a partagée).
         isReportableBox(s)
-          ? `<div class="creation-detail-foot"><button type="button" class="btn btn--ghost creation-detail-act" data-act="report-box">Signaler cette boîte</button></div>`
+          ? `<div class="creation-detail-foot"><button type="button" class="btn btn--ghost creation-detail-act" data-act="report-box">Faire un commentaire sur cette boîte</button></div>`
           : ""
       }
     `;
@@ -20030,8 +20064,7 @@
           n
             ? `<div class="info-block-tools">
           <input type="search" class="info-block-search" id="creation-detail-search" placeholder="Rechercher une fiche…" value="${escapeHtml(creationDetailCardQuery)}" aria-label="Rechercher une fiche (question ou réponse)" />
-          <button type="button" class="construction-filter-btn${creationDetailFlaggedOnly ? " is-active" : ""}" id="creation-detail-flag-filter" title="N'afficher que les fiches signalées" aria-pressed="${creationDetailFlaggedOnly}">${getIconMarkupFor("construction")}</button>
-          ${cardFormsFilterBtnHtml("creation-detail-forms-filter")}
+          <button type="button" class="construction-filter-btn${creationDetailFlaggedOnly ? " is-active" : ""}" id="creation-detail-flag-filter" title="N'afficher que les fiches marquées à corriger" aria-pressed="${creationDetailFlaggedOnly}">${getIconMarkupFor("construction")}</button>
         </div>`
             : ""
         }
@@ -20064,7 +20097,6 @@
       });
     }
     const allBoxCards = cards.filter((c) => !c.deleted && c.subject === s.id).sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
-    bindCardFormsFilter(el("creation-detail-forms-filter"), allBoxCards);
     const q = creationDetailCardQuery.trim().toLowerCase();
     const boxCards = allBoxCards.filter(
       (c) =>
@@ -20082,7 +20114,7 @@
     if (allBoxCards.length && !boxCards.length) {
       const li = document.createElement("li");
       li.className = "list-empty";
-      li.textContent = creationDetailFlaggedOnly && !q ? "Aucune fiche signalée." : "Aucune fiche ne correspond à cette recherche.";
+      li.textContent = creationDetailFlaggedOnly && !q ? "Aucune fiche marquée à corriger." : "Aucune fiche ne correspond à cette recherche.";
       list.appendChild(li);
       return;
     }
@@ -20464,9 +20496,9 @@
   async function openReportView(s, card) {
     if (!s) return;
     const what = card ? "une fiche" : "une boîte";
-    if (!(await requireParentalConsent(`signaler ${what}`))) return;
+    if (!(await requireParentalConsent(`faire un commentaire sur ${what}`))) return;
     if (!Sync.isConfigured() || !accountCurrentUser) {
-      await robotAlert(`Connecte-toi à ton compte pour signaler ${what}.`);
+      await robotAlert(`Connecte-toi à ton compte pour faire un commentaire sur ${what}.`);
       return;
     }
     let row = null;
@@ -20511,7 +20543,7 @@
     const meta = el("report-card-meta");
     if (meta) meta.textContent = `Boîte « ${s.name} » — ton message sera envoyé à ${authorLabel}.`;
     const title = el("report-card-title");
-    if (title) title.textContent = card ? "Signaler une fiche" : "Signaler une boîte";
+    if (title) title.textContent = card ? "Faire un commentaire sur cette fiche" : "Faire un commentaire sur cette boîte";
     const label = el("report-card-message-label");
     if (label) label.textContent = row.source_kind === "library" ? "Ton message à darwin" : "Ton message à l'auteur";
     const preview = el("report-card-preview");
@@ -20576,15 +20608,15 @@
       if (error) {
         await robotAlert(
           /scope/i.test(error)
-            ? "Le signalement d'une boîte entière n'est pas encore activé sur le serveur (supabase/v287_migration.sql). Tu peux signaler une fiche en attendant."
+            ? "Les commentaires sur une boîte entière ne sont pas encore activés sur le serveur (supabase/v287_migration.sql). Tu peux faire un commentaire sur une fiche en attendant."
             : /card_reports|schema cache|relation/i.test(error)
-            ? "Les signalements ne sont pas encore activés sur le serveur (supabase/card_reports_migration.sql)."
-            : `Le signalement n'a pas pu être envoyé : ${error}`
+            ? "Les commentaires ne sont pas encore activés sur le serveur (supabase/card_reports_migration.sql)."
+            : `Le commentaire n'a pas pu être envoyé : ${error}`
         );
         return;
       }
       closeReportCardView();
-      showToast(recipient === "darwin" ? "Signalement envoyé à darwin" : "Signalement envoyé à l'auteur");
+      showToast(recipient === "darwin" ? "Commentaire envoyé à darwin" : "Commentaire envoyé à l'auteur");
     });
   }
   const reportCardCancel = el("report-card-cancel");
@@ -20642,8 +20674,8 @@
   }
   function reportsMigrationHint(err) {
     return /card_reports|schema cache|relation/i.test(err || "")
-      ? "Les signalements ne sont pas encore activés sur le serveur (supabase/card_reports_migration.sql)."
-      : "Impossible de charger les signalements pour le moment.";
+      ? "Les commentaires ne sont pas encore activés sur le serveur (supabase/card_reports_migration.sql)."
+      : "Impossible de charger les commentaires pour le moment.";
   }
   /* Round 53 : petits blocs communs aux signalements. */
   function reportMiniCardHtml(label, q, a, fresh) {
@@ -20670,7 +20702,7 @@
     list.innerHTML = "";
     if (empty) {
       empty.hidden = reports.length > 0;
-      empty.textContent = reports.error ? reportsMigrationHint(reports.error) : "Aucun signalement reçu.";
+      empty.textContent = reports.error ? reportsMigrationHint(reports.error) : "Aucun commentaire reçu.";
     }
     const open = reports.filter((r) => !r.resolved);
     const done = reports.filter((r) => r.resolved);
@@ -20757,7 +20789,7 @@
         <span class="rp-date">${escapeHtml(formatReportDate(r.created_at))}</span>
       </div>
       ${r.resolved ? `<div class="rp-status rp-status--done">Traité${r.resolved_at ? ` le ${escapeHtml(formatReportDate(r.resolved_at))}` : ""}</div>` : ""}
-      ${r.scope === "box" ? reportMiniCardHtml("Boîte signalée", "Remarque sur toute la boîte", "") : reportMiniCardHtml("Fiche signalée", r.card_question, r.card_answer)}
+      ${r.scope === "box" ? reportMiniCardHtml("Boîte commentée", "Commentaire sur toute la boîte", "") : reportMiniCardHtml("Fiche commentée", r.card_question, r.card_answer)}
       <div class="rp-thread">
         ${reportBubbleHtml(r.reporter_name || "Un utilisateur", r.message, "other")}
         ${r.author_reply ? reportBubbleHtml("Toi", r.author_reply, "mine") : ""}
@@ -20773,7 +20805,7 @@
     // v294 : toujours proposé (message clair si la boîte n'est pas ici).
     li.querySelector('[data-act="box"]').addEventListener("click", () => openReportedBox(r, box));
     li.querySelector('[data-act="reply"]').addEventListener("click", async () => {
-      const text = await showRobotMessage(`Ton message à ${r.reporter_name || "la personne qui a signalé la fiche"} :`, {
+      const text = await showRobotMessage(`Ton message à ${r.reporter_name || "la personne qui a commenté la fiche"} :`, {
         input: { defaultValue: r.author_reply || "", placeholder: "Merci, j'ai corrigé la réponse." },
         cancelValue: null,
         buttons: [
@@ -20785,7 +20817,7 @@
       if (!msg) return;
       const { error, migrationMissing } = await Sync.reports.reply(r.id, msg);
       if (error) {
-        await robotAlert(migrationMissing ? "Les réponses aux signalements ne sont pas encore activées sur le serveur (supabase/round49_migration.sql)." : `Le message n'a pas pu être envoyé : ${error}`);
+        await robotAlert(migrationMissing ? "Les réponses aux commentaires ne sont pas encore activées sur le serveur (supabase/round49_migration.sql)." : `Le message n'a pas pu être envoyé : ${error}`);
         return;
       }
       showToast("Message envoyé");
@@ -20798,10 +20830,10 @@
         const fixed = fresh ? { question: stripHtmlFast(fresh.question).trim().slice(0, 1000), answer: stripHtmlFast(fresh.answer).trim().slice(0, 1000) } : null;
         const { error } = await Sync.reports.resolve(r.id, fixed);
         if (error) {
-          await robotAlert(`Impossible de marquer ce signalement comme traité : ${error}`);
+          await robotAlert(`Impossible de marquer ce commentaire comme traité : ${error}`);
           return;
         }
-        showToast("Signalement traité — la personne qui l'a fait en est informée");
+        showToast("Commentaire traité — la personne qui l'a fait en est informée");
         renderReportsView();
       });
     }
@@ -20816,7 +20848,7 @@
     list.innerHTML = "";
     if (empty) {
       empty.hidden = reports.length > 0;
-      empty.textContent = reports.error ? reportsMigrationHint(reports.error) : "Tu n'as encore rien signalé.";
+      empty.textContent = reports.error ? reportsMigrationHint(reports.error) : "Tu n'as encore fait aucun commentaire.";
     }
     const unseen = [];
     reports.forEach((r) => {
@@ -20840,10 +20872,10 @@
           r.resolved ? `Traité${r.resolved_at ? ` le ${escapeHtml(formatReportDate(r.resolved_at))}` : ""}` : toDarwin ? "En attente de darwin" : "En attente de l'auteur"
         }${isNew ? ` <span class="rp-new">nouveau</span>` : ""}</div>
         ${r.scope === "box"
-          ? reportMiniCardHtml("Boîte signalée", "Remarque sur toute la boîte", "")
+          ? reportMiniCardHtml("Boîte commentée", "Commentaire sur toute la boîte", "")
           : changed
           ? `<div class="rp-cards">${reportMiniCardHtml("Avant", r.card_question, r.card_answer)}${reportMiniCardHtml("Après correction", r.resolved_question, r.resolved_answer, true)}</div>`
-          : reportMiniCardHtml(notChanged ? "Fiche signalée (non modifiée)" : "Fiche signalée", r.card_question, r.card_answer)}
+          : reportMiniCardHtml(notChanged ? "Fiche commentée (non modifiée)" : "Fiche commentée", r.card_question, r.card_answer)}
         <div class="rp-thread">
           ${reportBubbleHtml("Toi", r.message, "mine")}
           ${r.author_reply ? reportBubbleHtml(toDarwin ? "darwin" : "L'auteur de la fiche", r.author_reply, "other") : ""}

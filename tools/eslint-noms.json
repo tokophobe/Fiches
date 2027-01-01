@@ -5,7 +5,7 @@
   "rules": { "no-undef": "error" },
   "globals": {
     "module": "readonly", "globalThis": "readonly",
-    "DB": "readonly", "Sync": "readonly", "CardForms": "readonly", "MemoEffect": "readonly",
+    "DB": "readonly", "Sync": "readonly", "CardForms": "readonly", "DailyScore": "readonly", "MemoEffect": "readonly",
     "UserScope": "readonly", "RevisionAlgo": "readonly", "ProfileRules": "readonly",
     "LibraryRules": "readonly", "PublicationRules": "readonly", "Taxonomy": "readonly",
     "SettingsModel": "readonly", "Defi": "readonly", "DefiQuestions": "readonly",

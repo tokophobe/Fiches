@@ -84,6 +84,23 @@
     ],
   };
 
+  /* v376 (remarque du propriétaire) : sons de la barre de progression —
+     une note par case qui s'allume, de plus en plus aiguë (cell-on-0 à
+     cell-on-7, puis la plus aiguë), une note qui descend quand une case
+     s'éteint, et un petit « ding » quand les points rejoignent le score du
+     jour. */
+  [N.C5, N.D5, N.E5, N.G5, N.A5, N.C6, 1174.66, N.E6].forEach((f, i) => {
+    RECIPES[`cell-on-${i}`] = [
+      { f, t: 0, d: 0.16, v: 0.42, type: "sine", a: 0.004 },
+      { f: f / 2, t: 0, d: 0.1, v: 0.14, type: "triangle", a: 0.004 },
+    ];
+  });
+  RECIPES["cell-off"] = [{ f: N.A4, to: N.E4, t: 0, d: 0.16, v: 0.32, type: "triangle", a: 0.004 }];
+  RECIPES.score = [
+    { f: N.G5, t: 0, d: 0.08, v: 0.36, type: "sine", a: 0.003 },
+    { f: N.C6, t: 0.06, d: 0.22, v: 0.36, type: "sine", a: 0.003 },
+  ];
+
   function recipe(name) {
     return RECIPES[name] || null;
   }
