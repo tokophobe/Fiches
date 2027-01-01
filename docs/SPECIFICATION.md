@@ -93,9 +93,14 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
   « Annuler », « Retour »… en gris ; « Supprimer » en rouge ;
 - zones de saisie et textes d'exemple : même police, même taille, même
   gris pour l'exemple ;
-- classement (catégorie → cycle → niveau…) : blocs emboîtés comme dans
-  la Librairie, partout (création du compte, Mon compte, création ou
-  classement d'une boîte, publication).
+- classement (catégorie → cycle → niveau…) : depuis la v373 (remarque
+  du propriétaire du 1er janv. 2027), plus de blocs emboîtés — les listes
+  restent en cascade, mais de gauche à droite sur **une seule ligne**, qui
+  coulisse horizontalement (doigt, molette, souris) quand elle dépasse la
+  largeur de l'écran ; la liste suivante, apparue à droite, est amenée à
+  l'écran. Partout (Librairie, création du compte, Mon compte, création ou
+  classement d'une boîte, publication). Dans la Librairie, une liste
+  remplie prend la couleur du cycle choisi.
 
 - **Connexion obligatoire** : sans compte connecté, seule la page Mon
   compte est accessible.
@@ -777,6 +782,8 @@ leur place dans l'arborescence.
     3. boîtes en pause seulement, toujours grisées : les boîtes en cours
        disparaissent, ainsi que les dossiers sans boîte en pause ; pause
        orange, lecture grise ;
+    à côté du bouton, un libellé dit l'état actuel (« Toutes mes boîtes »,
+    « En cours de révision », « En pause ») ; l'ensemble est centré (v373) ;
   - « Afficher mes boîtes publiées » (compte enseignant, v275) ;
   - « Afficher mes boîtes non publiées » (compte enseignant, v275) ;
     ces deux-là grisent ce qui n'est pas concerné.
@@ -786,8 +793,10 @@ leur place dans l'arborescence.
   si l'on touche ailleurs (v272).
   Pour les deux derniers, les boîtes qui ne sont pas les miennes (classe,
   Librairie) sont toujours grisées ; un dossier reste normal s'il contient
-  au moins une boîte concernée. Enfin, nombre de fiches ou jauge à droite
-  de chaque ligne.
+  au moins une boîte concernée. Enfin, la **barre de progression** à
+  droite de chaque ligne, toujours affichée, toutes alignées à droite
+  (dossiers compris, v373 : plus de boutons « nombre de fiches / boîtes »
+  ni « barre », plus de nombre affiché).
 - **Menu ⌄ d'une ligne** :
 
 | Action | Dossier (automatique ou de classe) | Boîte à moi | Boîte de la Librairie | Boîte de classe |
@@ -2072,6 +2081,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. |
 | v372 | 1er janv. 2027 | Barre de progression des fiches : les cases remplies sont toujours toutes à gauche, les vides à droite (plus de case éteinte au milieu). |
 | v371 | 1er janv. 2027 | Barre de progression des boîtes et dossiers : couleur unie qui passe du rouge au violet à mesure qu'elle avance (même palette que les cases des fiches, inchangées). |
 | v370 | 31 déc. 2026 | Correction (remarque du propriétaire) : en question simple avec effet de mémorisation, l'étiquette « Question » et sa barre de progression, estompées pendant l'effet, reviennent à la fin (même sans complément), pour qu'on voie l'animation des cases. |

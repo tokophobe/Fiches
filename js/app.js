@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v372";
+  const APP_VERSION = "v373";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1384,8 +1384,9 @@
     if (tax) {
       ["library", "other"].forEach((k) => (tax[k] || []).forEach((c, i) => root.setProperty(`--tax-${k}-${i + 1}`, c)));
     }
-    // Round 56 : une seule couleur par page, opacité par niveau de bloc
-    // (mélange avec le fond de la page, voir .tax-block dans style.css).
+    // Round 56 : une seule couleur par page, opacité par niveau de bloc.
+    // v373 : plus de blocs de classement — ces réglages (taxColors,
+    // taxTint) ne servent plus ; nettoyage à proposer.
     const night = isNightModeActive();
     const tint = night ? settings.nightColors.taxTint : settings.taxTint;
     if (tint) {
@@ -2870,7 +2871,7 @@
   }
   /** Ligne simple de l'organisation (dossier ou boîte d'une classe, en
    *  lecture seule : pas de menu ⌄). */
-  function orgSimpleRow({ iconHtml, name, countLabel, expandKey, depth, onOpen, extraClass }) {
+  function orgSimpleRow({ iconHtml, name, expandKey, depth, onOpen, extraClass }) {
     const li = document.createElement("li");
     li.className = `subject-row${expandKey ? ` folder-row folder-row-depth-${Math.min(depth, 3)}` : ""}${extraClass ? ` ${extraClass}` : ""}`;
     const expanded = !!expandKey && expandedManageFolders.has(expandKey);
@@ -2892,8 +2893,8 @@
     nameBtn.className = "subject-row-name";
     nameBtn.innerHTML = `${iconHtml} <span>${escapeHtml(name)}</span>`;
     nameBtn.addEventListener("click", () => (expandBtn ? expandBtn.click() : onOpen && onOpen()));
-    const body = buildRowBody({ nameBtnEl: nameBtn, expandBtnEl: expandBtn, countLabel: countLabel || "", score: null, onRename: () => {}, onMove: () => {}, onDelete: null });
-    body.querySelectorAll(".org-deploy-btn, .org-actions-popover").forEach((x) => x.remove());
+    const body = buildRowBody({ nameBtnEl: nameBtn, expandBtnEl: expandBtn, score: null, onRename: () => {}, onMove: () => {}, onDelete: null });
+    hideRowActions(body);
     li.appendChild(body);
     let childrenUl = null;
     if (expanded) {
@@ -2910,7 +2911,6 @@
     const group = orgSimpleRow({
       iconHtml: CLASSES_ROW_ICON,
       name: "Mes classes",
-      countLabel: teacherOrgClasses === null ? "…" : `${list.length} classe${list.length > 1 ? "s" : ""}`,
       expandKey: "__teacher_classes__",
       depth: 0,
       extraClass: "folder-row--classes",
@@ -2929,7 +2929,6 @@
       const row = orgSimpleRow({
         iconHtml: CLASSES_ROW_ICON,
         name: klass.name || "Classe",
-        countLabel: `${boxes.length} boîte${boxes.length > 1 ? "s" : ""}`,
         expandKey: key,
         depth: 1,
       });
@@ -2944,7 +2943,7 @@
             const n = (function count(nd) {
               return nd.boxes.length + [...nd.children.values()].reduce((t, c) => t + count(c), 0);
             })(child);
-            const fr = orgSimpleRow({ iconHtml: iconSvgMarkup("folder", "icon-inline-svg"), name: child.name, countLabel: `${n} boîte${n > 1 ? "s" : ""}`, expandKey: fkey, depth });
+            const fr = orgSimpleRow({ iconHtml: iconSvgMarkup("folder", "icon-inline-svg"), name: child.name, expandKey: fkey, depth });
             ul.appendChild(fr.li);
             if (fr.childrenUl) draw(child, fr.childrenUl, depth + 1);
           });
@@ -2957,7 +2956,6 @@
             const br = orgSimpleRow({
               iconHtml: own ? boxIconMarkup(own) : orgIconMarkup("orgBoite"),
               name: box.subject_name || "Boîte",
-              countLabel: `${n} fiche${n > 1 ? "s" : ""}`,
               depth,
               onOpen: () => {
                 if (own) openCreationDetail(own.id, "manage");
@@ -2986,6 +2984,17 @@
     });
   }
 
+  /** v373 : ligne sans menu d'actions (dossiers) — le bouton reste à sa
+   *  place, invisible, pour que toutes les barres soient alignées à droite. */
+  function hideRowActions(body) {
+    body.querySelectorAll(".org-actions-popover").forEach((x) => x.remove());
+    body.querySelectorAll(".org-deploy-btn").forEach((x) => {
+      x.classList.add("org-deploy-btn--placeholder");
+      x.disabled = true;
+      x.setAttribute("aria-hidden", "true");
+      x.tabIndex = -1;
+    });
+  }
   function alignOrgInfoSlots() {
     if (!subjectListEl) return;
     const rootRight = subjectListEl.getBoundingClientRect().right;
@@ -3024,7 +3033,7 @@
    *  actions (éditer/déplacer/supprimer, empilées verticalement dans un
    *  petit panneau), la jauge (plus courte/fine). Round 26, item 5 : le
    *  picto du mode d'apprentissage (abandonné) est retiré. */
-  function buildRowBody({ nameBtnEl, expandBtnEl, countLabel, score: persPool, onRename, onMove, moveLabel, onDelete, onShare, onRemove, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
+  function buildRowBody({ nameBtnEl, expandBtnEl, score: persPool, onRename, onMove, moveLabel, onDelete, onShare, onRemove, deleteTitle, deleteLabel, deleteNotDanger, deleteIconHtml }) {
     const main = document.createElement("div");
     main.className = "org-row-main";
     if (expandBtnEl) {
@@ -3041,14 +3050,9 @@
     // plus tous les trois à la fois — ils se relaient chacun leur tour,
     // synchronisés sur toutes les lignes à la fois (voir orgCarouselSlot),
     // pour laisser bien plus de place au nom du dossier/de la boîte.
+    // v373 : plus de nombre de fiches / boîtes, la barre seule.
     const slot = document.createElement("span");
     slot.className = "org-info-slot";
-
-    const countEl = document.createElement("span");
-    countEl.className = "org-info-slot-item org-count";
-    countEl.dataset.slot = "0";
-    countEl.textContent = countLabel;
-    slot.appendChild(countEl);
 
     if (persPool !== null) {
       const gaugeEl = document.createElement("span");
@@ -3250,7 +3254,6 @@
       const subjScore = subjectCardsPool(subjectId);
       const body = buildRowBody({
         nameBtnEl: nameBtn,
-        countLabel: `${n} fiche${n > 1 ? "s" : ""}`,
         score: subjScore,
         onRename: () => renameSubject(subjectId),
         // v311 (spéc. §5.3) : plus de « Déplacer » — la boîte se range
@@ -3330,14 +3333,13 @@
       const body = buildRowBody({
         nameBtnEl: nameBtn,
         expandBtnEl: expandBtn,
-        countLabel: `${n} classe${n > 1 ? "s" : ""}`,
         score: pool.length ? pool : null,
         onRename: noop,
         onMove: noop,
         onDelete: noop,
       });
       // Pas de menu d'actions : dossier non modifiable.
-      body.querySelectorAll(".org-deploy-btn, .org-actions-popover").forEach((x) => x.remove());
+      hideRowActions(body);
       li.appendChild(body);
       if (expanded) {
         const childrenUl = document.createElement("ul");
@@ -3414,7 +3416,6 @@
       const body = buildRowBody({
         nameBtnEl: nameBtn,
         expandBtnEl: expandBtn,
-        countLabel: `${n} boîte${n > 1 ? "s" : ""}`,
         score: folderScore,
         onRename: () => {},
         onMove: null,
@@ -3423,7 +3424,7 @@
       // v311 (spéc. §5.3) : les dossiers sont rangés automatiquement
       // (niveau, matière…) ou organisés par l'enseignant (classe) : pas de
       // menu (ni renommer, ni déplacer, ni supprimer).
-      body.querySelectorAll(".org-deploy-btn, .org-actions-popover").forEach((x) => x.remove());
+      hideRowActions(body);
       li.appendChild(body);
 
       // Item 2 : les enfants sont maintenant imbriqués VISUELLEMENT dans le
@@ -8995,36 +8996,11 @@
     });
   }
 
-  /* ---------------------------------------------------------
-     Item 3 (dernier lot) : plus d'auto-défilement — 3 pictos en haut de la
-     page choisissent MANUELLEMENT ce qui s'affiche (nombre / mode /
-     jauge), synchronisé sur toutes les lignes à la fois via un attribut
-     sur <body>, lu par CSS partout en même temps.
-  --------------------------------------------------------- */
-  const ORG_DISPLAY_KEY = "fiches_org_display_mode";
-  // Round 26, item 5 : affichage "mode" retiré (modes d'apprentissage
-  // abandonnés) — un ancien choix "mode" retombe sur "count".
-  // Round 48 : troisième affichage « none » (ni nombre ni barre : toute la
-  // largeur pour le nom des boîtes) — c'est celui affiché à chaque arrivée
-  // sur la page ; re-toucher le bouton actif y revient aussi.
-  const ORG_DISPLAY_MODES = ["count", "gauge"];
-  let orgDisplayMode = "none";
-  function loadOrgDisplayMode() {
-    return orgDisplayMode;
-  }
-  function setOrgDisplayMode(mode) {
-    if (mode !== "none" && !ORG_DISPLAY_MODES.includes(mode)) return;
-    orgDisplayMode = mode;
-    document.body.dataset.orgCarouselSlot = mode === "none" ? "none" : String(ORG_DISPLAY_MODES.indexOf(mode));
-    document.querySelectorAll(".org-display-toggle-btn[data-org-display]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.orgDisplay === mode);
-    });
-    if (mode !== "none" && typeof alignOrgInfoSlots === "function") requestAnimationFrame(alignOrgInfoSlots);
-  }
-  document.querySelectorAll(".org-display-toggle-btn[data-org-display]").forEach((btn) => {
-    btn.addEventListener("click", () => setOrgDisplayMode(orgDisplayMode === btn.dataset.orgDisplay ? "none" : btn.dataset.orgDisplay));
-  });
-  setOrgDisplayMode("none");
+  /* v373 (remarque du propriétaire) : la page Organisation montre toujours
+     la barre de progression de chaque boîte et dossier (plus de boutons
+     « nombre de fiches / boîtes » ni « barre ») ; lu en CSS via
+     body[data-org-carousel-slot]. */
+  document.body.dataset.orgCarouselSlot = "1";
 
   /* v264 : trois filtres exclusifs de l'organisation (un seul à la fois,
      aucun par défaut, remis à zéro à chaque arrivée sur la page ;
@@ -9048,7 +9024,9 @@
       const on = b.dataset.orgFilter === orgFilter || (b.dataset.orgFilter === "rev" && orgFilter === "paused");
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
-    });
+    });    // v373 : libellé de l'état du bouton « révision », à côté de lui.
+    const revLabel = el("org-rev-filter-label");
+    if (revLabel) revLabel.textContent = orgFilter === "rev" ? "En cours de révision" : orgFilter === "paused" ? "En pause" : "Toutes mes boîtes";
   }
   // Anciens noms, encore appelés ailleurs.
   function setOrgPubDisplay(mode) {
@@ -9272,8 +9250,8 @@
       // appelé ici plutôt que via syncSharedBoxesForStudent (qui lui exige
       // un Compte, pour les boîtes de classe).
       if (view === "manage") {
-        setOrgDisplayMode("none");
         setOrgPubDisplay("none");
+        requestAnimationFrame(alignOrgInfoSlots);
         // v254 : état de publication de mes boîtes (filtre Publiées).
         refreshMyPublishedSubjects().then(() => {
           if (el("view-manage") && el("view-manage").classList.contains("is-active")) renderSubjectManageList();
@@ -13127,8 +13105,6 @@
       await Taxonomy.load();
       accountSchoolCascade = createTaxonomyCascade(schoolTaxEl, {
         mode: "profile",
-        // Round 69 : même présentation en blocs imbriqués que la Librairie.
-        nested: true,
         sel: profileSchoolSelection(meta),
         hiddenKeys: ["categorie"],
         excludeKeys: ["matiere"],
@@ -13185,7 +13161,7 @@
     const sel = {};
     const catId = schoolCategoryId();
     if (catId) sel.categorie = catId;
-    signupSchoolCascade = createTaxonomyCascade(box, { mode: "profile", nested: true, sel, hiddenKeys: ["categorie"], excludeKeys: ["matiere"] });
+    signupSchoolCascade = createTaxonomyCascade(box, { mode: "profile", sel, hiddenKeys: ["categorie"], excludeKeys: ["matiere"] });
   }
   /** v242 : messages du serveur de comptes (Supabase, en anglais) en français. */
   function frenchAuthError(msg) {
@@ -17151,9 +17127,61 @@
     matiere: "Toutes matières",
   };
 
-  /** Champs en cascade. mode "publish" : un champ par ligne avec son
-   *  libellé, "Choisir…" en tête ; mode "filter" : selects compacts sur deux
-   *  colonnes, "Tous…" en tête. Un champ sans aucun choix possible (parent
+  /** v373 : une ligne qui déborde coulisse aussi à la souris — glisser en
+   *  maintenant le bouton (entre les sélecteurs : un sélecteur touché
+   *  s'ouvre normalement), ou molette verticale transformée en défilement
+   *  horizontal (le pavé tactile défile déjà de lui-même). */
+  function enableDragScroll(row) {
+    if (!row || row.dataset.dragScroll) return;
+    row.dataset.dragScroll = "1";
+    let startX = 0;
+    let startLeft = 0;
+    let down = false;
+    let moved = false;
+    row.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = row.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) moved = true;
+      if (moved) {
+        row.scrollLeft = startLeft - dx;
+        e.preventDefault();
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      down = false;
+    });
+    row.addEventListener(
+      "click",
+      (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true
+    );
+    row.addEventListener(
+      "wheel",
+      (e) => {
+        if (row.scrollWidth <= row.clientWidth + 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        row.scrollLeft += e.deltaY;
+        e.preventDefault();
+      },
+      { passive: false }
+    );
+  }
+
+  /** Champs en cascade, sur une seule ligne (v373). mode "publish" :
+   *  "… : à choisir" en tête ; mode "filter" : "Tous…" en tête ; mode
+   *  "profile" : "… : non renseigné". Un champ sans aucun choix possible (parent
    *  non choisi, ou pas de correspondance dans l'Excel) est masqué. */
   function createTaxonomyCascade(container, opts) {
     const mode = (opts && opts.mode) || "publish";
@@ -17163,37 +17191,16 @@
     const hiddenKeys = (opts && opts.hiddenKeys) || [];
     const excludeKeys = (opts && opts.excludeKeys) || [];
     let sel = { ...((opts && opts.sel) || {}) };
-    // Round 53 : classement en blocs imbriqués (catégorie ⊃ cycle ⊃
-    // niveau…) — le sélecteur en haut de chaque bloc, le bloc suivant
-    // dessous, même marge à gauche, à droite et en bas ; léger dégradé de
-    // teinte d'un bloc à l'autre. Pas pour le niveau scolaire du profil.
-    // v262 : partout la présentation de la Librairie (blocs emboîtés, même
-    // couleur, listes sans intitulé au-dessus) — cohérent sur toutes les
-    // pages (création du compte, Mon compte, classement d'une boîte…).
-    const nested = opts && typeof opts.nested === "boolean" ? opts.nested : true;
-    const taxScope = "library";
-    function draw() {
+    // v373 (remarque du propriétaire, à appliquer partout) : plus de blocs
+    // imbriqués — les sélecteurs restent en cascade, mais de gauche à droite
+    // sur une seule ligne, qui coulisse horizontalement (doigt, molette ou
+    // souris) quand elle dépasse la largeur de l'écran.
+    container.classList.add("tax-row");
+    enableDragScroll(container);
+    function draw(focusEnd) {
       const tax = Taxonomy.get();
       container.innerHTML = "";
-      container.classList.toggle("tax-nested", nested);
-      let parent = container;
-      let depth = 0;
-      const place = (node) => {
-        if (!nested) {
-          container.appendChild(node);
-          return;
-        }
-        const block = document.createElement("div");
-        block.className = "tax-block";
-        block.style.setProperty("--tax-depth", String(depth));
-        // Round 56 : même couleur pour tous les blocs, opacité par niveau.
-        block.style.setProperty("--tax-color", `var(--tax-${taxScope}-color)`);
-        block.style.setProperty("--tax-alpha", `var(--tax-${taxScope}-a${Math.min(depth, 5) + 1})`);
-        block.appendChild(node);
-        parent.appendChild(block);
-        parent = block;
-        depth += 1;
-      };
+      const place = (node) => container.appendChild(node);
       Taxonomy.FIELDS.forEach((f) => {
         if (excludeKeys.includes(f.key)) {
           delete sel[f.key];
@@ -17224,7 +17231,7 @@
           // redessine juste après.
           select.blur();
           setTimeout(() => {
-            draw();
+            draw(true);
             if (opts && opts.onChange) opts.onChange({ ...sel });
           }, 60);
         });
@@ -17233,6 +17240,8 @@
         select.classList.toggle("is-set", !!sel[f.key]);
         place(select);
       });
+      // v373 : le sélecteur suivant, apparu à droite, est amené à l'écran.
+      if (focusEnd) container.scrollTo({ left: container.scrollWidth, behavior: "smooth" });
     }
     draw();
     return {
