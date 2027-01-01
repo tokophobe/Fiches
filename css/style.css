@@ -6014,7 +6014,6 @@ body:not(.v1-pages) #view-manage .subject-row-name { font-weight: 500; }
 body:not(.v1-pages) #view-manage .subject-row .subject-row,
 body:not(.v1-pages) #view-manage .subject-row:last-child { border-bottom: none; }
 body:not(.v1-pages) #view-manage .subject-row .subject-list { border-top: 1px solid var(--rule-soft); }
-body:not(.v1-pages) #view-manage .org-count { opacity: 0.7; }
 
 /* --- Mes créations de fiches 2 ---------------------------------- */
 body:not(.v1-pages) #view-creations .creations-row {
@@ -6733,7 +6732,6 @@ html {
    ================================================================== */
 
 /* --- 2. Organisation : plus de place pour le nom des boîtes ---------- */
-body[data-org-carousel-slot="none"] #view-manage .org-info-slot { display: none; }
 #view-manage .subjects-panel { margin: 0 -12px; }
 .manage-sticky-actions { margin-left: -8px; margin-right: -6px; }
 #view-manage .org-row-main { padding-left: 4px; padding-right: 2px; gap: 4px; }
@@ -7043,26 +7041,6 @@ body:not(.v1-pages) #view-revision-program .revision-event-head-side .revision-e
 .round-add-card-wrap { display: flex; justify-content: center; }
 .creation-detail-table .creations-status { font-size: inherit; }
 
-/* 3. Classement : blocs imbriqués (le sélecteur en haut, le bloc enfant
-   dessous ; même marge à gauche, à droite et en bas ; dégradé léger). */
-.tax-nested,
-.library-taxonomy-filters.tax-nested { display: block; }
-.tax-block {
-  --tax-tint: calc(var(--tax-depth, 0) * 5% + 4%);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--rule, #4a9fe0) var(--tax-tint), var(--paper));
-  border: 1px solid color-mix(in srgb, var(--rule, #4a9fe0) calc(var(--tax-tint) + 6%), transparent);
-}
-.tax-nested > .tax-block { margin: 0 0 10px; }
-.tax-block > .field.taxonomy-field { margin: 0; }
-.tax-block > .field.taxonomy-field > span { padding-left: 4px; }
-.tax-block select,
-.tax-block .library-taxonomy-select { width: 100%; border-radius: 10px; }
-.tax-block .library-taxonomy-select.is-set { border-color: var(--action-color); box-shadow: inset 0 0 0 1px var(--action-color); }
 
 /* 4. Librairie : rangée d'outils collée sous le bandeau (seul le bouton
    des résumés reste visible une fois collée) ; « Ajouter à mes révisions »
@@ -7362,23 +7340,6 @@ body.layout-v2 :is(#classes-teacher-actions, #classes-student-actions) .classes-
 .creations-search-toggle.is-open::after { transform: rotate(-135deg); margin-top: 3px; }
 .creations-search-toggle.is-open { border-color: var(--action-color); }
 
-/* 7. Classement en blocs : plus de bordures (blocs ni sélecteurs),
-   sélecteurs sur fond transparent ; en mode jour, le dégradé est inversé
-   (bloc extérieur le plus teinté, puis de plus en plus clair). */
-.tax-block {
-  border: none;
-  --tax-tint: calc(22% - var(--tax-depth, 0) * 4%);
-}
-:root.is-night-mode .tax-block { --tax-tint: calc(var(--tax-depth, 0) * 5% + 4%); }
-.tax-block select,
-.tax-block .library-taxonomy-select,
-.tax-block .library-taxonomy-select.is-set {
-  border: none;
-  box-shadow: none;
-  background-color: transparent;
-}
-.tax-block .library-taxonomy-select.is-set,
-.tax-block select:has(option:checked:not([value=""])) { font-weight: 600; }
 
 /* 11 & 12. Page d'une classe : rôle sous le nom, quitter / supprimer. */
 .class-detail-role {
@@ -7410,8 +7371,6 @@ body.layout-v2 :is(#classes-teacher-actions, #classes-student-actions) .classes-
 /* ==================================================================
    Round 55
    ================================================================== */
-/* 1. Blocs de classement : couleur de chaque niveau réglable (Darwin Admin). */
-.tax-block { background: var(--tax-bg, color-mix(in srgb, var(--rule, #4a9fe0) var(--tax-tint), var(--paper))); }
 
 /* 4. Fiches d'une collection de la Librairie : même présentation que la
    liste des fiches d'une boîte. */
@@ -7482,7 +7441,6 @@ body:not(.v1-pages) #view-creations .round-add-card-wrap { justify-content: cent
 }
 #view-account .field :is(input, select):focus { border-bottom-color: var(--action-color); outline: none; }
 #view-account .usage-option { background: transparent; border: none; padding: 6px 2px; }
-#view-account .tax-block select { border-bottom: none; }
 #view-account .btn { background: transparent; color: var(--action-color); box-shadow: none; padding-left: 2px; }
 .account-forgot-link {
   display: block;
@@ -7528,13 +7486,6 @@ body:not(.v1-pages) #view-creations .round-add-card-wrap { justify-content: cent
 /* ==================================================================
    Round 56
    ================================================================== */
-/* 3. Blocs de classement : une seule couleur, une opacité par niveau
-   (mélange avec le fond de la page — suit donc aussi le fond coloré de la
-   Librairie). Réglages : Darwin Admin. */
-.tax-block {
-  background: color-mix(in srgb, var(--tax-color, #4a9fe0) var(--tax-alpha, 10%), var(--app-bg-color, var(--desk)));
-  transition: background-color 0.35s ease;
-}
 
 /* 2. Librairie : fond de la page à la couleur du cycle choisi (mêmes
    couleurs que le site web, réglables dans Darwin Admin). */
@@ -7564,9 +7515,6 @@ body:has(#view-library.is-active[data-cycle]) {
   border-top-left-radius: inherit;
   border-bottom-left-radius: inherit;
 }
-/* Cycle choisi : les blocs de classement de la Librairie prennent la
-   couleur du cycle (mêmes opacités par niveau). */
-#view-library[data-cycle] .tax-block { --tax-color: var(--library-cycle-color) !important; }
 
 /* ==================================================================
    Round 58 : défi du jour
@@ -8173,11 +8121,6 @@ body.is-qcm-review .card-learn-link { display: none; }
 body.is-view-library { --app-bg-color: inherit; }
 :root { --library-bg: var(--app-bg-color, var(--desk)); }
 body:has(#view-library.is-active[data-cycle]) { background: var(--app-bg-color, var(--desk)); }
-#view-library .tax-block {
-  background: var(--card-form-bg-color, var(--paper));
-  border: 2px solid color-mix(in srgb, var(--tax-color, #4a9fe0) calc(var(--tax-alpha, 10%) * 4), transparent);
-  border-radius: 14px;
-}
 #view-library .library-row--cycled {
   border: 2px solid color-mix(in srgb, var(--row-cycle, #94a3b8) 45%, transparent);
   box-shadow: 0 6px 18px color-mix(in srgb, var(--row-cycle, #94a3b8) 18%, transparent);
@@ -8797,19 +8740,6 @@ body.profile-teacher #subject-list .rev-state { display: none !important; }
 .class-code-line { margin: 0; font-family: var(--font-type); font-size: 13.5px; color: var(--ink-soft); display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
 .class-code-value { color: var(--ink); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.08em; margin-left: 4px; }
 
-/* v262 : blocs de classement (catégorie → cycle → niveau…) avec la
-   présentation de la Librairie sur toutes les pages : fond blanc, contour
-   de couleur, coins arrondis ; listes sans fond ni trait propres. */
-.tax-block {
-  background: var(--card-form-bg-color, var(--paper));
-  border: 2px solid color-mix(in srgb, var(--tax-color, #4a9fe0) calc(var(--tax-alpha, 10%) * 4), transparent);
-  border-radius: 14px;
-}
-:is(#view-account, #view-box-create, #view-library-share) .tax-block select.library-taxonomy-select.library-taxonomy-select {
-  background-color: transparent;
-  border: none;
-  box-shadow: none;
-}
 
 /* v262 : formulaire en blocs séparés (Nouvelle fiche) — le cadre général
    s'efface, chaque champ a son bloc. */
@@ -8882,11 +8812,6 @@ body.profile-teacher #subject-list .rev-state { display: none !important; }
 /* v265 : « Annuler » dans la bulle du robot (choix d'un dossier). */
 .body-logo-speech-cancel[hidden] { display: none; }
 .body-logo-speech-nav:has(.body-logo-speech-cancel:not([hidden])) { display: flex; justify-content: flex-end; margin-top: 8px; }
-/* v264 : contour des blocs de classement au gris du fond de page (plus
-   visible sur fond blanc) — sauf dans la Librairie, où la couleur du
-   contour indique le cycle choisi. */
-.tax-block { border-color: var(--app-bg-color, var(--desk)); }
-#view-library .tax-block { border-color: color-mix(in srgb, var(--tax-color, #4a9fe0) calc(var(--tax-alpha, 10%) * 4), transparent); }
 /* v264 : l'accueil ne défile pas quand il tient en entier à l'écran. */
 html:has(body.is-view-home.home-fits),
 body.is-view-home.home-fits { overflow: hidden; overscroll-behavior: none; }
@@ -9557,3 +9482,45 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 /* Barre d'une boîte ou d'un dossier : continue, même dégradé, remplie à
    proportion des cases remplies. */
 .pers-gauge-svg .pers-gauge-empty { fill: color-mix(in srgb, var(--ink-soft) 22%, transparent); }
+
+/* v373 (remarques du propriétaire) : Organisation — une ligne sans menu
+   d'actions (dossier) garde la place du bouton, invisible, pour que toutes
+   les barres de progression soient alignées à droite ; libellé de l'état
+   du filtre « révision » à côté de son bouton, l'ensemble centré. */
+.org-deploy-btn.org-deploy-btn--placeholder { visibility: hidden; pointer-events: none; }
+#view-manage .list-header { justify-content: center; }
+#view-manage .org-filter-toggle { align-items: center; margin-right: 0; }
+.org-rev-filter-label {
+  font-family: var(--font-type);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 8px 0 2px;
+  white-space: nowrap;
+}
+
+/* v373 (remarque du propriétaire, partout) : sélecteurs de classement en
+   cascade de gauche à droite, sur une seule ligne qui coulisse
+   horizontalement quand elle dépasse la largeur de l'écran ; plus de blocs
+   imbriqués. Dans la Librairie, un sélecteur rempli prend la couleur du
+   cycle choisi. */
+.tax-row,
+.library-taxonomy-filters.tax-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.tax-row::-webkit-scrollbar { display: none; }
+.tax-row .library-taxonomy-select {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 78%;
+}
+#view-library[data-cycle] .tax-row .library-taxonomy-select.is-set {
+  border-color: var(--library-cycle-color, var(--blue));
+  box-shadow: inset 0 0 0 1px var(--library-cycle-color, var(--blue));
+}
