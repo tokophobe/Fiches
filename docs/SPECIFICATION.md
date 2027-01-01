@@ -306,6 +306,10 @@ Une séance continue tant qu'on répond. Ordre de passage :
   (2e ligne de la réponse, « Pour aller plus loin ») qui s'était effacé au
   début ; puis tout disparaît et la fiche suivante arrive (en environ 7
   secondes).
+  Après une bonne réponse (« Je savais », « Parfaitement », QCM juste du
+  premier coup), l'effet joue un peu moins de deux fois plus vite (v375,
+  remarque du propriétaire) ; le rythme normal reste après une erreur ou
+  « Vague idée ».
   - Forme (a), QCM : l'effet se joue après la bonne réponse, au 2e essai
     comme après un raté. Les fausses réponses se replient en douceur dès le
     début et la bonne réponse remonte sous la question, qu'il y ait un
@@ -2102,6 +2106,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v375 | 1er janv. 2027 | Effet de mémorisation plus rapide après une bonne réponse (« Je savais », « Parfaitement », QCM juste du premier coup) ; rythme inchangé après une erreur. |
 | v374 | 1er janv. 2027 | Classement sur ordinateur (remarque du propriétaire) : plus de glisser à la souris (un clic sur une liste faisait suivre la ligne à la souris) ; deux flèches ‹ › aux bords de la ligne, du côté où il reste des listes à voir. |
 | v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. QCM : les fausses réponses s'affichent comme la bonne, 1re ligne seulement (avant, elles s'affichaient en entier et la bonne réponse, plus courte, se repérait sur 441 fiches) ; le « : » final de la 1re ligne ne s'affiche plus. Contenu : 15 remarques (philosophie de terminale, CP, verbes irréguliers), nouvelles règles d'écriture (§5.7 règle 13), Q40. |
 | v372 | 1er janv. 2027 | Barre de progression des fiches : les cases remplies sont toujours toutes à gauche, les vides à droite (plus de case éteinte au milieu). |

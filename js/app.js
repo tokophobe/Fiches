@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v374";
+  const APP_VERSION = "v375";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -5080,6 +5080,7 @@
         laterEls: [document.querySelector("#memo-answer-text .memo-answer-more")],
         outEl: flipCardEl,
         keepAtEnd: hasMore,
+        fast: rating === "good" || rating === "easy",
       });
       if (ok && hasMore && currentCard && currentCard.id === cardId) await waitMemoContinue(cardId);
       ratingRowEl.classList.remove("is-memo-busy");
@@ -5566,7 +5567,7 @@
   let memoEffectToken = 0;
   // v322 : `laterEls` (complément de réponse) s'efface au début et ne
   // revient qu'à la fin, avec le reste de la question.
-  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, laterEls, outEl, keepAtEnd, collapseFaded }) {
+  function playMemoEffect({ questionEl, text, keys, answerEl, fadeEls, laterEls, outEl, keepAtEnd, collapseFaded, fast }) {
     const token = ++memoEffectToken;
     return new Promise((resolve) => {
       if (!questionEl || !keys || !keys.length || typeof MemoEffect === "undefined") return resolve(false);
@@ -5588,7 +5589,11 @@
       if (nParts > 1 && answerTextEl.children.length === 0) {
         answerTextEl.innerHTML = parts.map((p) => (p.part >= 0 ? `<span class="memo-apart" data-p="${p.part}">${escapeHtml(p.text)}</span>` : escapeHtml(p.text))).join("");
       }
-      const steps = MemoEffect.timeline(keys.length, nParts > 1 && answerTextEl.querySelector(".memo-apart") ? nParts : 1, negKeys);
+      // v375 : plus rapide après une bonne réponse (durées et transitions CSS,
+      // classe memo-fast sur <body>).
+      const speed = fast ? MemoEffect.FAST_SPEED : 1;
+      document.body.classList.toggle("memo-fast", !!fast);
+      const steps = MemoEffect.timeline(keys.length, nParts > 1 && answerTextEl.querySelector(".memo-apart") ? nParts : 1, negKeys, speed);
       const timers = [];
       const at = (ms, fn) => timers.push(setTimeout(() => token === memoEffectToken && fn(), ms));
       steps.forEach((st) => {
@@ -5652,7 +5657,7 @@
             later.forEach((n) => n.classList.remove("memo-fade", "memo-soft"));
             // v349 (remarque du propriétaire) : avec un complément, la suite
             // (« Continuer ») vient dès que le complément est redevenu net.
-            if (keepAtEnd) at(st.at + MEMO_SHARPEN_MS, () => resolve(true));
+            if (keepAtEnd) at(st.at + Math.round(MEMO_SHARPEN_MS * speed), () => resolve(true));
           } else if (st.step === "end") {
             // v366 : la fiche ne s'efface plus à la fin de l'effet — les
             // cases de la barre de progression s'animent d'abord dessus.
@@ -5706,6 +5711,7 @@
     const mc = el("memo-continue");
     if (mc) mc.hidden = true;
     memoEffectToken++;
+    document.body.classList.remove("memo-fast");
     document.querySelectorAll(".memo-run, .memo-fade, .memo-soft, .memo-gone, .memo-arun, .memo-collapse").forEach((n) => {
       n.classList.remove("memo-run", "memo-fade", "memo-soft", "memo-gone", "memo-arun", "memo-collapse");
       n.style.removeProperty("max-height");
@@ -5750,6 +5756,7 @@
       outEl: el("qcm-sheet"),
       keepAtEnd: hasMore,
       collapseFaded: true,
+      fast: rating === "good",
     });
     if (!ok || !currentCard || currentCard.id !== cardId) return;
     if (hasMore) {

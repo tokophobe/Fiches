@@ -9551,3 +9551,9 @@ body.review-wide #view-review .rating-row { max-width: 560px; }
 @media (hover: hover) and (pointer: fine) {
   .tax-row-arrow:not([hidden]) { display: flex; align-items: center; justify-content: center; }
 }
+
+/* v375 (remarque du propriétaire) : effet de mémorisation plus rapide après
+   une bonne réponse (MemoEffect.FAST_SPEED : 0,55 fois les durées). */
+body.memo-fast :is(.memo-dim, .memo-key, .memo-answer-inner, .memo-soft, .memo-apart, .memo-fade, .memo-answer-more, #qcm-more, #qcm-learn-link) {
+  transition-duration: 0.55s !important;
+}

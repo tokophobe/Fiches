@@ -84,3 +84,11 @@ test("un terme nié se barre après sa mise en avant, qui dure plus longtemps (v
   assert.strictEqual(k1 - k0, M.TIMING.perKey + M.TIMING.negExtra);
   assert.strictEqual(M.timeline(2).filter((s) => s.step === "strike").length, 0);
 });
+
+test("effet plus rapide après une bonne réponse : toutes les durées raccourcies (v375)", () => {
+  const lent = M.timeline(2, 1, [0]);
+  const vite = M.timeline(2, 1, [0], M.FAST_SPEED);
+  assert.deepStrictEqual(vite.map((s) => s.step), lent.map((s) => s.step));
+  assert.ok(vite[vite.length - 1].at < lent[lent.length - 1].at * 0.6);
+  assert.ok(M.FAST_SPEED > 0 && M.FAST_SPEED < 1);
+});

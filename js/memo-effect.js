@@ -93,7 +93,7 @@
    *  question, puis disparition. */
   // v361 : terme nié — il redevient net (strikeAt), puis un trait le barre
 // (strike) ; sa mise en avant dure negExtra de plus.
-const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, strikeAt: 900, strike: 500, negExtra: 600 };
+const BASE_TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 1300, hold: 500, strikeAt: 900, strike: 500, negExtra: 600 };
 
   /** v348 (remarque du propriétaire, 28 déc. 2026) : réponse faite de
    *  plusieurs éléments (« France, Royaume-Uni, Russie », « … et … ») :
@@ -132,9 +132,15 @@ const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 
     return answerParts(text).filter((p) => p.part >= 0).length;
   }
 
+  /** v375 (remarque du propriétaire) : effet plus rapide quand la réponse
+   *  est bonne (« Je savais », « Parfaitement », QCM juste du premier coup). */
+  const FAST_SPEED = 0.55;
   /** `negs` (facultatif) : rangs des termes niés (« !terme »), dont la mise
-   *  en avant est suivie d'un trait qui les barre (étape « strike »). */
-  function timeline(nKeys, nParts, negs) {
+   *  en avant est suivie d'un trait qui les barre (étape « strike »).
+   *  `speed` (facultatif, 1 par défaut) multiplie toutes les durées. */
+  function timeline(nKeys, nParts, negs, speed) {
+    const k = speed > 0 ? speed : 1;
+    const TIMING = Object.fromEntries(Object.entries(BASE_TIMING).map(([n, v]) => [n, Math.round(v * k)]));
     const neg = new Set(negs || []);
     const t = [];
     let at = 0;
@@ -160,7 +166,7 @@ const TIMING = { fade: 1200, perKey: 1100, answer: 1200, perPart: 900, restore: 
     return t;
   }
 
-  const api = { keysFor, keyInfo, segments, answerParts, partCount, timeline, TIMING, fold };
+  const api = { keysFor, keyInfo, segments, answerParts, partCount, timeline, TIMING: BASE_TIMING, FAST_SPEED, fold };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MemoEffect = api;
 })(typeof window !== "undefined" ? window : globalThis);
