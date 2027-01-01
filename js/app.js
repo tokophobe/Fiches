@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v373";
+  const APP_VERSION = "v374";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -17135,47 +17135,39 @@
     matiere: "Toutes matières",
   };
 
-  /** v373 : une ligne qui déborde coulisse aussi à la souris — glisser en
-   *  maintenant le bouton (entre les sélecteurs : un sélecteur touché
-   *  s'ouvre normalement), ou molette verticale transformée en défilement
-   *  horizontal (le pavé tactile défile déjà de lui-même). */
-  function enableDragScroll(row) {
-    if (!row || row.dataset.dragScroll) return;
-    row.dataset.dragScroll = "1";
-    let startX = 0;
-    let startLeft = 0;
-    let down = false;
-    let moved = false;
-    row.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      down = true;
-      moved = false;
-      startX = e.clientX;
-      startLeft = row.scrollLeft;
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      if (!moved && Math.abs(dx) > 6) moved = true;
-      if (moved) {
-        row.scrollLeft = startLeft - dx;
-        e.preventDefault();
-      }
-    });
-    window.addEventListener("pointerup", () => {
-      down = false;
-    });
-    row.addEventListener(
-      "click",
-      (e) => {
-        if (moved) {
-          e.preventDefault();
-          e.stopPropagation();
-          moved = false;
-        }
-      },
-      true
-    );
+  /** v374 (remarque du propriétaire) : sur ordinateur, la ligne qui déborde
+   *  se fait coulisser avec deux flèches ‹ › posées à ses bords (visibles
+   *  seulement à la souris, et seulement du côté où il reste à voir), ou à
+   *  la molette / au pavé tactile. Plus de glisser à la souris : un clic sur
+   *  une liste la faisait aussi suivre la souris. */
+  function enableRowArrows(row) {
+    if (!row || row.dataset.rowArrows) return null;
+    row.dataset.rowArrows = "1";
+    const wrap = document.createElement("div");
+    wrap.className = "tax-row-wrap";
+    row.parentNode.insertBefore(wrap, row);
+    wrap.appendChild(row);
+    const arrow = (dir) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `tax-row-arrow tax-row-arrow--${dir}`;
+      b.setAttribute("aria-label", dir === "left" ? "Faire défiler vers la gauche" : "Faire défiler vers la droite");
+      b.textContent = dir === "left" ? "‹" : "›";
+      b.addEventListener("click", () => row.scrollBy({ left: (dir === "left" ? -1 : 1) * Math.max(120, row.clientWidth * 0.7), behavior: "smooth" }));
+      wrap.appendChild(b);
+      return b;
+    };
+    const left = arrow("left");
+    const right = arrow("right");
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      left.hidden = row.hidden || row.scrollLeft <= 2;
+      right.hidden = row.hidden || max - row.scrollLeft <= 2;
+    };
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    // La ligne peut être masquée ou réaffichée (filtres de la Librairie).
+    new MutationObserver(update).observe(row, { attributes: true, attributeFilter: ["hidden"] });
     row.addEventListener(
       "wheel",
       (e) => {
@@ -17185,6 +17177,8 @@
       },
       { passive: false }
     );
+    update();
+    return update;
   }
 
   /** Champs en cascade, sur une seule ligne (v373). mode "publish" :
@@ -17204,7 +17198,7 @@
     // sur une seule ligne, qui coulisse horizontalement (doigt, molette ou
     // souris) quand elle dépasse la largeur de l'écran.
     container.classList.add("tax-row");
-    enableDragScroll(container);
+    const updateArrows = enableRowArrows(container) || (() => {});
     function draw(focusEnd) {
       const tax = Taxonomy.get();
       container.innerHTML = "";
@@ -17250,6 +17244,8 @@
       });
       // v373 : le sélecteur suivant, apparu à droite, est amené à l'écran.
       if (focusEnd) container.scrollTo({ left: container.scrollWidth, behavior: "smooth" });
+      requestAnimationFrame(updateArrows);
+      setTimeout(updateArrows, 450);
     }
     draw();
     return {

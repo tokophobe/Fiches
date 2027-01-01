@@ -96,8 +96,10 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
 - classement (catégorie → cycle → niveau…) : depuis la v373 (remarque
   du propriétaire du 1er janv. 2027), plus de blocs emboîtés — les listes
   restent en cascade, mais de gauche à droite sur **une seule ligne**, qui
-  coulisse horizontalement (doigt, molette, souris) quand elle dépasse la
-  largeur de l'écran ; la liste suivante, apparue à droite, est amenée à
+  coulisse horizontalement quand elle dépasse la largeur de l'écran : au
+  doigt sur téléphone et tablette ; sur ordinateur, avec deux flèches ‹ ›
+  posées aux bords (visibles du côté où il reste des listes à voir), à la
+  molette ou au pavé tactile (v374) ; la liste suivante, apparue à droite, est amenée à
   l'écran. Partout (Librairie, création du compte, Mon compte, création ou
   classement d'une boîte, publication). Dans la Librairie, une liste
   remplie prend la couleur du cycle choisi.
@@ -2100,6 +2102,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v374 | 1er janv. 2027 | Classement sur ordinateur (remarque du propriétaire) : plus de glisser à la souris (un clic sur une liste faisait suivre la ligne à la souris) ; deux flèches ‹ › aux bords de la ligne, du côté où il reste des listes à voir. |
 | v373 | 1er janv. 2027 | Remarques du propriétaire. Organisation : barre de progression toujours affichée et alignée à droite (plus de boutons « nombre / barre » ni de nombre) ; libellé de l'état du filtre « révision » à côté de son bouton, centré. Classement (Librairie et partout ailleurs) : listes en cascade sur une seule ligne qui coulisse horizontalement, plus de blocs emboîtés. QCM : les fausses réponses s'affichent comme la bonne, 1re ligne seulement (avant, elles s'affichaient en entier et la bonne réponse, plus courte, se repérait sur 441 fiches) ; le « : » final de la 1re ligne ne s'affiche plus. Contenu : 15 remarques (philosophie de terminale, CP, verbes irréguliers), nouvelles règles d'écriture (§5.7 règle 13), Q40. |
 | v372 | 1er janv. 2027 | Barre de progression des fiches : les cases remplies sont toujours toutes à gauche, les vides à droite (plus de case éteinte au milieu). |
 | v371 | 1er janv. 2027 | Barre de progression des boîtes et dossiers : couleur unie qui passe du rouge au violet à mesure qu'elle avance (même palette que les cases des fiches, inchangées). |
