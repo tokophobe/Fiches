@@ -449,7 +449,7 @@
 
   const api = {
     ORDER, FORM_UP_DELAY_MIN, clozeFreeFlags, nextClozeFree, progressiveClozeRating, validCloze, clozeSegments, bracketAnswers, clozeToBrackets, clozeFromBrackets, clozeSummary, parseBlankWrongs, blankWrongsText, forms, hasLevel2, currentForm, afterRating, scheduleFormUp, clozeRating,
-    legacyFormRatings, withFormRating, nextClozeKnew, clozeKnewFlags, progressCells, progressTotals, rainbowHue, rainbowHueAt, RAINBOW_STOPS,
+    legacyFormRatings, withFormRating, nextClozeKnew, clozeKnewFlags, progressCells, progressTotals, rainbowHue, rainbowHueAt,
     QCM_WRONGS_MIN, QCM_WRONGS_MAX, qcmWrongs, hasQcmWrongs, pickQcmWrongs,
     QCM_AVOID_ROUNDS, qcmAvoidTexts, tickQcmAvoid, noteQcmWrong,
   };
