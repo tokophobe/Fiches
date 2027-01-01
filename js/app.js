@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v371";
+  const APP_VERSION = "v372";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2095,16 +2095,8 @@
     }
   }
 
-  /** v364 (spéc. §4.6) : barre de progression d'une fiche — une case par
-   *  élément à mémoriser (CardForms.progressCells), remplie de l'orange au
-   *  violet. */
-  function cardProgressHtml(card) {
-    const cells = CardForms.progressCells(card, cardLastRating(card));
-    const n = cells.length;
-    return cells
-      .map((on, i) => `<span class="card-progress-cell${on ? " is-filled" : ""}" style="--h:${CardForms.rainbowHue(i, n)}"></span>`)
-      .join("");
-  }
+  /* v364 (spéc. §4.6) : barre de progression d'une fiche — une case par
+     élément à mémoriser (CardForms.progressCells), du rouge au violet. */
   // v366 : cases affichées pour la fiche en cours (pour animer celles qui
   // changent après la réponse).
   let progressShown = { id: null, cells: [] };
@@ -2114,7 +2106,11 @@
   let progressAnimating = { id: null, until: 0 };
   function renderCardProgress(card, anim) {
     if (!anim && card && progressAnimating.id === card.id && Date.now() < progressAnimating.until) return 0;
-    const fresh = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
+    // v372 (demande du propriétaire) : les cases remplies sont toujours toutes
+    // à gauche, les vides à droite (seul leur nombre compte à l'affichage).
+    const raw = card ? CardForms.progressCells(card, cardLastRating(card)) : [];
+    const filledCount = raw.filter(Boolean).length;
+    const fresh = raw.map((_, i) => i < filledCount);
     // v369 (remarque du propriétaire) : tant que la fiche est affichée, la
     // barre garde l'état du début de la question ; un nouvel affichage de la
     // même fiche (trous enregistrés pendant le texte à trous, retour du

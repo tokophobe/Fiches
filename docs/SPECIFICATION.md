@@ -396,8 +396,9 @@ complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
   sans propositions perd ses cases.
 - **Affichage sur la fiche** : pendant la révision, la barre est à côté de
   « Question » (elle remplace les pastilles « QCM », « Texte à trous »,
-  « Approfondie »). Les cases sont neutres au départ et se remplissent de
-  couleur : la 1re case (à gauche) en rouge, puis orange, jaune, vert,
+  « Approfondie »). Les cases remplies sont toujours toutes à gauche et
+  les vides à droite (v372 : seul leur nombre compte à l'affichage). Les
+  cases sont neutres au départ et se remplissent de couleur : la 1re case (à gauche) en rouge, puis orange, jaune, vert,
   **cyan au milieu**, bleu, et la dernière en violet (v366, remarque du
   propriétaire : les couleurs changeaient trop lentement au début et trop
   vite à la fin ; le rouge, d'abord écarté, revient avant l'orange).
@@ -2071,6 +2072,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v372 | 1er janv. 2027 | Barre de progression des fiches : les cases remplies sont toujours toutes à gauche, les vides à droite (plus de case éteinte au milieu). |
 | v371 | 1er janv. 2027 | Barre de progression des boîtes et dossiers : couleur unie qui passe du rouge au violet à mesure qu'elle avance (même palette que les cases des fiches, inchangées). |
 | v370 | 31 déc. 2026 | Correction (remarque du propriétaire) : en question simple avec effet de mémorisation, l'étiquette « Question » et sa barre de progression, estompées pendant l'effet, reviennent à la fin (même sans complément), pour qu'on voie l'animation des cases. |
 | v369 | 31 déc. 2026 | Correction (remarque du propriétaire) : en texte à trous (et dans toutes les formes), la barre de la fiche garde l'état du début de la question jusqu'à la note ; les cases gagnées s'animent toutes après la note (elles s'allumaient avant, sans animation, quand les trous trouvés étaient enregistrés). |
