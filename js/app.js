@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v378";
+  const APP_VERSION = "v379";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1201,6 +1201,40 @@
    *  Cette version n'utilise plus AUCUNE fonction CSS de calcul : tout est
    *  calculé ici en JavaScript ordinaire, puis posé en pixels bruts,
    *  beaucoup plus difficile à mal interpréter pour un navigateur. */
+  /** v379 : bas du haut de page de la révision (bandeau fixe et barre de
+   *  la boîte), en pixels depuis le haut de l'écran. */
+  function reviewTopAreaBottom(stickyHeaderH) {
+    const bar = el("subject-bar");
+    // Sur PC (v379), la barre est dans le bandeau : sa hauteur est déjà
+    // comptée. Sinon elle est posée 8 px sous le bandeau (voir #subject-bar
+    // dans style.css) : calcul d'après cette règle, pas d'après sa position
+    // du moment (qui peut être encore en train de changer).
+    if (!bar || bar.hidden || document.body.classList.contains("review-wide-header")) return stickyHeaderH;
+    return stickyHeaderH + 8 + bar.offsetHeight;
+  }
+  /** v379 (remarque du propriétaire, capture PC) : sur un écran large, à la
+   *  page Réviser, le titre de la boîte monte dans la place libre du
+   *  bandeau du haut, et la barre de la boîte (jauge, vidéo, remarque) se
+   *  met à côté du robot, à la place du titre : une ligne de gagnée.
+   *  Ailleurs, chaque élément retrouve sa place d'origine. */
+  function placeReviewHeader(wide) {
+    const title = el("page-header-title");
+    const slot = el("topbar-title-slot");
+    const logoRow = el("body-logo-row");
+    const bar = el("subject-bar");
+    const view = el("view-review");
+    if (!title || !slot || !logoRow || !bar || !view) return;
+    const on = !!wide && view.classList.contains("is-active");
+    document.body.classList.toggle("review-wide-header", on);
+    if (on) {
+      if (title.parentNode !== slot) slot.appendChild(title);
+      if (bar.parentNode !== logoRow) logoRow.insertBefore(bar, el("body-logo-speech"));
+    } else {
+      const logo = el("body-logo");
+      if (title.parentNode !== logoRow) logoRow.insertBefore(title, logo ? logo.nextSibling : logoRow.firstChild);
+      if (bar.parentNode !== view) view.insertBefore(bar, view.firstChild);
+    }
+  }
   function applyReviewLayout() {
     const r = loadDevSettings().reviewLayout;
     const root = document.documentElement.style;
@@ -1250,7 +1284,12 @@
     // besoin de voir toute la fiche).
     const wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight * 1.1;
     document.body.classList.toggle("review-wide", wide);
-    const MIN_CARD_TOP_PX = stickyHeaderH + (wide ? 44 : 60);
+    placeReviewHeader(wide);
+    // v379 (remarque du propriétaire, capture PC) : le haut de page réel
+    // (bandeau + barre de la boîte, bouton vidéo…) est mesuré ; aucun
+    // élément placé par les réglages ne peut plus passer dessous.
+    const reviewTopBottom = reviewTopAreaBottom(stickyHeaderH);
+    const MIN_CARD_TOP_PX = Math.max(stickyHeaderH + (wide ? 44 : 60), reviewTopBottom + 12);
     const cardTopPctPx = r.cardTopPct * vh;
     const cardTopPx = Math.max(cardTopPctPx, MIN_CARD_TOP_PX);
     // Round 15 (suite) : quand le plancher ci-dessus pousse la fiche plus
@@ -1261,11 +1300,15 @@
     // désormais plus basse (bug constaté : bouton de notation caché sous
     // la fiche). Même décalage appliqué aux quatre pour garder leur
     // espacement relatif d'origine.
-    const extraOffsetPx = cardTopPx - cardTopPctPx;
+    let extraOffsetPx = cardTopPx - cardTopPctPx;
+    // v379 : les boutons de note réglés AU-DESSUS de la fiche restent sous
+    // le haut de page réel (ils chevauchaient la barre de la boîte).
+    const ratingTopPx = r.ratingRowTopPct * vh + extraOffsetPx;
+    if (ratingTopPx < reviewTopBottom + 8) extraOffsetPx += reviewTopBottom + 8 - ratingTopPx;
     root.setProperty("--review-card-height", `${Math.round(r.cardHeightPct * vh)}px`);
     const cardWidthPx = wide ? Math.min(window.innerWidth * 0.9, 680) : r.cardWidthPct * vw;
     root.setProperty("--review-card-width", `${Math.round(cardWidthPx)}px`);
-    root.setProperty("--review-card-top", `${Math.round(cardTopPx)}px`);
+    root.setProperty("--review-card-top", `${Math.round(Math.max(cardTopPx, cardTopPctPx + extraOffsetPx))}px`);
     root.setProperty("--review-rating-row-top", `${Math.round(r.ratingRowTopPct * vh + extraOffsetPx)}px`);
     root.setProperty("--review-score-info-top", `${Math.round(r.scoreInfoTopPct * vh + extraOffsetPx)}px`);
     root.setProperty("--review-status-top", `${Math.round(r.statusTopPct * vh + extraOffsetPx)}px`);
@@ -9676,6 +9719,10 @@
     // v265 : « Annuler » de la bulle seulement pendant un choix de dossier.
     if (key !== "boite-picker" && el("body-logo-speech-cancel")) el("body-logo-speech-cancel").hidden = true;
     if (key === "manage") syncManageLibraryIcon();
+    // v379 : en quittant la page Réviser, le titre et la barre de la boîte
+    // reprennent leur place ; en y arrivant, la mise en page est recalculée.
+    if (key === "review") applyReviewLayout();
+    else placeReviewHeader(false);
     // Round 31 : fond propre à la page Librairie (voir css, body.is-view-library).
     document.body.classList.toggle("is-view-library", key === "library");
     document.body.classList.toggle("is-view-home", key === "home");

@@ -9551,3 +9551,28 @@ body.profile-teacher .daily-score { display: none; }
 
 /* v378 (Q41) : repère de synchronisation masqué quand tout est enregistré. */
 .sync-status[hidden] { display: none; }
+
+/* v379 (remarque du propriétaire, capture PC) : page Réviser sur écran
+   large — titre de la boîte dans le bandeau du haut, barre de la boîte
+   (jauge, vidéo, remarque) à côté du robot. */
+.topbar-title-slot { display: none; }
+body.review-wide-header .topbar-title-slot {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+body.review-wide-header .topbar-title-slot .page-header-title {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.25;
+}
+body.review-wide-header #body-logo-row #subject-bar {
+  position: static;
+  transform: none;
+  width: auto;
+  flex: 1 1 auto;
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
