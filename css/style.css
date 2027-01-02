@@ -9554,31 +9554,54 @@ body.profile-teacher .daily-score { display: none; }
 /* v378 (Q41) : repère de synchronisation masqué quand tout est enregistré. */
 .sync-status[hidden] { display: none; }
 
-/* v379 (remarque du propriétaire, capture PC) : page Réviser sur écran
-   large — titre de la boîte dans le bandeau du haut, barre de la boîte
-   (jauge, vidéo, remarque) à côté du robot. */
-.topbar-title-slot { display: none; }
-body.review-wide-header .topbar-title-slot {
-  display: flex;
-  flex: 1 1 auto;
-  min-width: 0;
-  justify-content: center;
+/* v383 (demande du propriétaire, capture PC) : page Réviser sur écran
+   large — le haut de page devient une grille. Le robot à gauche, du haut
+   de l'écran jusqu'à la fiche ; à sa droite : le bandeau (navigation,
+   score du jour, jour / nuit), le titre de la boîte, la barre de la boîte
+   (jauge, vidéo, remarque), puis la place des boutons de note (hauteur
+   --review-rating-space posée par applyReviewLayout, 0 en QCM). */
+body.review-wide-header .app-sticky-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "robot top" "robot title" "robot bar" "robot space";
+  grid-template-rows: auto auto auto auto;
+  column-gap: 14px;
+  align-items: center;
 }
-body.review-wide-header .topbar-title-slot .page-header-title {
-  margin: 0;
-  text-align: center;
-  font-size: 17px;
-  line-height: 1.25;
+body.review-wide-header .app-sticky-header > .topbar { grid-area: top; }
+body.review-wide-header .app-sticky-header > :not(.topbar):not(#body-logo-row) { grid-column: 1 / -1; }
+body.review-wide-header .app-sticky-header::after {
+  content: "";
+  grid-area: space;
+  height: var(--review-rating-space, 0px);
 }
+body.review-wide-header #body-logo-row:not([hidden]) { display: contents; }
+body.review-wide-header #body-logo-row .body-logo {
+  grid-area: robot;
+  align-self: start;
+  width: min(var(--body-logo-size, 40px), 120px);
+}
+body.review-wide-header #body-logo-row .page-header-title {
+  grid-area: title;
+  font-size: 18px;
+  margin: 2px 0 4px;
+}
+body.review-wide-header #body-logo-row .body-logo-speech { grid-area: title / title / bar / bar; }
 body.review-wide-header #body-logo-row #subject-bar {
+  grid-area: bar;
   position: static;
   transform: none;
   width: auto;
-  flex: 1 1 auto;
   margin-bottom: 0;
   justify-content: flex-start;
 }
-
-/* v381 : page Réviser sur PC — robot plus petit dans le bandeau, pour
-   laisser la hauteur à la fiche. */
-body.review-wide-header #body-logo-row .body-logo { width: min(var(--body-logo-size, 40px), 84px); }
+/* Boutons de note, délais et texte d'invitation : dans la colonne de
+   droite, au-dessus du fond du haut de page. */
+body.review-wide-header .rating-row,
+body.review-wide-header .rating-invite,
+body.review-wide-header .review-score-info {
+  left: var(--review-rating-left, 50%);
+  width: var(--review-rating-width, var(--review-card-width));
+  transform: none;
+  z-index: 41;
+}

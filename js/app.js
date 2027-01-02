@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v382";
+  const APP_VERSION = "v383";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1227,27 +1227,25 @@
     if (!bar || bar.hidden || document.body.classList.contains("review-wide-header")) return stickyHeaderH;
     return stickyHeaderH + 8 + bar.offsetHeight;
   }
-  /** v379 (remarque du propriétaire, capture PC) : sur un écran large, à la
-   *  page Réviser, le titre de la boîte monte dans la place libre du
-   *  bandeau du haut, et la barre de la boîte (jauge, vidéo, remarque) se
-   *  met à côté du robot, à la place du titre : une ligne de gagnée.
-   *  Ailleurs, chaque élément retrouve sa place d'origine. */
+  /** v383 (demande du propriétaire, capture PC) : sur un écran large, à la
+   *  page Réviser, le haut de page devient une grille (voir
+   *  body.review-wide-header dans style.css) : le robot à gauche, du haut
+   *  de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation,
+   *  score du jour, jour / nuit), le titre de la boîte, la barre de la
+   *  boîte (jauge, vidéo, remarque), puis la place des boutons de note.
+   *  La barre de la boîte entre pour cela dans la ligne du robot ; ailleurs,
+   *  elle retrouve sa place d'origine. */
   function placeReviewHeader(wide) {
-    const title = el("page-header-title");
-    const slot = el("topbar-title-slot");
     const logoRow = el("body-logo-row");
     const bar = el("subject-bar");
     const view = el("view-review");
-    if (!title || !slot || !logoRow || !bar || !view) return;
+    if (!logoRow || !bar || !view) return;
     const on = !!wide && view.classList.contains("is-active");
     document.body.classList.toggle("review-wide-header", on);
     if (on) {
-      if (title.parentNode !== slot) slot.appendChild(title);
       if (bar.parentNode !== logoRow) logoRow.insertBefore(bar, el("body-logo-speech"));
-    } else {
-      const logo = el("body-logo");
-      if (title.parentNode !== logoRow) logoRow.insertBefore(title, logo ? logo.nextSibling : logoRow.firstChild);
-      if (bar.parentNode !== view) view.insertBefore(bar, view.firstChild);
+    } else if (bar.parentNode !== view) {
+      view.insertBefore(bar, view.firstChild);
     }
   }
   function applyReviewLayout() {
@@ -1269,6 +1267,7 @@
     const stickyHeaderH =
       parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-h")) || 96;
     placeReviewHeader(wide);
+    const wideHeader = document.body.classList.contains("review-wide-header");
     const top0 = reviewTopAreaBottom(stickyHeaderH) + 10;
     // Round 63 : en QCM et en texte à trous, ni boutons de note ni délais —
     // la fiche monte juste sous le haut de page.
@@ -1279,11 +1278,26 @@
     const ratingH = qcmMode ? -12 : Math.max(measureEvenHidden(el("rating-row")), measureEvenHidden(el("rating-invite")), 56);
     const delaysShown = !qcmMode && !loadDevSettings().reviewInfo.hideDelays;
     const scoreH = delaysShown ? Math.max(30, measureEvenHidden(el("review-score-info"))) : 0;
-    const ratingTop = top0;
-    const scoreTop = ratingTop + ratingH + 2;
+    let ratingTop = top0;
+    let scoreTop = ratingTop + ratingH + 2;
     // Les fiches du dessous, un peu tournées, dépassent d'environ 20 px
     // au-dessus de la fiche : l'écart en tient compte.
-    const cardTop = (delaysShown ? scoreTop + scoreH : ratingTop + ratingH) + (qcmMode ? 12 : 28);
+    let cardTop = (delaysShown ? scoreTop + scoreH : ratingTop + ratingH) + (qcmMode ? 12 : 28);
+    if (wideHeader) {
+      // v383 : boutons de note dans la colonne de droite du haut de page,
+      // sous la barre de la boîte ; la fiche juste sous le haut de page.
+      const space = qcmMode ? 0 : ratingH + (delaysShown ? scoreH + 2 : 0) + 8;
+      root.setProperty("--review-rating-space", `${Math.round(space)}px`);
+      const header = el("app-sticky-header");
+      const bar = el("subject-bar");
+      const hr = header ? header.getBoundingClientRect() : { bottom: stickyHeaderH, right: window.innerWidth };
+      const br = bar ? bar.getBoundingClientRect() : { bottom: stickyHeaderH, left: 0 };
+      ratingTop = br.bottom + 6;
+      scoreTop = ratingTop + ratingH + 2;
+      cardTop = hr.bottom + (qcmMode ? 8 : 22);
+      root.setProperty("--review-rating-left", `${Math.round(br.left)}px`);
+      root.setProperty("--review-rating-width", `${Math.round(hr.right - 18 - br.left)}px`);
+    }
     // En bas : « N fiches à revoir » (jusqu'à 2 lignes, conseil du robot
     // compris), sauf en QCM où il est masqué, et la marge du bas.
     const bottomReserve = qcmMode ? 16 : 64;

@@ -246,7 +246,9 @@ masqués), la **fiche, qui prend toute la place qui reste** (entre un
 minimum et un maximum), puis « N fiches à revoir » tout en bas. En QCM et
 en texte à trous, ni boutons ni délais ni « N fiches à revoir » : la fiche
 monte juste sous le haut de page et laisse la place du bouton
-« Continuer ». Sur PC, le robot du bandeau est plus petit (v381). Dans Darwin Admin, il
+« Continuer ». Sur PC (v383), le robot est à gauche, du haut de l'écran
+jusqu'à la fiche ; à sa droite : le bandeau, le titre de la boîte, la
+barre de la boîte et la vidéo, puis les boutons de note. Dans Darwin Admin, il
 ne reste que la largeur de la fiche sur téléphone, la taille de la jauge
 de la boîte et les durées des animations.
 
@@ -2132,6 +2134,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v383 | 2 janv. 2027 | Page Réviser sur PC (schéma du propriétaire) : le robot à gauche, du haut de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation, score du jour, jour / nuit), le titre de la boîte, la barre de la boîte et la vidéo, puis la place des boutons de note ; la fiche juste en dessous. Téléphone inchangé. |
 | v382 | 2 janv. 2027 | Copie de test : quand l'accès Netlify expire, le fichier de configuration n'est plus remplacé par la page de connexion (l'appli demandait l'adresse du serveur) ; la copie déjà en cache est gardée. |
 | v381 | 2 janv. 2027 | Page Réviser (essai du propriétaire sur la copie de test, PC) : les boutons de note gardent leur vraie hauteur même quand ils sont cachés (ils chevauchaient les fiches du dessous) ; place pour « N fiches à revoir » sur deux lignes ; en QCM et en texte à trous, ce message est masqué et la fiche QCM ne dépasse plus ; robot plus petit dans le bandeau sur PC ; bouton de choix des boîtes (« CM… ») de nouveau caché. |
 | v380 | 2 janv. 2027 | Page Réviser en mise en page qui s'adapte toute seule (demande du propriétaire) : boutons de note au-dessus de la fiche, fiche qui prend toute la place qui reste, « N fiches à revoir » en bas ; en QCM, la fiche monte sous le haut de page. Réglages de positions retirés de Darwin Admin (restent largeur de la fiche sur téléphone, jauge de la boîte, durées). |
