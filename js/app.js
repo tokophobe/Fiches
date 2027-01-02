@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v377";
+  const APP_VERSION = "v378";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -12486,23 +12486,43 @@
     }
   }
 
+  /* v378 (Q41, décision du propriétaire du 2 janv. 2027) : rien dans le
+     bandeau quand tout est enregistré ; le repère n'apparaît que s'il y a
+     quelque chose à savoir — « Hors ligne », ou des réponses qui attendent
+     depuis plus de quelques secondes (réseau lent, erreur d'envoi). */
+  const SYNC_PENDING_SHOW_MS = 8000;
+  let syncPendingSince = 0;
+  let syncRecheckTimer = null;
   function updateSyncStatus() {
+    let show = false;
     if (!Sync.isConfigured()) {
       syncDotEl.className = "sync-dot";
       syncStatusTextEl.textContent = "Local";
-      return;
-    }
-    const pending = Sync.pendingCount();
-    if (!navigator.onLine) {
-      syncDotEl.className = "sync-dot is-offline";
-      syncStatusTextEl.textContent = "Hors ligne";
-    } else if (pending > 0) {
-      syncDotEl.className = "sync-dot is-pending";
-      syncStatusTextEl.textContent = `${pending} en attente`;
     } else {
-      syncDotEl.className = "sync-dot is-synced";
-      syncStatusTextEl.textContent = "Synchronisé";
+      const pending = Sync.pendingCount();
+      if (!navigator.onLine) {
+        syncDotEl.className = "sync-dot is-offline";
+        syncStatusTextEl.textContent = "Hors ligne";
+        show = true;
+      } else if (pending > 0) {
+        syncDotEl.className = "sync-dot is-pending";
+        syncStatusTextEl.textContent = `${pending} en attente`;
+        if (!syncPendingSince) syncPendingSince = Date.now();
+        const waited = Date.now() - syncPendingSince;
+        show = waited >= SYNC_PENDING_SHOW_MS;
+        if (!show && !syncRecheckTimer) {
+          syncRecheckTimer = setTimeout(() => {
+            syncRecheckTimer = null;
+            updateSyncStatus();
+          }, SYNC_PENDING_SHOW_MS - waited + 50);
+        }
+      } else {
+        syncDotEl.className = "sync-dot is-synced";
+        syncStatusTextEl.textContent = "Synchronisé";
+      }
+      if (!(pending > 0)) syncPendingSince = 0;
     }
+    syncStatusBtn.hidden = !show;
     if (el("view-sync").classList.contains("is-active")) {
       renderSyncView();
     }

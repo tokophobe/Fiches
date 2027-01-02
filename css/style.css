@@ -9548,3 +9548,6 @@ body.profile-teacher .daily-score { display: none; }
   transition: transform 0.75s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.75s ease-in;
 }
 @media (prefers-reduced-motion: reduce) { .daily-score-fly { transition-duration: 0.01s; } }
+
+/* v378 (Q41) : repère de synchronisation masqué quand tout est enregistré. */
+.sync-status[hidden] { display: none; }
