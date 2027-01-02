@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiches-cache-v381";
+const CACHE_NAME = "fiches-cache-v382";
 
 const CORE_ASSETS = [
   "./",
@@ -103,8 +103,14 @@ self.addEventListener("fetch", (event) => {
           if (response.ok) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            return response;
           }
-          return response;
+          // v381 : une réponse en erreur (ex. page de connexion Netlify,
+          // code 401, quand l'accès à la copie de test a expiré) n'est pas
+          // le fichier attendu : on garde la copie en cache si on en a une
+          // (sinon js/config.js devenait du HTML et l'appli demandait
+          // l'adresse du serveur).
+          return caches.match(request, { ignoreSearch: true }).then((c) => c || response);
         })
         .catch(() => caches.match(request, { ignoreSearch: true }).then((c) => c || Response.error()))
     );
