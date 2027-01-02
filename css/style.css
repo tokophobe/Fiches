@@ -6194,7 +6194,9 @@ body:not(.v1-pages) :is(#view-revision-program, #view-revision-reinforce) .revis
 
 /* --- Réviser : boîte de la fiche en cours + jauge moyenne ---------- */
 #view-review .subject-select-btn,
-#view-review #subject-choice-menu { display: none !important; }
+#view-review #subject-choice-menu,
+#subject-bar .subject-select-btn,
+#subject-bar #subject-choice-menu { display: none !important; } /* v381 : aussi quand la barre est dans le bandeau (PC) */
 #view-review .review-gauge-wrap { display: none; }
 .review-current-box {
   display: flex;
@@ -7636,9 +7638,9 @@ body:has(#view-library.is-active[data-cycle]) {
 :root.is-night-mode .cloze-blank.is-right, :root.is-night-mode .cloze-blank.is-fixed { color: #7fd1b5; }
 :root.is-night-mode .cloze-blank.is-fixed s { color: #f0a28c; }
 body.is-qcm-review #review-score-info { display: none !important; }
-/* v232 : le nombre de fiches à revoir reste affiché en QCM (au-dessus de
-   la fiche QCM s'ils se chevauchent). */
-body.is-qcm-review #review-session-status { z-index: 30; }
+/* v381 : en QCM et en texte à trous, plus de « N fiches à revoir » sous la
+   fiche (il passait sur la fiche) : la fiche prend toute la hauteur. */
+body.is-qcm-review #review-session-status { display: none !important; }
 :root.is-night-mode .qcm-letter { background: rgba(239, 125, 45, 0.2); }
 @keyframes qcm-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes qcm-nudge { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
@@ -9541,9 +9543,11 @@ body.profile-teacher .daily-score { display: none; }
   margin-left: -14px;
   font-family: var(--font-type);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 22px;
   color: var(--action-color, var(--blue));
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  /* v384 : contour clair, pour rester lisible en passant sur les boutons
+     de note et le titre (haut de page PC, v383). */
+  text-shadow: 0 0 3px var(--paper, #fff), 0 0 6px var(--paper, #fff), 0 1px 4px rgba(0, 0, 0, 0.25);
   pointer-events: none;
   transition: transform 0.75s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.75s ease-in;
 }
@@ -9552,27 +9556,73 @@ body.profile-teacher .daily-score { display: none; }
 /* v378 (Q41) : repère de synchronisation masqué quand tout est enregistré. */
 .sync-status[hidden] { display: none; }
 
-/* v379 (remarque du propriétaire, capture PC) : page Réviser sur écran
-   large — titre de la boîte dans le bandeau du haut, barre de la boîte
-   (jauge, vidéo, remarque) à côté du robot. */
-.topbar-title-slot { display: none; }
-body.review-wide-header .topbar-title-slot {
-  display: flex;
-  flex: 1 1 auto;
-  min-width: 0;
-  justify-content: center;
+/* v383 (demande du propriétaire, capture PC) : page Réviser sur écran
+   large — le haut de page devient une grille. Le robot à gauche, du haut
+   de l'écran jusqu'à la fiche ; à sa droite : le bandeau (navigation,
+   score du jour, jour / nuit), le titre de la boîte, la barre de la boîte
+   (jauge, vidéo, remarque), puis la place des boutons de note (hauteur
+   --review-rating-space posée par applyReviewLayout, 0 en QCM). */
+body.review-wide-header .app-sticky-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "robot top" "robot title" "robot bar" "robot space";
+  grid-template-rows: auto auto auto auto;
+  column-gap: 14px;
+  align-items: center;
 }
-body.review-wide-header .topbar-title-slot .page-header-title {
-  margin: 0;
+body.review-wide-header .app-sticky-header > .topbar { grid-area: top; }
+body.review-wide-header .app-sticky-header > :not(.topbar):not(#body-logo-row) { grid-column: 1 / -1; }
+body.review-wide-header .app-sticky-header::after {
+  content: "";
+  grid-area: space;
+  height: var(--review-rating-space, 0px);
+}
+body.review-wide-header #body-logo-row:not([hidden]) { display: contents; }
+body.review-wide-header #body-logo-row .body-logo {
+  grid-area: robot;
+  align-self: start;
+  width: min(var(--body-logo-size, 40px), 120px);
+}
+body.review-wide-header #body-logo-row .page-header-title {
+  grid-area: title;
+  font-size: 18px;
+  margin: 2px 0 4px;
   text-align: center;
-  font-size: 17px;
-  line-height: 1.25;
 }
+/* v384 : le dégradé de la couleur du compte couvre toute la largeur, robot
+   compris (il était accroché à la ligne du bandeau, à droite du robot). */
+body.review-wide-header.has-two-roles .topbar::before { display: none; }
+body.review-wide-header.has-two-roles .app-sticky-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 104px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--role-color) 34%, transparent) 0%,
+    transparent 100%
+  );
+}
+body.review-wide-header #body-logo-row .body-logo-speech { grid-area: title / title / bar / bar; }
 body.review-wide-header #body-logo-row #subject-bar {
+  grid-area: bar;
   position: static;
   transform: none;
   width: auto;
-  flex: 1 1 auto;
   margin-bottom: 0;
   justify-content: flex-start;
+}
+/* Boutons de note, délais et texte d'invitation : dans la colonne de
+   droite, au-dessus du fond du haut de page. */
+body.review-wide-header .rating-row,
+body.review-wide-header .rating-invite,
+body.review-wide-header .review-score-info {
+  left: var(--review-rating-left, 50%);
+  width: var(--review-rating-width, var(--review-card-width));
+  transform: none;
+  z-index: 41;
 }

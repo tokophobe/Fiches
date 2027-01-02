@@ -238,6 +238,20 @@ enseignant donne à sa classe ne met pas ses propres boîtes en sprint.
 
 ### 4.4 La séance de révision
 
+**Mise en page de l'écran** (v380, décisions du propriétaire du 2 janv.
+2027) : elle s'adapte toute seule à l'écran, sans positions réglées à la
+main. De haut en bas : le haut de page (bandeau, barre de la boîte), les
+**boutons de note au-dessus de la fiche**, les délais (sauf s'ils sont
+masqués), la **fiche, qui prend toute la place qui reste** (entre un
+minimum et un maximum), puis « N fiches à revoir » tout en bas. En QCM et
+en texte à trous, ni boutons ni délais ni « N fiches à revoir » : la fiche
+monte juste sous le haut de page et laisse la place du bouton
+« Continuer ». Sur PC (v383), le robot est à gauche, du haut de l'écran
+jusqu'à la fiche ; à sa droite : le bandeau, le titre de la boîte, la
+barre de la boîte et la vidéo, puis les boutons de note. Dans Darwin Admin, il
+ne reste que la largeur de la fiche sur téléphone, la taille de la jauge
+de la boîte et les durées des animations.
+
 Une séance continue tant qu'on répond. Ordre de passage :
 
 1. les fiches **dues** (la plus en retard d'abord) ;
@@ -2120,6 +2134,11 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v384 | 2 janv. 2027 | Page Réviser sur PC (retouches du propriétaire) : dégradé de la couleur du compte sur toute la largeur, derrière le robot aussi ; titre de la boîte centré ; les « +1, +2… » qui volent vers le score du jour restent visibles jusqu'au compteur (plus gros, contour clair). |
+| v383 | 2 janv. 2027 | Page Réviser sur PC (schéma du propriétaire) : le robot à gauche, du haut de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation, score du jour, jour / nuit), le titre de la boîte, la barre de la boîte et la vidéo, puis la place des boutons de note ; la fiche juste en dessous. Téléphone inchangé. |
+| v382 | 2 janv. 2027 | Copie de test : quand l'accès Netlify expire, le fichier de configuration n'est plus remplacé par la page de connexion (l'appli demandait l'adresse du serveur) ; la copie déjà en cache est gardée. |
+| v381 | 2 janv. 2027 | Page Réviser (essai du propriétaire sur la copie de test, PC) : les boutons de note gardent leur vraie hauteur même quand ils sont cachés (ils chevauchaient les fiches du dessous) ; place pour « N fiches à revoir » sur deux lignes ; en QCM et en texte à trous, ce message est masqué et la fiche QCM ne dépasse plus ; robot plus petit dans le bandeau sur PC ; bouton de choix des boîtes (« CM… ») de nouveau caché. |
+| v380 | 2 janv. 2027 | Page Réviser en mise en page qui s'adapte toute seule (demande du propriétaire) : boutons de note au-dessus de la fiche, fiche qui prend toute la place qui reste, « N fiches à revoir » en bas ; en QCM, la fiche monte sous le haut de page. Réglages de positions retirés de Darwin Admin (restent largeur de la fiche sur téléphone, jauge de la boîte, durées). |
 | v379 | 2 janv. 2027 | Page Réviser (capture PC du propriétaire) : plus aucun chevauchement — les boutons de note, la fiche et les délais se placent sous le haut de page réellement occupé (bandeau, barre de la boîte, bouton vidéo), sur tous les écrans. Sur écran large : le titre de la boîte monte dans le bandeau du haut et la barre de la boîte (jauge, vidéo, remarque) se met à côté du robot (une ligne gagnée). Contenu : compléments des deux boîtes « grandes œuvres et leurs auteurs » remis sur les bonnes fiches (ils avaient glissé d'un cran). |
 | v378 | 2 janv. 2027 | Q41 (décision du propriétaire) : plus de « Synchronisé » dans le bandeau quand tout est enregistré ; le repère n'apparaît qu'en cas de souci (« Hors ligne », ou réponses en attente depuis plus de 8 secondes). |
 | v377 | 2 janv. 2027 | Remarques du propriétaire. Avec un bouton « Continuer », l'animation de la barre de progression se joue juste après l'effet de la réponse et le bouton apparaît en même temps (plus d'attente de 2 secondes). Bandeau : pastille élève / enseignant seulement sur l'accueil ; bouton d'aide « ? » retiré. |
