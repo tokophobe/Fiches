@@ -791,8 +791,9 @@ leur place dans l'arborescence.
     leur menu, puis elles se rangent toutes seules ;
   - un dossier qui se retrouve vide ou seul disparaît de lui-même ; les
     boîtes sont rangées par ordre alphabétique.
-- **En haut** (v264) : deux boutons ronds, « + Nouvelle boîte » et
-  « Librairie » (même bouton que sur l'accueil, même effet). Dessous, le
+- **En haut** (v264) : deux boutons ronds, « + Créer une boîte » et
+  « Choisir une boîte dans la Librairie » (libellés de la v385 ; même
+  effet que le bouton Librairie de l'accueil). Dessous, le
   champ **« Rechercher une boîte… »** (par nom, sans tenir compte des
   accents ; résultats en liste), puis la barre d'outils. Quand la liste
   défile, la recherche et la barre d'outils restent en haut ; les deux
@@ -2134,6 +2135,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v385 | 2 janv. 2027 | Remarques du propriétaire : Organisation, boutons « + Créer une boîte » et « Choisir une boîte dans la Librairie » ; page Réviser, les trois ronds côte à côte sur un écran plus large que haut (PC). Contenu : anglais du brevet, fiches « whom » (réponse plus claire, complément) et « despite » (exemple avec un verbe en -ing). |
 | v384 | 2 janv. 2027 | Page Réviser sur PC (retouches du propriétaire) : dégradé de la couleur du compte sur toute la largeur, derrière le robot aussi ; titre de la boîte centré ; les « +1, +2… » qui volent vers le score du jour restent visibles jusqu'au compteur (plus gros, contour clair). |
 | v383 | 2 janv. 2027 | Page Réviser sur PC (schéma du propriétaire) : le robot à gauche, du haut de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation, score du jour, jour / nuit), le titre de la boîte, la barre de la boîte et la vidéo, puis la place des boutons de note ; la fiche juste en dessous. Téléphone inchangé. |
 | v382 | 2 janv. 2027 | Copie de test : quand l'accès Netlify expire, le fichier de configuration n'est plus remplacé par la page de connexion (l'appli demandait l'adresse du serveur) ; la copie déjà en cache est gardée. |
