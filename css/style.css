@@ -9028,6 +9028,11 @@ body.is-view-home .desk { background-color: var(--home-bg-color, var(--app-bg-co
 /* 5. Les trois ronds de la page Réviser, un peu plus grands (le texte
    touchait presque le bord). */
 .review-hub-stack .classes-role-circle { width: 156px; height: 156px; padding: 0 12px; box-sizing: border-box; }
+/* v385 (remarque du propriétaire) : sur un écran plus large que haut (PC,
+   tablette à l'horizontale), les trois ronds côte à côte. */
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) {
+  .classes-role-circles.review-hub-stack { flex-direction: row; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 28px; }
+}
 /* 8. Agenda : « + Ajouter » à gauche, pictos liste / mois à droite, sur
    la même ligne. */
 .calendar-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
