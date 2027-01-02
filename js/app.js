@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v385";
+  const APP_VERSION = "v386";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2203,17 +2203,84 @@
       return null;
     }
   }
-  function renderDailyScore() {
-    const node = el("daily-score");
-    if (node) node.textContent = String(DailyScore.current(readDailyScoreState(), new Date()));
-  }
-  function addDailyScore(gained) {
-    const next = DailyScore.add(readDailyScoreState(), gained, new Date());
+  function writeDailyScoreState(state) {
     try {
-      localStorage.setItem(DAILY_SCORE_KEY, JSON.stringify(next));
+      localStorage.setItem(DAILY_SCORE_KEY, JSON.stringify(state));
     } catch (e) {
       /* stockage indisponible : le score vaut pour cette visite */
     }
+  }
+  /* v386 (Q41) : les points suivent l'élève sur tous ses appareils. Cet
+     appareil envoie ses jours au compte (Sync.points.push) et garde ceux
+     des autres appareils (clé DAILY_POINTS_OTHERS_KEY, lue par
+     Sync.points.list) ; l'affichage additionne les deux. */
+  const DAILY_POINTS_OTHERS_KEY = "fiches_daily_points_others";
+  const POINTS_DEVICE_KEY = "fiches_points_device";
+  function pointsDeviceId() {
+    let id = null;
+    try {
+      id = localStorage.getItem(POINTS_DEVICE_KEY);
+      if (!id) {
+        id = (crypto.randomUUID && crypto.randomUUID()) || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(POINTS_DEVICE_KEY, id);
+      }
+    } catch (e) {
+      /* stockage indisponible : pas d'envoi au compte */
+    }
+    return id;
+  }
+  function readOtherDevicesPoints() {
+    try {
+      return JSON.parse(localStorage.getItem(DAILY_POINTS_OTHERS_KEY) || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+  function allDevicesPoints() {
+    return DailyScore.merge(readDailyScoreState(), readOtherDevicesPoints());
+  }
+  let pointsPushTimer = null;
+  let pointsPushing = false;
+  function schedulePointsPush(delay = 3000) {
+    clearTimeout(pointsPushTimer);
+    pointsPushTimer = setTimeout(pushPointsToAccount, delay);
+  }
+  async function pushPointsToAccount() {
+    const device = pointsDeviceId();
+    if (pointsPushing || !device || !window.Sync || !Sync.points || !Sync.currentUid() || !navigator.onLine) return;
+    const rows = DailyScore.pendingRows(readDailyScoreState(), device);
+    if (!rows.length) return;
+    pointsPushing = true;
+    try {
+      const res = await Sync.points.push(rows);
+      if (!res.error) writeDailyScoreState(DailyScore.markSent(readDailyScoreState(), rows));
+    } finally {
+      pointsPushing = false;
+    }
+  }
+  async function pullPointsFromAccount() {
+    const device = pointsDeviceId();
+    if (!device || !window.Sync || !Sync.points || !Sync.currentUid() || !navigator.onLine) return false;
+    const res = await Sync.points.list();
+    if (res.error) return false;
+    try {
+      localStorage.setItem(DAILY_POINTS_OTHERS_KEY, JSON.stringify(DailyScore.othersFromRows(res.data, device)));
+    } catch (e) {
+      return false;
+    }
+    renderDailyScore();
+    return true;
+  }
+  function refreshPointsWithAccount() {
+    pushPointsToAccount().then(pullPointsFromAccount).catch(() => {});
+  }
+  function renderDailyScore() {
+    const node = el("daily-score");
+    if (node) node.textContent = String(DailyScore.current(allDevicesPoints(), new Date()));
+  }
+  function addDailyScore(gained) {
+    writeDailyScoreState(DailyScore.add(readDailyScoreState(), gained, new Date()));
+    schedulePointsPush();
     renderDailyScore();
     const node = el("daily-score");
     if (node) {
@@ -2223,10 +2290,80 @@
     }
   }
   renderDailyScore();
+  /* v386 (demande du propriétaire) : fenêtre « Mes points » (calculs dans
+     DailyScore.stats). */
+  const POINTS_DAY_FMT = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const POINTS_WEEK_FMT = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  function pointsKeyDate(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d, 12);
+  }
+  function pointsSheetListsHtml() {
+    const st = DailyScore.stats(allDevicesPoints(), new Date());
+    const fmt = (n) => n.toLocaleString("fr-FR");
+    const row = (label, n, when) =>
+      `<li><span class="points-label">${label}${when ? `<small>${escapeHtml(when)}</small>` : ""}</span><span class="points-value">${fmt(n)}</span></li>`;
+    return `<ul class="points-list">
+        ${row("Aujourd'hui", st.today)}
+        ${row("Hier", st.yesterday)}
+        ${row("Meilleure journée", st.bestDay.points, st.bestDay.day && POINTS_DAY_FMT.format(pointsKeyDate(st.bestDay.day)))}
+      </ul>
+      <ul class="points-list">
+        ${row("Semaine en cours", st.thisWeek)}
+        ${row("Semaine dernière", st.lastWeek)}
+        ${row("Meilleure semaine", st.bestWeek.points, st.bestWeek.week && `semaine du ${POINTS_WEEK_FMT.format(pointsKeyDate(st.bestWeek.week))}`)}
+      </ul>
+      <ul class="points-list points-list--total">
+        ${row("Total de mes points", st.total)}
+      </ul>`;
+  }
+  function openPointsSheet() {
+    const old = document.querySelector(".points-overlay");
+    if (old) old.remove();
+    const overlay = document.createElement("div");
+    overlay.className = "points-overlay";
+    overlay.innerHTML = `<div class="points-sheet" role="dialog" aria-modal="true" aria-labelledby="points-title">
+      <p class="points-title" id="points-title">Mes points</p>
+      <div class="points-lists">${pointsSheetListsHtml()}</div>
+      <p class="points-help">1 point par case de la barre de progression qui s'allume quand tu réponds.</p>
+      <button type="button" class="btn btn--primary points-close">Fermer</button>
+    </div>`;
+    const close = () => {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+      const btn = el("daily-score-btn");
+      if (btn) btn.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target.closest(".points-close")) close();
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+    overlay.querySelector(".points-close").focus();
+    // v386 (Q41) : chiffres du compte (autres appareils) mis à jour dès qu'ils arrivent.
+    pushPointsToAccount()
+      .then(pullPointsFromAccount)
+      .then((ok) => {
+        const lists = overlay.isConnected && overlay.querySelector(".points-lists");
+        if (ok && lists) lists.innerHTML = pointsSheetListsHtml();
+      })
+      .catch(() => {});
+  }
+  if (el("daily-score-btn")) el("daily-score-btn").addEventListener("click", openPointsSheet);
   // Nouveau jour pendant que l'appli reste ouverte : le compteur repart de 0.
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) renderDailyScore();
+    if (document.hidden) pushPointsToAccount().catch(() => {});
+    else {
+      renderDailyScore();
+      refreshPointsWithAccount();
+    }
   });
+  window.addEventListener("online", refreshPointsWithAccount);
+  // Au démarrage, une fois le compte reconnu (la connexion prend un instant).
+  setTimeout(refreshPointsWithAccount, 4000);
   /** Fait partir « +N » de la barre visible de la fiche vers le compteur,
    *  puis ajoute les points. */
   function flyDailyScore(gained, delay) {

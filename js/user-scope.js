@@ -33,6 +33,7 @@
     "fiches_messages_last_read",
     "fiches_active_role",
     "fiches_daily_score", // v376 : score du jour
+    "fiches_daily_points_others", // v386 : points des autres appareils du compte
     "fiches_org_rev_display",
     "fiches_classes_cache",
     "fiches_bonus_days",
