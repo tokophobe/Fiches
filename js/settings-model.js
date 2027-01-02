@@ -475,36 +475,17 @@
 
   const DEFAULT_AUTO_ZOOM_REF_WIDTH = 390;
   const LOGO_SHADOW_FILTER = "drop-shadow(0 3px 5px rgba(0,0,0,0.35))";
-  // Hauteur de référence utilisée pour calculer les % verticaux de la page
-  // Réviser (voir applyReviewLayout) : 844px est la hauteur de l'iPhone
-  // standard 13/14/15 (390×844) sur lequel toute la disposition par défaut
-  // ci-dessous a été réglée à l'origine — déductible des anciennes valeurs
-  // par défaut du CSS (ex. 675px de haut de jauge / 80% = 844).
-  const REVIEW_LAYOUT_REF_HEIGHT = 844;
-  // Largeur de référence associée (390px = largeur de ce même iPhone
-  // standard 13/14/15). Corrige un ratio largeur/hauteur incohérent entre
-  // PC et iPhone (round 5, correctif 5) : la hauteur de référence était
-  // déjà plafonnée ci-dessus, mais la largeur (voir applyReviewLayout)
-  // restait calculée sur la largeur RÉELLE de .desk, qui va jusqu'à 560px
-  // sur PC (voir .desk en CSS) contre ~390px sur iPhone — la fiche
-  // s'étalait donc proportionnellement plus en largeur qu'en hauteur sur
-  // un grand écran. Les deux dimensions se basent maintenant sur le même
-  // gabarit fixe 390×844, centré quel que soit l'écran.
+  // Largeur de référence de la fiche sur téléphone (390px = iPhone
+  // standard 13/14/15) ; v380 : plus de hauteur de référence, la page
+  // Réviser se met en page toute seule.
   const REVIEW_LAYOUT_REF_WIDTH = 390;
-  // Disposition de la page Réviser (item 1c) : hauteur/largeur de la fiche
-  // et position Y de son bord haut, position Y des boutons d'évaluation
-  // (tous en % de l'écran), temps de retournement en secondes.
+  // Réglages de la page Réviser (item 1c ; v380 : plus de positions).
+  // v380 : plus de positions réglées à la main (la page Réviser se met en
+  // page toute seule) ; restent la largeur de la fiche sur téléphone, la
+  // jauge de la boîte et les durées des animations.
   const DEFAULT_REVIEW_LAYOUT = {
-    cardHeightPct: 45,
     cardWidthPct: 91,
-    cardTopPct: 13,
-    ratingRowTopPct: 60,
-    scoreInfoTopPct: 70,
-    gaugeTopPct: 80, // Round 52 : plus utilisé (ancienne jauge sous la fiche)
     flipDurationSec: 0.7,
-    // Round 52 : nombre de fiches à revoir sous la fiche, jauge de la boîte
-    // sous le titre, animation de changement de boîte.
-    statusTopPct: 77,
     gaugeWidthPx: 160,
     gaugeHeightPx: 10,
     boxChangeAnimSec: 0.6,
@@ -877,12 +858,7 @@
   }
 
   const REVIEW_LAYOUT_FIELDS = [
-    { key: "cardHeightPct", title: "Hauteur de la fiche", unit: "% de l'écran" },
-    { key: "cardWidthPct", title: "Largeur de la fiche", unit: "% de l'écran" },
-    { key: "cardTopPct", title: "Position Y du bord haut de la fiche", unit: "% de l'écran" },
-    { key: "ratingRowTopPct", title: "Position Y des boutons d'évaluation", unit: "% de l'écran" },
-    { key: "scoreInfoTopPct", title: "Position Y des délais sous les boutons", unit: "% de l'écran" },
-    { key: "statusTopPct", title: "Position Y du nombre de fiches à revoir", unit: "% de l'écran" },
+    { key: "cardWidthPct", title: "Largeur de la fiche (téléphone)", unit: "% de l'écran" },
     { key: "gaugeWidthPx", title: "Largeur de la jauge de la boîte", unit: "px" },
     { key: "gaugeHeightPx", title: "Hauteur de la jauge de la boîte", unit: "px" },
     { key: "flipDurationSec", title: "Temps de retournement de la fiche", unit: "secondes", step: 0.1 },
@@ -1184,7 +1160,6 @@
     DEFAULT_CYCLE_COLORS,
     CYCLE_COLOR_KEYS,
     CYCLE_COLOR_TITLES,
-    REVIEW_LAYOUT_REF_HEIGHT,
     REVIEW_LAYOUT_REF_WIDTH,
     REVISION_ALGO_FIELD_DEFS,
     REVISION_ALGO_RATING_LABELS,

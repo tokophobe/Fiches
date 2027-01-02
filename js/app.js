@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v379";
+  const APP_VERSION = "v380";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -61,7 +61,6 @@
     LOGO_SHADOW_FILTER,
     RATING_COLORS_TITLES,
     REVIEW_LAYOUT_FIELDS,
-    REVIEW_LAYOUT_REF_HEIGHT,
     REVIEW_LAYOUT_REF_WIDTH,
     REVISION_ALGO_FIELD_DEFS,
     REVISION_ALGO_RATING_LABELS,
@@ -1201,6 +1200,9 @@
    *  Cette version n'utilise plus AUCUNE fonction CSS de calcul : tout est
    *  calculé ici en JavaScript ordinaire, puis posé en pixels bruts,
    *  beaucoup plus difficile à mal interpréter pour un navigateur. */
+  /** v380 : hauteur de la fiche, entre ces bornes (px). */
+  const REVIEW_CARD_MIN_H = 240;
+  const REVIEW_CARD_MAX_H = 640;
   /** v379 : bas du haut de page de la révision (bandeau fixe et barre de
    *  la boîte), en pixels depuis le haut de l'écran. */
   function reviewTopAreaBottom(stickyHeaderH) {
@@ -1238,86 +1240,49 @@
   function applyReviewLayout() {
     const r = loadDevSettings().reviewLayout;
     const root = document.documentElement.style;
-    // Bug corrigé (round 4, partie 4) : ce calcul se basait sur la hauteur
-    // RÉELLE de la fenêtre (window.innerHeight) — cohérent tant qu'on reste
-    // sur le même iPhone que celui utilisé pour régler la disposition, mais
-    // plus du tout dès qu'on change d'appareil : un PC (fenêtre bien plus
-    // haute), ou même un autre iPhone plus grand/petit, donnait alors des %
-    // calculés sur un total différent, donc des positions visuellement
-    // décalées par rapport à ce qui avait été réglé. Comme pour la largeur
-    // juste en dessous (déjà plafonnée à celle de .desk), on plafonne
-    // maintenant la hauteur de référence à REVIEW_LAYOUT_REF_HEIGHT (la
-    // hauteur de l'appareil sur lequel la disposition par défaut a été
-    // pensée) : sur tout écran AU MOINS aussi haut (PC, iPhone Pro Max...),
-    // le calcul retombe toujours sur la même référence fixe, donc le même
-    // rendu que sur l'iPhone d'origine. Sur un écran plus petit qu'elle
-    // (vieux téléphone, fenêtre PC réduite), on garde la hauteur réelle
-    // comme avant, pour ne rien faire déborder.
-    const vh = Math.min(window.innerHeight, REVIEW_LAYOUT_REF_HEIGHT) / 100;
-    // Bug corrigé (item 3, dernier lot) : ce calcul se basait sur la
-    // largeur TOTALE de la fenêtre (window.innerWidth) — correcte sur
-    // iPhone, où l'appli occupe tout l'écran, mais pas sur un écran large
-    // (PC), où .desk est plafonné à 560px et centré. La fiche calculait
-    // alors sa largeur en pourcentage d'un espace bien plus large que
-    // celui réellement disponible, et débordait jusqu'à occuper toute la
-    // largeur de la fenêtre. On se base maintenant sur la largeur RÉELLE
-    // de .desk, la même quel que soit l'appareil.
-    // Correctif 5 (ratio largeur/hauteur) : .desk peut aller jusqu'à 560px
-    // sur PC (voir CSS) contre ~390px sur iPhone, donc utiliser sa largeur
-    // réelle telle quelle déformait le ratio par rapport à la hauteur
-    // (plafonnée, elle, à REVIEW_LAYOUT_REF_HEIGHT). On plafonne de la même
-    // façon la largeur à REVIEW_LAYOUT_REF_WIDTH, pour retomber sur le même
-    // gabarit fixe 390×844 sur tout écran au moins aussi grand.
-    const deskWidth = document.querySelector(".desk")?.getBoundingClientRect().width || window.innerWidth;
-    const vw = Math.min(deskWidth, REVIEW_LAYOUT_REF_WIDTH) / 100;
-    // Marge de sécurité sous la barre du haut + la barre de boîte (round
-    // 15 : le bandeau du haut est désormais fixe et sa hauteur réelle
-    // varie — titre de page, bulle d'aide ouverte, etc. — --sticky-
-    // header-h, mesurée en JS via ResizeObserver, remplace donc la valeur
-    // fixe utilisée avant ; +60px couvre la barre de boîte elle-même
-    // (posée juste sous ce bandeau) plus une marge confortable.
-    const stickyHeaderH =
-      parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-h")) || 96;
-    // v324 (remarque du propriétaire) : sur un écran large et peu haut (PC,
-    // tablette à l'horizontale), la fiche est plus large et remonte un peu,
-    // pour que son contenu tienne sans ascenseur (l'effet de mémorisation a
-    // besoin de voir toute la fiche).
+    /* v380 (demande du propriétaire, 2 janv. 2027) : mise en page qui
+       s'adapte toute seule — plus de positions réglées à la main en % de
+       l'écran (elles chevauchaient le haut de page sur PC). De haut en bas :
+       le haut de page réel (bandeau, barre de la boîte), les boutons de
+       note, les délais (sauf s'ils sont masqués), la fiche, qui prend toute
+       la place qui reste, puis « N fiches à revoir » tout en bas. Les
+       éléments restent posés en position fixe (la fiche QCM, l'animation
+       de changement de boîte s'en servent), mais leur place est calculée
+       ici, d'après ce qui est vraiment à l'écran. */
+    // v324 : sur un écran large et peu haut (PC, tablette à l'horizontale),
+    // fiche plus large.
     const wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight * 1.1;
     document.body.classList.toggle("review-wide", wide);
+    const stickyHeaderH =
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-h")) || 96;
     placeReviewHeader(wide);
-    // v379 (remarque du propriétaire, capture PC) : le haut de page réel
-    // (bandeau + barre de la boîte, bouton vidéo…) est mesuré ; aucun
-    // élément placé par les réglages ne peut plus passer dessous.
-    const reviewTopBottom = reviewTopAreaBottom(stickyHeaderH);
-    const MIN_CARD_TOP_PX = Math.max(stickyHeaderH + (wide ? 44 : 60), reviewTopBottom + 12);
-    const cardTopPctPx = r.cardTopPct * vh;
-    const cardTopPx = Math.max(cardTopPctPx, MIN_CARD_TOP_PX);
-    // Round 15 (suite) : quand le plancher ci-dessus pousse la fiche plus
-    // bas que sa position en % d'origine, la barre de notation/le résumé
-    // de score/la jauge (positionnés chacun par leur propre % de l'écran,
-    // indépendamment de la fiche) doivent redescendre d'AUTANT — sinon ils
-    // restent à leur ancienne hauteur et se retrouvent sous la fiche,
-    // désormais plus basse (bug constaté : bouton de notation caché sous
-    // la fiche). Même décalage appliqué aux quatre pour garder leur
-    // espacement relatif d'origine.
-    let extraOffsetPx = cardTopPx - cardTopPctPx;
-    // v379 : les boutons de note réglés AU-DESSUS de la fiche restent sous
-    // le haut de page réel (ils chevauchaient la barre de la boîte).
-    const ratingTopPx = r.ratingRowTopPct * vh + extraOffsetPx;
-    if (ratingTopPx < reviewTopBottom + 8) extraOffsetPx += reviewTopBottom + 8 - ratingTopPx;
-    root.setProperty("--review-card-height", `${Math.round(r.cardHeightPct * vh)}px`);
+    const top0 = reviewTopAreaBottom(stickyHeaderH) + 10;
+    // Round 63 : en QCM et en texte à trous, ni boutons de note ni délais —
+    // la fiche monte juste sous le haut de page.
+    const qcmMode = document.body.classList.contains("is-qcm-review");
+    const ratingRow = el("rating-row");
+    const ratingH = qcmMode ? -12 : Math.max(56, (ratingRow && ratingRow.offsetHeight) || 0, 64);
+    const delaysShown = !qcmMode && !loadDevSettings().reviewInfo.hideDelays;
+    const scoreInfo = el("review-score-info");
+    const scoreH = delaysShown ? Math.max(30, (scoreInfo && scoreInfo.offsetHeight) || 0) : 0;
+    const ratingTop = top0;
+    const scoreTop = ratingTop + ratingH + 2;
+    const cardTop = (delaysShown ? scoreTop + scoreH : ratingTop + ratingH) + 12;
+    // « N fiches à revoir » et la marge du bas (encoche de l'iPhone comprise).
+    const bottomReserve = 44;
+    // En QCM, la place du bouton « Continuer » reste libre sous la fiche
+    // (voir layoutQcmPanel) : la pile de fiches s'arrête au même endroit.
+    const cardH = Math.max(REVIEW_CARD_MIN_H, Math.min(REVIEW_CARD_MAX_H, window.innerHeight - cardTop - bottomReserve - (qcmMode ? 64 : 0)));
+    const deskWidth = document.querySelector(".desk")?.getBoundingClientRect().width || window.innerWidth;
+    const vw = Math.min(deskWidth, REVIEW_LAYOUT_REF_WIDTH) / 100;
     const cardWidthPx = wide ? Math.min(window.innerWidth * 0.9, 680) : r.cardWidthPct * vw;
     root.setProperty("--review-card-width", `${Math.round(cardWidthPx)}px`);
-    root.setProperty("--review-card-top", `${Math.round(Math.max(cardTopPx, cardTopPctPx + extraOffsetPx))}px`);
-    root.setProperty("--review-rating-row-top", `${Math.round(r.ratingRowTopPct * vh + extraOffsetPx)}px`);
-    root.setProperty("--review-score-info-top", `${Math.round(r.scoreInfoTopPct * vh + extraOffsetPx)}px`);
-    root.setProperty("--review-status-top", `${Math.round(r.statusTopPct * vh + extraOffsetPx)}px`);
-    // Bug corrigé (item 2) : la durée CSS utilisait la valeur BRUTE du
-    // réglage, alors que le calcul JS (voir getFlipDurationMs) applique un
-    // minimum de 150ms — avec un réglage très court, la fiche changeait
-    // alors de contenu à un instant qui ne correspondait plus du tout au
-    // milieu RÉEL de l'animation. Les deux utilisent maintenant exactement
-    // la même valeur, plafonnée de la même façon.
+    root.setProperty("--review-card-top", `${Math.round(cardTop)}px`);
+    root.setProperty("--review-card-height", `${Math.round(cardH)}px`);
+    root.setProperty("--review-rating-row-top", `${Math.round(ratingTop)}px`);
+    root.setProperty("--review-score-info-top", `${Math.round(scoreTop)}px`);
+    root.setProperty("--review-status-top", `${Math.round(cardTop + cardH + 12)}px`);
+    if (qcmMode && typeof layoutQcmPanel === "function") layoutQcmPanel();
     root.setProperty("--review-flip-duration", `${getFlipDurationMs() / 1000}s`);
   }
 
@@ -5445,7 +5410,10 @@
     const cloze = isClozeCard(card);
     const qcm = isQcmCard(card);
     // v298 : le texte à trous se fait dans la même fiche que le QCM.
+    const wasQcmLayout = document.body.classList.contains("is-qcm-review");
     document.body.classList.toggle("is-qcm-review", qcm || cloze);
+    // v380 : la place des boutons de note change avec le mode.
+    if (wasQcmLayout !== (qcm || cloze)) applyReviewLayout();
     if (hint) hint.textContent = qcm || cloze ? "Choisis la bonne réponse ci-dessous" : "Touche la fiche pour voir la réponse";
     renderCardProgress(card);
     if (cloze) {
@@ -5549,28 +5517,18 @@
   function layoutQcmPanel() {
     const panel = el("qcm-panel");
     const sheet = el("qcm-sheet");
-    const body = document.body;
-    body.style.removeProperty("--review-card-top");
-    body.style.removeProperty("--review-card-height");
     const stack = el("card-stack");
     if (!panel || panel.hidden || !sheet) {
       if (stack) stack.style.removeProperty("--qcm-sheet-extra");
       return;
     }
-    // Round 63 : en QCM, ni boutons d'évaluation, ni délais, ni statut :
-    // la fiche remonte jusque sous le nom de la boîte (et sa jauge).
-    if (stack) {
-      const r0 = stack.getBoundingClientRect();
-      let headerBottom = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-header-h")) || 96) + 8;
-      ["review-current-box"].forEach((id) => {
-        const n = el(id);
-        if (!n || n.hidden) return;
-        const rr = n.getBoundingClientRect();
-        if (rr.height && rr.bottom < r0.top + 4) headerBottom = Math.max(headerBottom, rr.bottom + 14);
-      });
-      if (headerBottom < r0.top - 2) body.style.setProperty("--review-card-top", `${Math.round(headerBottom)}px`);
-    }
-    const r = stack ? stack.getBoundingClientRect() : { top: 110, height: 380 };
+    // v380 : la place de la fiche est calculée par applyReviewLayout (en QCM,
+    // juste sous le haut de page, sans boutons de note ni délais, la place
+    // de « Continuer » déjà réservée) : on la lit directement.
+    const cs = getComputedStyle(document.documentElement);
+    const top = parseFloat(cs.getPropertyValue("--review-card-top")) || 110;
+    const height = parseFloat(cs.getPropertyValue("--review-card-height")) || 380;
+    const r = { top, height };
     const contH = 44 + 20; // bouton « Continuer » et son écart (v300)
     const avail = Math.max(160, window.innerHeight - 8 - r.top - contH);
     sheet.style.maxHeight = `${Math.round(avail)}px`;

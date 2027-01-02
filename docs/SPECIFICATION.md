@@ -238,6 +238,17 @@ enseignant donne à sa classe ne met pas ses propres boîtes en sprint.
 
 ### 4.4 La séance de révision
 
+**Mise en page de l'écran** (v380, décisions du propriétaire du 2 janv.
+2027) : elle s'adapte toute seule à l'écran, sans positions réglées à la
+main. De haut en bas : le haut de page (bandeau, barre de la boîte), les
+**boutons de note au-dessus de la fiche**, les délais (sauf s'ils sont
+masqués), la **fiche, qui prend toute la place qui reste** (entre un
+minimum et un maximum), puis « N fiches à revoir » tout en bas. En QCM et
+en texte à trous, ni boutons ni délais : la fiche monte juste sous le haut
+de page et laisse la place du bouton « Continuer ». Dans Darwin Admin, il
+ne reste que la largeur de la fiche sur téléphone, la taille de la jauge
+de la boîte et les durées des animations.
+
 Une séance continue tant qu'on répond. Ordre de passage :
 
 1. les fiches **dues** (la plus en retard d'abord) ;
@@ -2120,6 +2131,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v380 | 2 janv. 2027 | Page Réviser en mise en page qui s'adapte toute seule (demande du propriétaire) : boutons de note au-dessus de la fiche, fiche qui prend toute la place qui reste, « N fiches à revoir » en bas ; en QCM, la fiche monte sous le haut de page. Réglages de positions retirés de Darwin Admin (restent largeur de la fiche sur téléphone, jauge de la boîte, durées). |
 | v379 | 2 janv. 2027 | Page Réviser (capture PC du propriétaire) : plus aucun chevauchement — les boutons de note, la fiche et les délais se placent sous le haut de page réellement occupé (bandeau, barre de la boîte, bouton vidéo), sur tous les écrans. Sur écran large : le titre de la boîte monte dans le bandeau du haut et la barre de la boîte (jauge, vidéo, remarque) se met à côté du robot (une ligne gagnée). Contenu : compléments des deux boîtes « grandes œuvres et leurs auteurs » remis sur les bonnes fiches (ils avaient glissé d'un cran). |
 | v378 | 2 janv. 2027 | Q41 (décision du propriétaire) : plus de « Synchronisé » dans le bandeau quand tout est enregistré ; le repère n'apparaît qu'en cas de souci (« Hors ligne », ou réponses en attente depuis plus de 8 secondes). |
 | v377 | 2 janv. 2027 | Remarques du propriétaire. Avec un bouton « Continuer », l'animation de la barre de progression se joue juste après l'effet de la réponse et le bouton apparaît en même temps (plus d'attente de 2 secondes). Bandeau : pastille élève / enseignant seulement sur l'accueil ; bouton d'aide « ? » retiré. |
