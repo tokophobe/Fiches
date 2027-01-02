@@ -157,7 +157,7 @@ avec `qcmQuestionNeedsChoices` (`js/settings-model.js`).
   `CardForms.progressTotals` sert à `buildPersGaugeSvg` (barre continue) et
   au tri des échéances. v376 : sons des cases (`cell-on-0`…`cell-on-7`,
   `cell-off`, `score` dans `js/sounds.js`) ; score du jour (`js/daily-score.js`,
-  testé ; `flyDailyScore`, `#daily-score`, clé `fiches_daily_score` par compte ; v386 : historique par jour `{days}`, `DailyScore.stats`, bouton « Mes points » `#daily-score-btn` et fenêtre `openPointsSheet`). Listes de fiches (v302) : `cardSectionsHtml` (une section
+  testé ; `flyDailyScore`, `#daily-score`, clé `fiches_daily_score` par compte ; v386 : historique par jour `{days}`, `DailyScore.stats`, bouton « Mes points » `#daily-score-btn` et fenêtre `openPointsSheet` ; Q41 : table `daily_points` par appareil et par jour, `supabase/v386_mes_points_migration.sql`, `Sync.points`, `pushPointsToAccount` / `pullPointsFromAccount`, points des autres appareils dans `fiches_daily_points_others`). Listes de fiches (v302) : `cardSectionsHtml` (une section
   par forme, la plus poussée seule par défaut ; bouton filtre
   `.card-forms-filter-btn`, classe `card-forms-all` sur `<body>`, choix
   gardé dans `fiches_card_forms_all`) ; `dmCardFields` (appli) et

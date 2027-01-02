@@ -451,8 +451,11 @@ complète avec 4 trous = 2 + 3 + 9 + 3 = 17 cases.
   Un appui ouvre une fenêtre : aujourd'hui, hier, meilleure journée (avec
   sa date), semaine en cours, semaine dernière, meilleure semaine (la
   semaine va du lundi au dimanche), total de mes points. Les points sont
-  comptés depuis leur arrivée (v376, 1er janv. 2027) ; ils restent gardés
-  sur l'appareil (voir Q41).
+  comptés depuis leur arrivée (v376, 1er janv. 2027). Ils sont enregistrés
+  dans le compte (Q41) : chaque appareil envoie ses propres points, jour par
+  jour, et l'appli additionne ceux de tous les appareils de l'élève. Hors
+  connexion, les points attendent sur l'appareil et partent au retour du
+  réseau.
 - **Boîtes et dossiers** : la barre réunit toutes les cases de leurs
   fiches. Trop nombreuses pour être dessinées une à une (plus de 200 dans
   une boîte), elles forment une **barre continue** (décision du 31 déc.
@@ -2055,6 +2058,7 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 > Réponse : oui (31 déc. 2026).
 
 **Q41 — « Mes points » sur plusieurs appareils ?** Les points sont gardés sur l'appareil : un élève qui révise sur son téléphone et sur un ordinateur a deux comptes de points séparés, et les perd s'il change d'appareil. Proposition : les enregistrer aussi dans son compte en ligne (un total par jour et par appareil, additionnés), avec une petite mise à jour de la base Supabase. À décider.
+> Réponse : oui, dans le compte (2 janv. 2027). Fait en v386.
 
 **Q40 — Généraliser les remarques de philosophie du 31 déc. 2026 ?** Tu as demandé de généraliser deux principes : le thème de la question toujours en surbrillance, et tout ce qui est utile à apprendre (auteur, œuvre) mis en trou. Ils sont appliqués aux deux boîtes sur la vérité et notés dans les règles d'écriture (§5.7, règle 13). Les appliquer à toute la Librairie veut dire relire environ 4 200 fiches qui ont des termes en surbrillance et leurs textes à trous. Proposition : les appliquer matière par matière, en commençant par toute la philosophie de terminale (environ 40 boîtes), puis les autres matières de terminale, dans le même passage que la reprise Q37. **Décidé le 2 janv. 2027 : oui.** En cours : philosophie de terminale, 10 boîtes sur 38 faites le 2 janv. (temps, nature, langage, liberté, religion, justice, État, art, technique, travail : œuvres en trou, dates retirées des fiches et des textes à trous, thème de la question en surbrillance).
 
@@ -2143,7 +2147,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
-| v386 | 2 janv. 2027 | Demande du propriétaire : le score du jour devient « Mes points » ; un appui ouvre une fenêtre avec les points d'aujourd'hui, d'hier, de la meilleure journée, de la semaine en cours, de la semaine dernière, de la meilleure semaine et le total. Q41 posée (points sur plusieurs appareils). |
+| v386 | 2 janv. 2027 | Demande du propriétaire : le score du jour devient « Mes points » ; un appui ouvre une fenêtre avec les points d'aujourd'hui, d'hier, de la meilleure journée, de la semaine en cours, de la semaine dernière, de la meilleure semaine et le total. Les points sont enregistrés dans le compte et additionnés sur tous les appareils de l'élève (Q41, mise à jour de la base à exécuter). |
 | v385 | 2 janv. 2027 | Remarques du propriétaire : Organisation, boutons « + Créer une boîte » et « Choisir une boîte dans la Librairie » ; page Réviser, les trois ronds côte à côte sur un écran plus large que haut (PC). Contenu : anglais du brevet, fiches « whom » (réponse plus claire, complément) et « despite » (exemple avec un verbe en -ing). |
 | v384 | 2 janv. 2027 | Page Réviser sur PC (retouches du propriétaire) : dégradé de la couleur du compte sur toute la largeur, derrière le robot aussi ; titre de la boîte centré ; les « +1, +2… » qui volent vers le score du jour restent visibles jusqu'au compteur (plus gros, contour clair). |
 | v383 | 2 janv. 2027 | Page Réviser sur PC (schéma du propriétaire) : le robot à gauche, du haut de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation, score du jour, jour / nuit), le titre de la boîte, la barre de la boîte et la vidéo, puis la place des boutons de note ; la fiche juste en dessous. Téléphone inchangé. |

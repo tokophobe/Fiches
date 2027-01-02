@@ -2029,6 +2029,43 @@ async function schoolRpc(name, args) {
 }
 
 /* ---------------------------------------------------------
+   v386 (Q41) : « Mes points » dans le compte — une ligne par appareil et
+   par jour (supabase/v386_mes_points_migration.sql). Tant que la table
+   n'existe pas, les erreurs sont renvoyées et l'appli garde les points
+   sur l'appareil. Pas dans COPY_TABLES : la copie de test recopie par
+   (owner_id, id) et cette table n'a pas d'id.
+--------------------------------------------------------- */
+async function pointsPush(rows) {
+  const c = getClient();
+  const uid = currentUid();
+  if (!c || !uid) return { error: "not_configured" };
+  if (!rows || !rows.length) return { data: [] };
+  try {
+    const now = new Date().toISOString();
+    const { error } = await c
+      .from("daily_points")
+      .upsert(rows.map((r) => ({ ...r, owner_id: uid, updated_at: now })), { onConflict: "owner_id,device_id,day" });
+    return error ? { error: error.message || "error" } : { data: rows };
+  } catch (e) {
+    return { error: "network" };
+  }
+}
+async function pointsList() {
+  const c = getClient();
+  const uid = currentUid();
+  if (!c || !uid) return { error: "not_configured" };
+  try {
+    const { data, error } = await fetchAllPages(
+      (from, to) => c.from("daily_points").select("device_id,day,points").eq("owner_id", uid).order("day", { ascending: true }).range(from, to),
+      "mes points"
+    );
+    return error ? { error: error.message || "error" } : { data: data || [] };
+  } catch (e) {
+    return { error: "network" };
+  }
+}
+
+/* ---------------------------------------------------------
    v344 (Q32) : copie de test — « Copier mes boîtes de la vraie base ».
    Lit (sans rien y changer) les dossiers, boîtes, fiches et l'agenda du
    compte dans la base RÉELLE, puis REMPLACE ceux du compte connecté dans
@@ -2116,6 +2153,7 @@ window.Sync = {
   copyFromRealBase,
   isAdmin,
   remarks: { list: remarksList, add: remarkAdd, remove: remarkDelete },
+  points: { push: pointsPush, list: pointsList },
   fetchMySubscription,
   generateSyncCode,
   getConfig,

@@ -9,6 +9,11 @@
    lundi au dimanche), semaine dernière, meilleure semaine, total.
    Logique pure (sans écran ni stockage), testée dans
    tests/daily-score.test.js ; l'affichage est dans app.js.
+   v386 (Q41) : les points suivent l'élève sur tous ses appareils. Chaque
+   appareil garde ses propres jours ({ days, dirty } : `dirty` = jours pas
+   encore envoyés au compte ; absent = tout est à envoyer) et reçoit ceux
+   des autres appareils (othersFromRows) ; l'affichage additionne les deux
+   (merge).
    ============================================================ */
 (function (root) {
   "use strict";
@@ -32,17 +37,20 @@
     const fromMonday = (d.getDay() + 6) % 7;
     return dayKey(shiftDay(d, -fromMonday));
   }
-  /** État enregistré → { days }, y compris l'ancien format { day, score } (v376). */
+  const isDayKey = (k) => typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k);
+  /** État enregistré → { days, dirty }, y compris l'ancien format
+   *  { day, score } (v376). Sans liste `dirty`, tous les jours sont à envoyer. */
   function normalize(state) {
     const days = {};
     if (state && state.days && typeof state.days === "object") {
       for (const [k, v] of Object.entries(state.days)) {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(v) && v > 0) days[k] = Math.floor(v);
+        if (isDayKey(k) && Number.isFinite(v) && v > 0) days[k] = Math.floor(v);
       }
     } else if (state && typeof state.day === "string" && Number.isFinite(state.score) && state.score > 0) {
       days[state.day] = Math.floor(state.score);
     }
-    return { days };
+    const dirty = state && Array.isArray(state.dirty) ? state.dirty.filter((k) => isDayKey(k) && days[k]) : Object.keys(days);
+    return { days, dirty: [...new Set(dirty)].sort() };
   }
   /** Score affiché aujourd'hui. */
   function current(state, now) {
@@ -52,8 +60,41 @@
   function add(state, gained, now) {
     const next = normalize(state);
     const n = Number.isFinite(gained) && gained > 0 ? Math.floor(gained) : 0;
-    if (n) next.days[dayKey(now)] = (next.days[dayKey(now)] || 0) + n;
+    if (n) {
+      const k = dayKey(now);
+      next.days[k] = (next.days[k] || 0) + n;
+      if (!next.dirty.includes(k)) next.dirty = [...next.dirty, k].sort();
+    }
     return next;
+  }
+  /** Lignes à envoyer au compte pour les jours pas encore envoyés. */
+  function pendingRows(state, deviceId) {
+    const st = normalize(state);
+    return st.dirty.map((day) => ({ device_id: deviceId, day, points: st.days[day] }));
+  }
+  /** Après un envoi réussi : retire de `dirty` les jours envoyés dont les
+   *  points n'ont pas bougé depuis (sinon ils restent à renvoyer). */
+  function markSent(state, rows) {
+    const st = normalize(state);
+    const sent = new Map((rows || []).map((r) => [r.day, r.points]));
+    st.dirty = st.dirty.filter((k) => sent.get(k) !== st.days[k]);
+    return st;
+  }
+  /** Points des AUTRES appareils du compte, d'après les lignes lues
+   *  ({ device_id, day, points }), additionnés par jour. */
+  function othersFromRows(rows, deviceId) {
+    const days = {};
+    for (const r of rows || []) {
+      if (!r || r.device_id === deviceId || !isDayKey(r.day) || !(r.points > 0)) continue;
+      days[r.day] = (days[r.day] || 0) + Math.floor(r.points);
+    }
+    return { days };
+  }
+  /** Points de cet appareil + ceux des autres appareils. */
+  function merge(state, others) {
+    const days = { ...normalize(state).days };
+    for (const [k, v] of Object.entries(normalize(others).days)) days[k] = (days[k] || 0) + v;
+    return { days };
   }
   /** Chiffres de la fenêtre « Mes points ». Les meilleures journée et
    *  semaine donnent aussi leur date (jour, ou lundi de la semaine). */
@@ -82,7 +123,7 @@
     };
   }
 
-  const api = { dayKey, weekKey, normalize, current, add, stats };
+  const api = { dayKey, weekKey, normalize, current, add, stats, pendingRows, markSent, othersFromRows, merge };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DailyScore = api;
 })(typeof window !== "undefined" ? window : globalThis);
