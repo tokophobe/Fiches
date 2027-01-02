@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v376";
+  const APP_VERSION = "v377";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -54,7 +54,6 @@
     DEFAULT_TEXT_COLORS,
     DEFAULT_TEXT_COLORS_SET,
     DEFAULT_TODAY_BAR_COLOR,
-    HELP_VIEW_LABELS,
     HOME_LAYOUT_LEGACY_REF_HEIGHT,
     HOME_LAYOUT_LEGACY_REF_WIDTH,
     HOME_LAYOUT_TITLES,
@@ -5161,7 +5160,7 @@
         keepAtEnd: hasMore,
         fast: rating === "good" || rating === "easy",
       });
-      if (ok && hasMore && currentCard && currentCard.id === cardId) await waitMemoContinue(cardId);
+      if (ok && hasMore && currentCard && currentCard.id === cardId) await waitMemoContinue(cardId, rating);
       ratingRowEl.classList.remove("is-memo-busy");
     }
     await rateCurrentCard(rating);
@@ -5563,28 +5562,24 @@
       });
     }
   }
-  /** v343 : la fiche a-t-elle un complément de réponse à lire ? */
-  function qcmHasComplement(card) {
-    if (!card) return false;
-    const rest = !(qcmState && qcmState.kind === "cloze") ? qcmAnswerParts(card).rest : "";
-    return !!rest || !!(card.more && stripHtml(card.more).trim());
-  }
-  /** « Continuer » sous la fiche. v343 (décision du 28 déc. 2026) : avec un
-   *  complément à lire, le bouton n'apparaît qu'après 2 secondes. */
-  const QCM_CONTINUE_DELAY_MS = 2000;
-  function showQcmContinue(cardId, onClick, delayed) {
+  /** « Continuer » sous la fiche, qui donne la note `rating`. v377
+   *  (remarque du propriétaire) : le bouton apparaît tout de suite, en même
+   *  temps que l'animation de la barre de progression, jouée avant le
+   *  bouton (aperçu de la note) au lieu d'après (plus de 2 secondes
+   *  d'attente avec un complément, v343). */
+  function showQcmContinue(cardId, rating) {
     const cont = el("qcm-continue");
     if (!cont) return;
-    const st = qcmState;
-    cont.onclick = onClick;
-    if (!delayed) {
-      cont.hidden = false;
-      return;
-    }
-    cont.hidden = true;
-    setTimeout(() => {
-      if (qcmState === st && currentCard && currentCard.id === cardId) cont.hidden = false;
-    }, QCM_CONTINUE_DELAY_MS);
+    cont.onclick = () => finishQcm(cardId, rating);
+    cont.hidden = false;
+    previewCardProgress(rating);
+  }
+  /** v377 : cases gagnées ou perdues animées dès que la note est connue
+   *  (avant « Continuer ») ; la note enregistrée ensuite ne les rejoue pas. */
+  function previewCardProgress(rating) {
+    if (!currentCard) return;
+    const next = nextAfterRating(currentCard, rating);
+    animateCardProgress({ ...currentCard, ...next });
   }
   async function finishQcm(cardId, rating) {
     if (!currentCard || currentCard.id !== cardId) return;
@@ -5730,11 +5725,15 @@
   }
   /** v346 : forme (b) avec complément — « Continuer » sous la fiche ;
    *  v349 : dès la fin de l'effet. Résout quand l'élève l'a touché. */
-  function waitMemoContinue(cardId) {
+  function waitMemoContinue(cardId, rating) {
     const btn = el("memo-continue");
     if (!btn) return Promise.resolve();
     return new Promise((resolve) => {
-      if (currentCard && currentCard.id === cardId) btn.hidden = false;
+      if (currentCard && currentCard.id === cardId) {
+        btn.hidden = false;
+        // v377 : la barre s'anime en même temps que le bouton apparaît.
+        previewCardProgress(rating);
+      }
       btn.onclick = () => {
         btn.hidden = true;
         btn.onclick = null;
@@ -5798,7 +5797,7 @@
     if (hasMore) {
       // Le complément est revenu à la fin de l'effet : « Continuer », tout
       // de suite (v349, remarque du propriétaire).
-      showQcmContinue(cardId, () => finishQcm(cardId, rating), false);
+      showQcmContinue(cardId, rating);
       return;
     }
     finishQcm(cardId, rating);
@@ -6034,7 +6033,7 @@
     revealQcmAnswer();
     const hasMore = !!(currentCard.more && stripHtml(currentCard.more).trim()) || !!learnLinkInfo(currentCard.link);
     if (idx >= 2 && !hasMore) st.timer = setTimeout(() => finishQcm(cardId, rating), 1300);
-    else showQcmContinue(cardId, () => finishQcm(cardId, rating), qcmHasComplement(currentCard));
+    else showQcmContinue(cardId, rating);
   }
   const qcmChoicesEl = el("qcm-choices");
   if (qcmChoicesEl) {
@@ -6074,7 +6073,7 @@
         if (firstTry && !hasMore) {
           // « Je sais » : la fiche repassera en mode normal.
           st.timer = setTimeout(() => finishQcm(cardId, "good"), 1300);
-        } else showQcmContinue(cardId, () => finishQcm(cardId, firstTry ? "good" : "hard"), qcmHasComplement(currentCard));
+        } else showQcmContinue(cardId, firstTry ? "good" : "hard");
         return;
       }
       st.wrong.push(i);
@@ -6095,7 +6094,7 @@
           runQcmMemo(cardId, "again", hasMoreFail);
           return;
         }
-        showQcmContinue(cardId, () => finishQcm(cardId, "again"), qcmHasComplement(currentCard));
+        showQcmContinue(cardId, "again");
         return;
       }
       drawQcm("Ce n'est pas ça. Encore un essai !", "wrong");
@@ -9725,78 +9724,6 @@
     syncStickyHeaderHeight();
   })();
 
-  /** Round 15, item 6 : aide CONTEXTUELLE — en plus de la bulle d'aide
-   *  générique par page (toucher le robot), ce bouton
-   *  bascule un mode "pointer" : le PROCHAIN clic sur n'importe quel
-   *  élément de la page est intercepté (au lieu de déclencher son action
-   *  normale) et le robot affiche une explication pour CET élément-là.
-   *  L'explication est celle déjà portée par l'élément (attribut
-   *  data-help dédié en priorité, sinon aria-label/title/texte déjà
-   *  utilisés partout dans l'appli pour l'accessibilité) — pas besoin de
-   *  tout redocumenter à la main pour que ce soit déjà utile partout. */
-  function getContextualHelpText(target) {
-    const withData = target.closest("[data-help]");
-    if (withData) return withData.getAttribute("data-help");
-    const interactive = target.closest(
-      "button, a, input, select, textarea, [role='button'], .home-circle, .tab"
-    );
-    if (!interactive) return null;
-    const aria = interactive.getAttribute("aria-label");
-    if (aria && aria.trim()) return aria.trim();
-    const title = interactive.getAttribute("title");
-    if (title && title.trim()) return title.trim();
-    const span = interactive.querySelector("span");
-    if (span && span.textContent && span.textContent.trim()) return span.textContent.trim();
-    const text = interactive.textContent && interactive.textContent.trim();
-    if (text) return text.slice(0, 140);
-    return null;
-  }
-  let contextualHelpActive = false;
-  function stopContextualHelp() {
-    contextualHelpActive = false;
-    document.body.classList.remove("is-contextual-help-picking");
-    const btn = el("contextual-help-toggle-btn");
-    if (btn) btn.classList.remove("is-active");
-    const hint = el("contextual-help-hint");
-    if (hint) hint.hidden = true;
-    document.removeEventListener("click", onContextualHelpClick, true);
-    document.removeEventListener("keydown", onContextualHelpKeydown, true);
-  }
-  function onContextualHelpClick(e) {
-    // Le bouton qui active/désactive ce mode, et la bannière de guidage,
-    // ne doivent pas se déclencher eux-mêmes comme cible d'aide.
-    if (e.target.closest("#contextual-help-toggle-btn") || e.target.closest("#contextual-help-hint")) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    const text = getContextualHelpText(e.target);
-    stopContextualHelp();
-    robotAlert(
-      text ||
-        "Je n'ai pas encore d'explication toute prête pour cet élément précis — mais n'hésite pas à me demander directement !"
-    );
-  }
-  function onContextualHelpKeydown(e) {
-    if (e.key === "Escape") stopContextualHelp();
-  }
-  function startContextualHelp() {
-    contextualHelpActive = true;
-    document.body.classList.add("is-contextual-help-picking");
-    const btn = el("contextual-help-toggle-btn");
-    if (btn) btn.classList.add("is-active");
-    const hint = el("contextual-help-hint");
-    if (hint) hint.hidden = false;
-    document.addEventListener("click", onContextualHelpClick, true);
-    document.addEventListener("keydown", onContextualHelpKeydown, true);
-  }
-  const contextualHelpToggleBtn = el("contextual-help-toggle-btn");
-  if (contextualHelpToggleBtn) {
-    contextualHelpToggleBtn.addEventListener("click", () => {
-      if (contextualHelpActive) stopContextualHelp();
-      else startContextualHelp();
-    });
-  }
-
   /** Retourne à l'accueil (item 1e) — bouton toujours présent en haut de
    *  chaque page, sauf sur l'accueil lui-même. */
   // Item 5 : quand on arrive sur Fiches en cliquant un dossier/une boîte
@@ -12806,9 +12733,12 @@
     // Pas de repère sur la page de choix du compte : rien n'est encore choisi.
     const picking = !!(el("view-role-picker") && el("view-role-picker").classList.contains("is-active"));
     document.body.classList.toggle("is-picking-role", picking);
-    btn.hidden = !both || picking;
-    if (!both || picking) return;
+    // v377 (remarque du propriétaire) : la pastille n'est plus que sur
+    // l'accueil (place gagnée dans le bandeau) ; ailleurs, la couleur du
+    // robot et du fond dit sur quel compte on est.
     const onHome = !!(el("view-home") && el("view-home").classList.contains("is-active"));
+    btn.hidden = !both || picking || !onHome;
+    if (!both || picking || !onHome) return;
     btn.classList.toggle("is-switch", onHome);
     btn.innerHTML = `<span class="role-indicator-label">${ROLE_LABELS[role]}</span>${onHome ? ROLE_SWAP_ICON : ""}`;
     btn.title = onHome ? `Compte ${role === "teacher" ? "enseignant" : "élève"} — toucher pour passer au compte ${role === "teacher" ? "élève" : "enseignant"}` : `Compte ${role === "teacher" ? "enseignant" : "élève"} (change de compte depuis l'accueil)`;
@@ -12818,11 +12748,6 @@
   if (roleIndicatorBtn) {
     roleIndicatorBtn.addEventListener("click", () => {
       if (!userHasBothRoles()) return;
-      const onHome = !!(el("view-home") && el("view-home").classList.contains("is-active"));
-      if (!onHome) {
-        showToast("Change de compte depuis l'accueil");
-        return;
-      }
       const next = activeRole() === "teacher" ? "student" : "teacher";
       setActiveRole(next);
       refreshHomeClassesCircle();

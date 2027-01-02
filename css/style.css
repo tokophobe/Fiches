@@ -215,47 +215,6 @@ button.topbar-new-card-btn {
    feuille), comme pour les autres éléments similaires de ce fichier. */
 .topbar-darwin-logo[hidden] { display: none; }
 
-/* Round 15, item 6 : bouton "aide contextuelle" — même famille visuelle
-   que le bouton mode nuit juste à côté. */
-.contextual-help-toggle-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-}
-.contextual-help-toggle-btn.is-active {
-  background: rgba(74, 144, 217, 0.18);
-  color: var(--blue);
-}
-
-/* Round 15, item 6 (suite) : bannière affichée pendant qu'on choisit
-   l'élément à expliquer — posée dans le bandeau fixe, toujours visible. */
-.contextual-help-hint {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--blue);
-  background: rgba(74, 144, 217, 0.12);
-  border: 1.5px dashed var(--blue);
-  border-radius: 10px;
-  padding: 7px 10px;
-  margin: 0 0 10px;
-}
-.contextual-help-hint[hidden] { display: none; }
-
-/* Pendant l'aide contextuelle, le curseur (PC) signale le mode "pointer"
-   sur toute la page — sans intercepter les clics eux-mêmes, gérés en JS. */
-body.is-contextual-help-picking,
-body.is-contextual-help-picking * {
-  cursor: help !important;
-}
-
 /* Item 4 : bascule mode nuit/jour, en topbar. */
 .night-mode-toggle-btn {
   display: flex;

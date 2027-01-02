@@ -136,7 +136,10 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
   est bleu sur le robot (écran, yeux, réacteur, reflets) passe en vert, et
   la petite diode de la caméra passe en bleu.
 - **Changer de compte** : toucher la pastille, **sur l'accueil
-  uniquement**. Ailleurs, un message rappelle de passer par l'accueil.
+  uniquement**. Depuis la v377 (remarque du propriétaire), la pastille
+  n'apparaît que sur l'accueil ; sur les autres pages, la couleur du robot
+  et du fond dit sur quel compte on est. Le bouton « ? » d'aide sur un
+  élément est retiré du bandeau (place gagnée).
 
 **Ce qui change selon le compte utilisé (v250) :**
 
@@ -2030,6 +2033,8 @@ avant de réécrire les 24 boîtes qui restent (415 fiches au total).
 **Q38 — Une ligne de code peut-elle rester un seul trou ?** Dans les exercices de NSI, la réponse attendue est une requête SQL entière ou une définition Python (« SELECT nom, prenom FROM eleve WHERE classe = 'TG2'; »). Elle dépasse souvent 45 caractères, mais la couper en morceaux casse le format des exercices décidé le 29 déc. 2026 et laisse les mots du langage en clair. Choix fait le 31 déc. 2026, en attendant ta réponse : une ligne de code demandée en entier reste un seul trou ; on vérifie toujours que la bonne réponse n'est pas plus longue que les fausses. Es-tu d'accord ?
 > Réponse : oui (31 déc. 2026).
 
+**Q41 — Le point vert « Synchronisé » du bandeau : le garder ?** Avis demandé par le propriétaire (remarque du 2 janv. 2027). Proposition : ne plus rien afficher quand tout est enregistré (c'est le cas presque tout le temps, et la plupart des applis font ainsi) ; montrer seulement un petit message quand il y a quelque chose à savoir : « Hors ligne » (les réponses restent sur l'appareil et partiront au retour du réseau) ou « Erreur d'enregistrement ». Le bandeau y gagne de la place. À décider.
+
 **Q40 — Généraliser les remarques de philosophie du 31 déc. 2026 ?** Tu as demandé de généraliser deux principes : le thème de la question toujours en surbrillance, et tout ce qui est utile à apprendre (auteur, œuvre) mis en trou. Ils sont appliqués aux deux boîtes sur la vérité et notés dans les règles d'écriture (§5.7, règle 13). Les appliquer à toute la Librairie veut dire relire environ 4 200 fiches qui ont des termes en surbrillance et leurs textes à trous. Proposition : les appliquer matière par matière, en commençant par toute la philosophie de terminale (environ 40 boîtes), puis les autres matières de terminale, dans le même passage que la reprise Q37. À décider.
 
 **Q39 — Deux défauts anciens repérés pendant Q37 : les reprendre ?** (1) 111 questions citent encore leurs propositions (« Lequel de ces agents est mutagène : l'eau, les rayons UV, le glucose ou la lumière visible ? »), surtout en 3e (47), en 5e (19) et en 1re (18, SVT surtout), alors que la règle 9 l'interdit ; le contrôle automatique ne les voit pas quand les propositions sont longues. (2) Deux boîtes de maths de 1re (« suites et algorithmes », « dérivées ») n'ont jamais été relues au format actuel : presque toutes leurs réponses tiennent sur plusieurs lignes. Proposition : réécrire les 111 questions (et renforcer le contrôle), et relire les deux boîtes de maths au format validé pour la terminale. À décider.
@@ -2116,6 +2121,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v377 | 2 janv. 2027 | Remarques du propriétaire. Avec un bouton « Continuer », l'animation de la barre de progression se joue juste après l'effet de la réponse et le bouton apparaît en même temps (plus d'attente de 2 secondes). Bandeau : pastille élève / enseignant seulement sur l'accueil ; bouton d'aide « ? » retiré. |
 | v376 | 1er janv. 2027 | Remarques du propriétaire. Listes de fiches : plus de bouton « toutes les formes », chaque fiche toujours affichée en entier. « Signaler » devient « Faire un commentaire » (pages « Commentaires », « Commentaires reçus / envoyés ») ; le drapeau de ses propres fiches devient « Marquer cette fiche à corriger ». Barre de progression : une note par case qui s'allume ou s'éteint ; score du jour dans le bandeau, avec des « +N » qui rejoignent le compteur. Contenu : verbes irréguliers (3 boîtes), la question ne donne que le verbe en français. |
 | v375 | 1er janv. 2027 | Effet de mémorisation plus rapide après une bonne réponse (« Je savais », « Parfaitement », QCM juste du premier coup) ; rythme inchangé après une erreur. |
 | v374 | 1er janv. 2027 | Classement sur ordinateur (remarque du propriétaire) : plus de glisser à la souris (un clic sur une liste faisait suivre la ligne à la souris) ; deux flèches ‹ › aux bords de la ligne, du côté où il reste des listes à voir. |
