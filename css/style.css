@@ -9543,9 +9543,11 @@ body.profile-teacher .daily-score { display: none; }
   margin-left: -14px;
   font-family: var(--font-type);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 22px;
   color: var(--action-color, var(--blue));
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  /* v384 : contour clair, pour rester lisible en passant sur les boutons
+     de note et le titre (haut de page PC, v383). */
+  text-shadow: 0 0 3px var(--paper, #fff), 0 0 6px var(--paper, #fff), 0 1px 4px rgba(0, 0, 0, 0.25);
   pointer-events: none;
   transition: transform 0.75s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.75s ease-in;
 }
@@ -9585,6 +9587,25 @@ body.review-wide-header #body-logo-row .page-header-title {
   grid-area: title;
   font-size: 18px;
   margin: 2px 0 4px;
+  text-align: center;
+}
+/* v384 : le dégradé de la couleur du compte couvre toute la largeur, robot
+   compris (il était accroché à la ligne du bandeau, à droite du robot). */
+body.review-wide-header.has-two-roles .topbar::before { display: none; }
+body.review-wide-header.has-two-roles .app-sticky-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 104px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--role-color) 34%, transparent) 0%,
+    transparent 100%
+  );
 }
 body.review-wide-header #body-logo-row .body-logo-speech { grid-area: title / title / bar / bar; }
 body.review-wide-header #body-logo-row #subject-bar {

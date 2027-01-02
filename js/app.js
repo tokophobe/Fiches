@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v383";
+  const APP_VERSION = "v384";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2247,8 +2247,9 @@
       fly.style.top = `${a.top}px`;
       document.body.appendChild(fly);
       requestAnimationFrame(() => {
-        fly.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top - a.top}px) scale(0.7)`;
-        fly.style.opacity = "0.2";
+        fly.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top - a.top}px) scale(0.85)`;
+        // v384 : reste bien visible jusqu'au compteur.
+        fly.style.opacity = "0.8";
       });
       setTimeout(() => {
         fly.remove();

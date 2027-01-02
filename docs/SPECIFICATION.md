@@ -2134,6 +2134,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v384 | 2 janv. 2027 | Page Réviser sur PC (retouches du propriétaire) : dégradé de la couleur du compte sur toute la largeur, derrière le robot aussi ; titre de la boîte centré ; les « +1, +2… » qui volent vers le score du jour restent visibles jusqu'au compteur (plus gros, contour clair). |
 | v383 | 2 janv. 2027 | Page Réviser sur PC (schéma du propriétaire) : le robot à gauche, du haut de l'écran jusqu'à la fiche ; à sa droite, le bandeau (navigation, score du jour, jour / nuit), le titre de la boîte, la barre de la boîte et la vidéo, puis la place des boutons de note ; la fiche juste en dessous. Téléphone inchangé. |
 | v382 | 2 janv. 2027 | Copie de test : quand l'accès Netlify expire, le fichier de configuration n'est plus remplacé par la page de connexion (l'appli demandait l'adresse du serveur) ; la copie déjà en cache est gardée. |
 | v381 | 2 janv. 2027 | Page Réviser (essai du propriétaire sur la copie de test, PC) : les boutons de note gardent leur vraie hauteur même quand ils sont cachés (ils chevauchaient les fiches du dessous) ; place pour « N fiches à revoir » sur deux lignes ; en QCM et en texte à trous, ce message est masqué et la fiche QCM ne dépasse plus ; robot plus petit dans le bandeau sur PC ; bouton de choix des boîtes (« CM… ») de nouveau caché. |
