@@ -244,8 +244,9 @@ main. De haut en bas : le haut de page (bandeau, barre de la boîte), les
 **boutons de note au-dessus de la fiche**, les délais (sauf s'ils sont
 masqués), la **fiche, qui prend toute la place qui reste** (entre un
 minimum et un maximum), puis « N fiches à revoir » tout en bas. En QCM et
-en texte à trous, ni boutons ni délais : la fiche monte juste sous le haut
-de page et laisse la place du bouton « Continuer ». Dans Darwin Admin, il
+en texte à trous, ni boutons ni délais ni « N fiches à revoir » : la fiche
+monte juste sous le haut de page et laisse la place du bouton
+« Continuer ». Sur PC, le robot du bandeau est plus petit (v381). Dans Darwin Admin, il
 ne reste que la largeur de la fiche sur téléphone, la taille de la jauge
 de la boîte et les durées des animations.
 
@@ -2131,6 +2132,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v381 | 2 janv. 2027 | Page Réviser (essai du propriétaire sur la copie de test, PC) : les boutons de note gardent leur vraie hauteur même quand ils sont cachés (ils chevauchaient les fiches du dessous) ; place pour « N fiches à revoir » sur deux lignes ; en QCM et en texte à trous, ce message est masqué et la fiche QCM ne dépasse plus ; robot plus petit dans le bandeau sur PC ; bouton de choix des boîtes (« CM… ») de nouveau caché. |
 | v380 | 2 janv. 2027 | Page Réviser en mise en page qui s'adapte toute seule (demande du propriétaire) : boutons de note au-dessus de la fiche, fiche qui prend toute la place qui reste, « N fiches à revoir » en bas ; en QCM, la fiche monte sous le haut de page. Réglages de positions retirés de Darwin Admin (restent largeur de la fiche sur téléphone, jauge de la boîte, durées). |
 | v379 | 2 janv. 2027 | Page Réviser (capture PC du propriétaire) : plus aucun chevauchement — les boutons de note, la fiche et les délais se placent sous le haut de page réellement occupé (bandeau, barre de la boîte, bouton vidéo), sur tous les écrans. Sur écran large : le titre de la boîte monte dans le bandeau du haut et la barre de la boîte (jauge, vidéo, remarque) se met à côté du robot (une ligne gagnée). Contenu : compléments des deux boîtes « grandes œuvres et leurs auteurs » remis sur les bonnes fiches (ils avaient glissé d'un cran). |
 | v378 | 2 janv. 2027 | Q41 (décision du propriétaire) : plus de « Synchronisé » dans le bandeau quand tout est enregistré ; le repère n'apparaît qu'en cas de souci (« Hors ligne », ou réponses en attente depuis plus de 8 secondes). |

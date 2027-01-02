@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v380";
+  const APP_VERSION = "v381";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -1200,6 +1200,19 @@
    *  Cette version n'utilise plus AUCUNE fonction CSS de calcul : tout est
    *  calculé ici en JavaScript ordinaire, puis posé en pixels bruts,
    *  beaucoup plus difficile à mal interpréter pour un navigateur. */
+  /** v381 : hauteur d'un élément, mesurée même s'il est caché (affiché un
+   *  instant de façon invisible). */
+  function measureEvenHidden(node) {
+    if (!node) return 0;
+    if (!node.hidden) return node.offsetHeight;
+    node.hidden = false;
+    const vis = node.style.visibility;
+    node.style.visibility = "hidden";
+    const h = node.offsetHeight;
+    node.style.visibility = vis;
+    node.hidden = true;
+    return h;
+  }
   /** v380 : hauteur de la fiche, entre ces bornes (px). */
   const REVIEW_CARD_MIN_H = 240;
   const REVIEW_CARD_MAX_H = 640;
@@ -1260,16 +1273,20 @@
     // Round 63 : en QCM et en texte à trous, ni boutons de note ni délais —
     // la fiche monte juste sous le haut de page.
     const qcmMode = document.body.classList.contains("is-qcm-review");
-    const ratingRow = el("rating-row");
-    const ratingH = qcmMode ? -12 : Math.max(56, (ratingRow && ratingRow.offsetHeight) || 0, 64);
+    // Hauteurs réelles, même quand l'élément est caché à ce moment-là (les
+    // boutons de note sont plus grands sur PC ; le texte d'invitation prend
+    // leur place avant la réponse).
+    const ratingH = qcmMode ? -12 : Math.max(measureEvenHidden(el("rating-row")), measureEvenHidden(el("rating-invite")), 56);
     const delaysShown = !qcmMode && !loadDevSettings().reviewInfo.hideDelays;
-    const scoreInfo = el("review-score-info");
-    const scoreH = delaysShown ? Math.max(30, (scoreInfo && scoreInfo.offsetHeight) || 0) : 0;
+    const scoreH = delaysShown ? Math.max(30, measureEvenHidden(el("review-score-info"))) : 0;
     const ratingTop = top0;
     const scoreTop = ratingTop + ratingH + 2;
-    const cardTop = (delaysShown ? scoreTop + scoreH : ratingTop + ratingH) + 12;
-    // « N fiches à revoir » et la marge du bas (encoche de l'iPhone comprise).
-    const bottomReserve = 44;
+    // Les fiches du dessous, un peu tournées, dépassent d'environ 20 px
+    // au-dessus de la fiche : l'écart en tient compte.
+    const cardTop = (delaysShown ? scoreTop + scoreH : ratingTop + ratingH) + (qcmMode ? 12 : 28);
+    // En bas : « N fiches à revoir » (jusqu'à 2 lignes, conseil du robot
+    // compris), sauf en QCM où il est masqué, et la marge du bas.
+    const bottomReserve = qcmMode ? 16 : 64;
     // En QCM, la place du bouton « Continuer » reste libre sous la fiche
     // (voir layoutQcmPanel) : la pile de fiches s'arrête au même endroit.
     const cardH = Math.max(REVIEW_CARD_MIN_H, Math.min(REVIEW_CARD_MAX_H, window.innerHeight - cardTop - bottomReserve - (qcmMode ? 64 : 0)));
@@ -5529,8 +5546,9 @@
     const top = parseFloat(cs.getPropertyValue("--review-card-top")) || 110;
     const height = parseFloat(cs.getPropertyValue("--review-card-height")) || 380;
     const r = { top, height };
-    const contH = 44 + 20; // bouton « Continuer » et son écart (v300)
-    const avail = Math.max(160, window.innerHeight - 8 - r.top - contH);
+    // v381 : la fiche QCM ne dépasse pas la place prévue par
+    // applyReviewLayout (le bouton « Continuer » a déjà sa place dessous).
+    const avail = Math.max(160, height);
     sheet.style.maxHeight = `${Math.round(avail)}px`;
     sheet.style.minHeight = `${Math.round(Math.min(r.height, avail))}px`;
     // Le bouton « annuler » (coin bas-droit de la pile) suit le bas de la

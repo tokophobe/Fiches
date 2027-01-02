@@ -6194,7 +6194,9 @@ body:not(.v1-pages) :is(#view-revision-program, #view-revision-reinforce) .revis
 
 /* --- Réviser : boîte de la fiche en cours + jauge moyenne ---------- */
 #view-review .subject-select-btn,
-#view-review #subject-choice-menu { display: none !important; }
+#view-review #subject-choice-menu,
+#subject-bar .subject-select-btn,
+#subject-bar #subject-choice-menu { display: none !important; } /* v381 : aussi quand la barre est dans le bandeau (PC) */
 #view-review .review-gauge-wrap { display: none; }
 .review-current-box {
   display: flex;
@@ -7636,9 +7638,9 @@ body:has(#view-library.is-active[data-cycle]) {
 :root.is-night-mode .cloze-blank.is-right, :root.is-night-mode .cloze-blank.is-fixed { color: #7fd1b5; }
 :root.is-night-mode .cloze-blank.is-fixed s { color: #f0a28c; }
 body.is-qcm-review #review-score-info { display: none !important; }
-/* v232 : le nombre de fiches à revoir reste affiché en QCM (au-dessus de
-   la fiche QCM s'ils se chevauchent). */
-body.is-qcm-review #review-session-status { z-index: 30; }
+/* v381 : en QCM et en texte à trous, plus de « N fiches à revoir » sous la
+   fiche (il passait sur la fiche) : la fiche prend toute la hauteur. */
+body.is-qcm-review #review-session-status { display: none !important; }
 :root.is-night-mode .qcm-letter { background: rgba(239, 125, 45, 0.2); }
 @keyframes qcm-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes qcm-nudge { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
@@ -9576,3 +9578,7 @@ body.review-wide-header #body-logo-row #subject-bar {
   margin-bottom: 0;
   justify-content: flex-start;
 }
+
+/* v381 : page Réviser sur PC — robot plus petit dans le bandeau, pour
+   laisser la hauteur à la fiche. */
+body.review-wide-header #body-logo-row .body-logo { width: min(var(--body-logo-size, 40px), 84px); }
