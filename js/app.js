@@ -5,7 +5,7 @@
   // à garder alignée avec CACHE_NAME dans sw.js à chaque livraison, pour
   // que l'utilisateur puisse vérifier facilement s'il a bien la dernière
   // version installée.
-  const APP_VERSION = "v385";
+  const APP_VERSION = "v386";
   window.FICHES_APP_VERSION = APP_VERSION;
   // v316 : joue un son des révisions (js/sounds.js) s'ils sont activés.
   function playSound(name) {
@@ -2223,6 +2223,58 @@
     }
   }
   renderDailyScore();
+  /* v386 (demande du propriétaire) : fenêtre « Mes points » (calculs dans
+     DailyScore.stats). */
+  const POINTS_DAY_FMT = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const POINTS_WEEK_FMT = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  function pointsKeyDate(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d, 12);
+  }
+  function openPointsSheet() {
+    const old = document.querySelector(".points-overlay");
+    if (old) old.remove();
+    const st = DailyScore.stats(readDailyScoreState(), new Date());
+    const fmt = (n) => n.toLocaleString("fr-FR");
+    const row = (label, n, when) =>
+      `<li><span class="points-label">${label}${when ? `<small>${escapeHtml(when)}</small>` : ""}</span><span class="points-value">${fmt(n)}</span></li>`;
+    const overlay = document.createElement("div");
+    overlay.className = "points-overlay";
+    overlay.innerHTML = `<div class="points-sheet" role="dialog" aria-modal="true" aria-labelledby="points-title">
+      <p class="points-title" id="points-title">Mes points</p>
+      <ul class="points-list">
+        ${row("Aujourd'hui", st.today)}
+        ${row("Hier", st.yesterday)}
+        ${row("Meilleure journée", st.bestDay.points, st.bestDay.day && POINTS_DAY_FMT.format(pointsKeyDate(st.bestDay.day)))}
+      </ul>
+      <ul class="points-list">
+        ${row("Semaine en cours", st.thisWeek)}
+        ${row("Semaine dernière", st.lastWeek)}
+        ${row("Meilleure semaine", st.bestWeek.points, st.bestWeek.week && `semaine du ${POINTS_WEEK_FMT.format(pointsKeyDate(st.bestWeek.week))}`)}
+      </ul>
+      <ul class="points-list points-list--total">
+        ${row("Total de mes points", st.total)}
+      </ul>
+      <p class="points-help">1 point par case de la barre de progression qui s'allume quand tu réponds.</p>
+      <button type="button" class="btn btn--primary points-close">Fermer</button>
+    </div>`;
+    const close = () => {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+      const btn = el("daily-score-btn");
+      if (btn) btn.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target.closest(".points-close")) close();
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+    overlay.querySelector(".points-close").focus();
+  }
+  if (el("daily-score-btn")) el("daily-score-btn").addEventListener("click", openPointsSheet);
   // Nouveau jour pendant que l'appli reste ouverte : le compteur repart de 0.
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) renderDailyScore();

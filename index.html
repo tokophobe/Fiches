@@ -181,8 +181,9 @@
         <svg class="tab-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       </button>
       <!-- v376 : score du jour (cases de la barre de progression allumées
-           aujourd'hui ; repart de 0 chaque jour). -->
-      <span class="daily-score" id="daily-score" title="Score du jour : cases gagnées aujourd'hui" aria-label="Score du jour">0</span>
+           aujourd'hui ; repart de 0 chaque jour). v386 : libellé « Mes
+           points » ; un clic ouvre la fenêtre des points (openPointsSheet). -->
+      <button type="button" class="daily-score" id="daily-score-btn" title="Mes points : voir le détail" aria-haspopup="dialog"><span class="daily-score-label">Mes points</span><span class="daily-score-value" id="daily-score">0</span></button>
     </div>
     <div class="header-right">
       <!-- Round 14 : petit logo "darwin" dans le bandeau du haut, entre le
