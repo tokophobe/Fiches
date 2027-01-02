@@ -194,19 +194,12 @@
            voir onActiveViewChanged ; commence masqué car l'accueil est
            la page de départ. -->
       <!-- v247 : compte utilisé (élève / enseignant), pour ceux qui ont les
-           deux usages. Sur l'accueil, le toucher change de compte. -->
+           deux usages. v377 : seulement sur l'accueil, où le toucher change
+           de compte ; ailleurs, la couleur du robot et du fond le dit. -->
       <button type="button" class="role-indicator" id="role-indicator" hidden></button>
       <div id="topbar-darwin-logo" class="topbar-darwin-logo" role="img" aria-label="darwin" hidden></div>
       <button type="button" class="night-mode-toggle-btn" id="night-mode-toggle-btn" title="Mode nuit" aria-label="Basculer le mode nuit">
         <svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <!-- Round 15, item 6 : aide contextuelle — en plus de la bulle
-           d'aide par page (toucher le robot), ce bouton
-           bascule un mode "pointer" : le prochain clic sur un élément de
-           la page est intercepté et le robot explique cet élément-là au
-           lieu de déclencher son action normale. -->
-      <button type="button" class="contextual-help-toggle-btn" id="contextual-help-toggle-btn" title="Aide sur un élément : touche ce bouton puis l'élément qui t'intéresse" aria-label="Aide contextuelle">
-        <svg class="icon-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.8 2.8 0 0 1 5.4 1c0 1.8-2.6 2.2-2.6 3.8"/><circle cx="12" cy="17.3" r="0.9" fill="currentColor" stroke="none"/></svg>
       </button>
       <button class="sync-status" id="sync-status" type="button" title="État de la synchronisation">
         <span class="sync-dot" id="sync-dot"></span>
@@ -230,11 +223,6 @@
        nom de la page courante à jour dans <title> (onglet du navigateur),
        voir onActiveViewChanged, js/app.js. -->
 
-  <!-- Round 15, item 6 (suite) : petite bannière de guidage, affichée
-       uniquement pendant que l'aide contextuelle est active. -->
-  <div class="contextual-help-hint" id="contextual-help-hint" hidden>
-    Touche un élément de la page pour voir son aide (Échap pour annuler).
-  </div>
 
   <!-- Items 1/2 (dernier lot) : logo affiché en haut du CORPS de chaque
        page (pas dans l'en-tête) — masqué uniquement sur l'accueil, qui a

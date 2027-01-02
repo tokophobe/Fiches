@@ -136,7 +136,10 @@ personnel ou pour rejoindre les classes de tes enseignants » et il est
   est bleu sur le robot (écran, yeux, réacteur, reflets) passe en vert, et
   la petite diode de la caméra passe en bleu.
 - **Changer de compte** : toucher la pastille, **sur l'accueil
-  uniquement**. Ailleurs, un message rappelle de passer par l'accueil.
+  uniquement**. Depuis la v377 (remarque du propriétaire), la pastille
+  n'apparaît que sur l'accueil ; sur les autres pages, la couleur du robot
+  et du fond dit sur quel compte on est. Le bouton « ? » d'aide sur un
+  élément est retiré du bandeau (place gagnée).
 
 **Ce qui change selon le compte utilisé (v250) :**
 
@@ -2061,6 +2064,7 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Question | Décision | Où c'est appliqué |
 |---|---|---|
+| Q41 — Repère « Synchronisé » du bandeau | Masqué quand tout est enregistré (2 janv. 2027) ; visible seulement « Hors ligne » ou avec des réponses en attente depuis plus de 8 secondes. | v378 ; bandeau |
 | Q32 — Retrouver son environnement réel sur la copie de test | Oui (28 déc. 2026) : sur la copie de test, bouton « Copier mes boîtes de la vraie base » (administrateur) ; la vraie base est seulement lue, le compte de test est remplacé ; classes non copiées. | v344 ; Réglages (copie de test) |
 | Texte à trous progressif et complément (28 déc. 2026) | Trou sans propositions : toucher pour voir, puis s'évaluer ; passage après 1 bonne réponse, retour après 1 oubli ; (cbis) remplacée ; complément en encadré avec « Continuer » retardé de 2 s. | v343 ; §4.7 |
 | Q31 — Boîtes de méthode de français (1re) | Fiches-listes gardées, posées seulement en texte à trous et question poussée (règle 17). La boîte « Méthodes : commentaire, dissertation, oral » devient « Méthode du commentaire » : ses 12 doublons sont retirés, 6 fiches ajoutées (27 déc. 2026). | v341 ; §5.7 règle 17 |
@@ -2116,6 +2120,8 @@ sa mise en ligne. Rappelé par le bilan de lancement (`tools/lancement.py`).
 
 | Version | Date | Changements |
 |---|---|---|
+| v378 | 2 janv. 2027 | Q41 (décision du propriétaire) : plus de « Synchronisé » dans le bandeau quand tout est enregistré ; le repère n'apparaît qu'en cas de souci (« Hors ligne », ou réponses en attente depuis plus de 8 secondes). |
+| v377 | 2 janv. 2027 | Remarques du propriétaire. Avec un bouton « Continuer », l'animation de la barre de progression se joue juste après l'effet de la réponse et le bouton apparaît en même temps (plus d'attente de 2 secondes). Bandeau : pastille élève / enseignant seulement sur l'accueil ; bouton d'aide « ? » retiré. |
 | v376 | 1er janv. 2027 | Remarques du propriétaire. Listes de fiches : plus de bouton « toutes les formes », chaque fiche toujours affichée en entier. « Signaler » devient « Faire un commentaire » (pages « Commentaires », « Commentaires reçus / envoyés ») ; le drapeau de ses propres fiches devient « Marquer cette fiche à corriger ». Barre de progression : une note par case qui s'allume ou s'éteint ; score du jour dans le bandeau, avec des « +N » qui rejoignent le compteur. Contenu : verbes irréguliers (3 boîtes), la question ne donne que le verbe en français. |
 | v375 | 1er janv. 2027 | Effet de mémorisation plus rapide après une bonne réponse (« Je savais », « Parfaitement », QCM juste du premier coup) ; rythme inchangé après une erreur. |
 | v374 | 1er janv. 2027 | Classement sur ordinateur (remarque du propriétaire) : plus de glisser à la souris (un clic sur une liste faisait suivre la ligne à la souris) ; deux flèches ‹ › aux bords de la ligne, du côté où il reste des listes à voir. |
